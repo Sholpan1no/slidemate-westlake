@@ -1,0 +1,52 @@
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+__pycache__/
+*.pyc
+*.sqlite3
+*.sqlite3-*
+learning-*.zip
+teacher-access*
+.venv/
+data/*
+!data/README.md
+results/
+experiments/**/results/
+*.egg-info/
+build/
+/dist/
+
+# Local authoring/editor tools; not application dependencies.
+.agents/
+.claude/
+.codex/
+.cursor/
+PRODUCT.md
+
+# Machine-specific catalog overrides; the shared demo catalog/assets are tracked.
+/src/slidemate/web/assets/courses.local.json
+
+# Optional local WebAssembly C++ toolchain.
+/tools/cpp-runner/node_modules/
+
+# Generated local design-review screenshots, traces, and reports.
+/.impeccable/
+/.taste-skill/
+
+# Dependency caches and private runtime state.
+node_modules/
+.pytest_cache/
+.cache/
+*.db
+*.db-*
+workspace-seed.json
+demo-access.json
+lecture-files/
+
+# Never bundle locally imported course materials or build environments.
+/src/slidemate/web/assets/private-lectures/
+/src/slidemate/web/assets/lectures/
+.wheel-venv/
+.venv-*/

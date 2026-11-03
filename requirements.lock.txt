@@ -1,0 +1,8 @@
+# Tested environment constraints (Python 3.14, macOS arm64); not a universal lock.
+# Optional: python -m pip install -c requirements.lock.txt -e .
+argon2-cffi-bindings==26.1.0
+argon2-cffi==25.1.0
+cffi==2.1.1
+pillow==12.3.0
+pycparser==3.12
+pymupdf==1.28.2

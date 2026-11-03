@@ -1,0 +1,2 @@
+# Versioned prompts preserve exact upstream bytes for reproducible hashes.
+src/slidemate/prompts/*.txt whitespace=-blank-at-eol

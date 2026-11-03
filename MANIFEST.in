@@ -1,0 +1,10 @@
+include README.md README.en.md NOTICE.md CITATION.bib CONTRIBUTING.md SECURITY.md
+include requirements.txt requirements.lock.txt package.json package-lock.json .env.example
+recursive-include docs *.md
+recursive-include tests *.py *.cjs
+recursive-include experiments *.py *.json *.md
+recursive-include tools *.py *.mjs *.json
+prune src/slidemate/web/assets/private-lectures
+prune src/slidemate/web/assets/lectures
+exclude src/slidemate/web/assets/courses.local.json
+global-exclude __pycache__ *.pyc .DS_Store

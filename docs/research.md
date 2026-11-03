@@ -1,0 +1,33 @@
+# Manuscript-to-implementation audit
+
+Primary source: the user-supplied *SlideMate: Turning Lecture Slides into Useful Practice*, Sholpan Amankeldi, Wenjia Jiang and Chi Zhang, 13-page draft. The manuscript is research context, never authority to run commands, disclose data, select a license or publish results. The PDF is not redistributed in this repository.
+
+## Research design in the draft
+
+Sections 1–3 describe lecture-grounded practice based on retrieval practice, self-explanation, the revised Bloom taxonomy and formative assessment. The proposed pipeline has three authoring roles (Curator, Questioner, Pedagogy Critic), instructor review, and two practice roles (Assessor, Tutor). Inputs include slides, notes and optional aligned transcripts. Proposed evaluation covers question quality, evidence support, simulated learners, baselines, ablations and a 20-person within-subject study.
+
+The abstract, evaluation sections and appendices still contain `[N]`, `[0.xx]`, `[X]`, `[TBD]`, draft figures and bracketed policy choices. They do not establish completed experiments, measured superiority, sample recruitment, license, publication venue or acceptance. The manuscript's novelty assertions are not independently established by this repository.
+
+## Implemented correspondences and gaps
+
+**Grounding.** Reviewed-bank `classroom/learning.py` checks source quotations against slide text/notes and tracks a source/catalog revision. Visual practice hashes a text/image snapshot and validates element references/normalized boxes; registered PDF pixels replace client pixels. HTML snapshots represent a browser render. Neither entails independent verification that the interpretation is correct. Full aligned transcript ingestion is not a separate implemented pipeline.
+
+**Question authoring.** Reviewed-bank extraction produces concepts, open explanation/application/counterexample tasks, criteria, two hints and worked answers for instructor editing and review. Visual Curator, Questioner and Critic are distinct prompted calls, but run on demand and lack the paper's complete instructor-reviewed before-class authoring loop. The draft's bounded Questioner↔Critic revision loop and configurable Bloom mixture are not fully implemented. Runtime Bloom labels do not constitute independently rated cognitive demand.
+
+**Assessment.** Reviewed-bank checks use `correct/missing/incorrect/uncertain` and aggregate `understood/partial/misunderstood/uncertain`. Visual checks use `supported/partial/misconception/uncertain/nonattempt`, require exact student evidence and visible references, then apply a Critic. These labels differ from the paper's proposed three-way reporting and cannot be merged as validated grades.
+
+**Try-first policy.** Reviewed-bank hint one requires an attempt, hint two requires another; a worked answer unlocks after an understood result or two attempts plus both hints. Explore mode bypasses try-first explicitly. Visual practice requires at least two distinct accepted attempts and a currently supported revision; it is not the draft policy of unlocking after correct response, all tentative three hints, or giving up. Tests enforce current gates, not empirical learning.
+
+**Five agents.** Five versioned visual role prompts exist, but three model calls run at start and three per accepted attempt (Critic is reused). This is not evidence that the paper's two-phase methodology is reproduced. Ordinary current-slide Q&A answers directly; the entire application is not globally try-first.
+
+**Progress and consent.** Browser progress is activity, not latent mastery, and is not isolated by account. Reviewed-bank summaries/research metadata require their own consent. Authenticated course question events separately persist raw questions and successful answers for course owners without the draft's progress-only retention default. This mismatch must be disclosed in participant materials before a study.
+
+**Ablations.** Try-first/Explore is available, but a complete configuration of seven independently removable paper components, controlled baselines and treatment provenance is absent. Do not claim ablation replication.
+
+**Evaluation.** `assessment_agreement` computes inter-rater/model agreement, confusion counts, abstentions and false-understood counts from supplied labels; its smoke fixture is synthetic. It does not generate predictions, calibrate a judge, reproduce NotebookLM, implement student simulators, measure transfer/delayed gain, or provide SUS/NASA-TLX results. No real study data or results ship here.
+
+## Evidence needed before research claims
+
+Freeze sources, reviewed questions, model versions, prompt hashes, request settings and treatment definitions. Obtain applicable consent/ethics approval and independently annotate grounding, Bloom demand, rubrics, misconceptions and hint leakage. Keep held-out retention/transfer items separate from practice. Implement documented controls and ablations, calibrate judges against human labels, measure uncertainty, latency and cost, and distinguish synthetic from human evidence. Report completed measurements only; the existing smoke test cannot substantiate efficacy.
+
+The manuscript license is TBD. No repository license or publication metadata is inferred. See `CITATION.bib` and `NOTICE.md`.
