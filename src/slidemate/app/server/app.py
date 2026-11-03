@@ -5,6 +5,7 @@ import ipaddress
 import json
 import os
 import threading
+import time  # noqa: F401  (patched by tests)
 from http.cookies import SimpleCookie
 from html.parser import HTMLParser
 from slidemate.app.classroom.state import Classroom, ClassroomError
@@ -25,7 +26,7 @@ from slidemate.app.server.limits import RequestLimits
 from slidemate.app.server.static import public_files
 from slidemate.app.llm import client, university
 from slidemate.app.llm.client import open_upstream
-from slidemate.app.llm.requests import build_request, personal_slide_request
+from slidemate.app.llm.requests import build_request, personal_slide_request, validate_images  # noqa: F401  (patched by tests)
 
 _settings = settings()
 BASE_DIR = _settings.web_root
