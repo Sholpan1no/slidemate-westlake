@@ -32,8 +32,8 @@ class ConfigTests(unittest.TestCase):
             self.assertEqual(a.resolve_path('decks/x'), Path(tmp) / 'decks/x')
             relative = ExperimentConfig.from_dict({'name': 'x', 'pipeline': 'authoring', 'output': {'dir': '../out'}, 'cache': {'dir': 'c'}},
                                                   base_dir=str(Path(tmp) / 'configs'))
-            self.assertEqual(relative.output_dir('/default'), Path(tmp) / 'configs' / '../out')
-            self.assertEqual(relative.cache_dir('/default'), Path(tmp) / 'configs' / 'c')
+            self.assertEqual(relative.output_dir('/default'), (Path(tmp) / 'out').resolve())
+            self.assertEqual(relative.cache_dir('/default'), (Path(tmp) / 'configs' / 'c').resolve())
             self.assertEqual(a.output_dir('/default'), Path('/default'))
             self.assertEqual(a.generation_params().seed, 4)
             self.assertEqual(a.generation_params().temperature, 0)

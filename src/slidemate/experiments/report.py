@@ -8,7 +8,9 @@ def _fmt(value, pct=False, digits=2):
         return '--'
     if isinstance(value, bool):
         return 'yes' if value else 'no'
-    if isinstance(value, (int, float)):
+    if isinstance(value, int):
+        return f'{100 * value:.1f}' if pct else str(value)
+    if isinstance(value, float):
         return f'{100 * value:.1f}' if pct else f'{value:.{digits}f}'
     return str(value)
 

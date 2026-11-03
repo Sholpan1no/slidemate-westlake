@@ -157,13 +157,13 @@ class ExperimentConfig:
     def output_dir(self, default):
         """Where runs go: the config's `output.dir` (relative to the config file) or the given default."""
         configured = self.output.get('dir')
-        return self.resolve_path(configured) if configured else Path(default).expanduser()
+        return self.resolve_path(configured).resolve() if configured else Path(default).expanduser()
 
     def cache_dir(self, default):
         if not self.cache.get('enabled', True):
             return None
         configured = self.cache.get('dir')
-        return self.resolve_path(configured) if configured else Path(default).expanduser()
+        return self.resolve_path(configured).resolve() if configured else Path(default).expanduser()
 
 
 __all__ = ['ExperimentConfig', 'PIPELINES', 'ABLATIONS', 'expand']
