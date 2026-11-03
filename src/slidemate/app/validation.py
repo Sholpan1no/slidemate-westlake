@@ -1,21 +1,19 @@
-"""Shared structured-output validation, independent of model transport."""
-import json
-import re
+"""ClassroomError-raising wrappers around the core validators (messages unchanged for the UI)."""
+from slidemate.core import validation as core
+from slidemate.core.errors import InputError, ModelOutputError
+
 from slidemate.app.classroom.state import ClassroomError
 
+
 def field(value, limit):
-    if not isinstance(value, str) or not value.strip() or len(value) > limit:
-        raise ClassroomError(400, 'Invalid draft content / 草稿内容无效')
-    return value.strip()
+    try:
+        return core.field(value, limit)
+    except InputError:
+        raise ClassroomError(400, 'Invalid draft content / 草稿内容无效') from None
+
 
 def parse_json(answer):
     try:
-        text = answer.strip()
-        if text.startswith('```'):
-            text = re.sub(r'^```(?:json)?\s*|\s*```$', '', text)
-        result = json.loads(text)
-        if not isinstance(result, dict):
-            raise ValueError()
-        return result
-    except (ValueError, TypeError, AttributeError):
+        return core.parse_json(answer)
+    except ModelOutputError:
         raise ClassroomError(502, 'AI returned an invalid draft; please retry / AI 草稿格式无效，请重试') from None

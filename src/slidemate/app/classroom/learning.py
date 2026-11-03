@@ -10,6 +10,9 @@ import time
 
 from .state import ClassroomError
 from slidemate.app.validation import field, parse_json
+from slidemate.core.agents.assessor import parse_legacy_checks
+from slidemate.core.agents.extractor import validate_concepts
+from slidemate.app.practice.adapters import translate_errors
 
 
 class Learning:
@@ -19,47 +22,8 @@ class Learning:
         self.attempts = {}
 
     def validate(self, concepts, slides):
-        if not isinstance(concepts, list) or not 1 <= len(concepts) <= 20:
-            raise ClassroomError(400, 'Provide 1-20 concepts')
-        clean, seen = [], set()
-        for concept in concepts:
-            if not isinstance(concept, dict):
-                raise ClassroomError(400, 'Invalid concept')
-            cid = field(concept.get('id'), 60)
-            if cid in seen:
-                raise ClassroomError(400, 'Duplicate concept identifier')
-            seen.add(cid)
-            page = concept.get('page')
-            if type(page) is not int or not 1 <= page <= len(slides):
-                raise ClassroomError(400, 'Invalid concept source slide')
-            quote = field(concept.get('source'), 1200)
-            source = ' '.join((slides[page-1].get('content', '') + ' ' + slides[page-1].get('notes', '')).split())
-            if ' '.join(quote.split()) not in source:
-                raise ClassroomError(400, 'Source quotation must occur on its cited slide or notes')
-            tasks = concept.get('tasks')
-            if not isinstance(tasks, list) or not 1 <= len(tasks) <= 6:
-                raise ClassroomError(400, 'Provide 1-6 questions per concept')
-            out, task_ids = [], set()
-            for task in tasks:
-                if not isinstance(task, dict):
-                    raise ClassroomError(400, 'Invalid question')
-                tid = field(task.get('id'), 60)
-                if tid in task_ids or task.get('kind') not in ('explain', 'apply', 'counterexample'):
-                    raise ClassroomError(400, 'Unique question IDs and an understanding question type are required')
-                task_ids.add(tid)
-                hints, checks = task.get('hints'), task.get('checks')
-                if not isinstance(hints, list) or len(hints) != 2 or not isinstance(checks, list) or not 1 <= len(checks) <= 4:
-                    raise ClassroomError(400, 'Each question needs two reviewed hints and 1-4 criteria')
-                out.append({'id': tid, 'kind': task['kind'], 'question': field(task.get('question'), 1500),
-                            'answer': field(task.get('answer'), 2500),
-                            'hints': [field(h, 600) for h in hints],
-                            'checks': [{'label': field(c.get('label'), 150), 'expected': field(c.get('expected'), 800)}
-                                       for c in checks if isinstance(c, dict)]})
-                if len(out[-1]['checks']) != len(checks):
-                    raise ClassroomError(400, 'Invalid assessment criteria')
-            clean.append({'id': cid, 'title': field(concept.get('title'), 150), 'page': page,
-                          'source': quote, 'objective': field(concept.get('objective'), 500), 'tasks': out})
-        return clean
+        with translate_errors():
+            return validate_concepts(concepts, slides)
 
     def catalogue(self):
         _, revision, _ = self.deck()
@@ -247,23 +211,8 @@ class Learning:
         try:
             prompt = (load_prompt("learning-assess.v1.txt") +
                       json.dumps({'question': s['task']['question'], 'criteria': s['task']['checks'], 'student': answer}, ensure_ascii=False))
-            raw = parse_json(self.generate(prompt, [], data.get('language', 'en'))).get('checks')
-            if not isinstance(raw, list) or len(raw) != len(s['task']['checks']):
-                raise ClassroomError(502, 'Invalid assessment; the attempt was not scored')
-            seen, feedback = set(), []
-            for check in raw:
-                if not isinstance(check, dict):
-                    raise ClassroomError(502, 'Invalid assessment')
-                i, status, quote = check.get('index'), check.get('status'), check.get('quote')
-                if (type(i) is not int or not 0 <= i < len(raw) or i in seen or
-                    status not in ('correct', 'missing', 'incorrect', 'uncertain') or not isinstance(quote, str) or
-                    len(quote) > 500 or (quote and quote not in answer) or (status in ('correct', 'incorrect') and not quote)):
-                    raise ClassroomError(502, 'Assessment evidence did not match the response; retry')
-                seen.add(i)
-                feedback.append({'label': s['task']['checks'][i]['label'], 'status': status, 'quote': quote})
-            states = [f['status'] for f in feedback]
-            state = ('uncertain' if 'uncertain' in states else 'understood' if all(x == 'correct' for x in states)
-                     else 'misunderstood' if 'incorrect' in states else 'partial')
+            with translate_errors():
+                feedback, state = parse_legacy_checks(self.generate(prompt, [], data.get('language', 'en')), s['task'], answer)
             with self.lock:
                 new_revision, new_row = self.catalogue()
                 if new_revision != revision or not new_row or new_row['version'] != s['version']:

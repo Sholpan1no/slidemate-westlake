@@ -133,13 +133,19 @@ class SocraticTests(unittest.TestCase):
 
     def test_server_model_adapter_sends_pixels_with_each_stage(self):
         from slidemate.app.server import app
-        def mocked_provider(payload, body):
-            content=body['input'][0]['content']
-            self.assertEqual(content[1]['type'],'input_image')
-            self.assertFalse(body['store'])
-            return self.generate(body['instructions'],json.loads(content[0]['text']),content[1]),'mock'
+        from slidemate.llm.base import Response
+        tests=self
+        class PixelCheckingProvider:
+            name='mock'
+            def complete(self, request):
+                tests.assertTrue(request.has_images(), 'every visual stage must carry the slide pixels')
+                message=request.messages[0]
+                image={'type':'input_image','image_url':message.images[0].data_url(),'detail':'auto'}
+                return Response(text=tests.generate(request.system,json.loads(message.text),image),model='mock')
+            def health(self, timeout_s=0.0): return True
+            def describe(self): return {'kind':'mock'}
         data={'action':'start','source':dict(source(),id='/snapshot')}
-        with patch.object(app,'SOCRATIC',None),patch.object(app,'call_openai',side_effect=mocked_provider):
+        with patch.object(app,'SOCRATIC',None),patch.object(app,'provider_for_current_request',return_value=PixelCheckingProvider()):
             engine=app.socratic();s=engine.action(data,'owner')
             engine.action(dict(action='attempt',session=s['session'],revision=s['revision'],answer='It increases because the angle grows in direct proportion to the force.'),'owner')
             self.assertEqual(len(self.calls),6)

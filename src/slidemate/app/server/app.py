@@ -20,6 +20,9 @@ from slidemate.app.teaching import Teaching, TeachingError
 from slidemate.app.auth import Accounts, MESSAGE
 from slidemate.app.config import settings, api_key, LEGACY_DECK
 from slidemate.core.prompts import load_prompt
+from slidemate.core.types import ImageRef
+from slidemate.llm.base import GenerationParams, Message, Request
+from slidemate.app.practice.adapters import provider_for_current_request, translate_errors
 from slidemate.app.server.limits import RequestLimits
 from slidemate.app.server.static import public_files
 from slidemate.app.llm import client, university
@@ -122,11 +125,10 @@ def socratic():
         if SOCRATIC is None:
             from slidemate.app.practice.socratic_sessions import SocraticPractice
             def generate(instructions, data, image):
-                body = {'model': OPENAI_MODEL, 'instructions': instructions,
-                        'input': [{'role': 'user', 'content': [
-                            {'type': 'input_text', 'text': json.dumps(data, ensure_ascii=False)}, image]}],
-                        'max_output_tokens': MAX_OUTPUT_TOKENS, 'store': False, 'stream': False}
-                return call_openai({}, body)[0]
+                request = Request(system=instructions, tag='visual', params=GenerationParams(max_tokens=MAX_OUTPUT_TOKENS),
+                                  messages=(Message('user', json.dumps(data, ensure_ascii=False), (ImageRef.from_data_url(image['image_url']),)),))
+                with translate_errors():
+                    return provider_for_current_request().complete(request).text
             SOCRATIC = SocraticPractice(generate, resolve_practice_source)
         return SOCRATIC
 
@@ -137,11 +139,11 @@ def learning():
             def generate(prompt, slides, language):
                 if language not in ('en', 'zh'):
                     raise ValueError('Invalid language')
-                body = {'model': OPENAI_MODEL, 'instructions': load_prompt("learning-system.v1.txt").replace("$language", language),
-                        'input': [{'role': 'user', 'content': prompt},
-                                  {'role': 'user', 'content': json.dumps(slides, ensure_ascii=False)}],
-                        'max_output_tokens': MAX_OUTPUT_TOKENS, 'store': False, 'stream': False}
-                return call_openai({}, body)[0]
+                request = Request(system=load_prompt("learning-system.v1.txt").replace("$language", language), tag='bank',
+                                  params=GenerationParams(max_tokens=MAX_OUTPUT_TOKENS),
+                                  messages=(Message('user', prompt), Message('user', json.dumps(slides, ensure_ascii=False))))
+                with translate_errors():
+                    return provider_for_current_request().complete(request).text
             LEARNING = Learning(classroom(), improvements().deck, generate)
         return LEARNING
 def classroom():

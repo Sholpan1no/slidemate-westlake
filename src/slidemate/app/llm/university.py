@@ -18,7 +18,7 @@ from urllib.parse import urlsplit
 
 from .requests import compact_text, build_request
 
-ENDPOINT = 'https://hpc-api.westlake.edu.cn/v1/chat/completions'
+ENDPOINT = os.environ.get('UNIVERSITY_ENDPOINT', 'https://hpc-api.westlake.edu.cn/v1/chat/completions')
 ALIASES = ('deepseek-flash', 'glm-flash', 'Qwen')
 CURRENT = ContextVar('university_student', default=None)
 
