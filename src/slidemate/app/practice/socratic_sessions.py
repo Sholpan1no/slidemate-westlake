@@ -8,7 +8,7 @@ import time
 
 from ..classroom.state import ClassroomError
 from ..llm.requests import validate_images
-from slidemate.prompts import load_prompt
+from slidemate.core.prompts import load_prompt
 from ..validation import field, parse_json
 
 

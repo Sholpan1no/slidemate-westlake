@@ -63,7 +63,7 @@ def main(argv=None):
                 if not args.output:parser.error('dataset build requires --output')
                 write_dataset(records,args.output)
             print(json.dumps({'valid':True,'records':len(records),'operation':args.operation}));return 0
-        from .prompts import prompt_manifest
+        from .core.prompts import prompt_manifest
         print(json.dumps(prompt_manifest(),indent=2));return 0
     except (ValueError,OSError) as exc:
         parser.exit(2,str(exc)+'\n')

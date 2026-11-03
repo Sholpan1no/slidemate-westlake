@@ -1,6 +1,6 @@
 """Reviewed practice material, bounded in-memory attempts, and opt-in summaries."""
 import hashlib
-from slidemate.prompts import load_prompt
+from slidemate.core.prompts import load_prompt
 from slidemate.app.config import study_settings
 import json
 import os

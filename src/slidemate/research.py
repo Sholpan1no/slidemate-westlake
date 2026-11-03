@@ -10,7 +10,7 @@ import subprocess
 import uuid
 
 from .paths import PROJECT_ROOT
-from .prompts import prompt_manifest
+from .core.prompts import prompt_manifest
 
 LABELS=('understood','partial','misunderstood')
 

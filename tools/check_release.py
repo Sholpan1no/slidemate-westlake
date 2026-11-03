@@ -34,7 +34,7 @@ def main():
         with zipfile.ZipFile(wheel) as archive:
             names = archive.namelist()
             for required in ('slidemate/app/web/student.html', 'slidemate/app/web/deck.html',
-                             'slidemate/app/web/assets/vendor/inter/OFL.txt', 'slidemate/prompts/manifest.json'):
+                             'slidemate/app/web/assets/vendor/inter/OFL.txt', 'slidemate/core/prompts/manifest.json'):
                 assert required in names, f'Missing wheel resource: {required}'
             assert not any('private-lectures/' in n or n.endswith(('.sqlite3', '.pdf', 'courses.local.json')) for n in names)
     print(f'Release checks passed: {len(tracked)} tracked files, four courses/seven lectures, wheel assets and private boundaries.')

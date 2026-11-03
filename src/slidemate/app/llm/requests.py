@@ -6,7 +6,7 @@ import warnings
 import re
 from PIL import Image, UnidentifiedImageError
 from slidemate.app.config import settings
-from slidemate.prompts import load_prompt
+from slidemate.core.prompts import load_prompt
 OPENAI_MODEL = settings().model
 MAX_OUTPUT_TOKENS = settings().max_output_tokens
 MAX_IMAGE_BYTES = 1024 * 1024

@@ -24,7 +24,7 @@ where = ["src"]
 namespaces = false
 
 [tool.setuptools.package-data]
-"slidemate.prompts" = ["*.txt", "manifest.json"]
+"slidemate.core.prompts" = ["*.txt", "manifest.json"]
 "slidemate.app" = ["web/**/*"]
 
 [tool.setuptools.exclude-package-data]

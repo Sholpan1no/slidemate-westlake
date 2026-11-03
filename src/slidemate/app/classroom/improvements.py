@@ -2,7 +2,7 @@
 import hashlib
 import html
 from html.parser import HTMLParser
-from slidemate.prompts import load_prompt
+from slidemate.core.prompts import load_prompt
 import json
 from pathlib import Path
 import re

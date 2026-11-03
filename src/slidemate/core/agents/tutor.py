@@ -1,0 +1,57 @@
+"""Tutor: staged hints conditioned on the assessment, and the worked explanation (Section 3.2)."""
+from ..errors import ModelOutputError
+from ..types import Explanation, Hint, to_dict
+from ..validation import field, normalize_space, optional_field
+from .base import JSON_PARAMS, json_request, slides_payload
+
+HINT_TAG = 'tutor_hint'
+EXPLANATION_TAG = 'tutor_explanation'
+HINT_KINDS = ('evidence', 'cue', 'partial_step')
+
+
+def build_hint_request(task, slides, assessment, dialogue, previous_hints, hint_index, hints_total, *, language, prompts, params=JSON_PARAMS):
+    data = {'language': language, 'task': to_dict(task), 'slides': slides_payload(slides),
+            'assessment': to_dict(assessment), 'dialogue': [to_dict(t) for t in dialogue],
+            'previous_hints': [h.text for h in previous_hints], 'hint_index': hint_index, 'hints_total': hints_total}
+    return json_request(prompts.text('tutor_hint'), data, tag=HINT_TAG, params=params)
+
+
+def parse_hint(data, task, hint_index, previous_hints=()):
+    text = field(data.get('hint'), 1200, what='hint')
+    kind = str(data.get('kind', '') or '').strip().lower()
+    if kind and kind not in HINT_KINDS:
+        kind = ''
+    if _leaks(text, task.reference_answer):
+        raise ModelOutputError('The hint repeats the reference answer')
+    if any(normalize_space(text) == normalize_space(h.text) for h in previous_hints):
+        raise ModelOutputError('The hint repeats an earlier hint')
+    return Hint(hint_index, text, kind)
+
+
+def _leaks(hint, reference_answer):
+    """Cheap guard: a hint that contains most of the reference answer verbatim is a leak."""
+    answer = normalize_space(reference_answer).casefold()
+    text = normalize_space(hint).casefold()
+    return len(answer) >= 40 and (answer in text or _longest_common_run(text, answer) >= max(60, len(answer) // 2))
+
+
+def _longest_common_run(a, b):
+    """Length of the longest substring of b that appears in a (bounded quadratic; inputs are short)."""
+    best = 0
+    for i in range(len(b)):
+        for j in range(i + best + 1, min(len(b), i + 400) + 1):
+            if b[i:j] in a:
+                best = j - i
+            else:
+                break
+    return best
+
+
+def build_explanation_request(task, slides, dialogue, *, language, prompts, params=JSON_PARAMS):
+    data = {'language': language, 'task': to_dict(task), 'slides': slides_payload(slides),
+            'dialogue': [to_dict(t) for t in dialogue]}
+    return json_request(prompts.text('tutor_explanation'), data, tag=EXPLANATION_TAG, params=params)
+
+
+def parse_explanation(data):
+    return Explanation(field(data.get('explanation'), 4000, what='explanation'), source='tutor')

@@ -19,7 +19,7 @@ from urllib.parse import unquote, urlsplit, parse_qsl
 from slidemate.app.teaching import Teaching, TeachingError
 from slidemate.app.auth import Accounts, MESSAGE
 from slidemate.app.config import settings, api_key, LEGACY_DECK
-from slidemate.prompts import load_prompt
+from slidemate.core.prompts import load_prompt
 from slidemate.app.server.limits import RequestLimits
 from slidemate.app.server.static import public_files
 from slidemate.app.llm import client, university

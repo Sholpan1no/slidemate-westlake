@@ -1,0 +1,76 @@
+"""Questioner: one concept → explanation / application / counterexample tasks with rubric,
+anticipated misconceptions and evidence (paper Section 3.1); MCQ under the -Open ablation."""
+from ..errors import ModelOutputError
+from ..types import BLOOM_LEVELS, Criterion, Misconception, Option, Task, TaskKind, to_dict
+from ..validation import field, optional_field
+from .base import JSON_PARAMS, json_request, slides_payload
+from .curator import parse_evidence
+
+TAG = 'questioner'
+
+
+def build_request(concept, slides, policy, *, language, prompts, params=JSON_PARAMS, previous=None, critique=None, kinds=None, index_offset=0):
+    kinds = tuple(kinds or policy.effective_kinds())
+    data = {'language': language,
+            'concept': to_dict(concept) if concept is not None else None,
+            'slides': slides_payload(slides),
+            'kinds': list(kinds),
+            'bloom_targets': [policy.bloom_target(index_offset + i) for i in range(len(kinds))],
+            'bloom_target': policy.bloom_target(index_offset),
+            'evidence': policy.evidence_spans,
+            'previous': to_dict(previous) if previous is not None else None,
+            'critique': critique}
+    return json_request(prompts.text('questioner'), data, tag=TAG, params=params)
+
+
+def parse(data, concept, deck, policy, *, kinds=None, id_prefix='q'):
+    kinds = tuple(kinds or policy.effective_kinds())
+    tasks = data.get('tasks')
+    if not isinstance(tasks, list) or len(tasks) != len(kinds):
+        raise ModelOutputError(f'Provide exactly {len(kinds)} tasks')
+    out = []
+    for index, (item, kind) in enumerate(zip(tasks, kinds), 1):
+        if not isinstance(item, dict):
+            raise ModelOutputError('Invalid task')
+        got = str(item.get('kind', kind)).strip().lower()
+        if got != kind:
+            raise ModelOutputError(f'Task {index} must be of kind {kind}')
+        tid = f'{id_prefix}{index}'   # ids are assigned by the pipeline, never taken from the model
+        question = field(item.get('question'), 1500, what='question')
+        answer = field(item.get('reference_answer'), 3000, what='reference answer')
+        bloom = str(item.get('bloom', '') or '').strip().lower() or None
+        if bloom is not None and bloom not in BLOOM_LEVELS:
+            raise ModelOutputError('Unknown Bloom level')
+        rubric = item.get('rubric') or []
+        if not isinstance(rubric, list) or not 1 <= len(rubric) <= 6:
+            raise ModelOutputError('Provide 1-6 rubric criteria')
+        criteria = tuple(Criterion(field(c.get('label'), 150, what='criterion label'), field(c.get('expected'), 800, what='criterion'))
+                         for c in rubric if isinstance(c, dict))
+        if len(criteria) != len(rubric):
+            raise ModelOutputError('Invalid rubric criteria')
+        raw_mis = item.get('anticipated_misconceptions') or []
+        if not isinstance(raw_mis, list) or len(raw_mis) > 4:
+            raise ModelOutputError('Provide 0-4 anticipated misconceptions')
+        misconceptions = []
+        for m_index, m in enumerate(raw_mis, 1):
+            if not isinstance(m, dict):
+                raise ModelOutputError('Invalid misconception')
+            mid = optional_field(m.get('id'), 40, what='misconception id') or f'm{m_index}'
+            misconceptions.append(Misconception(mid, field(m.get('statement'), 500, what='misconception'),
+                                                concept.id if concept else None))
+        evidence = parse_evidence(item.get('evidence'), deck, required=policy.evidence_spans, what='task evidence') if policy.evidence_spans else ()
+        options = ()
+        if kind == TaskKind.MCQ.value:
+            raw_options = item.get('options')
+            if not isinstance(raw_options, list) or len(raw_options) != 4:
+                raise ModelOutputError('A multiple-choice task needs exactly four options')
+            options = tuple(Option(optional_field(o.get('id'), 8, what='option id') or 'abcd'[i],
+                                   field(o.get('text'), 500, what='option'), bool(o.get('correct')))
+                            for i, o in enumerate(raw_options) if isinstance(o, dict))
+            if len(options) != 4 or sum(o.correct for o in options) != 1:
+                raise ModelOutputError('Exactly one option must be correct')
+        page = evidence[0].page if evidence else (concept.page if concept else (deck.slides[0].page if deck.slides else None))
+        out.append(Task(id=tid, kind=TaskKind(kind), question=question, reference_answer=answer,
+                        concept_id=concept.id if concept else None, page=page, bloom=bloom, rubric=criteria,
+                        anticipated_misconceptions=tuple(misconceptions), evidence=evidence, options=options))
+    return tuple(out)

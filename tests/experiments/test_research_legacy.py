@@ -7,7 +7,7 @@ from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
-from slidemate.prompts import load_prompt, prompt_manifest
+from slidemate.core.prompts import load_prompt, prompt_manifest
 from slidemate.research import agreement, assess_agreement, load_dataset, validate_record, write_dataset
 from slidemate.cli import main
 
@@ -70,7 +70,7 @@ class ResearchTests(unittest.TestCase):
             with self.assertRaises(ValueError):write_dataset([record()],Path(tmp)/'export.jsonl')
 
     def test_prompt_texts_match_migration_manifest(self):
-        import slidemate.prompts as prompts
+        import slidemate.core.prompts as prompts
         expected=json.loads((Path(prompts.__file__).parent/'manifest.json').read_text())['sha256']
         self.assertEqual(prompt_manifest(),expected)
         for name,digest in expected.items():self.assertEqual(hashlib.sha256(load_prompt(name).encode()).hexdigest(),digest)

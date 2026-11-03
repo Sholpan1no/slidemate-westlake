@@ -130,7 +130,7 @@ class HTTPTests(unittest.TestCase):
             self.assertIn(name, server.PUBLIC_FILES)
         for method in ['GET','HEAD']:
             for path in ['/server.py','/.env','/assets/','/assets/../server.py','/%2e%2e/server.py','/requirements.txt',
-                         '/data/assessment.jsonl','/results/metrics.json','/src/slidemate/prompts/manifest.json','/pyproject.toml']:
+                         '/data/assessment.jsonl','/results/metrics.json','/src/slidemate/core/prompts/manifest.json','/pyproject.toml']:
                 with self.assertRaises(HTTPError) as error: urlopen(Request(self.base+path,method=method))
                 self.assertEqual(error.exception.code,404)
             for path in ['/','/assets/chat.js','/assets/chat.css','/assets/i18n.js','/assets/thumbnails.js','/assets/thumbnails.css','/assets/classroom.js','/assets/classroom.css','/assets/archive.js','/assets/vendor/fflate/fflate.js','/assets/vendor/qrcode/qrcode.js','/assets/vendor/mathjax/es5/tex-chtml.js',
