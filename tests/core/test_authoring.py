@@ -78,3 +78,29 @@ class AuthoringPipelineTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class MultimodalInputTests(unittest.TestCase):
+    """Teaching artefacts beyond text: slide images reach the agents when the policy asks for them."""
+
+    def test_use_images_attaches_slide_images_to_questioner_and_critic(self):
+        import io
+        from PIL import Image
+        from slidemate.core.types import Deck, ImageRef, Slide
+        buffer = io.BytesIO()
+        Image.new('RGB', (8, 6), (10, 20, 30)).save(buffer, format='PNG')
+        image = ImageRef.from_bytes(buffer.getvalue(), 'image/png', 8, 6)
+        base = deck()
+        pictured = Deck(base.id, base.revision, base.title, base.language,
+                        tuple(Slide(s.page, s.title, s.text, s.notes, image=image) for s in base.slides), base.source)
+        provider = ScriptedProvider(full_script())
+        author_deck(pictured, provider, AuthoringPolicy(use_images=True), prompts=DEFAULT_PROMPTS)
+        by_tag = {}
+        for request in provider.calls:
+            by_tag.setdefault(request.tag, set()).add(request.has_images())
+        self.assertEqual(by_tag['curator'], {False})
+        self.assertEqual(by_tag['questioner'], {True})
+        self.assertEqual(by_tag['critic'], {True})
+        text_only = ScriptedProvider(full_script())
+        author_deck(pictured, text_only, AuthoringPolicy(), prompts=DEFAULT_PROMPTS)
+        self.assertFalse(any(r.has_images() for r in text_only.calls))

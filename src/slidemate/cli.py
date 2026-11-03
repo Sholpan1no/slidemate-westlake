@@ -23,7 +23,8 @@ def main(argv=None):
     ingest.add_argument('--title')
     ingest.add_argument('--no-render', action='store_true', help='Text only; skip page images')
     ingest.add_argument('--notes', type=Path, help='JSON {page: text} of speaker notes')
-    ingest.add_argument('--transcript', type=Path, help='JSON {page: text} of aligned transcript segments')
+    ingest.add_argument('--transcript', type=Path, help='Lecture transcript: JSON {page: text}, or SRT/VTT/timestamped text (needs --slide-times)')
+    ingest.add_argument('--slide-times', type=Path, help='Slide change times for aligning a timed transcript: JSON {page: seconds} or CSV page,start')
 
     run = commands.add_parser('run', help='Run an experiment config (resumable, shardable)')
     run.add_argument('--config', type=Path, required=True)
@@ -162,8 +163,12 @@ def cmd_ingest(args):
         target = args.out / deck_id
         if source.suffix.lower() == '.pdf':
             from .core.ingest.pdf import load_pdf
+            transcripts = {}
+            if args.transcript:
+                from .core.ingest.transcript import transcript_mapping
+                transcripts = transcript_mapping(args.transcript, args.slide_times)
             deck = load_pdf(source, deck_id=deck_id, output_dir=target, render=not args.no_render, language=args.language,
-                            title=args.title, notes=mapping(args.notes), transcripts=mapping(args.transcript))
+                            title=args.title, notes=mapping(args.notes), transcripts=transcripts)
         elif source.suffix.lower() in ('.html', '.htm'):
             deck = parse_deck_html(source.read_text(encoding='utf-8'), deck_id=deck_id, title=args.title or deck_id, language=args.language)
             write_deck(deck, target)

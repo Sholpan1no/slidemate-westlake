@@ -33,7 +33,7 @@ A **unit** is the resume granularity: finished units are listed in `units.<shard
 | `answer_first` | both practice flags off | Answer-first control |
 | `uninformative` / `mismatched` | `practice.feedback_mode` | simulator controls |
 
-A config's `conditions` map names to an ablation name or an object `{"authoring": {...}, "practice": {...}}`. The policy of every condition is written to the run manifest, and `AuthoringPolicy.sha()` is stored with each bank.
+`use_images` / `max_images` on either policy attach the concept's slide images to the agents (a vision provider is required; the Curator always works from text, notes and transcript). A config's `conditions` map names to an ablation name or an object `{"authoring": {...}, "practice": {...}}`. The policy of every condition is written to the run manifest, and `AuthoringPolicy.sha()` is stored with each bank.
 
 For the `simulate` pipeline the condition name also selects the tutoring condition: SlideMate and its practice variants use `PracticeRunner`; `restudy`, `tutor_prompt`, `learnlm` and `notebooklm` are the baselines of Section 4.2. All tutoring conditions except Restudy and NotebookLM pose SlideMate's questions (`bank: "raw"` authors them once per lecture and seed, cached; `bank: "reviewed"` uses `bank.json`).
 

@@ -5,7 +5,7 @@ from ..errors import InputError, ModelOutputError
 from ..labels import CriterionStatus, Label, aggregate_criteria, parse_criterion_status, parse_label
 from ..types import Assessment, CriterionResult, to_dict
 from ..validation import field, optional_field, parse_json
-from .base import JSON_PARAMS, json_request, slides_payload
+from .base import JSON_PARAMS, images_for, json_request, slides_payload
 
 TAG = 'assessor'
 
@@ -18,10 +18,10 @@ def _task_view(task):
     return view
 
 
-def build_request(task, slides, dialogue, answer, *, language, prompts, params=JSON_PARAMS):
+def build_request(task, slides, dialogue, answer, *, language, prompts, params=JSON_PARAMS, use_images=False, max_images=3):
     data = {'language': language, 'task': _task_view(task), 'slides': slides_payload(slides),
             'dialogue': [to_dict(t) for t in dialogue], 'answer': answer}
-    return json_request(prompts.text('assessor'), data, tag=TAG, params=params)
+    return json_request(prompts.text('assessor'), data, tag=TAG, params=params, images=images_for(slides, enabled=use_images, limit=max_images))
 
 
 def _quote(value, answer, *, required):

@@ -2,18 +2,18 @@
 from ..errors import ModelOutputError
 from ..types import Explanation, Hint, to_dict
 from ..validation import field, normalize_space, optional_field
-from .base import JSON_PARAMS, json_request, slides_payload
+from .base import JSON_PARAMS, images_for, json_request, slides_payload
 
 HINT_TAG = 'tutor_hint'
 EXPLANATION_TAG = 'tutor_explanation'
 HINT_KINDS = ('evidence', 'cue', 'partial_step')
 
 
-def build_hint_request(task, slides, assessment, dialogue, previous_hints, hint_index, hints_total, *, language, prompts, params=JSON_PARAMS):
+def build_hint_request(task, slides, assessment, dialogue, previous_hints, hint_index, hints_total, *, language, prompts, params=JSON_PARAMS, use_images=False, max_images=3):
     data = {'language': language, 'task': to_dict(task), 'slides': slides_payload(slides),
             'assessment': to_dict(assessment), 'dialogue': [to_dict(t) for t in dialogue],
             'previous_hints': [h.text for h in previous_hints], 'hint_index': hint_index, 'hints_total': hints_total}
-    return json_request(prompts.text('tutor_hint'), data, tag=HINT_TAG, params=params)
+    return json_request(prompts.text('tutor_hint'), data, tag=HINT_TAG, params=params, images=images_for(slides, enabled=use_images, limit=max_images))
 
 
 def parse_hint(data, task, hint_index, previous_hints=()):
@@ -47,10 +47,10 @@ def _longest_common_run(a, b):
     return best
 
 
-def build_explanation_request(task, slides, dialogue, *, language, prompts, params=JSON_PARAMS):
+def build_explanation_request(task, slides, dialogue, *, language, prompts, params=JSON_PARAMS, use_images=False, max_images=3):
     data = {'language': language, 'task': to_dict(task), 'slides': slides_payload(slides),
             'dialogue': [to_dict(t) for t in dialogue]}
-    return json_request(prompts.text('tutor_explanation'), data, tag=EXPLANATION_TAG, params=params)
+    return json_request(prompts.text('tutor_explanation'), data, tag=EXPLANATION_TAG, params=params, images=images_for(slides, enabled=use_images, limit=max_images))
 
 
 def parse_explanation(data):

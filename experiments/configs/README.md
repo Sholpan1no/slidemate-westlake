@@ -7,6 +7,7 @@ Each JSON file is one experiment of the paper. Paths are relative to this direct
 | `assessment_agreement.json` | agreement on supplied labels | human/model κ, abstentions, false-understood (no model calls) |
 | `ci_mock.json` | authoring with a mock provider | end-to-end check used in CI |
 | `authoring_full.json` | SlideMate authoring | question bank for every lecture, 10 seeds |
+| `authoring_multimodal.json` | authoring with and without slide images | effect of multimodal input (vision provider) |
 | `authoring_ablation.json` | authoring under the five authoring ablations | −Critic, −Bloom, −Open, −Catalog, −Evidence |
 | `baselines_authoring.json` | Plain LLM, Bloom-CoT, Auto-Slides + prompt, NotebookLM import | question-generation baselines |
 | `judge_authoring.json` | LLM judge over a finished authoring run (`input`) | coverage, claims, Bloom, ratings, pairwise |

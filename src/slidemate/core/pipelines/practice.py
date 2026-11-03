@@ -100,7 +100,7 @@ class PracticeRunner:
     # ------------------------------------------------------------------ agents
     def _assess(self, ctx, state, answer):
         request = assessor.build_request(ctx.task, ctx.slides, state.turns, answer, language=ctx.language,
-                                         prompts=self.prompts, params=self.params)
+                                         prompts=self.prompts, params=self.params, use_images=self.policy.use_images, max_images=self.policy.max_images)
         assessment, responses = call_json(self.provider, request, retries=self.policy.retries,
                                           parse=lambda d: assessor.parse(d, ctx.task, answer))
         self.stages.append({'tag': assessor.TAG, **responses_summary(responses), 'label': assessment.label.value})
@@ -110,7 +110,8 @@ class PracticeRunner:
         previous = [Hint(i + 1, t.text) for i, t in enumerate(t for t in state.turns if t.kind == 'hint')]
         dialogue = state.turns + tuple(pending_turns)
         request = tutor.build_hint_request(ctx.task, ctx.slides, assessment, dialogue, previous, hint_index, self.policy.hints_total,
-                                           language=ctx.language, prompts=self.prompts, params=self.params)
+                                           language=ctx.language, prompts=self.prompts, params=self.params,
+                                           use_images=self.policy.use_images, max_images=self.policy.max_images)
         hint, responses = call_json(self.provider, request, retries=self.policy.retries,
                                     parse=lambda d: tutor.parse_hint(d, ctx.task, hint_index, previous))
         self.stages.append({'tag': tutor.HINT_TAG, **responses_summary(responses), 'hint_index': hint_index})
@@ -120,7 +121,8 @@ class PracticeRunner:
         if self.policy.explanation_source == 'reference':
             return Turn('system', 'reference', ctx.task.reference_answer)
         request = tutor.build_explanation_request(ctx.task, ctx.slides, state.turns + tuple(pending_turns),
-                                                  language=ctx.language, prompts=self.prompts, params=self.params)
+                                                  language=ctx.language, prompts=self.prompts, params=self.params,
+                                                  use_images=self.policy.use_images, max_images=self.policy.max_images)
         explanation, responses = call_json(self.provider, request, parse=tutor.parse_explanation, retries=self.policy.retries)
         self.stages.append({'tag': tutor.EXPLANATION_TAG, **responses_summary(responses)})
         return Turn('tutor', 'explanation', explanation.text)

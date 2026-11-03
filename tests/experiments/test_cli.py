@@ -62,3 +62,26 @@ class CliTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class IngestCliTests(unittest.TestCase):
+    @unittest.skipUnless(__import__('importlib').util.find_spec('pymupdf'), 'PyMuPDF not installed')
+    def test_ingest_aligns_a_recording_transcript_to_slides(self):
+        import pymupdf
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            document = pymupdf.open()
+            for text in ('Projection\nEigenvalues 1 and 0', 'Reflection\nEigenvalues 1 and -1'):
+                document.new_page().insert_text((72, 72), text)
+            pdf = root / 'lecture.pdf'
+            document.save(pdf)
+            (root / 'lecture.srt').write_text('1\n00:00:01,000 --> 00:00:04,000\nProjections first.\n\n2\n00:01:10,000 --> 00:01:12,000\nNow reflections.\n')
+            (root / 'times.csv').write_text('1,0\n2,60\n')
+            out, err = io.StringIO(), io.StringIO()
+            with redirect_stdout(out), redirect_stderr(err):
+                code = main(['ingest', str(pdf), '--out', str(root / 'decks'), '--transcript', str(root / 'lecture.srt'),
+                             '--slide-times', str(root / 'times.csv'), '--no-render'])
+            self.assertEqual(code, 0, err.getvalue())
+            deck = json.loads((root / 'decks' / 'lecture' / 'deck.json').read_text())
+            self.assertEqual(deck['slides'][0]['transcript'], 'Projections first.')
+            self.assertEqual(deck['slides'][1]['transcript'], 'Now reflections.')

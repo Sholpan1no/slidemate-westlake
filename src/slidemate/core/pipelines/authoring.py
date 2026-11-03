@@ -61,7 +61,8 @@ def _draft(concept, slides, deck, provider, policy, *, language, prompts, params
 
 
 def _review(task, concept, slides, provider, policy, *, language, prompts, params, stages):
-    request = critic.build_request(task, concept, slides, language=language, prompts=prompts, params=params)
+    request = critic.build_request(task, concept, slides, language=language, prompts=prompts, params=params,
+                                   use_images=policy.use_images, max_images=policy.max_images)
     verdict, responses = call_json(provider, request, parse=critic.parse, retries=policy.retries)
     stages.append({'tag': critic.TAG, **responses_summary(responses), 'passed': verdict.passed})
     return verdict

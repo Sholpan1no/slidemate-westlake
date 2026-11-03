@@ -3,7 +3,7 @@ anticipated misconceptions and evidence (paper Section 3.1); MCQ under the -Open
 from ..errors import ModelOutputError
 from ..types import BLOOM_LEVELS, Criterion, Misconception, Option, Task, TaskKind, to_dict
 from ..validation import field, optional_field
-from .base import JSON_PARAMS, json_request, slides_payload
+from .base import JSON_PARAMS, images_for, json_request, slides_payload
 from .curator import parse_evidence
 
 TAG = 'questioner'
@@ -20,7 +20,8 @@ def build_request(concept, slides, policy, *, language, prompts, params=JSON_PAR
             'evidence': policy.evidence_spans,
             'previous': to_dict(previous) if previous is not None else None,
             'critique': critique}
-    return json_request(prompts.text('questioner'), data, tag=TAG, params=params)
+    return json_request(prompts.text('questioner'), data, tag=TAG, params=params,
+                        images=images_for(slides, enabled=policy.use_images, limit=policy.max_images))
 
 
 def parse(data, concept, deck, policy, *, kinds=None, id_prefix='q'):

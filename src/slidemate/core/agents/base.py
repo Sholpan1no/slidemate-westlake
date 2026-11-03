@@ -20,6 +20,13 @@ def slides_payload(slides, *, limit=10000):
     return [slide_payload(s, limit=limit) for s in slides]
 
 
+def images_for(slides, *, enabled, limit=3):
+    """Slide images to attach when multimodal input is enabled (at most `limit`, in page order)."""
+    if not enabled:
+        return ()
+    return tuple(s.image for s in slides if s.image is not None)[:limit]
+
+
 def json_request(system, data, *, tag, params=JSON_PARAMS, images=()):
     """System prompt + one user message carrying the JSON data (and optional images)."""
     return Request(system=system, params=params, tag=tag,
@@ -58,5 +65,5 @@ def responses_summary(responses):
             'model': responses[-1].model if responses else None}
 
 
-__all__ = ['JSON_PARAMS', 'slide_payload', 'slides_payload', 'json_request', 'call_json', 'responses_summary',
+__all__ = ['JSON_PARAMS', 'slide_payload', 'slides_payload', 'images_for', 'json_request', 'call_json', 'responses_summary',
            'ProviderError', 'replace']

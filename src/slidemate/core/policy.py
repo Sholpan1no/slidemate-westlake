@@ -34,6 +34,8 @@ class AuthoringPolicy:
     kinds: tuple = DEFAULT_KINDS             # question kinds per concept (the question budget)
     max_concepts: int = 12                   # Curator budget; also the number of slide windows for -Catalog
     max_text_chars: int = 60000              # deck text budget sent to the Curator
+    use_images: bool = False                 # attach the concept's slide images (vision models); Curator stays text+notes+transcript
+    max_images: int = 3                      # images per request when use_images is on
     retries: int = 1                         # extra attempts when a model returns invalid JSON/contract
 
     def __post_init__(self):
@@ -72,6 +74,8 @@ class PracticePolicy:
     unlock_on_correct: bool = True           # worked explanation unlocks on an understood answer
     explanation_source: str = 'tutor'        # tutor (generated from the reference answer) | reference (verbatim)
     feedback_mode: str = 'normal'            # normal | uninformative | mismatched (simulator controls)
+    use_images: bool = False                 # attach the task's slide images to Assessor and Tutor requests
+    max_images: int = 3
     retries: int = 1
 
     def __post_init__(self):

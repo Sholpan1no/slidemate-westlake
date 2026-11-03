@@ -2,16 +2,16 @@
 from ..errors import ModelOutputError
 from ..types import CriticVerdict, to_dict
 from ..validation import optional_field
-from .base import JSON_PARAMS, json_request, slides_payload
+from .base import JSON_PARAMS, images_for, json_request, slides_payload
 
 TAG = 'critic'
 CHECKS = ('bloom_ok', 'own_words_ok', 'diagnostic_ok', 'grounded_ok')
 
 
-def build_request(task, concept, slides, *, language, prompts, params=JSON_PARAMS):
+def build_request(task, concept, slides, *, language, prompts, params=JSON_PARAMS, use_images=False, max_images=3):
     data = {'language': language, 'concept': to_dict(concept) if concept else None,
             'task': to_dict(task), 'slides': slides_payload(slides)}
-    return json_request(prompts.text('critic'), data, tag=TAG, params=params)
+    return json_request(prompts.text('critic'), data, tag=TAG, params=params, images=images_for(slides, enabled=use_images, limit=max_images))
 
 
 def parse(data, *, raw=''):

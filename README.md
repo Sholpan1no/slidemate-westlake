@@ -4,6 +4,20 @@
 
 SlideMate is a multi-agent system that turns a lecture into practice and checks understanding before it explains. Before class, a **Curator** builds a concept catalog with verified evidence quotes, a **Questioner** drafts explanation, application and counterexample questions with rubrics and anticipated misconceptions, and a **Pedagogy Critic** reviews each draft against four learning-science checks and sends it back for revision. During practice, an **Assessor** marks each rubric criterion, labels the answer (understood, partial, misconception) and names the misconception it reveals, and a **Tutor** releases staged hints only after the student has tried, then a worked explanation. Each design choice maps to a learning-science principle and can be switched off, which gives the seven ablations of the paper.
 
+## Storyline
+
+The paper's thread is: **an instructor's teaching artefacts in → a series of checks of student understanding out**, with the generation of those checks grounded in educational theory and carried out by a multi-agent system. The code follows the same thread:
+
+| Stage | Paper | Code |
+|---|---|---|
+| Teaching artefacts | slides with speaker notes and, optionally, an aligned lecture transcript; slide images for vision models | `slidemate ingest` (PDF/HTML → `deck.json` + page images); `--notes`; `--transcript` accepts JSON, SRT/VTT or timestamped text aligned with `--slide-times` (recordings go through ASR first, e.g. Whisper on a GPU node) |
+| Grounding | Curator catalog with verified evidence quotes | `core.agents.curator`, quote check in `core.validation.quote_in` |
+| Generating the checks | Questioner (explanation / application / counterexample, Bloom level, rubric, anticipated misconceptions, evidence) and Pedagogy Critic (four learning-science checks, bounded revision) | `core.agents.questioner`, `core.agents.critic`, `core.pipelines.authoring` |
+| Educational theory as switches | retrieval practice, self-explanation, revised Bloom taxonomy, formative assessment; seven removable components | `core.policy.AuthoringPolicy` / `PracticePolicy`, `ABLATIONS` |
+| Running the checks | Assessor (criteria, label, named misconception, feedback) and Tutor (try-first, staged hints, worked explanation) | `core.agents.assessor`, `core.agents.tutor`, `core.pipelines.practice` |
+| Multimodal input | questions and feedback next to the slide | `use_images` on both policies attaches the concept's page images to Questioner, Critic, Assessor and Tutor requests (vision providers) |
+| Evidence | generation quality, simulated students, user study | `slidemate.experiments` |
+
 This repository holds three things:
 
 - `slidemate.core` — the paper's data model, versioned prompts, agents, policies and pipelines, pure Python with no server or database.
@@ -45,7 +59,8 @@ On an Alliance cluster (Nibi), `VENV_DIR=.venv source slurm/setup_env.sh` builds
 
 ```sh
 # 1. Ingest lectures (PDF or HTML) into deck directories with per-page text and images.
-slidemate ingest lectures/linalg-07.pdf --out data/lectures --language en
+slidemate ingest lectures/linalg-07.pdf --out data/lectures --language en \
+    --notes notes.json --transcript lecture.srt --slide-times slide-times.csv   # notes and recordings are optional
 
 # 2. Run an experiment. The CI config uses a scripted provider and needs no model.
 slidemate run --config experiments/configs/ci_mock.json
