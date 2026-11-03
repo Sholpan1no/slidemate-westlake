@@ -10,7 +10,7 @@ const env={...process.env,PYTHONPATH:path.join(root,'src'),HOST:'127.0.0.1',PORT
   PPT_WEB_ROOT:path.join(root,'src','slidemate','web'),PPT_DECK:'deck.html',PPT_AI_MODE:'operator',
   PPT_CONFIG_PATH:path.join(privateRoot,'absent.json'),CLASSROOM_DATA_DIR:path.join(privateRoot,'classroom'),
   WORKSPACE_AUTH_DB:path.join(privateRoot,'accounts.sqlite3'),
-  ALLOWED_HOSTS:'localhost,127.0.0.1,::1',ALLOWED_NETWORKS:'127.0.0.0/8,::1/128',CPP_RUNNER_ENABLED:'0'};
+  ALLOWED_HOSTS:'localhost,127.0.0.1,::1',ALLOWED_NETWORKS:'127.0.0.0/8,::1/128'};
 for(const key of Object.keys(env))if(/KEY|TOKEN|PASSWORD|^UNIVERSITY_/i.test(key))delete env[key];
 const server=spawn(process.env.PYTHON||'python3',['-u','-B','-c',`
 import os

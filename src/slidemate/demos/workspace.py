@@ -36,7 +36,7 @@ def main(argv=None):
                       PPT_WEB_ROOT=str(WEB_ROOT), PPT_DECK='deck.html',
                       PPT_DECK_ID='slidemate-demo', PPT_AI_MODE='university',
                       ALLOWED_HOSTS='localhost,127.0.0.1,::1',
-                      ALLOWED_NETWORKS='127.0.0.0/8,::1/128', CPP_RUNNER_ENABLED='0',
+                      ALLOWED_NETWORKS='127.0.0.0/8,::1/128',
                       CLASSROOM_DATA_DIR=str(private / 'classroom'),
                       WORKSPACE_AUTH_DB=str(private / 'accounts.sqlite3'))
     # Imports follow configuration: server settings are cached on first import.

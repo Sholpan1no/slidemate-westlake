@@ -27,7 +27,6 @@ def public_files(base_dir, deck_name):
                    'assets/presenter.css', 'assets/presentation.js', 'assets/presentation.css', 'assets/print.js'})
     public.update({'assets/workspace-session.js', 'assets/teacher.js', 'student.html', 'assets/student.js', 'assets/student.css', 'assets/student-integrations.js', 'courses.html', 'assets/courses.js', 'assets/courses.css',
                    'assets/catalog-link.js', 'assets/course-player.js', 'assets/course-player.css'})
-    public.update({'assets/hash-lab.js', 'assets/hash-lab.css', 'assets/hash-lab-model.js'})
     public.update({'assets/source-lecture.js', 'assets/source-lecture.css',
                    'progress.html', 'assets/progress.js', 'assets/progress.css'})
     public.update({'discussions.html', 'assets/discussions.js', 'assets/discussions.css',

@@ -23,7 +23,7 @@ def run_tests(suite):
         if key.startswith('UNIVERSITY_') or key in ('OPENAI_API_KEY', 'TEACHER_PASSWORD',
                 'WORKSPACE_AUTH_DB', 'LEARNING_STUDY_APPROVAL', 'LEARNING_STUDY_INFO'):
             env.pop(key, None)
-    env.update(PPT_AI_MODE='operator', CPP_RUNNER_ENABLED='0')
+    env.update(PPT_AI_MODE='operator')
     if suite in ('unit','python','all'):
         # A test run must not load the user's private model configuration.
         with tempfile.TemporaryDirectory(prefix='westlake-tests-') as tmp:
@@ -41,7 +41,7 @@ def run_tests(suite):
     node=shutil.which('node')
     if not node:raise ValueError('Node.js is required for the existing frontend checks; use --suite python for Python only')
     if suite in ('unit','all'):
-        code=subprocess.call([node,'--test','tests/test_archive.cjs','tests/test_i18n.cjs','tests/test_eigen_geometry.cjs','tests/test_hash_model.cjs'],cwd=root,env=env)
+        code=subprocess.call([node,'--test','tests/test_archive.cjs','tests/test_i18n.cjs','tests/test_eigen_geometry.cjs'],cwd=root,env=env)
         if code:return code
     if suite in ('browser','all'):
         return run_browser_tests(node,env)

@@ -71,7 +71,4 @@ def render_lecture(source, course, lecture):
     source = source.replace('</head>', '<link rel="stylesheet" href="assets/source-lecture.css"></head>')
     source = source.replace('</body>', '<script id="sourceLectureData" type="application/json">' + data +
                             '</script><script src="assets/source-lecture.js"></script></body>')
-    if lecture.get('lab') == 'hash-functions':
-        source = source.replace('</head>', '<link rel="stylesheet" href="assets/hash-lab.css"></head>')
-        source = source.replace('</body>', '<script src="assets/hash-lab-model.js"></script><script src="assets/hash-lab.js"></script></body>')
     return source
