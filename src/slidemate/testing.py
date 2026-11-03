@@ -1,4 +1,5 @@
 """Test orchestration; existing Node browser checks remain intact."""
+import importlib.util
 import os
 from pathlib import Path
 import secrets
@@ -31,7 +32,10 @@ def run_tests(suite):
                        WORKSPACE_AUTH_DB=str(Path(tmp)/'accounts.sqlite3'),
                        ALLOWED_HOSTS='localhost,127.0.0.1,::1',ALLOWED_NETWORKS='127.0.0.0/8,::1/128')
             env.pop('OPENAI_API_KEY',None)
-            code=subprocess.call([sys.executable,'-m','unittest','discover','-s','tests','-p','test_*.py'],cwd=root,env=env)
+            # pytest runs the unittest-style suites unchanged; fall back to unittest when it is not installed.
+            if importlib.util.find_spec('pytest'):runner=[sys.executable,'-m','pytest','-q','tests']
+            else:runner=[sys.executable,'-m','unittest','discover','-s','tests','-p','test_*.py']
+            code=subprocess.call(runner,cwd=root,env=env)
         if code:return code
     if suite=='python':return 0
     node=shutil.which('node')

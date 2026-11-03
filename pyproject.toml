@@ -8,7 +8,13 @@ version = "0.1.0"
 description = "SlideMate: lecture-grounded practice, classroom workflows, and research tools"
 readme = "README.en.md"
 requires-python = ">=3.10"
-dependencies = ["Pillow>=11.3.0,<13", "argon2-cffi>=25.1.0,<26", "PyMuPDF>=1.26,<2"]
+# The research core (slidemate.core / llm / experiments) needs only the standard library plus Pillow.
+dependencies = ["Pillow>=11.3.0,<13"]
+
+[project.optional-dependencies]
+app = ["argon2-cffi>=25.1.0,<26"]
+ingest = ["PyMuPDF>=1.26,<2"]
+test = ["pytest>=8"]
 
 [project.scripts]
 slidemate = "slidemate.cli:main"
@@ -23,3 +29,6 @@ namespaces = false
 
 [tool.setuptools.exclude-package-data]
 "slidemate" = ["web/assets/courses.local.json", "web/assets/private-lectures/**/*", "web/assets/lectures/**/*", "**/.DS_Store"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

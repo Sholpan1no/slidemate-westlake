@@ -50,3 +50,6 @@ lecture-files/
 /src/slidemate/web/assets/lectures/
 .wheel-venv/
 .venv-*/
+
+# Paper manuscript cloned from Overleaf; never tracked here.
+/paper/
