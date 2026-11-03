@@ -75,7 +75,7 @@ class Learning:
                 return {'revision': revision, 'counts': [dict(r) for r in rows], 'scope': 'Opted-in memberships only; not grades'}
             if action == 'research-export':
                 return {'study': self.study(), 'events': [dict(r) for r in db.execute(
-                    'SELECT participant,protocol,revision,concept,task,event,state,hints,attempts,at '
+                    'SELECT participant,protocol,revision,concept,task,event,state,hints,attempts,at,condition '
                     'FROM learning_research_events WHERE room=? ORDER BY at LIMIT 10000', (data['room'],))]}
         raise ClassroomError(404, 'Unknown learning operation')
 
@@ -105,11 +105,12 @@ class Learning:
                                  (s['room'], s['member'])).fetchone()
             if not study['enabled'] or not consent or consent['protocol'] != study['approval']:
                 return
-            db.execute('INSERT INTO learning_research_events VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)',
+            db.execute('INSERT INTO learning_research_events(id,room,member,participant,protocol,revision,concept,task,event,state,hints,attempts,at,condition) '
+                       'VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
                        (secrets.token_hex(12), s['room'], s['member'],
                         hashlib.sha256((s['room'] + ':' + s['member']).encode()).hexdigest()[:24],
                         study['approval'], s['revision'], s['concept']['id'], s['task']['id'], event,
-                        s.get('state', 'unassessed'), s['hint'], s['attempts'], time.time()))
+                        s.get('state', 'unassessed'), s['hint'], s['attempts'], time.time(), study['condition']))
 
     @staticmethod
     def view(s):
@@ -161,9 +162,11 @@ class Learning:
                 if not task:
                     raise ClassroomError(400, 'Choose a published concept and question')
                 sid = secrets.token_urlsafe(32)
+                condition = self.study()['condition']
                 s = {'id': sid, 'owner': owner, 'room': room, 'member': member, 'revision': revision,
                      'version': row['version'], 'concept': concept, 'task': task, 'attempts': 0,
-                     'hint': 0, 'exposed': False, 'expires': time.time()+1800, 'busy': False}
+                     'hint': 0, 'exposed': condition in ('no_try_first', 'answer_first'), 'condition': condition,
+                     'expires': time.time()+1800, 'busy': False}
                 self.attempts[sid] = s
                 self.event(s, 'start')
                 return self.view(s)
@@ -178,6 +181,8 @@ class Learning:
                 del self.attempts[s['id']]
                 return {'ok': True}
             if action == 'hint':
+                if s.get('condition') in ('no_feedback', 'answer_first'):
+                    raise ClassroomError(409, 'Hints are not part of this study condition')
                 if s['attempts'] <= s['hint']:
                     raise ClassroomError(409, 'Submit an attempt before the next hint')
                 s['hint'] = min(2, s['hint']+1)
@@ -217,7 +222,11 @@ class Learning:
                 new_revision, new_row = self.catalogue()
                 if new_revision != revision or not new_row or new_row['version'] != s['version']:
                     raise ClassroomError(409, 'Concepts changed during assessment; restart')
-                s.update(attempts=s['attempts']+1, feedback=feedback, state=state)
+                if s.get('condition') in ('no_feedback', 'answer_first'):
+                    # -Feedback: the attempt is scored for the record, but the student only sees the reference answer.
+                    s.update(attempts=s['attempts']+1, feedback=[], state=state, exposed=True)
+                else:
+                    s.update(attempts=s['attempts']+1, feedback=feedback, state=state)
                 self.event(s, 'attempt')
                 return self.view(s)
         finally:

@@ -1,4 +1,9 @@
-# Reproducibility and verification
+# Verification
+
+`slidemate test --suite python` runs every Python suite under pytest (falling back to unittest) with credentials scrubbed and temporary state: `tests/core` (agents, pipelines, gates, prompts, ingest, package boundaries), `tests/llm` (providers with injected openers, retry, cache, recorder, factory), `tests/experiments` (config, dataset, evaluation set, simulation, baselines, judge, metrics, statistics, report) and `tests/app` (the classroom product). `--suite unit` adds the Node checks under `tests/browser`; `--suite browser` starts an isolated server and runs the Playwright checks of the app. No test calls a model.
+
+Additional checks: `slidemate prompts --verify` (prompt hashes), `slidemate eval assessment_agreement --smoke` (synthetic agreement fixture), `slidemate run --config experiments/configs/ci_mock.json --no-cache` (end-to-end authoring with a scripted provider), `python tools/check_release.py` (tracked-file and wheel boundaries).
+
 
 Run commands from an editable checkout after `python -m pip install -e .`. Frontend tests use `npm ci` and `npx playwright install chromium` (Node 22+). In Linux CI, use `npx playwright install --with-deps chromium`. Optional local Chrome is selected with `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome`; `CHROME_PATH` overrides the portable-presentation executable only.
 

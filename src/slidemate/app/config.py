@@ -58,7 +58,18 @@ def api_key():
     return os.environ.get('OPENAI_API_KEY','').strip()
 
 
+STUDY_CONDITIONS = ('full', 'no_try_first', 'no_feedback', 'answer_first')
+
+
+def study_condition():
+    """The practice condition this deployment serves (user study): full | no_try_first | no_feedback | answer_first."""
+    value = os.environ.get('SLIDEMATE_STUDY_CONDITION', 'full').strip() or 'full'
+    if value not in STUDY_CONDITIONS:
+        raise ValueError(f'SLIDEMATE_STUDY_CONDITION must be one of {STUDY_CONDITIONS}')
+    return value
+
+
 def study_settings():
     ref=os.environ.get('LEARNING_STUDY_APPROVAL','').strip()
     info=os.environ.get('LEARNING_STUDY_INFO','').strip()
-    return {'enabled':bool(ref and info.startswith('https://')),'approval':ref,'information':info}
+    return {'enabled':bool(ref and info.startswith('https://')),'approval':ref,'information':info,'condition':study_condition()}

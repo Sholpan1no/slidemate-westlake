@@ -61,6 +61,9 @@ class Classroom:
                 participant TEXT, protocol TEXT, revision TEXT, concept TEXT, task TEXT, event TEXT,
                 state TEXT, hints INTEGER, attempts INTEGER, at REAL);
             ''')
+            # Study condition per event (added after the first release; older databases gain the column here).
+            if 'condition' not in [r[1] for r in db.execute('PRAGMA table_info(learning_research_events)')]:
+                db.execute('ALTER TABLE learning_research_events ADD COLUMN condition TEXT')
             db.execute('UPDATE rooms SET danmaku=0,epoch=epoch+1,version=version+1 WHERE deck=?',(self.deck_id,))
             self.cleanup(db)
         os.chmod(self.path, 0o600)

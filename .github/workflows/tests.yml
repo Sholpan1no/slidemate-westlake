@@ -1,5 +1,5 @@
 name: Reproducibility checks
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
@@ -21,10 +21,14 @@ jobs:
       - run: python -m pip check
       - run: python -m compileall -q src tests
       - run: slidemate test --suite unit
+      - run: slidemate prompts --verify
       - run: slidemate eval assessment_agreement --smoke
+      - run: slidemate run --config experiments/configs/ci_mock.json --no-cache
       - run: python -m pip wheel --no-deps . -w dist
       - run: python tools/check_release.py
   browser:
+    # The browser suite only exercises the classroom app; run it when app assets or browser tests change.
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

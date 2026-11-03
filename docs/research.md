@@ -10,7 +10,7 @@ The abstract, evaluation sections and appendices still contain `[N]`, `[0.xx]`, 
 
 ## Implemented correspondences and gaps
 
-**Grounding.** Reviewed-bank `classroom/learning.py` checks source quotations against slide text/notes and tracks a source/catalog revision. Visual practice hashes a text/image snapshot and validates element references/normalized boxes; registered PDF pixels replace client pixels. HTML snapshots represent a browser render. Neither entails independent verification that the interpretation is correct. Full aligned transcript ingestion is not a separate implemented pipeline.
+**Grounding.** Reviewed-bank `app/classroom/learning.py` checks source quotations against slide text/notes and tracks a source/catalog revision. Visual practice hashes a text/image snapshot and validates element references/normalized boxes; registered PDF pixels replace client pixels. HTML snapshots represent a browser render. Neither entails independent verification that the interpretation is correct. Full aligned transcript ingestion is not a separate implemented pipeline.
 
 **Question authoring.** Reviewed-bank extraction produces concepts, open explanation/application/counterexample tasks, criteria, two hints and worked answers for instructor editing and review. Visual Curator, Questioner and Critic are distinct prompted calls, but run on demand and lack the paper's complete instructor-reviewed before-class authoring loop. The draft's bounded Questioner↔Critic revision loop and configurable Bloom mixture are not fully implemented. Runtime Bloom labels do not constitute independently rated cognitive demand.
 
@@ -24,10 +24,14 @@ The abstract, evaluation sections and appendices still contain `[N]`, `[0.xx]`, 
 
 **Ablations.** Try-first/Explore is available, but a complete configuration of seven independently removable paper components, controlled baselines and treatment provenance is absent. Do not claim ablation replication.
 
-**Evaluation.** `assessment_agreement` computes inter-rater/model agreement, confusion counts, abstentions and false-understood counts from supplied labels; its smoke fixture is synthetic. It does not generate predictions, calibrate a judge, reproduce NotebookLM, implement student simulators, measure transfer/delayed gain, or provide SUS/NASA-TLX results. No real study data or results ship here.
+**Evaluation.** `slidemate eval assessment_agreement` computes inter-rater/model agreement, confusion counts, abstentions and false-understood counts from supplied labels; its smoke fixture is synthetic. It does not generate predictions, calibrate a judge, reproduce NotebookLM, implement student simulators, measure transfer/delayed gain, or provide SUS/NASA-TLX results. No real study data or results ship here.
 
 ## Evidence needed before research claims
 
 Freeze sources, reviewed questions, model versions, prompt hashes, request settings and treatment definitions. Obtain applicable consent/ethics approval and independently annotate grounding, Bloom demand, rubrics, misconceptions and hint leakage. Keep held-out retention/transfer items separate from practice. Implement documented controls and ablations, calibrate judges against human labels, measure uncertainty, latency and cost, and distinguish synthetic from human evidence. Report completed measurements only; the existing smoke test cannot substantiate efficacy.
 
 The manuscript license is TBD. No repository license or publication metadata is inferred. See `CITATION.bib` and `NOTICE.md`.
+
+## Status after the research restructure (2026-11-03)
+
+The code now follows the manuscript's design directly. `slidemate.core` implements the five agents with the paper's contracts (Curator catalog with verified quotes; Questioner tasks with rubric, anticipated misconceptions and evidence; the Critic's four checks with a bounded revision loop; Assessor criteria, label, named misconception and feedback; staged misconception-conditioned hints and a worked explanation), `core.policy` exposes the seven ablations and the simulator controls as flags, and `slidemate.experiments` provides the runner, baselines, simulated students, judge, metrics and statistics of Section 4. The visual snapshot practice and the two-hint reviewed bank of the first release remain in `slidemate.app` for the browser. Nothing here constitutes a result: the evaluation set, archived baseline outputs, annotations and the user study still have to be collected.

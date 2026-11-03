@@ -1,0 +1,9 @@
+{
+  "_comment": "Not a runnable config. Copy these provider blocks into experiments; every field can be overridden by environment variables.",
+  "provider": {"kind": "openai_compat", "base_url": "${SLIDEMATE_BASE_URL:-http://127.0.0.1:8000/v1}", "model": "${SLIDEMATE_MODEL:-slidemate-model}",
+               "api_key_env": "SLIDEMATE_API_KEY", "timeout_s": 180, "supports_json_mode": true, "text_only": false},
+  "judge_provider": {"kind": "openai_compat", "base_url": "${SLIDEMATE_JUDGE_BASE_URL:-https://api.deepseek.com/v1}", "model": "${SLIDEMATE_JUDGE_MODEL:-deepseek-chat}",
+                     "api_key_env": "SLIDEMATE_JUDGE_API_KEY", "timeout_s": 180, "supports_json_mode": true, "text_only": true},
+  "student_provider": {"kind": "openai_compat", "base_url": "${SLIDEMATE_STUDENT_BASE_URL:-http://127.0.0.1:8001/v1}", "model": "${SLIDEMATE_STUDENT_MODEL:-student-model}",
+                       "api_key_env": "SLIDEMATE_API_KEY", "timeout_s": 120, "supports_json_mode": true, "text_only": true}
+}

@@ -1,0 +1,39 @@
+{
+  "name": "practice_calibration",
+  "description": "The Assessor over annotated real answers (consent-gated JSONL); quadratic-weighted kappa per language.",
+  "pipeline": "practice",
+  "lectures": [
+    "${SLIDEMATE_DATA:-../../data}/lectures/*"
+  ],
+  "languages": [
+    "en",
+    "zh"
+  ],
+  "seed": 1,
+  "cache": {
+    "enabled": true,
+    "dir": "${SLIDEMATE_CACHE:-../../cache}"
+  },
+  "output": {
+    "dir": "${SLIDEMATE_RESULTS:-../../results}"
+  },
+  "repeats": 1,
+  "provider": {
+    "kind": "openai_compat",
+    "base_url": "${SLIDEMATE_BASE_URL:-http://127.0.0.1:8000/v1}",
+    "model": "${SLIDEMATE_MODEL:-slidemate-model}",
+    "api_key_env": "SLIDEMATE_API_KEY",
+    "timeout_s": 180,
+    "supports_json_mode": true,
+    "text_only": false
+  },
+  "params": {
+    "temperature": 0.0,
+    "max_tokens": 1500,
+    "json_mode": true
+  },
+  "dataset": "${SLIDEMATE_DATA:-../../data}/assessment.jsonl",
+  "conditions": {
+    "full": {}
+  }
+}

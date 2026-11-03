@@ -1,4 +1,17 @@
-# Architecture and extension guide
+# Architecture
+
+Three packages with one rule: the research packages never import the app.
+
+- `slidemate.core` — pure domain code: `types` (Deck, Slide, Catalog, Concept, Task, Assessment, PracticeState …), `labels`, `policy` (AuthoringPolicy/PracticePolicy, ABLATIONS), `prompts` (versioned files, manifest verification, `PromptSet`), `ingest` (PDF/HTML/JSON), `agents` (build_request/parse per role) and `pipelines` (`author_deck`, `PracticeRunner`). Errors are `core.errors.*` without HTTP codes.
+- `slidemate.llm` — `Provider` protocol, transports, retry, mock, cache, recorder, factory.
+- `slidemate.experiments` — `config`, `runner` (units, shards, resume, manifests, merge), `evalset`, `baselines`, `simulate`, `judge`, `metrics`, `stats`, `report`, `dataset`, `schemas`.
+- `slidemate.app` — the classroom product. `app.practice.adapters` turns core/provider errors into `ClassroomError` and picks the provider for a request; `app.classroom.learning` and `app.server.app` call the core validators and agents.
+
+`tests/core/test_boundaries.py` scans the import graph and fails if `core`, `llm` or `experiments` import `slidemate.app`, `sqlite3` or `http.server`, or read `os.environ`.
+
+## Legacy app notes
+
+### Architecture and extension guide (first release)
 
 The repository keeps the original browser workflows while giving the independent Python package one name: `slidemate`. The existing `PPT_*` configuration names, browser storage keys and route contracts are deliberately retained for behavioral compatibility. Distribution name: `slidemate-westlake`; console command: `slidemate`. Branding is not an authorization claim.
 

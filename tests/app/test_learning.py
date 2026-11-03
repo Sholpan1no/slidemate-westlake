@@ -170,3 +170,56 @@ class LearningTests(unittest.TestCase):
 
 
 if __name__ == '__main__': unittest.main()
+
+
+class StudyConditionTests(unittest.TestCase):
+    """The practice condition of a user-study deployment (SLIDEMATE_STUDY_CONDITION)."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.source = Path(self.tmp.name) / 'deck.html'
+        self.source.write_text('<main><section class="slide" data-title="Determinants">' + concepts()[0]['source'] + '</section></main>')
+        self.c = Classroom(Path(self.tmp.name) / 'data', 'test-password', 'deck', ['Determinants'])
+        self.teacher = self.c.post('login', {'password': 'test-password'})['_cookie']
+        self.generated = {'checks': [{'index': 0, 'status': 'missing', 'quote': ''}]}
+        self.l = Learning(self.c, Improvements(self.c, self.source, None).deck, lambda *args: json.dumps(self.generated))
+        rev = self.l.public()['revision']
+        self.l.teacher('save', {'revision': rev, 'concepts': concepts(), 'reviewed': True, 'baseVersion': ''}, self.teacher)
+
+    def start(self):
+        return self.l.action('start', {'concept': 'scale', 'task': 'scale-1'}, 'owner')
+
+    def test_conditions_change_what_the_student_sees(self):
+        import os
+        with patch.dict(os.environ, {'SLIDEMATE_STUDY_CONDITION': 'answer_first'}):
+            s = self.start()
+            self.assertTrue(s['exposed'])
+            self.assertIn('2^3', s['answer'])
+            with self.assertRaises(ClassroomError):
+                self.l.action('hint', {'session': s['session']}, 'owner')
+        with patch.dict(os.environ, {'SLIDEMATE_STUDY_CONDITION': 'full'}):
+            s = self.start()
+            self.assertFalse(s['exposed'])
+            s = self.l.action('attempt', {'session': s['session'], 'answer': 'The rows change but I am not sure how.'}, 'owner')
+            self.assertEqual(s['feedback'][0]['status'], 'missing')
+            self.assertFalse(s['exposed'])
+        with patch.dict(os.environ, {'SLIDEMATE_STUDY_CONDITION': 'no_feedback'}):
+            s = self.start()
+            s = self.l.action('attempt', {'session': s['session'], 'answer': 'The rows change but I am not sure how.'}, 'owner')
+            self.assertEqual(s['feedback'], [])
+            self.assertTrue(s['exposed'])
+        with patch.dict(os.environ, {'SLIDEMATE_STUDY_CONDITION': 'bogus'}):
+            with self.assertRaises(ValueError):
+                self.start()
+
+    def test_older_databases_gain_the_condition_column(self):
+        import sqlite3
+        root = Path(self.tmp.name) / 'legacy'
+        root.mkdir()
+        with sqlite3.connect(root / 'classroom.sqlite3') as db:
+            db.execute('CREATE TABLE learning_research_events(id TEXT PRIMARY KEY, room TEXT, member TEXT, participant TEXT, protocol TEXT, '
+                       'revision TEXT, concept TEXT, task TEXT, event TEXT, state TEXT, hints INTEGER, attempts INTEGER, at REAL)')
+        Classroom(root, 'test-password', 'deck', ['One'])
+        with sqlite3.connect(root / 'classroom.sqlite3') as db:
+            self.assertIn('condition', [r[1] for r in db.execute('PRAGMA table_info(learning_research_events)')])

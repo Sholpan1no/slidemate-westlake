@@ -1,0 +1,36 @@
+{
+  "name": "ci_mock",
+  "description": "End-to-end authoring run on the fixture deck with a scripted provider (CI).",
+  "pipeline": "authoring",
+  "decks": [
+    "../../tests/fixtures/decks/demo"
+  ],
+  "languages": [
+    "en"
+  ],
+  "repeats": 2,
+  "seed": 3,
+  "provider": {
+    "kind": "mock",
+    "model": "mock-model",
+    "script": {
+      "curator": "{\"concepts\": [{\"id\": \"c1\", \"title\": \"Orthogonal projection\", \"definition\": \"Maps a vector onto a line and discards the perpendicular part.\", \"page\": 1, \"evidence\": [{\"page\": 1, \"quote\": \"sends its perpendicular direction to zero\"}], \"objective\": \"Explain why a projection has eigenvalues 1 and 0.\"}, {\"id\": \"c2\", \"title\": \"Reflection\", \"definition\": \"Flips the perpendicular direction of a vector.\", \"page\": 2, \"evidence\": [{\"page\": 2, \"quote\": \"flips the perpendicular direction\"}], \"objective\": \"Contrast reflection with projection.\"}]}",
+      "questioner": "{\"tasks\": [{\"id\": \"q1\", \"kind\": \"explain\", \"bloom\": \"analyze\", \"question\": \"(explain) Why does the orthogonal projection onto span(4,3) have eigenvalues 1 and 0?\", \"reference_answer\": \"Vectors on the line are unchanged, so eigenvalue 1; the perpendicular direction is sent to zero, so eigenvalue 0.\", \"rubric\": [{\"label\": \"line\", \"expected\": \"vectors on the line are unchanged\"}, {\"label\": \"perpendicular\", \"expected\": \"the perpendicular direction maps to zero\"}], \"anticipated_misconceptions\": [{\"id\": \"m1\", \"statement\": \"Projection reverses the perpendicular direction.\"}], \"evidence\": [{\"page\": 1, \"quote\": \"sends its perpendicular direction to zero\"}], \"options\": []}, {\"id\": \"q2\", \"kind\": \"apply\", \"bloom\": \"apply\", \"question\": \"(apply) Why does the orthogonal projection onto span(4,3) have eigenvalues 1 and 0?\", \"reference_answer\": \"Vectors on the line are unchanged, so eigenvalue 1; the perpendicular direction is sent to zero, so eigenvalue 0.\", \"rubric\": [{\"label\": \"line\", \"expected\": \"vectors on the line are unchanged\"}, {\"label\": \"perpendicular\", \"expected\": \"the perpendicular direction maps to zero\"}], \"anticipated_misconceptions\": [{\"id\": \"m1\", \"statement\": \"Projection reverses the perpendicular direction.\"}], \"evidence\": [{\"page\": 1, \"quote\": \"sends its perpendicular direction to zero\"}], \"options\": []}, {\"id\": \"q3\", \"kind\": \"counterexample\", \"bloom\": \"evaluate\", \"question\": \"(counterexample) Why does the orthogonal projection onto span(4,3) have eigenvalues 1 and 0?\", \"reference_answer\": \"Vectors on the line are unchanged, so eigenvalue 1; the perpendicular direction is sent to zero, so eigenvalue 0.\", \"rubric\": [{\"label\": \"line\", \"expected\": \"vectors on the line are unchanged\"}, {\"label\": \"perpendicular\", \"expected\": \"the perpendicular direction maps to zero\"}], \"anticipated_misconceptions\": [{\"id\": \"m1\", \"statement\": \"Projection reverses the perpendicular direction.\"}], \"evidence\": [{\"page\": 1, \"quote\": \"sends its perpendicular direction to zero\"}], \"options\": []}]}",
+      "critic": "{\"bloom_ok\": true, \"own_words_ok\": true, \"diagnostic_ok\": true, \"grounded_ok\": true, \"passed\": true, \"feedback\": \"Strong draft.\"}"
+    }
+  },
+  "params": {
+    "temperature": 0.0,
+    "json_mode": true
+  },
+  "conditions": {
+    "full": {},
+    "no_critic": "no_critic"
+  },
+  "cache": {
+    "enabled": false
+  },
+  "output": {
+    "dir": "${SLIDEMATE_RESULTS:-../../results}"
+  }
+}

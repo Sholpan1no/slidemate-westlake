@@ -1,0 +1,8 @@
+{
+  "name": "assessment_agreement",
+  "description": "Inter-rater and model agreement on supplied labels; no model calls.",
+  "pipeline": "assessment_agreement",
+  "dataset": "${SLIDEMATE_DATA:-../../data}/assessment.jsonl",
+  "provider": {"kind": "mock"},
+  "cache": {"enabled": false}
+}

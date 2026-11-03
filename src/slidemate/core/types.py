@@ -225,6 +225,7 @@ class TaskKind(str, enum.Enum):
     APPLY = 'apply'
     COUNTEREXAMPLE = 'counterexample'
     RECALL = 'recall'              # baselines and datasets may contain recall items
+    OPEN = 'open'                  # untyped open question (question-generation baselines)
     MCQ = 'mcq'                    # -Open ablation
 
     def __str__(self):

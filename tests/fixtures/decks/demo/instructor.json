@@ -1,0 +1,12 @@
+{"concepts": [
+   {"id": "proj", "title": "Orthogonal projection", "definition": "Maps each vector to its component along a line.", "keywords": ["projection"]},
+   {"id": "refl", "title": "Reflection", "definition": "Flips the component perpendicular to a line.", "keywords": ["reflection"]}],
+ "misconceptions": [
+   {"id": "m1", "statement": "Projection reverses the perpendicular direction, giving eigenvalue -1.", "concept_id": "proj"},
+   {"id": "m2", "statement": "Projection scales every vector by one half.", "concept_id": "proj"},
+   {"id": "m3", "statement": "A reflection has eigenvalue 0 for the perpendicular direction.", "concept_id": "refl"}],
+ "held_out": [
+   {"id": "h1", "concept_id": "proj", "kind": "retention", "question": "What are the eigenvalues of the projection onto the line spanned by (1,2)?", "reference_answer": "1 and 0."},
+   {"id": "h2", "concept_id": "proj", "kind": "transfer", "question": "A matrix P satisfies P^2 = P. Which values can its eigenvalues take, and why?", "reference_answer": "Only 0 and 1, because an eigenvalue must satisfy λ^2 = λ."},
+   {"id": "h3", "concept_id": "refl", "kind": "retention", "question": "What are the eigenvalues of a reflection across a line?", "reference_answer": "1 and -1."},
+   {"id": "h4", "concept_id": "refl", "kind": "transfer", "question": "If R is a reflection, what is R^2 and what does that say about its eigenvalues?", "reference_answer": "R^2 = I, so eigenvalues satisfy λ^2 = 1: they are 1 or -1."}]}

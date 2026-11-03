@@ -53,3 +53,7 @@ lecture-files/
 
 # Paper manuscript cloned from Overleaf; never tracked here.
 /paper/
+
+# Experiment outputs and job logs.
+/cache/
+/logs/

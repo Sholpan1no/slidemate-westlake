@@ -1,0 +1,39 @@
+{
+  "name": "authoring_full",
+  "description": "SlideMate authoring (Curator, Questioner, Critic with up to 3 revision rounds) on every lecture, 10 seeds.",
+  "pipeline": "authoring",
+  "lectures": [
+    "${SLIDEMATE_DATA:-../../data}/lectures/*"
+  ],
+  "languages": [
+    "en",
+    "zh"
+  ],
+  "repeats": 10,
+  "seed": 1,
+  "cache": {
+    "enabled": true,
+    "dir": "${SLIDEMATE_CACHE:-../../cache}"
+  },
+  "output": {
+    "dir": "${SLIDEMATE_RESULTS:-../../results}"
+  },
+  "provider": {
+    "kind": "openai_compat",
+    "base_url": "${SLIDEMATE_BASE_URL:-http://127.0.0.1:8000/v1}",
+    "model": "${SLIDEMATE_MODEL:-slidemate-model}",
+    "api_key_env": "SLIDEMATE_API_KEY",
+    "timeout_s": 180,
+    "supports_json_mode": true,
+    "text_only": false
+  },
+  "params": {
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "max_tokens": 3000,
+    "json_mode": true
+  },
+  "conditions": {
+    "full": {}
+  }
+}

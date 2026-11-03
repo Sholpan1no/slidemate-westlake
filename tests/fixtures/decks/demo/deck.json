@@ -1,0 +1,5 @@
+{"id": "demo", "revision": "demo-rev-1", "title": "Orthogonal projection", "language": "en", "source": {"format": "json"},
+ "slides": [
+  {"page": 1, "title": "Projection", "text": "Orthogonal projection onto a line keeps vectors on the line unchanged and sends its perpendicular direction to zero.", "notes": "So the eigenvalues of a projection are 1 and 0.", "transcript": ""},
+  {"page": 2, "title": "Reflection", "text": "A reflection across a line flips the perpendicular direction, so its eigenvalues are 1 and -1.", "notes": "", "transcript": ""}
+ ]}

@@ -1,6 +1,6 @@
 #!/bin/bash
-# Run once on a login node (internet available) to stage wheels the Alliance wheelhouse lacks.
-# PyMuPDF only ships a cp310 wheel in the wheelhouse; we stage a cp312 wheel from PyPI.
+# Run once on a login node to stage wheels into $WHEELS. PyMuPDF ships as an abi3 wheel in the Alliance wheelhouse (works on 3.12);
+# this script simply copies it (and anything else you add) so jobs can install with --no-index --find-links.
 set -euo pipefail
 module purge
 module load StdEnv/2023 python/3.12
