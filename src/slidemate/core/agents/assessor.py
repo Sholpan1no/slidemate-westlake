@@ -83,15 +83,6 @@ def parse(data, task, answer, *, raw=''):
 # ---------------------------------------------------------------- legacy reviewed-bank criteria check
 
 
-def build_legacy_request(task, answer, *, language, prompts, params=JSON_PARAMS):
-    """learning-assess.v1 contract used by the app's reviewed bank (slides are not sent)."""
-    import json
-    from slidemate.llm.base import Message, Request
-    system = prompts.text('bank_system').replace('$language', language)
-    prompt = prompts.text('bank_assess') + json.dumps({'question': task['question'], 'criteria': task['checks'], 'student': answer}, ensure_ascii=False)
-    return Request(system=system, params=params, tag='bank_assess', messages=(Message('user', prompt), Message('user', '[]')))
-
-
 def parse_legacy_checks(text, task, answer):
     """Validate {"checks":[{index,status,quote}]} exactly as classroom/learning.py did; returns (feedback, state)."""
     raw = parse_json(text).get('checks')

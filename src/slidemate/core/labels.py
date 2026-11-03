@@ -31,8 +31,6 @@ class CriterionStatus(str, Enum):
 
 # Three-way knowledge states used by human annotators (research dataset `labels.*`).
 HUMAN_LABELS = (Label.UNDERSTOOD, Label.PARTIAL, Label.MISCONCEPTION)
-# What a model may emit for a whole answer.
-MODEL_LABELS = HUMAN_LABELS + (Label.UNCERTAIN,)
 
 # Legacy vocabularies kept in the versioned prompt files and the old dataset schema.
 LEGACY_LABELS = {
@@ -46,12 +44,10 @@ LEGACY_CRITERION_STATUS = {
     'missing': CriterionStatus.MISSING, 'incorrect': CriterionStatus.INCORRECT,
     'uncertain': CriterionStatus.UNCERTAIN,
 }
-# The app's visual practice UI (socratic.js) still displays the old strings.
-TO_SOCRATIC = {Label.UNDERSTOOD: 'supported', Label.MISCONCEPTION: 'misconception', Label.PARTIAL: 'partial',
-               Label.UNCERTAIN: 'uncertain', Label.NONATTEMPT: 'nonattempt'}
-# research.py reported `misunderstood`; keep that spelling for the old JSONL readers.
+# The research dataset (and the first release) spell the third label `misunderstood`.
 TO_DATASET = {Label.UNDERSTOOD: 'understood', Label.PARTIAL: 'partial', Label.MISCONCEPTION: 'misunderstood',
               Label.UNCERTAIN: 'uncertain'}
+DATASET_LABELS = ('understood', 'partial', 'misunderstood')
 
 
 def parse_label(value):
@@ -60,6 +56,16 @@ def parse_label(value):
     if key not in LEGACY_LABELS:
         raise ValueError(f'Unknown assessment label: {value!r}')
     return LEGACY_LABELS[key]
+
+
+def to_dataset_label(value):
+    """Any label spelling → the dataset spelling; unknown strings pass through unchanged, None stays None."""
+    if value is None:
+        return None
+    try:
+        return TO_DATASET.get(parse_label(value), str(value))
+    except ValueError:
+        return str(value)
 
 
 def parse_criterion_status(value):

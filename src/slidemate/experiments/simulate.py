@@ -10,7 +10,7 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from slidemate.core.agents.base import JSON_PARAMS, call_json, json_request, responses_summary
+from slidemate.core.agents.base import JSON_PARAMS, call_json_staged, json_request, responses_summary
 from slidemate.core.errors import InputError, PolicyError
 from slidemate.core.labels import Label
 from slidemate.core.pipelines import PracticeContext, PracticeRunner
@@ -60,10 +60,8 @@ class SimulatedStudent:
                 'misconception': self.misconception.statement if self.misconception else None,
                 'session': [to_dict(t) for t in self.session], 'question': question, 'mode': mode}
         request = json_request(self.prompts.text('student'), data, tag='student', params=self.params)
-        parsed, responses = call_json(self.provider, request, retries=self.retries,
-                                      parse=lambda d: text_field(d.get('answer'), 4000, what='student answer'))
-        self.stages.append({'tag': 'student', **responses_summary(responses), 'mode': mode})
-        return parsed
+        return call_json_staged(self.provider, request, self.stages, retries=self.retries, note={'mode': mode},
+                                parse=lambda d: text_field(d.get('answer'), 4000, what='student answer'))
 
 
 # --------------------------------------------------------------------------- tutoring conditions
@@ -85,9 +83,19 @@ class SessionResult:
 
 
 def slides_for(lecture, task):
-    pages = sorted({p for p in [task.page, *(e.page for e in task.evidence)] if p is not None})
-    slides = tuple(s for s in lecture.deck.slides if s.page in pages)
-    return slides or lecture.deck.slides[:1]
+    """The task's page and evidence pages (falls back to the first slide)."""
+    return lecture.deck.slides_for_pages(task.pages()) or lecture.deck.slides[:1]
+
+
+def task_summary(task_id, attempts=(), *, hints_used=0, exposed=False, gave_up=False, final_label=None):
+    """The per-task record every tutoring condition writes into SessionResult.tasks."""
+    return {'task_id': task_id, 'attempts': list(attempts), 'hints_used': hints_used, 'exposed': exposed, 'gave_up': gave_up,
+            'final_label': final_label}
+
+
+def attempt_summary(index, answer, response_turns, *, label=None, misconception_id=None):
+    return {'index': index, 'answer': answer, 'label': label, 'misconception_id': misconception_id,
+            'response': [to_dict(t) for t in response_turns]}
 
 
 class SlideMateTutoring:
@@ -136,11 +144,10 @@ class SlideMateTutoring:
                 new_turns = state.turns[seen:]
                 student.observe(new_turns)
                 result.turns.extend(new_turns)
-            result.tasks.append({'task_id': task.id, 'attempts': [{'index': a.index, 'answer': a.answer, 'label': a.assessment.label.value,
-                                                                    'misconception_id': a.assessment.misconception_id,
-                                                                    'response': [to_dict(t) for t in a.response]} for a in state.attempts],
-                                 'hints_used': state.hints_used, 'exposed': state.exposed, 'gave_up': state.gave_up,
-                                 'final_label': state.label.value if state.label else None})
+            result.tasks.append(task_summary(task.id, [attempt_summary(a.index, a.answer, a.response, label=a.assessment.label.value,
+                                                                       misconception_id=a.assessment.misconception_id) for a in state.attempts],
+                                             hints_used=state.hints_used, exposed=state.exposed, gave_up=state.gave_up,
+                                             final_label=state.label.value if state.label else None))
             result.stages.extend(runner.stages)
             runner.stages = []
         return result
@@ -166,7 +173,7 @@ class RestudyCondition:
             student.observe([turn])
             result.turns.append(turn)
             used += len(text)
-        result.tasks = [{'task_id': t.id, 'attempts': [], 'hints_used': 0, 'exposed': False, 'gave_up': False, 'final_label': None} for t in tasks]
+        result.tasks = [task_summary(t.id) for t in tasks]
         return result
 
 
@@ -207,12 +214,9 @@ class ChatTutorCondition:
                 result.turns.extend(turns)
                 result.responses.append({'task_id': task.id, 'attempt': turn_index, 'student': answer, 'response': reply})
                 result.hints.append({'task_id': task.id, 'index': turn_index, 'text': reply})
-                attempts.append({'index': turn_index, 'answer': answer, 'label': None, 'misconception_id': None,
-                                 'response': [to_dict(t) for t in turns[1:]]})
-                result.stages.append({'tag': self.name, 'calls': 1, 'latency_ms': response.latency_ms,
-                                      'prompt_tokens': response.usage.prompt_tokens or 0, 'completion_tokens': response.usage.completion_tokens or 0,
-                                      'cached': int(response.cached), 'model': response.model})
-            result.tasks.append({'task_id': task.id, 'attempts': attempts, 'hints_used': len(attempts), 'exposed': False, 'gave_up': False, 'final_label': None})
+                attempts.append(attempt_summary(turn_index, answer, turns[1:]))
+                result.stages.append({'tag': self.name, **responses_summary([response])})
+            result.tasks.append(task_summary(task.id, attempts, hints_used=len(attempts)))
         return result
 
 
@@ -233,13 +237,11 @@ class ArchivedQuizCondition:
             student.observe(turns)
             result.turns.extend(turns)
             result.responses.append({'task_id': task.id, 'attempt': 1, 'student': answer, 'response': task.reference_answer})
-            result.tasks.append({'task_id': task.id, 'attempts': [{'index': 1, 'answer': answer, 'label': None, 'misconception_id': None,
-                                                                   'response': [to_dict(t) for t in turns[1:]]}],
-                                 'hints_used': 0, 'exposed': True, 'gave_up': False, 'final_label': None})
+            result.tasks.append(task_summary(task.id, [attempt_summary(1, answer, turns[1:])], exposed=True))
         return result
 
 
-def tutoring_condition(name, provider, *, prompts=DEFAULT_PROMPTS, params=JSON_PARAMS, overrides=None, chat_provider=None):
+def tutoring_condition(name, provider, *, prompts=DEFAULT_PROMPTS, params=JSON_PARAMS, overrides=None):
     """Build the tutoring condition of the paper by name (SlideMate, its ablations/controls, or a baseline)."""
     if name in ('slidemate', 'full'):
         policy = resolve_policies(overrides or {})[1]
@@ -252,10 +254,9 @@ def tutoring_condition(name, provider, *, prompts=DEFAULT_PROMPTS, params=JSON_P
     if name == 'restudy':
         return RestudyCondition(**(overrides or {}))
     if name == 'tutor_prompt':
-        return ChatTutorCondition(chat_provider or provider, name=name, prompt_role='baseline_tutor_prompt', prompts=prompts, **(overrides or {}))
+        return ChatTutorCondition(provider, name=name, prompt_role='baseline_tutor_prompt', prompts=prompts, **(overrides or {}))
     if name == 'learnlm':
-        system = 'You are a tutor helping a first-year university student learn from the lecture below. Reply in the student\'s language.'
-        return ChatTutorCondition(chat_provider or provider, name=name, system_text=system, prompts=prompts, **(overrides or {}))
+        return ChatTutorCondition(provider, name=name, prompt_role='baseline_learnlm', prompts=prompts, **(overrides or {}))
     if name == 'notebooklm':
         return ArchivedQuizCondition(name=name)
     raise ValueError(f'Unknown tutoring condition: {name}')
@@ -264,7 +265,7 @@ def tutoring_condition(name, provider, *, prompts=DEFAULT_PROMPTS, params=JSON_P
 # --------------------------------------------------------------------------- protocol
 
 
-def test_items(student, held_out, judge):
+def score_held_out(student, held_out, judge):
     """Answer held-out items in test mode and score them with the judge; returns means and per-item rows."""
     items, by_kind = [], {'retention': [], 'transfer': []}
     for item in held_out:
@@ -286,17 +287,18 @@ def simulate_concept(*, lecture, concept_id, tasks, condition, student, judge, m
     held_out = lecture.instructor.held_out_for(concept_id)
     if not held_out:
         raise ValueError(f'No held-out items for concept {concept_id}')
-    pre = test_items(student, held_out, judge)
+    pre = score_held_out(student, held_out, judge)
     known = all(item['score'] >= 1.0 for item in pre['items'])
     if pretest_filter and known:
         return {'status': 'skipped_known', 'pretest': pre, 'session': None, 'posttest': None, 'gains': {'retention': None, 'transfer': None},
                 'stages': list(student.stages)}
     session = condition.run(tasks, lecture, student, max_attempts=max_attempts)
-    post = test_items(student, held_out, judge)
+    post = score_held_out(student, held_out, judge)
     return {'status': 'ok', 'pretest': pre, 'session': session.to_dict(), 'posttest': post, 'gains': gains(pre, post),
             'stages': [*student.stages, *session.stages, *judge.stages], 'hints': session.hints, 'responses': session.responses,
             'detected': session.detected}
 
 
 __all__ = ['Persona', 'load_persona', 'DEFAULT_PERSONA', 'SimulatedStudent', 'SessionResult', 'SlideMateTutoring', 'RestudyCondition',
-           'ChatTutorCondition', 'ArchivedQuizCondition', 'tutoring_condition', 'test_items', 'gains', 'simulate_concept', 'slides_for']
+           'ChatTutorCondition', 'ArchivedQuizCondition', 'tutoring_condition', 'score_held_out', 'gains', 'simulate_concept', 'slides_for',
+           'task_summary', 'attempt_summary']

@@ -8,13 +8,13 @@ Return values are JSON-serialisable, with None wherever a quantity is undefined.
 from collections import Counter
 from collections.abc import Mapping
 
-from slidemate.core.labels import TO_DATASET, parse_label
+from slidemate.core.labels import DATASET_LABELS, parse_label, to_dataset_label
 from slidemate.core.types import APPLY_OR_ABOVE, BLOOM_LEVELS
 
 from .judge import RATING_CRITERIA, keyword_matches
 from .stats import cluster_bootstrap_ci, cohen_kappa, macro_f1, mann_whitney_u, mean, ppi_mean, spearman_rho, vargha_delaney_a12
 
-LABELS = ('understood', 'partial', 'misunderstood')               # research dataset spellings (TO_DATASET)
+LABELS = DATASET_LABELS
 ASSESSOR_LABELS = ('misconception', 'partial', 'understood')      # ordered for quadratic-weighted kappa
 GAIN_KINDS = ('retention', 'transfer')
 SEEDING_THRESHOLD = 0.8
@@ -378,13 +378,6 @@ def simulator_checks(rows, *, controls=('uninformative', 'mismatched'), system='
 
 # --------------------------------------------------------------------------- assessment agreement (moved from research.py)
 
-def _dataset_label(value):
-    """Canonicalise any label spelling and report it in the dataset vocabulary (misconception -> misunderstood)."""
-    if value is None:
-        return None
-    label = parse_label(value)
-    return TO_DATASET.get(label, label.value)
-
 
 def agreement(left, right):
     """Observed agreement and unweighted Cohen's kappa of two equally long label lists (research.py keys)."""
@@ -395,7 +388,7 @@ def agreement(left, right):
 def assessment_agreement(records):
     """Annotator agreement, model agreement on non-abstained rows, abstentions, false-understood and the confusion matrix."""
     records = list(records)
-    labels = [{key: _dataset_label(value) for key, value in r['labels'].items()} for r in records]
+    labels = [{key: to_dataset_label(value) for key, value in r['labels'].items()} for r in records]
     available = [r for r in labels if r.get('model') is not None]
     scored = [r for r in available if r['model'] in LABELS]
     confusion = {actual: {predicted: 0 for predicted in LABELS} for actual in LABELS}
@@ -412,7 +405,6 @@ def assessment_agreement(records):
             'confusion': confusion}
 
 
-assess_agreement = assessment_agreement
 
 
 # --------------------------------------------------------------------------- assessor vs human (practice rows)
@@ -475,5 +467,5 @@ def metric_table(metrics_by_condition, columns, *, digits=None):
 
 
 __all__ = ['authoring_metrics', 'simulate_metrics', 'compare_conditions', 'simulator_checks', 'human_correlation',
-           'assessment_agreement', 'assess_agreement', 'agreement', 'assessor_vs_human', 'ppi_corrected', 'metric_table',
+           'assessment_agreement', 'agreement', 'assessor_vs_human', 'ppi_corrected', 'metric_table',
            'LABELS', 'ASSESSOR_LABELS', 'GAIN_KINDS', 'SEEDING_THRESHOLD']

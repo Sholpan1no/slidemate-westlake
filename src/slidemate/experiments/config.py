@@ -46,7 +46,6 @@ class ExperimentConfig:
     description: str = ''
     decks: tuple = ()                 # ingested deck directories or globs (deck.json inside)
     lectures: tuple = ()              # evaluation-set directories (deck.json + instructor.json)
-    pages: tuple | None = None        # restrict to these page numbers
     languages: tuple = ('en',)
     repeats: int = 1
     seed: int = 0
@@ -64,7 +63,7 @@ class ExperimentConfig:
     prompts: dict = field(default_factory=dict)
     cache: dict = field(default_factory=lambda: {'enabled': True, 'dir': None})
     output: dict = field(default_factory=lambda: {'dir': None, 'run_id': None})
-    limits: dict = field(default_factory=lambda: {'max_items': None, 'max_concurrency': 1, 'max_cost_usd': None})
+    limits: dict = field(default_factory=lambda: {'max_items': None})
     pricing: dict = field(default_factory=lambda: {'prompt_per_1k': 0.0, 'completion_per_1k': 0.0})
     source_path: str | None = field(default=None, compare=False)
     base_dir: str | None = field(default=None, compare=False)
@@ -90,19 +89,14 @@ class ExperimentConfig:
                 if not isinstance(data[key], list) or not all(isinstance(x, str) for x in data[key]):
                     raise ValueError(f'"{key}" must be a list of strings')
                 data[key] = tuple(data[key])
-        if data.get('pages') is not None:
-            data['pages'] = tuple(int(p) for p in data['pages'])
         for key in ('provider', 'judge_provider', 'student_provider', 'params', 'conditions', 'simulate', 'judging', 'prompts', 'cache', 'output', 'limits', 'pricing'):
             if key in data and data[key] is not None and not isinstance(data[key], dict):
                 raise ValueError(f'"{key}" must be an object')
         if 'conditions' in data:
             for name, overrides in data['conditions'].items():
-                if isinstance(overrides, str):
-                    resolve_policies(overrides)
-                elif isinstance(overrides, dict):
-                    resolve_policies(overrides)
-                else:
+                if not isinstance(overrides, (str, dict)):
                     raise ValueError(f'Condition {name} must be an ablation name or an object of overrides')
+                resolve_policies(overrides)
         if int(data.get('repeats', 1)) < 1:
             raise ValueError('repeats must be >= 1')
         config = cls(**data, source_path=source_path, base_dir=base_dir)

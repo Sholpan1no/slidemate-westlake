@@ -10,7 +10,7 @@ import re
 import unicodedata
 from collections.abc import Mapping
 
-from slidemate.core.agents.base import JSON_PARAMS, call_json, json_request, responses_summary, slide_payload
+from slidemate.core.agents.base import JSON_PARAMS, call_json_staged, json_request, slide_payload
 from slidemate.core.errors import ModelOutputError
 from slidemate.core.prompts import DEFAULT_PROMPTS
 from slidemate.core.types import BLOOM_LEVELS, to_dict
@@ -169,19 +169,10 @@ class Judge:
         self.params = params
         self.retries = retries
         self.stages = []
-        self.calls = 0
 
     def _ask(self, role, data, parse):
         request = json_request(self.prompts.text(role), data, tag=role, params=self.params)
-        try:
-            value, responses = call_json(self.provider, request, parse=parse, retries=self.retries)
-        except ModelOutputError as exc:
-            self.calls += self.retries + 1
-            self.stages.append({'role': role, 'calls': self.retries + 1, 'error': exc.message})
-            raise
-        self.calls += len(responses)
-        self.stages.append({'role': role, **responses_summary(responses)})
-        return value
+        return call_json_staged(self.provider, request, self.stages, parse=parse, retries=self.retries)
 
     def concept_matches(self, task, concepts):
         """Ids of the given instructor concepts the question tests (unknown ids are dropped, order kept)."""

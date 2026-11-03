@@ -27,29 +27,30 @@ def main(argv=None):
     ingest.add_argument('--transcript', type=Path, help='Lecture transcript: JSON {page: text}, or SRT/VTT/timestamped text (needs --slide-times)')
     ingest.add_argument('--slide-times', type=Path, help='Slide change times for aligning a timed transcript: JSON {page: seconds} or CSV page,start')
 
-    run = commands.add_parser('run', help='Run an experiment config (resumable, shardable)')
+    run_options = argparse.ArgumentParser(add_help=False)
+    run_options.add_argument('--shard', default='0/1', help='index/count for Slurm job arrays')
+    run_options.add_argument('--run-id')
+    run_options.add_argument('--no-resume', action='store_true')
+    run_options.add_argument('--no-cache', action='store_true')
+    run_options.add_argument('--provider-base-url')
+    run_options.add_argument('--model')
+    run_options.add_argument('--judge-base-url')
+    run_options.add_argument('--judge-model')
+    run_options.add_argument('--wait-for-provider', type=float, default=0.0, help='Seconds to wait for the provider health check (vLLM startup)')
+    run_options.add_argument('--dry-run', action='store_true', help='Print the planned units and exit')
+    run_options.add_argument('--max-items', type=int)
+    run_options.add_argument('--store-text', action='store_true', help='Also store response text in calls.jsonl')
+    run_options.add_argument('--smoke', action='store_true', help='Use synthetic fixtures where a pipeline supports them')
+
+    run = commands.add_parser('run', parents=[run_options], help='Run an experiment config (resumable, shardable)')
     run.add_argument('--config', type=Path, required=True)
-    run.add_argument('--shard', default='0/1', help='index/count for Slurm job arrays')
-    run.add_argument('--run-id')
-    run.add_argument('--no-resume', action='store_true')
-    run.add_argument('--no-cache', action='store_true')
-    run.add_argument('--provider-base-url')
-    run.add_argument('--model')
-    run.add_argument('--judge-base-url')
-    run.add_argument('--judge-model')
-    run.add_argument('--wait-for-provider', type=float, default=0.0, help='Seconds to wait for the provider health check (vLLM startup)')
-    run.add_argument('--dry-run', action='store_true', help='Print the planned units and exit')
-    run.add_argument('--max-items', type=int)
-    run.add_argument('--store-text', action='store_true', help='Also store response text in calls.jsonl')
-    run.add_argument('--smoke', action='store_true', help='Use synthetic fixtures where a pipeline supports them')
 
     merge = commands.add_parser('merge', help='Merge shard files of a run and recompute metrics')
     merge.add_argument('run_dir', type=Path)
 
-    evaluate = commands.add_parser('eval', help='Run a named config from experiments/configs (alias of run)')
+    evaluate = commands.add_parser('eval', parents=[run_options], help='Run a named config from experiments/configs (run with the same options)')
     evaluate.add_argument('experiment')
     evaluate.add_argument('--config', type=Path)
-    evaluate.add_argument('--smoke', action='store_true')
 
     report = commands.add_parser('report', help='Render a run as Markdown, or compare several runs')
     report.add_argument('run_dirs', nargs='+', type=Path)
@@ -100,9 +101,6 @@ def dispatch(args, parser):
         config_path = args.config or CONFIG_DIR / f'{args.experiment}.json'
         if not config_path.is_file():
             raise ValueError(f'No experiment config at {config_path}')
-        args.shard, args.run_id, args.no_resume, args.no_cache = '0/1', None, False, False
-        args.provider_base_url = args.model = args.judge_base_url = args.judge_model = None
-        args.wait_for_provider, args.dry_run, args.max_items, args.store_text = 0.0, False, None, False
         return cmd_run(args, config_path=config_path)
     if args.command == 'merge':
         from .experiments.runner import merge
@@ -207,7 +205,7 @@ def cmd_run(args, *, config_path):
         config = config.with_overrides(limits={'max_items': args.max_items})
     run = Run(config, env=os.environ, root=PROJECT_ROOT, results_root=results_dir(), cache_root=cache_dir(), run_id=args.run_id,
               shard=(index, count), resume=not args.no_resume, provider=provider, judge_provider=judge_provider,
-              store_text=args.store_text, smoke=getattr(args, 'smoke', False))
+              store_text=args.store_text, smoke=args.smoke)
     if args.dry_run:
         for unit in run.execute(dry_run=True):
             print(json.dumps(unit, ensure_ascii=False))

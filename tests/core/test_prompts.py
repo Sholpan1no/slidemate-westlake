@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 import slidemate.core.prompts as prompts
 from slidemate.core.errors import PromptIntegrityError
-from slidemate.core.prompts import DEFAULT_PROMPTS, PromptSet, load_prompt, prompt_manifest, verify_manifest
+from slidemate.core.prompts import DEFAULT_PROMPTS, load_prompt, prompt_manifest, verify_manifest
 
 
 class PromptTests(unittest.TestCase):

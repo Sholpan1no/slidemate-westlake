@@ -82,12 +82,14 @@ class Response:
 class ProviderError(Exception):
     """Transport or contract failure. `message` never contains the upstream body or a key."""
 
-    def __init__(self, message, *, status=None, retryable=False, kind='provider'):
+    def __init__(self, message, *, status=None, retryable=False, kind='provider', retry_after=None, attempts=None):
         super().__init__(message)
         self.message = message
         self.status = status
         self.retryable = retryable
         self.kind = kind                        # provider | timeout | truncated | images_unsupported | auth | rate_limit | empty
+        self.retry_after = retry_after          # seconds, from a Retry-After header
+        self.attempts = attempts                # transport attempts made before giving up
 
 
 @runtime_checkable

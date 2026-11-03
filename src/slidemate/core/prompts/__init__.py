@@ -51,13 +51,7 @@ def verify_manifest(names=None):
     return verified
 
 
-# Agent roles of the paper (Section 3) and the prompt file each one uses by default.
-PAPER_ROLES = ('curator', 'questioner', 'critic', 'assessor', 'tutor_hint', 'tutor_explanation',
-               'student', 'judge_concept', 'judge_bloom', 'judge_claims', 'judge_rating',
-               'judge_pairwise', 'judge_misconception', 'judge_answer', 'judge_leakage', 'judge_expresses',
-               'baseline_plain', 'baseline_bloom_cot', 'baseline_tutor_prompt')
-# Roles of the app's visual (snapshot) practice, kept for the browser workflow.
-VISUAL_ROLES = ('visual_curator', 'visual_questioner', 'visual_critic', 'visual_assessor', 'visual_tutor')
+# Agent roles of the paper (Section 3), the judges, the baselines and the app's visual practice, with their default files.
 
 DEFAULT_FILES = {
     'curator': 'curator.v1.txt', 'questioner': 'questioner.v1.txt', 'critic': 'critic.v1.txt',
@@ -68,7 +62,7 @@ DEFAULT_FILES = {
     'judge_misconception': 'judge-misconception.v1.txt', 'judge_answer': 'judge-answer.v1.txt',
     'judge_leakage': 'judge-leakage.v1.txt', 'judge_expresses': 'judge-expresses.v1.txt',
     'baseline_plain': 'baseline-plain.v1.txt', 'baseline_bloom_cot': 'baseline-bloom-cot.v1.txt',
-    'baseline_tutor_prompt': 'baseline-tutor-prompt.v1.txt',
+    'baseline_tutor_prompt': 'baseline-tutor-prompt.v1.txt', 'baseline_learnlm': 'baseline-learnlm.v1.txt',
     'visual_curator': 'socratic-curator.v1.txt', 'visual_questioner': 'socratic-questioner.v1.txt',
     'visual_critic': 'socratic-critic.v1.txt', 'visual_assessor': 'socratic-assessor.v1.txt',
     'visual_tutor': 'socratic-tutor.v1.txt',

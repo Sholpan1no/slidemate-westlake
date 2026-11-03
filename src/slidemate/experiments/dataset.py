@@ -9,10 +9,10 @@ import json
 import os
 from pathlib import Path
 
-from slidemate.core.labels import TO_DATASET, parse_label
+from slidemate.core.labels import DATASET_LABELS, to_dataset_label
 from slidemate.core.types import Criterion, Task, TaskKind
 
-LABELS = ('understood', 'partial', 'misunderstood')
+LABELS = DATASET_LABELS
 KINDS = ('explain', 'apply', 'counterexample', 'recall')
 
 
@@ -36,9 +36,9 @@ def validate_record(record):
     if not isinstance(labels, dict):
         raise ValueError('Labels must be an object')
     for key in ('annotator_a', 'annotator_b', 'adjudicated'):
-        if _canonical(labels.get(key)) not in LABELS:
+        if to_dataset_label(labels.get(key)) not in LABELS:
             raise ValueError(f'Invalid or missing {key} label')
-    if labels.get('model') is not None and _canonical(labels['model']) not in (*LABELS, 'uncertain'):
+    if labels.get('model') is not None and to_dataset_label(labels['model']) not in (*LABELS, 'uncertain'):
         raise ValueError('Invalid model label')
     provenance = record.get('provenance', {})
     if not isinstance(provenance, dict) or type(provenance.get('synthetic')) is not bool:
@@ -49,16 +49,6 @@ def validate_record(record):
         if not isinstance(provenance.get('ethics_reference'), str) or not provenance['ethics_reference'].strip():
             raise ValueError('Human data requires an approval or exemption reference')
     return record
-
-
-def _canonical(value):
-    """Accept canonical or legacy label spellings and return the dataset spelling."""
-    if value is None:
-        return None
-    try:
-        return TO_DATASET.get(parse_label(value), str(value))
-    except ValueError:
-        return str(value)
 
 
 def load_dataset(path):

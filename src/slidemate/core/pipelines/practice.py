@@ -9,7 +9,7 @@ misconception (mismatched).
 from dataclasses import dataclass, replace
 
 from ..agents import assessor, tutor
-from ..agents.base import JSON_PARAMS, call_json, responses_summary
+from ..agents.base import JSON_PARAMS, call_json_staged
 from ..errors import PolicyError
 from ..labels import Label
 from ..policy import can_explain, can_hint, check_answer, hints_exhausted, require_explain
@@ -101,10 +101,8 @@ class PracticeRunner:
     def _assess(self, ctx, state, answer):
         request = assessor.build_request(ctx.task, ctx.slides, state.turns, answer, language=ctx.language,
                                          prompts=self.prompts, params=self.params, use_images=self.policy.use_images, max_images=self.policy.max_images)
-        assessment, responses = call_json(self.provider, request, retries=self.policy.retries,
-                                          parse=lambda d: assessor.parse(d, ctx.task, answer))
-        self.stages.append({'tag': assessor.TAG, **responses_summary(responses), 'label': assessment.label.value})
-        return replace(assessment, raw=responses[-1].text)
+        return call_json_staged(self.provider, request, self.stages, retries=self.policy.retries,
+                                parse=lambda d: assessor.parse(d, ctx.task, answer), note=lambda a: {'label': a.label.value})
 
     def _hint(self, ctx, state, assessment, hint_index, pending_turns):
         previous = [Hint(i + 1, t.text) for i, t in enumerate(t for t in state.turns if t.kind == 'hint')]
@@ -112,10 +110,8 @@ class PracticeRunner:
         request = tutor.build_hint_request(ctx.task, ctx.slides, assessment, dialogue, previous, hint_index, self.policy.hints_total,
                                            language=ctx.language, prompts=self.prompts, params=self.params,
                                            use_images=self.policy.use_images, max_images=self.policy.max_images)
-        hint, responses = call_json(self.provider, request, retries=self.policy.retries,
-                                    parse=lambda d: tutor.parse_hint(d, ctx.task, hint_index, previous))
-        self.stages.append({'tag': tutor.HINT_TAG, **responses_summary(responses), 'hint_index': hint_index})
-        return hint
+        return call_json_staged(self.provider, request, self.stages, retries=self.policy.retries, note={'hint_index': hint_index},
+                                parse=lambda d: tutor.parse_hint(d, ctx.task, hint_index, previous))
 
     def _explanation_turn(self, ctx, state, pending_turns=()):
         if self.policy.explanation_source == 'reference':
@@ -123,8 +119,7 @@ class PracticeRunner:
         request = tutor.build_explanation_request(ctx.task, ctx.slides, state.turns + tuple(pending_turns),
                                                   language=ctx.language, prompts=self.prompts, params=self.params,
                                                   use_images=self.policy.use_images, max_images=self.policy.max_images)
-        explanation, responses = call_json(self.provider, request, parse=tutor.parse_explanation, retries=self.policy.retries)
-        self.stages.append({'tag': tutor.EXPLANATION_TAG, **responses_summary(responses)})
+        explanation = call_json_staged(self.provider, request, self.stages, parse=tutor.parse_explanation, retries=self.policy.retries)
         return Turn('tutor', 'explanation', explanation.text)
 
     def _show_explanation(self, ctx, state):

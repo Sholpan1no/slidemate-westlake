@@ -1,23 +1,6 @@
-"""Legacy reviewed-bank extraction (learning-extract.v1) kept for the app; validation unchanged."""
-import json
-
-from slidemate.llm.base import Message, Request
-
-from ..errors import InputError, ModelOutputError
-from ..validation import field, parse_json
-from .base import JSON_PARAMS
-
-TAG = 'bank_extract'
-
-
-def build_request(slides, *, language, prompts, params=JSON_PARAMS):
-    """slides are the app's dicts {number, title, content, notes?}."""
-    if language not in ('en', 'zh'):
-        raise InputError('Invalid language')
-    system = prompts.text('bank_system').replace('$language', language)
-    return Request(system=system, params=params, tag=TAG,
-                   messages=(Message('user', prompts.text('bank_extract')),
-                             Message('user', json.dumps(slides, ensure_ascii=False))))
+"""Validation of the app's reviewed question bank (learning-extract.v1 contract), unchanged rules."""
+from ..errors import InputError
+from ..validation import field
 
 
 def validate_concepts(concepts, slides):
@@ -63,10 +46,3 @@ def validate_concepts(concepts, slides):
         clean.append({'id': cid, 'title': field(concept.get('title'), 150), 'page': page,
                       'source': quote, 'objective': field(concept.get('objective'), 500), 'tasks': out})
     return clean
-
-
-def parse(text, slides):
-    try:
-        return validate_concepts(parse_json(text).get('concepts'), slides)
-    except InputError as exc:
-        raise ModelOutputError(exc.message) from None

@@ -1,5 +1,4 @@
 """Ingested deck directories (deck.json + page images) and JSONL helpers."""
-import glob
 import json
 import os
 from pathlib import Path
@@ -55,19 +54,3 @@ def read_deck(path):
         slides.append(from_dict(Slide, slide))
     return Deck(id=payload['id'], revision=payload['revision'], title=payload.get('title', payload['id']),
                 language=payload.get('language', 'en'), slides=tuple(slides), source=payload.get('source', {}))
-
-
-def load_decks(patterns, *, root=None):
-    """Decks for a list of directory paths or globs (relative to root)."""
-    decks = []
-    for pattern in patterns:
-        pattern = str(pattern)
-        if root is not None and not os.path.isabs(pattern):
-            pattern = str(Path(root) / pattern)
-        matches = sorted(glob.glob(pattern)) or [pattern]
-        for match in matches:
-            if (Path(match) / 'deck.json').is_file() or Path(match).name == 'deck.json':
-                decks.append(read_deck(match))
-            else:
-                raise FileNotFoundError(f'No ingested deck at {match}')
-    return decks

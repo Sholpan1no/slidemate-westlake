@@ -1,8 +1,7 @@
 """Shared request construction, JSON calling with bounded retries, and slide payloads."""
 import json
-from dataclasses import replace
 
-from slidemate.llm.base import GenerationParams, Message, ProviderError, Request
+from slidemate.llm.base import GenerationParams, Message, Request
 
 from ..errors import ModelOutputError
 from ..validation import parse_json
@@ -55,6 +54,23 @@ def _bump_seed(request, attempt):
     return None if seed is None else seed + attempt
 
 
+def call_json_staged(provider, request, stages, *, parse=None, retries=1, note=None):
+    """call_json plus one stage-summary record appended to `stages` (a list, or None to skip).
+
+    `note` adds keys to the record: a dict, or a callable of the parsed value.
+    """
+    try:
+        value, responses = call_json(provider, request, parse=parse, retries=retries)
+    except ModelOutputError as exc:
+        if stages is not None:
+            stages.append({'tag': request.tag, 'calls': retries + 1, 'error': exc.message})
+        raise
+    if stages is not None:
+        extra = note(value) if callable(note) else (note or {})
+        stages.append({'tag': request.tag, **responses_summary(responses), **extra})
+    return value
+
+
 def responses_summary(responses):
     """Usage and latency totals of the calls behind one parsed output."""
     return {'calls': len(responses),
@@ -65,5 +81,4 @@ def responses_summary(responses):
             'model': responses[-1].model if responses else None}
 
 
-__all__ = ['JSON_PARAMS', 'slide_payload', 'slides_payload', 'images_for', 'json_request', 'call_json', 'responses_summary',
-           'ProviderError', 'replace']
+__all__ = ['JSON_PARAMS', 'slide_payload', 'slides_payload', 'images_for', 'json_request', 'call_json', 'call_json_staged', 'responses_summary']

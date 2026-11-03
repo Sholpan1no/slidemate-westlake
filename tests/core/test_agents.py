@@ -3,10 +3,10 @@ import unittest
 
 from slidemate.core.agents import assessor, critic, curator, questioner, tutor
 from slidemate.core.errors import ModelOutputError
-from slidemate.core.labels import CriterionStatus, Label
+from slidemate.core.labels import Label
 from slidemate.core.policy import AuthoringPolicy
 from slidemate.core.prompts import DEFAULT_PROMPTS
-from slidemate.core.types import Hint, Misconception
+from slidemate.core.types import Hint
 from .support import CURATOR_OK, assessment, deck, questioner_script, request_data, task
 
 

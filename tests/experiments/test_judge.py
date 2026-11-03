@@ -55,8 +55,8 @@ class ConceptAndBloomTests(unittest.TestCase):
         self.assertEqual(data['concepts'][0], {'id': 'c1', 'title': 'Orthogonal projection', 'definition': 'Maps a vector onto a line.'})
         self.assertEqual(set(data['question']), {'question', 'reference_answer'})
         self.assertEqual(provider.calls[0].tag, 'judge_concept')
-        self.assertEqual(j.calls, 1)
-        self.assertEqual(j.stages[0]['role'], 'judge_concept')
+        self.assertEqual(sum(s['calls'] for s in j.stages), 1)
+        self.assertEqual(j.stages[0]['tag'], 'judge_concept')
         self.assertEqual(j.stages[0]['calls'], 1)
 
     def test_concept_matches_accepts_row_dicts_and_requires_a_list(self):
@@ -75,7 +75,7 @@ class ConceptAndBloomTests(unittest.TestCase):
             j.bloom_level(task())
         self.assertIn('after 2 attempts', error.exception.message)
         self.assertEqual(provider.counts['judge_bloom'], 2)       # retried once, then gave up
-        self.assertEqual(j.calls, 2)
+        self.assertEqual(sum(s['calls'] for s in j.stages), 2)
         self.assertIn('error', j.stages[0])
 
 
@@ -139,8 +139,8 @@ class PairwiseTests(unittest.TestCase):
         self.assertEqual(set(first), {'concept', 'slides', 'a', 'b'})
         self.assertEqual((first['a']['question'], first['b']['question']), ('Question A?', 'Question B?'))
         self.assertEqual((second['a']['question'], second['b']['question']), ('Question B?', 'Question A?'))
-        self.assertEqual(j.calls, 2)
-        self.assertEqual([s['role'] for s in j.stages], ['judge_pairwise', 'judge_pairwise'])
+        self.assertEqual(sum(s['calls'] for s in j.stages), 2)
+        self.assertEqual([s['tag'] for s in j.stages], ['judge_pairwise', 'judge_pairwise'])
 
     def test_agreeing_on_b_and_ties(self):
         self.assertEqual(self.run_pairwise('b', 'a')[0]['preferred'], 'b')

@@ -5,10 +5,7 @@ import unittest
 from slidemate.core.types import Concept, Task, TaskKind
 from slidemate.experiments import schemas
 from slidemate.experiments.evalset import InstructorData
-from slidemate.experiments.metrics import (
-    agreement, assess_agreement, assessment_agreement, assessor_vs_human, authoring_metrics, compare_conditions,
-    human_correlation, metric_table, ppi_corrected, simulate_metrics, simulator_checks,
-)
+from slidemate.experiments.metrics import (agreement, assessment_agreement, assessor_vs_human, authoring_metrics, compare_conditions, human_correlation, metric_table, ppi_corrected, simulate_metrics, simulator_checks)
 from slidemate.experiments.stats import ppi_mean
 
 N_BOOT = 25
@@ -377,7 +374,7 @@ class AssessmentAgreementTests(unittest.TestCase):
         self.assertEqual(result['human_agreement'], {'n': 2, 'agreement': 0.0, 'kappa': 0.0})
         self.assertEqual(result['model_agreement_on_nonabstained'], {'n': 1, 'agreement': 0.0, 'kappa': 0.0})
         self.assertEqual(result['confusion']['misunderstood'], {'understood': 1, 'partial': 0, 'misunderstood': 0})
-        self.assertIs(assess_agreement, assessment_agreement)
+        self.assertIs(assessment_agreement, assessment_agreement)
 
     def test_canonical_spellings_are_reported_in_dataset_vocabulary(self):
         row = record()

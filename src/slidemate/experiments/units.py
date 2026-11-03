@@ -176,7 +176,7 @@ def assessment_agreement_unit(run, unit):
     records = synthetic_agreement_records() if run.smoke else run.records
     if not records:
         raise ValueError('assessment_agreement needs a dataset (or --smoke)')
-    result = metrics_module.assess_agreement(records)
+    result = metrics_module.assessment_agreement(records)
     common = run.common_row(unit, deck_id='*', revision='', language='en')
     return [{**common, 'kind': 'assessment_agreement', 'metrics': result,
              'prediction_origin': 'supplied labels; this experiment does not call a model', 'synthetic_smoke': run.smoke}]

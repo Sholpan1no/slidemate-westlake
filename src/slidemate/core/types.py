@@ -161,6 +161,11 @@ class Deck:
                 return s
         raise KeyError(page)
 
+    def slides_for_pages(self, pages):
+        """Existing slides for the given page numbers, in page order, without duplicates."""
+        wanted = {p for p in pages if p is not None}
+        return tuple(s for s in self.slides if s.page in wanted)
+
     def text_budget(self):
         return sum(len(s.grounding_text()) for s in self.slides)
 
@@ -232,7 +237,6 @@ class TaskKind(str, enum.Enum):
         return self.value
 
 
-OPEN_KINDS = (TaskKind.EXPLAIN, TaskKind.APPLY, TaskKind.COUNTEREXAMPLE)
 BLOOM_LEVELS = ('remember', 'understand', 'apply', 'analyze', 'evaluate', 'create')
 APPLY_OR_ABOVE = BLOOM_LEVELS[2:]
 
@@ -253,6 +257,10 @@ class Task:
     options: tuple[Option, ...] = ()            # MCQ only
     flagged: bool = False                       # Critic still failing after revision rounds
     critique: str = ''                          # last Critic feedback, for the instructor
+
+    def pages(self):
+        """The task's page plus every page its evidence cites."""
+        return [self.page, *(e.page for e in self.evidence)]
 
     def public_view(self):
         """Fields a student may see before unlocking the explanation."""
@@ -300,33 +308,6 @@ class AuthoredItem:
     error: str | None = None
 
 
-# --------------------------------------------------------------------------- visual grounding (app)
-
-
-@dataclass(frozen=True)
-class VisualElement:
-    id: str
-    label: str
-    box: tuple[float, float, float, float]      # normalised [left, top, width, height]
-
-
-@dataclass(frozen=True)
-class VisualRelation:
-    src: str
-    dst: str
-    description: str
-
-
-@dataclass(frozen=True)
-class VisualGrounding:
-    usable: bool
-    elements: tuple[VisualElement, ...] = ()
-    relations: tuple[VisualRelation, ...] = ()
-
-    def ids(self):
-        return {e.id for e in self.elements}
-
-
 # --------------------------------------------------------------------------- practice
 
 
@@ -344,7 +325,6 @@ class Assessment:
     misconception_id: str | None = None         # the anticipated misconception that matched
     quote: str = ''                             # exact span of the answer revealing it
     feedback: str = ''                          # what is correct and what is missing; no answer
-    references: tuple[str, ...] = ()            # visual element ids (app visual flow)
     focus: str = ''                             # private note for the Tutor
     raw: str = ''
 
@@ -375,7 +355,6 @@ class Attempt:
     answer: str
     assessment: Assessment
     response: tuple[Turn, ...] = ()             # what the student saw after this attempt
-    critic: CriticVerdict | None = None
 
 
 @dataclass(frozen=True)

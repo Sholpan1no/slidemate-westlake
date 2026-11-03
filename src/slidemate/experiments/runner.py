@@ -187,6 +187,13 @@ class Run:
             return units
         self.run_dir.mkdir(parents=True, exist_ok=True)
         handler = self._log_handler()
+        try:
+            return self._execute(units, on_unit)
+        finally:
+            log.removeHandler(handler)
+            handler.close()
+
+    def _execute(self, units, on_unit):
         log.info('run %s shard %s: %d units planned', self.run_id, self.shard_tag, len(units))
         self.write_manifest('running', units_planned=len(units))
         done = self.done_units() if self.resume else set()
@@ -223,8 +230,6 @@ class Run:
         log.info('run %s shard %s %s: %s', self.run_id, self.shard_tag, status, self.counts)
         if self.shard == (0, 1):
             merge(self.run_dir, config=self.config, lectures=self.lectures)
-        log.removeHandler(handler)
-        handler.close()
         return units
 
     def _log_handler(self):

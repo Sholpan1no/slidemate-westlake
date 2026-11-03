@@ -7,7 +7,7 @@ target level; -Open asks for multiple choice; -Critic skips review and revision.
 from dataclasses import dataclass, replace
 
 from ..agents import critic, curator, questioner
-from ..agents.base import JSON_PARAMS, call_json, responses_summary
+from ..agents.base import JSON_PARAMS, call_json_staged
 from ..errors import ModelOutputError
 from ..prompts import DEFAULT_PROMPTS
 from ..types import AuthoredItem, Bank, Catalog
@@ -39,33 +39,25 @@ def slide_windows(deck, count):
 
 def concept_slides(deck, concept):
     """The concept's page plus every page it cites, in order."""
-    pages = sorted({concept.page, *(e.page for e in concept.evidence)})
-    return tuple(deck.slide(p) for p in pages if any(s.page == p for s in deck.slides))
+    return deck.slides_for_pages([concept.page, *(e.page for e in concept.evidence)])
 
 
 def build_catalog(deck, provider, policy, *, prompts=DEFAULT_PROMPTS, params=JSON_PARAMS, stages=None):
     request = curator.build_request(deck, policy, prompts=prompts, params=params)
-    catalog, responses = call_json(provider, request, parse=lambda d: curator.parse(d, deck, policy), retries=policy.retries)
-    if stages is not None:
-        stages.append({'tag': curator.TAG, **responses_summary(responses)})
-    return catalog
+    return call_json_staged(provider, request, stages, parse=lambda d: curator.parse(d, deck, policy), retries=policy.retries)
 
 
 def _draft(concept, slides, deck, provider, policy, *, language, prompts, params, stages, kinds=None, previous=None, critique=None, index_offset=0, id_prefix='q'):
     request = questioner.build_request(concept, slides, policy, language=language, prompts=prompts, params=params,
                                        previous=previous, critique=critique, kinds=kinds, index_offset=index_offset)
-    tasks, responses = call_json(provider, request, retries=policy.retries,
-                                 parse=lambda d: questioner.parse(d, concept, deck, policy, kinds=kinds, id_prefix=id_prefix))
-    stages.append({'tag': questioner.TAG, **responses_summary(responses), 'revision': previous is not None})
-    return tasks
+    return call_json_staged(provider, request, stages, retries=policy.retries, note={'revision': previous is not None},
+                            parse=lambda d: questioner.parse(d, concept, deck, policy, kinds=kinds, id_prefix=id_prefix))
 
 
 def _review(task, concept, slides, provider, policy, *, language, prompts, params, stages):
     request = critic.build_request(task, concept, slides, language=language, prompts=prompts, params=params,
                                    use_images=policy.use_images, max_images=policy.max_images)
-    verdict, responses = call_json(provider, request, parse=critic.parse, retries=policy.retries)
-    stages.append({'tag': critic.TAG, **responses_summary(responses), 'passed': verdict.passed})
-    return verdict
+    return call_json_staged(provider, request, stages, parse=critic.parse, retries=policy.retries, note=lambda v: {'passed': v.passed})
 
 
 def author_unit(concept, slides, deck, provider, policy, *, language, prompts=DEFAULT_PROMPTS, params=JSON_PARAMS, stages=None, id_prefix='q', index_offset=0):

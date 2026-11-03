@@ -1,7 +1,10 @@
 """Question-generation baselines of the paper (Section 4.2): Plain LLM, Bloom-CoT, Auto-Slides + prompt,
 and NotebookLM (imported from archived outputs). Tutoring baselines live in simulate.tutoring_condition."""
-from slidemate.core.agents.base import JSON_PARAMS, call_json, json_request, responses_summary, slides_payload
+from dataclasses import replace
+
+from slidemate.core.agents.base import JSON_PARAMS, call_json_staged, json_request, slides_payload
 from slidemate.core.errors import ModelOutputError
+from slidemate.core.policy import DEFAULT_BLOOM_MIX
 from slidemate.core.prompts import DEFAULT_PROMPTS
 from slidemate.core.types import BLOOM_LEVELS, Option, Slide, Task, TaskKind
 from slidemate.core.validation import field
@@ -30,23 +33,17 @@ def plain_llm(lecture, provider, *, count, language=None, prompts=DEFAULT_PROMPT
     language = language or lecture.deck.language
     data = {'language': language, 'slides': slides_payload(slides or lecture.deck.slides), 'count': count}
     request = json_request(prompts.text('baseline_plain'), data, tag='baseline_plain', params=params)
-    tasks, responses = call_json(provider, request, retries=retries, parse=lambda d: _parse_tasks(d, count=count, prefix='plain-q'))
-    if stages is not None:
-        stages.append({'tag': 'baseline_plain', **responses_summary(responses)})
-    return tasks
+    return call_json_staged(provider, request, stages, retries=retries, parse=lambda d: _parse_tasks(d, count=count, prefix='plain-q'))
 
 
 def bloom_cot(lecture, provider, *, count, levels=None, language=None, prompts=DEFAULT_PROMPTS, params=JSON_PARAMS, retries=1, stages=None):
     """Bloom-level definitions plus chain-of-thought planning before each question (Scaria et al. 2024)."""
     language = language or lecture.deck.language
-    levels = list(levels or ['apply', 'analyze', 'evaluate'])
+    levels = list(levels or DEFAULT_BLOOM_MIX)
     targets = [levels[i % len(levels)] for i in range(count)]
     data = {'language': language, 'slides': slides_payload(lecture.deck.slides), 'count': count, 'levels': targets}
     request = json_request(prompts.text('baseline_bloom_cot'), data, tag='baseline_bloom_cot', params=params)
-    tasks, responses = call_json(provider, request, retries=retries, parse=lambda d: _parse_tasks(d, count=count, prefix='bloomcot-q', with_bloom=True))
-    if stages is not None:
-        stages.append({'tag': 'baseline_bloom_cot', **responses_summary(responses)})
-    return tasks
+    return call_json_staged(provider, request, stages, retries=retries, parse=lambda d: _parse_tasks(d, count=count, prefix='bloomcot-q', with_bloom=True))
 
 
 def autoslides_prompt(lecture, provider, *, count, language=None, prompts=DEFAULT_PROMPTS, params=JSON_PARAMS, retries=1, stages=None):
@@ -59,7 +56,7 @@ def autoslides_prompt(lecture, provider, *, count, language=None, prompts=DEFAUL
         raise ValueError('Run the Auto-Slides pipeline first and store its output in archive/autoslides.jsonl')
     slides = tuple(Slide(int(r.get('page', i)), str(r.get('title', '')), str(r.get('text', ''))) for i, r in enumerate(rows, 1))
     tasks = plain_llm(lecture, provider, count=count, language=language, prompts=prompts, params=params, retries=retries, stages=stages, slides=slides)
-    return tuple(Task(**{**t.__dict__, 'id': t.id.replace('plain-', 'autoslides-')}) for t in tasks)
+    return tuple(replace(t, id=t.id.replace('plain-', 'autoslides-')) for t in tasks)
 
 
 def notebooklm(lecture, *, count=None, per_concept=None):
