@@ -1,6 +1,5 @@
 """Responses transport and bounded streaming; injected transport supports tests."""
 import json
-import os
 import queue
 import socket
 import threading

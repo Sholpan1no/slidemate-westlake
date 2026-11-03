@@ -10,11 +10,11 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from slidemate.core.agents.base import JSON_PARAMS, call_json, json_request, responses_summary, slides_payload
-from slidemate.core.errors import InputError, ModelOutputError, PolicyError
+from slidemate.core.agents.base import JSON_PARAMS, call_json, json_request, responses_summary
+from slidemate.core.errors import InputError, PolicyError
 from slidemate.core.labels import Label
 from slidemate.core.pipelines import PracticeContext, PracticeRunner
-from slidemate.core.policy import ANSWER_FIRST, FULL_PRACTICE, PracticePolicy, resolve_policies
+from slidemate.core.policy import FULL_PRACTICE, resolve_policies
 from slidemate.core.prompts import DEFAULT_PROMPTS
 from slidemate.core.types import Turn, to_dict
 from slidemate.core.validation import field as text_field

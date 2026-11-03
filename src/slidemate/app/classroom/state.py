@@ -3,7 +3,6 @@ import collections
 import contextlib
 import hashlib
 import hmac
-import json
 import os
 from pathlib import Path
 import secrets

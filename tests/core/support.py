@@ -1,9 +1,9 @@
 """Fixtures shared by the core tests: a two-slide deck, a task, and a tag-scripted provider."""
 import json
-import threading
 
 from slidemate.core.types import Criterion, Deck, Evidence, Misconception, Slide, Task, TaskKind
-from slidemate.llm.base import ProviderError, Response, Usage
+from slidemate.llm.base import Response, Usage
+from slidemate.llm.mock import MockProvider
 
 SLIDE1 = 'Orthogonal projection onto a line keeps vectors on the line unchanged and sends its perpendicular direction to zero.'
 SLIDE2 = 'A reflection across a line flips the perpendicular direction, so its eigenvalues are 1 and -1.'
@@ -27,34 +27,24 @@ def task(**overrides):
     return Task(**base)
 
 
-class ScriptedProvider:
-    """Answers by request.tag; a value may be text, a list consumed in order, or a callable(request)."""
+class ScriptedProvider(MockProvider):
+    """MockProvider whose script values may be dicts (serialised to JSON) or callables returning dicts."""
     name = 'scripted'
 
     def __init__(self, script):
-        self.script, self.calls, self.lock = dict(script), [], threading.Lock()
-        self.counts = {}
+        super().__init__({tag: _as_text(value) for tag, value in script.items()}, model='scripted', name='scripted')
 
     def complete(self, request):
-        with self.lock:
-            self.calls.append(request)
-            self.counts[request.tag] = self.counts.get(request.tag, 0) + 1
-        entry = self.script.get(request.tag, self.script.get('*'))
-        if entry is None:
-            raise ProviderError(f'no script for {request.tag}', kind='provider')
-        if callable(entry):
-            text = entry(request)
-        elif isinstance(entry, list):
-            text = entry.pop(0) if len(entry) > 1 else entry[0]
-        else:
-            text = entry
-        return Response(text=text if isinstance(text, str) else json.dumps(text), model='scripted', usage=Usage(10, 5, 15), latency_ms=1)
+        response = super().complete(request)
+        return Response(text=response.text, model=response.model, usage=Usage(10, 5, 15), latency_ms=1)
 
-    def health(self, timeout_s=0.0):
-        return True
 
-    def describe(self):
-        return {'kind': 'scripted', 'model': 'scripted'}
+def _as_text(value):
+    if callable(value):
+        return lambda request: _as_text(value(request))
+    if isinstance(value, list):
+        return [_as_text(v) for v in value]
+    return value if isinstance(value, str) else json.dumps(value)
 
 
 def request_data(request):

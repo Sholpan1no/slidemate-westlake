@@ -10,11 +10,11 @@ from dataclasses import dataclass, replace
 
 from ..agents import assessor, tutor
 from ..agents.base import JSON_PARAMS, call_json, responses_summary
-from ..errors import InputError, PolicyError
+from ..errors import PolicyError
 from ..labels import Label
 from ..policy import can_explain, can_hint, check_answer, hints_exhausted, require_explain
 from ..prompts import DEFAULT_PROMPTS
-from ..types import Assessment, Attempt, Explanation, Hint, PracticeState, Turn
+from ..types import Attempt, Hint, PracticeState, Turn
 
 UNINFORMATIVE_FEEDBACK = {'en': 'Incorrect, try again.', 'zh': '不正确，请再试一次。'}
 NONATTEMPT_MESSAGE = {'en': 'Give your own reasoning before asking for help.', 'zh': '请先写出你自己的推理，再寻求帮助。'}

@@ -6,7 +6,6 @@ import json
 import os
 from pathlib import Path
 
-from ..paths import PROJECT_ROOT  # noqa: E402  (re-exported for compatibility)
 WEB_ROOT = Path(__file__).resolve().parent / 'web'
 LEGACY_DECK = '西湖大学专属HTML演示模板.html'
 
@@ -37,7 +36,6 @@ def settings():
         for name in ('OPENAI_API_KEY', 'OPENAI_MODEL', 'OPENAI_API_BASE', 'TEACHER_PASSWORD', 'CLASSROOM_DATA_DIR'):
             if private.get(name):
                 os.environ.setdefault(name, str(private[name]))
-    root = PROJECT_ROOT
     web = Path(os.environ.get('PPT_WEB_ROOT', str(WEB_ROOT))).expanduser().resolve()
     deck = os.environ.get('PPT_DECK', 'deck.html')
     if Path(deck).name != deck or deck in ('.', '..'):

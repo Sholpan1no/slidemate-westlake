@@ -5,13 +5,11 @@ import ipaddress
 import json
 import os
 import threading
-import time
 from http.cookies import SimpleCookie
 from html.parser import HTMLParser
 from slidemate.app.classroom.state import Classroom, ClassroomError
 from slidemate.app.classroom.improvements import Improvements, parse_json, validate_slides
 from slidemate.app.classroom.learning import Learning
-from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlsplit, parse_qsl
@@ -27,7 +25,7 @@ from slidemate.app.server.limits import RequestLimits
 from slidemate.app.server.static import public_files
 from slidemate.app.llm import client, university
 from slidemate.app.llm.client import open_upstream
-from slidemate.app.llm.requests import build_request, personal_slide_request, validate_images
+from slidemate.app.llm.requests import build_request, personal_slide_request
 
 _settings = settings()
 BASE_DIR = _settings.web_root
@@ -91,7 +89,6 @@ def resolve_practice_source(data):
     if identity.scheme or identity.netloc:
         raise ClassroomError(400, 'Use a local slide identifier.')
     if identity.path != '/lecture.html': return data
-    from slidemate.app.courses import catalog
     params = dict(parse_qsl(identity.query))
     course = next((c for c in teaching().catalog() if c['id'] == params.get('course')), None)
     lecture = next((l for l in course['lectures'] if l['id'] == params.get('lecture')), None) if course else None

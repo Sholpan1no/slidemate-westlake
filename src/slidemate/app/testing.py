@@ -1,6 +1,5 @@
 """Test orchestration; existing Node browser checks remain intact."""
 import importlib.util
-import os
 from pathlib import Path
 import secrets
 import shutil
@@ -10,7 +9,7 @@ import tempfile
 import time
 from urllib.request import urlopen
 
-from .config import PROJECT_ROOT
+from ..paths import PROJECT_ROOT
 from ..cli import child_environment
 
 

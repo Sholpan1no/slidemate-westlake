@@ -4,7 +4,7 @@ from slidemate.core.agents.base import JSON_PARAMS, call_json, json_request, res
 from slidemate.core.errors import ModelOutputError
 from slidemate.core.prompts import DEFAULT_PROMPTS
 from slidemate.core.types import BLOOM_LEVELS, Option, Slide, Task, TaskKind
-from slidemate.core.validation import field, optional_field
+from slidemate.core.validation import field
 
 QUESTION_BASELINES = ('plain_llm', 'bloom_cot', 'autoslides_prompt', 'notebooklm')
 

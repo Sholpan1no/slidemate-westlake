@@ -9,6 +9,13 @@ import time
 from slidemate.core.types import to_dict
 
 
+def row_get(obj, key, default=None):
+    """Read a field from a row dict or a dataclass (rows come back from JSONL as dicts)."""
+    if isinstance(obj, dict):
+        return obj.get(key, default)
+    return getattr(obj, key, default)
+
+
 def base_row(*, item_id, run_id, pipeline, condition, repeat, seed, deck_id, revision, language, status='ok', error=None):
     return {'item_id': item_id, 'run_id': run_id, 'pipeline': pipeline, 'condition': condition, 'repeat': repeat,
             'seed': seed, 'deck_id': deck_id, 'revision': revision, 'language': language, 'status': status,

@@ -1,9 +1,12 @@
 """Image validation and re-encoding for vision prompts (Pillow only)."""
 import base64
 import binascii
+import hashlib
 import io
 import re
 import warnings
+
+from pathlib import Path
 
 from PIL import Image, UnidentifiedImageError
 
@@ -58,9 +61,8 @@ def encode_jpeg(source, *, max_px=MAX_IMAGE_PX, max_bytes=MAX_IMAGE_BYTES, quali
 
 def load_image(path):
     """An ImageRef for an ingested page image on disk (bytes are read lazily)."""
-    with Image.open(path) as picture:
+    raw = Path(path).read_bytes()
+    with Image.open(io.BytesIO(raw)) as picture:
         mime = _MIMES.get(picture.format, 'application/octet-stream')
         width, height = picture.size
-    import hashlib
-    digest = hashlib.sha256(open(path, 'rb').read()).hexdigest()
-    return ImageRef(digest, mime, width, height, str(path))
+    return ImageRef(hashlib.sha256(raw).hexdigest(), mime, width, height, str(path))

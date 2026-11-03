@@ -5,7 +5,6 @@ from html.parser import HTMLParser
 from slidemate.core.prompts import load_prompt
 import json
 from pathlib import Path
-import re
 import secrets
 import time
 

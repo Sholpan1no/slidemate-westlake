@@ -1,6 +1,7 @@
 """One entry point: research commands (ingest, run, merge, eval, report, dataset, prompts) and the app (serve, demo, test)."""
 import argparse
 import json
+import logging
 import os
 import subprocess
 import sys
@@ -201,11 +202,9 @@ def cmd_run(args, *, config_path):
                 raise ValueError(f'The {name} did not become healthy within {args.wait_for_provider:.0f}s')
     index, count = (int(x) for x in args.shard.split('/'))
     if args.no_cache:
-        config = ExperimentConfig.from_dict({**config.resolved(), 'cache': {'enabled': False}}, env=os.environ,
-                                            base_dir=config.base_dir, source_path=config.source_path)
+        config = config.with_overrides(cache={'enabled': False})
     if args.max_items:
-        config = ExperimentConfig.from_dict({**config.resolved(), 'limits': {**config.limits, 'max_items': args.max_items}}, env=os.environ,
-                                            base_dir=config.base_dir, source_path=config.source_path)
+        config = config.with_overrides(limits={'max_items': args.max_items})
     run = Run(config, env=os.environ, root=PROJECT_ROOT, results_root=results_dir(), cache_root=cache_dir(), run_id=args.run_id,
               shard=(index, count), resume=not args.no_resume, provider=provider, judge_provider=judge_provider,
               store_text=args.store_text, smoke=getattr(args, 'smoke', False))
@@ -213,9 +212,8 @@ def cmd_run(args, *, config_path):
         for unit in run.execute(dry_run=True):
             print(json.dumps(unit, ensure_ascii=False))
         return 0
-    def progress(unit, counts):
-        print(json.dumps({'unit': unit['unit_id'], **counts}), file=sys.stderr, flush=True)
-    run.execute(on_unit=progress)
+    logging.basicConfig(level=logging.INFO, stream=sys.stderr, format='%(asctime)s %(levelname)s %(message)s')
+    run.execute()
     print(json.dumps({'run_dir': str(run.run_dir), 'run_id': run.run_id, 'shard': run.shard, **run.counts}))
     return 0
 

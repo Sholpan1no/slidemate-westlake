@@ -27,11 +27,7 @@ _NULL_WORDS = ('', 'null', 'none')
 
 # --------------------------------------------------------------------------- payload helpers
 
-def _get(obj, key, default=None):
-    """Attribute or key lookup, so dataclasses and their JSON dicts are handled alike."""
-    if isinstance(obj, Mapping):
-        return obj.get(key, default)
-    return getattr(obj, key, default)
+from .schemas import row_get as _get
 
 
 def _text(value):

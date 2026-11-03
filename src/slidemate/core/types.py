@@ -400,4 +400,3 @@ class PracticeState:
         return {' '.join(a.answer.casefold().split()) for a in self.attempts}
 
 
-__all__ = [name for name in dir() if name[:1].isupper()] + ['to_dict', 'from_dict', 'OPEN_KINDS', 'BLOOM_LEVELS', 'APPLY_OR_ABOVE']

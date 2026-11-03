@@ -1,7 +1,7 @@
 """Tutor: staged hints conditioned on the assessment, and the worked explanation (Section 3.2)."""
 from ..errors import ModelOutputError
 from ..types import Explanation, Hint, to_dict
-from ..validation import field, normalize_space, optional_field
+from ..validation import field, normalize_space
 from .base import JSON_PARAMS, images_for, json_request, slides_payload
 
 HINT_TAG = 'tutor_hint'

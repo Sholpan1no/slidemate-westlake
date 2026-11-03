@@ -22,10 +22,7 @@ SEEDING_THRESHOLD = 0.8
 
 # --------------------------------------------------------------------------- shared helpers
 
-def _get(obj, key, default=None):
-    if isinstance(obj, Mapping):
-        return obj.get(key, default)
-    return getattr(obj, key, default)
+from .schemas import row_get as _get
 
 
 def _path(row, path):

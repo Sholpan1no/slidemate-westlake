@@ -3,7 +3,6 @@ import hashlib
 from slidemate.core.prompts import load_prompt
 from slidemate.app.config import study_settings
 import json
-import os
 import secrets
 import threading
 import time

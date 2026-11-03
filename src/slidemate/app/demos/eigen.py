@@ -1,7 +1,6 @@
 """Isolated, local lecture adaptation of supplied Chapter_7.1-2.pdf."""
 import argparse
 import html
-import importlib.util
 import json
 import os
 from pathlib import Path

@@ -1,10 +1,10 @@
 """Assessor: rubric criteria, whole-answer label, named misconception, student feedback (Section 3.2).
 
 Also carries the legacy criteria check of the app's reviewed bank (learning-assess.v1)."""
-from ..errors import InputError, ModelOutputError
+from ..errors import ModelOutputError
 from ..labels import CriterionStatus, Label, aggregate_criteria, parse_criterion_status, parse_label
 from ..types import Assessment, CriterionResult, to_dict
-from ..validation import field, optional_field, parse_json
+from ..validation import optional_field, parse_json
 from .base import JSON_PARAMS, images_for, json_request, slides_payload
 
 TAG = 'assessor'

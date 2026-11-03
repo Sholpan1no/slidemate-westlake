@@ -5,7 +5,8 @@ import os
 from pathlib import Path
 import secrets
 
-from ..config import PROJECT_ROOT, WEB_ROOT
+from ...paths import PROJECT_ROOT
+from ..config import WEB_ROOT
 
 
 def main(argv=None):

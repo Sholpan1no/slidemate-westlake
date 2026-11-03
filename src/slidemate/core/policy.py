@@ -8,7 +8,7 @@ reference answer instead of feedback and hints). Answer-first switches both prac
 """
 import hashlib
 import json
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, replace
 
 from .errors import InputError, PolicyError
 from .labels import Label

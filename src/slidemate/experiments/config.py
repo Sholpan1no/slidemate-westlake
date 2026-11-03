@@ -140,6 +140,13 @@ class ExperimentConfig:
             values['seed'] = self.seed
         return GenerationParams(**values)
 
+    def with_overrides(self, **sections):
+        """A copy with top-level sections replaced (dict sections are merged shallowly)."""
+        data = self.resolved()
+        for key, value in sections.items():
+            data[key] = {**data[key], **value} if isinstance(value, dict) and isinstance(data.get(key), dict) else value
+        return ExperimentConfig.from_dict(data, base_dir=self.base_dir, source_path=self.source_path)
+
     def condition_policies(self, name):
         return resolve_policies(self.conditions[name])
 

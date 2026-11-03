@@ -1,5 +1,4 @@
 """Owned teaching catalog, publishing and anonymized slide activity (schema v2)."""
-import base64
 from datetime import datetime
 import json
 import os

@@ -4,7 +4,6 @@ import json
 import os
 from pathlib import Path
 
-from ..images import load_image
 from ..types import Deck, Slide, from_dict, to_dict
 
 

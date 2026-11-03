@@ -1,5 +1,4 @@
 """Explicit public asset inventory; no directory or research-file exposure."""
-import json
 import re
 
 from ..courses import catalog
