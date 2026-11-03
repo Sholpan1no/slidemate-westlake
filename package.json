@@ -2,8 +2,8 @@
   "name": "slidemate-workspace-checks",
   "private": true,
   "scripts": {
-    "test:student": "node tests/test_student_design.cjs",
-    "test:workflows": "node tests/test_workflows.cjs"
+    "test:student": "node tests/browser/test_student_design.cjs",
+    "test:workflows": "node tests/browser/test_workflows.cjs"
   },
   "devDependencies": {
     "playwright": "1.64.1"

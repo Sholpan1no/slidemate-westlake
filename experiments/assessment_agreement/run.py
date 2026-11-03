@@ -1,7 +1,7 @@
 """Local metric calculation over supplied predictions; never calls a model."""
 import hashlib
 from pathlib import Path
-from slidemate.config import PROJECT_ROOT
+from slidemate.paths import PROJECT_ROOT
 from slidemate.research import assess_agreement, load_dataset, validate_record
 
 

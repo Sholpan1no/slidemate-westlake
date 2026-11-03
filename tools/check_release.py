@@ -20,7 +20,7 @@ def main():
             text = path.read_text(encoding='utf-8')
             assert not re.search(r'(?:gh[pousr]_[A-Za-z0-9]{30,}|sk-(?:proj-)?[A-Za-z0-9_-]{40,})', text), f'Possible credential: {name}'
             assert ('/' + 'Users/') not in text and ('10.21.' + '3.45') not in text, f'Machine-specific content: {name}'
-    web = ROOT / 'src/slidemate/web'
+    web = ROOT / 'src/slidemate/app/web'
     courses = json.loads((web / 'assets/courses.json').read_text())
     assert len(courses) == 4
     assert sum(len(c['lectures']) for c in courses) == 7
@@ -33,8 +33,8 @@ def main():
     for wheel in wheels:
         with zipfile.ZipFile(wheel) as archive:
             names = archive.namelist()
-            for required in ('slidemate/web/student.html', 'slidemate/web/deck.html',
-                             'slidemate/web/assets/vendor/inter/OFL.txt', 'slidemate/prompts/manifest.json'):
+            for required in ('slidemate/app/web/student.html', 'slidemate/app/web/deck.html',
+                             'slidemate/app/web/assets/vendor/inter/OFL.txt', 'slidemate/prompts/manifest.json'):
                 assert required in names, f'Missing wheel resource: {required}'
             assert not any('private-lectures/' in n or n.endswith(('.sqlite3', '.pdf', 'courses.local.json')) for n in names)
     print(f'Release checks passed: {len(tracked)} tracked files, four courses/seven lectures, wheel assets and private boundaries.')

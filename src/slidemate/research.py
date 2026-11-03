@@ -9,7 +9,7 @@ from pathlib import Path
 import subprocess
 import uuid
 
-from .config import PROJECT_ROOT
+from .paths import PROJECT_ROOT
 from .prompts import prompt_manifest
 
 LABELS=('understood','partial','misunderstood')

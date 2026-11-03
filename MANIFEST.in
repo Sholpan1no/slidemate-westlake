@@ -4,7 +4,7 @@ recursive-include docs *.md
 recursive-include tests *.py *.cjs
 recursive-include experiments *.py *.json *.md
 recursive-include tools *.py *.mjs *.json
-prune src/slidemate/web/assets/private-lectures
-prune src/slidemate/web/assets/lectures
-exclude src/slidemate/web/assets/courses.local.json
+prune src/slidemate/app/web/assets/private-lectures
+prune src/slidemate/app/web/assets/lectures
+exclude src/slidemate/app/web/assets/courses.local.json
 global-exclude __pycache__ *.pyc .DS_Store

@@ -6,7 +6,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from .config import PROJECT_ROOT
+from .paths import PROJECT_ROOT
 
 
 def main(argv=None):
@@ -33,12 +33,12 @@ def main(argv=None):
         if args.command=='serve':
             for key,value in [('PPT_WEB_ROOT',args.web_root),('PPT_DECK',args.deck),('HOST',args.host),('PORT',args.port)]:
                 if value is not None:os.environ[key]=str(value)
-            from .server.app import main as serve_main
+            from .app.server.app import main as serve_main
             serve_main();return 0
         if args.command=='demo':
             if args.topic=='workspace':
                 if args.output or args.mock:parser.error('workspace uses --data-dir and --mock-events')
-                from .demos.workspace import main as workspace_main
+                from .app.demos.workspace import main as workspace_main
                 options=['--port',str(args.port if args.port is not None else 8784)]
                 if args.data_dir:options += ['--data-dir',str(args.data_dir)]
                 if args.mock_events:options.append('--mock-events')
@@ -46,12 +46,12 @@ def main(argv=None):
             if not args.output:parser.error('this demo requires --output (an empty directory)')
             if args.data_dir or args.mock_events:parser.error('--data-dir/--mock-events apply only to workspace')
             name='eigen' if args.topic in ('eigen','courses') else 'learning'
-            command=[sys.executable,'-m','slidemate.demos.'+name,'--output',str(args.output),'--port',str(args.port if args.port is not None else 8782)]
+            command=[sys.executable,'-m','slidemate.app.demos.'+name,'--output',str(args.output),'--port',str(args.port if args.port is not None else 8782)]
             if args.topic=='courses':command.append('--dashboard')
             if args.mock and name=='learning':command.append('--mock')
             return subprocess.call(command,env=child_environment())
         if args.command=='test':
-            from .testing import run_tests
+            from .app.testing import run_tests
             return run_tests(args.suite)
         if args.command=='eval':
             from .research import run_experiment

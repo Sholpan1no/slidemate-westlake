@@ -25,10 +25,10 @@ namespaces = false
 
 [tool.setuptools.package-data]
 "slidemate.prompts" = ["*.txt", "manifest.json"]
-"slidemate" = ["web/**/*"]
+"slidemate.app" = ["web/**/*"]
 
 [tool.setuptools.exclude-package-data]
-"slidemate" = ["web/assets/courses.local.json", "web/assets/private-lectures/**/*", "web/assets/lectures/**/*", "**/.DS_Store"]
+"slidemate.app" = ["web/assets/courses.local.json", "web/assets/private-lectures/**/*", "web/assets/lectures/**/*", "**/.DS_Store"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
