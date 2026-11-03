@@ -127,6 +127,8 @@ Region selection survives the assistant closing its panel; an actual viewport re
 
 Teacher note drafts survive reader-frame loading and slide changes within the open lecture; save explicitly to persist them.
 
+Completed JSON responses release student concurrency slots before the body is sent, so an immediate follow-up model switch or question does not receive a stale busy error.
+
 ## Project structure
 
 ```text

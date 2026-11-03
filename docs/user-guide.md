@@ -41,3 +41,7 @@ The separate `slidemate demo eigen --output /tmp/slidemate-eigen` demonstration 
 - Missing Node/browser: install test dependencies with `npm ci` and `npx playwright install chromium`; Node is not needed for normal serving.
 
 端口冲突请换端口；AI 排错先检查服务器网络/令牌/额度；PPTX 需转换器；扫描件无文字不等于已理解图片；共用浏览器会保留本地记录。完整配置见 configuration.md。
+
+On macOS with Python 3.14, if an editable install succeeds but the module cannot be imported, check whether the generated `.pth` file is marked hidden. Python skips such files. Clear that local file flag with `chflags nohidden .venv/lib/python*/site-packages/__editable__*.pth`, or use `python run.py` from the checkout. This changes only the generated environment; never commit it.
+
+macOS / Python 3.14 若可编辑安装成功但无法导入，请检查生成的 `.pth` 隐藏标记；上述命令可清除本地标记，也可从源码使用 `python run.py`。不要提交虚拟环境。

@@ -387,6 +387,9 @@ class PresentationHandler(SimpleHTTPRequestHandler):
         super().end_headers()
 
     def json_response(self, status, data, head=False):
+        cleanup = getattr(self, '_post_cleanup', None)
+        if cleanup is not None:
+            cleanup()
         body = json.dumps(data, ensure_ascii=False).encode()
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
@@ -553,6 +556,21 @@ class PresentationHandler(SimpleHTTPRequestHandler):
         acquired = False
         student = None
         binding = None
+        def cleanup():
+            nonlocal binding, student, acquired
+            if binding is not None:
+                university.CURRENT.reset(binding)
+                binding = None
+            if student is not None:
+                university.SESSIONS.release(student)
+                student = None
+            if acquired:
+                REQUEST_LIMITS.release()
+                acquired = False
+        # A client can send its next request as soon as the response body arrives.
+        # Release completed work before JSON is observable, and again idempotently
+        # on disconnect/stream completion through the finally block.
+        self._post_cleanup = cleanup
         try:
             if not self.allowed_client():
                 return
@@ -780,12 +798,8 @@ class PresentationHandler(SimpleHTTPRequestHandler):
             except (BrokenPipeError, ConnectionResetError):
                 pass
         finally:
-            if binding is not None:
-                university.CURRENT.reset(binding)
-            if student is not None:
-                university.SESSIONS.release(student)
-            if acquired:
-                REQUEST_LIMITS.release()
+            cleanup()
+            self._post_cleanup = None
 
     def emit(self, event):
         self.wfile.write((json.dumps(event, ensure_ascii=False) + "\n").encode())
