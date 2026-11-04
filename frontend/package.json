@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "ES-module scope for the Vite-built frontend; dependencies live in the root package.json."
+}
