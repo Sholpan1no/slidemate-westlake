@@ -43,6 +43,8 @@ tests/                 core/ llm/ experiments/ app/ browser/      docs/         
 data/ results/ cache/  private inputs, run outputs and the model-call cache (git-ignored)
 ```
 
+A module-by-module guide for collaborators is in [docs/modules.md](docs/modules.md).
+
 ## Install
 
 Python 3.10+. The research core needs only Pillow; the app and PDF ingestion are extras.

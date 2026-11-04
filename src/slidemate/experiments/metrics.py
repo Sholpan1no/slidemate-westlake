@@ -12,7 +12,7 @@ from slidemate.core.labels import DATASET_LABELS, parse_label, to_dataset_label
 from slidemate.core.types import APPLY_OR_ABOVE, BLOOM_LEVELS
 
 from .judge import RATING_CRITERIA, keyword_matches
-from .stats import cluster_bootstrap_ci, cohen_kappa, macro_f1, mann_whitney_u, mean, ppi_mean, spearman_rho, vargha_delaney_a12
+from .stats import cluster_bootstrap_ci, cohen_kappa, krippendorff_alpha, macro_f1, mann_whitney_u, mean, ppi_mean, spearman_rho, vargha_delaney_a12
 
 LABELS = DATASET_LABELS
 ASSESSOR_LABELS = ('misconception', 'partial', 'understood')      # ordered for quadratic-weighted kappa
@@ -486,6 +486,33 @@ def assessor_vs_human(practice_rows):
 
 # --------------------------------------------------------------------------- judge correction and tables
 
+def judge_agreement(judgment_rows):
+    """Agreement between the first and second judge on rows that carry both judgment sets."""
+    pairs = [(r['judgments'], r['judgments_second']) for r in judgment_rows if r.get('kind') == 'judgment' and r.get('judgments_second')]
+    if not pairs:
+        return None
+    bloom = [(a.get('bloom'), b.get('bloom')) for a, b in pairs if a.get('bloom') and b.get('bloom')]
+    concepts = [(sorted(a.get('concepts') or []), sorted(b.get('concepts') or [])) for a, b in pairs if 'concepts' in a and 'concepts' in b]
+    ratings = {criterion: [[a['rating'][criterion], b['rating'][criterion]] for a, b in pairs
+                           if isinstance(a.get('rating'), dict) and isinstance(b.get('rating'), dict)
+                           and criterion in a['rating'] and criterion in b['rating']] for criterion in RATING_CRITERIA}
+    pairwise = [(a['pairwise'].get('preferred'), b['pairwise'].get('preferred')) for a, b in pairs
+                if isinstance(a.get('pairwise'), dict) and isinstance(b.get('pairwise'), dict)]
+    support = [(_support_rate(a.get('claims')), _support_rate(b.get('claims'))) for a, b in pairs if a.get('claims') and b.get('claims')]
+    out = {'pairs': len(pairs)}
+    out['bloom'] = cohen_kappa([x for x, _ in bloom], [y for _, y in bloom]) if bloom else None
+    out['concepts_exact'] = _rate(x == y for x, y in concepts) if concepts else None
+    out['rating_alpha'] = {criterion: krippendorff_alpha(units, level='interval') if len(units) >= 2 else None for criterion, units in ratings.items()}
+    out['pairwise'] = cohen_kappa([x for x, _ in pairwise], [y for _, y in pairwise]) if pairwise else None
+    out['support_rate_gap'] = mean(abs(x - y) for x, y in support if x is not None and y is not None) if support else None
+    return out
+
+
+def _support_rate(claims):
+    labels = [c.get('label') for c in claims or [] if isinstance(c, dict)]
+    return _share(sum(1 for l in labels if l == 'supported'), len(labels)) if labels else None
+
+
 def ppi_corrected(judge_all, judge_labeled, human_labeled, *, alpha=0.05):
     """Prediction-powered estimate of a judged metric from judge scores on all items and the annotated sample."""
     return ppi_mean(judge_all, judge_labeled, human_labeled, alpha=alpha)
@@ -507,5 +534,5 @@ def metric_table(metrics_by_condition, columns, *, digits=None):
 
 
 __all__ = ['authoring_metrics', 'simulate_metrics', 'compare_conditions', 'simulator_checks', 'human_correlation',
-           'authoring_by_kind', 'simulate_by_kind', 'assessment_agreement', 'agreement', 'assessor_vs_human', 'ppi_corrected', 'metric_table',
+           'authoring_by_kind', 'simulate_by_kind', 'judge_agreement', 'assessment_agreement', 'agreement', 'assessor_vs_human', 'ppi_corrected', 'metric_table',
            'LABELS', 'ASSESSOR_LABELS', 'GAIN_KINDS', 'SEEDING_THRESHOLD']

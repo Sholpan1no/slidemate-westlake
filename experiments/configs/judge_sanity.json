@@ -1,0 +1,45 @@
+{
+  "name": "judge_sanity",
+  "description": "Planted-defect checks of the judge on a finished authoring run: recall rewrites, contradictions, leaked hints, off-topic concepts, named vs generic feedback, degraded pairs, reference answers.",
+  "pipeline": "judge_sanity",
+  "lectures": [
+    "${SLIDEMATE_DATA:-../../data}/lectures/*"
+  ],
+  "languages": [
+    "en",
+    "zh"
+  ],
+  "seed": 1,
+  "cache": {
+    "enabled": true,
+    "dir": "${SLIDEMATE_CACHE:-../../cache}"
+  },
+  "output": {
+    "dir": "${SLIDEMATE_RESULTS:-../../results}"
+  },
+  "repeats": 1,
+  "provider": {
+    "kind": "openai_compat",
+    "base_url": "${SLIDEMATE_JUDGE_BASE_URL:-https://api.deepseek.com/v1}",
+    "model": "${SLIDEMATE_JUDGE_MODEL:-deepseek-chat}",
+    "api_key_env": "SLIDEMATE_JUDGE_API_KEY",
+    "timeout_s": 180,
+    "supports_json_mode": true,
+    "text_only": true
+  },
+  "judge_provider": {
+    "kind": "openai_compat",
+    "base_url": "${SLIDEMATE_JUDGE_BASE_URL:-https://api.deepseek.com/v1}",
+    "model": "${SLIDEMATE_JUDGE_MODEL:-deepseek-chat}",
+    "api_key_env": "SLIDEMATE_JUDGE_API_KEY",
+    "timeout_s": 180,
+    "supports_json_mode": true,
+    "text_only": true
+  },
+  "params": {
+    "temperature": 0.0,
+    "max_tokens": 1500,
+    "json_mode": true
+  },
+  "input": "${SLIDEMATE_JUDGE_INPUT}"
+}

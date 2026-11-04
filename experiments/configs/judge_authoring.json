@@ -1,6 +1,6 @@
 {
   "name": "judge_authoring",
-  "description": "LLM judge (different model family) over a finished authoring or baseline run.",
+  "description": "LLM judge (different model family) over a finished authoring or baseline run; a second judge family gives inter-judge agreement.",
   "pipeline": "judge",
   "lectures": [
     "${SLIDEMATE_DATA:-../../data}/lectures/*"
@@ -44,5 +44,14 @@
   "input": "${SLIDEMATE_JUDGE_INPUT}",
   "judging": {
     "pairwise_opponent": "notebooklm"
+  },
+  "second_judge_provider": {
+    "kind": "openai_compat",
+    "base_url": "${SLIDEMATE_JUDGE2_BASE_URL:-https://api.openai.com/v1}",
+    "model": "${SLIDEMATE_JUDGE2_MODEL:-gpt-5.5}",
+    "api_key_env": "SLIDEMATE_JUDGE2_API_KEY",
+    "timeout_s": 180,
+    "supports_json_mode": true,
+    "text_only": true
   }
 }

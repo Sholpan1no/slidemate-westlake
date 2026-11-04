@@ -57,6 +57,12 @@ def practice_row(common, *, task, answer, assessment, human_labels=None, annotat
             'human_labels': human_labels, 'annotator_language': annotator_language, 'stages': list(stages)}
 
 
-def judgment_row(common, *, target_item_id, judgments, stages=()):
-    """Judge outputs for one earlier row (joined back by target_item_id)."""
-    return {**common, 'kind': 'judgment', 'target_item_id': target_item_id, 'judgments': judgments, 'stages': list(stages)}
+def judgment_row(common, *, target_item_id, judgments, stages=(), judgments_second=None):
+    """Judge outputs for one earlier row (joined back by target_item_id); `judgments_second` from a second judge family."""
+    return {**common, 'kind': 'judgment', 'target_item_id': target_item_id, 'judgments': judgments,
+            'judgments_second': judgments_second, 'stages': list(stages)}
+
+
+def judge_sanity_row(common, *, target_item_id, checks, stages=()):
+    """Planted-defect checks of the judge on one authored task (see experiments.judge_sanity)."""
+    return {**common, 'kind': 'judge_sanity', 'target_item_id': target_item_id, 'checks': list(checks), 'stages': list(stages)}

@@ -74,6 +74,19 @@ def render(metrics, manifest=None):
         if checks:
             out.append('Simulator checks: ' + ', '.join(f'{k}: {_fmt(v)}' for k, v in checks.items() if not isinstance(v, dict)))
             out.append('')
+    sanity = metrics.get('judge_sanity')
+    if sanity:
+        rows = {name: {'hit_rate': e.get('hit_rate'), 'n': e.get('n'), 'errors': e.get('errors'), 'passes': e.get('passes')} for name, e in sanity['checks'].items()}
+        out.append(markdown_table(rows, (('hit_rate', 'Hit rate', True), ('n', 'N', False), ('errors', 'Errors', False), ('passes', 'Passes', False)),
+                                  title=f'Judge planted-defect checks (threshold {sanity["threshold"]:.0%}; all pass: {_fmt(sanity["all_pass"])})'))
+    inter = metrics.get('judge_agreement')
+    if inter:
+        out.append('### Inter-judge agreement\n')
+        out.append(f'- pairs: {inter.get("pairs")} · Bloom κ: {_fmt((inter.get("bloom") or {}).get("kappa"))} · concept match exact: {_fmt(inter.get("concepts_exact"))} · '
+                   f'pairwise κ: {_fmt((inter.get("pairwise") or {}).get("kappa"))} · support-rate gap: {_fmt(inter.get("support_rate_gap"))}')
+        alphas = inter.get('rating_alpha') or {}
+        out.append('- rating α: ' + ', '.join(f'{k} {_fmt(v)}' for k, v in alphas.items()))
+        out.append('')
     agreement = metrics.get('assessment_agreement')
     if agreement:
         human, model = agreement.get('human_agreement', {}), agreement.get('model_agreement_on_nonabstained', {})

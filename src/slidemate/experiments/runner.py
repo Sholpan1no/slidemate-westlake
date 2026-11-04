@@ -83,9 +83,9 @@ def plan_units(config, lectures, *, dataset_records=None, input_rows=None):
             for name in config.condition_names():
                 units.append({'unit_id': f'{record["id"]}|{name}', 'kind': 'practice', 'deck_id': record['source']['deck_id'],
                               'condition': name, 'repeat': 0, 'seed': config.seed, 'record_id': record['id']})
-    elif config.pipeline == 'judge':
+    elif config.pipeline in ('judge', 'judge_sanity'):
         for row in input_rows or []:
-            units.append({'unit_id': f'judge|{row["item_id"]}', 'kind': 'judge', 'deck_id': row['deck_id'], 'condition': row['condition'],
+            units.append({'unit_id': f'{config.pipeline}|{row["item_id"]}', 'kind': config.pipeline, 'deck_id': row['deck_id'], 'condition': row['condition'],
                           'repeat': row['repeat'], 'seed': config.seed, 'target': row['item_id']})
     elif config.pipeline in ('assessment_agreement', 'judge_calibration'):
         units.append({'unit_id': config.pipeline, 'kind': config.pipeline, 'deck_id': '*', 'condition': 'all', 'repeat': 0, 'seed': config.seed})
@@ -105,7 +105,7 @@ def shard_units(units, shard):
 
 class Run:
     def __init__(self, config, *, env, root, results_root, cache_root, run_id=None, shard=(0, 1), resume=True, provider=None,
-                 judge_provider=None, student_provider=None, store_text=False, smoke=False):
+                 judge_provider=None, second_judge_provider=None, student_provider=None, store_text=False, smoke=False):
         self.config, self.env, self.root = config, dict(env), Path(root)
         self.run_id = run_id or config.output.get('run_id') or make_run_id()
         self.run_dir = config.output_dir(results_root) / config.name / self.run_id
@@ -118,6 +118,7 @@ class Run:
         self.provider = self._wrap(provider or build_provider(config.provider, env=self.env), 'provider')
         self.judge_provider = self._wrap(judge_provider or (build_provider(config.judge_provider, env=self.env) if config.judge_provider else None), 'judge')
         self.student_provider = self._wrap(student_provider or (build_provider(config.student_provider, env=self.env) if config.student_provider else None), 'student')
+        self.second_judge_provider = self._wrap(second_judge_provider or (build_provider(config.second_judge_provider, env=self.env) if config.second_judge_provider else None), 'judge2')
         self.lectures = []
         self.banks = {}                # (lecture id, seed) → Bank authored for tutoring conditions
         self.started = time.time()
@@ -156,6 +157,7 @@ class Run:
                     'prompt_manifest_ok': True, 'prompt_inventory': prompt_manifest(),
                     'provider': self.provider.describe(), 'judge_provider': self.judge_provider.describe() if self.judge_provider else None,
                     'student_provider': self.student_provider.describe() if self.student_provider else None,
+                    'second_judge_provider': self.second_judge_provider.describe() if self.second_judge_provider else None,
                     'params': self.params.to_dict(), 'seed': self.config.seed, 'repeats': self.config.repeats,
                     'conditions': {name: {'authoring': to_dict(a), 'practice': to_dict(p)} for name, (a, p) in
                                    ((n, self.config.condition_policies(n)) for n in self.config.condition_names())},

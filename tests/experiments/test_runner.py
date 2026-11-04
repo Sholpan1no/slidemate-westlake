@@ -11,6 +11,11 @@ from slidemate.core.ingest import read_jsonl
 from slidemate.experiments.config import ExperimentConfig
 from slidemate.experiments.runner import Run, merge, plan_units, shard_units, synthetic_agreement_records
 
+try:
+    from experiments.test_judge_sanity import good_judge
+except ImportError:
+    from tests.experiments.test_judge_sanity import good_judge
+
 FIXTURES = Path(__file__).resolve().parents[1] / 'fixtures' / 'decks'
 
 
@@ -178,6 +183,28 @@ class OtherPipelineTests(unittest.TestCase):
             self.assertEqual(judged[0]['judgments']['pairwise']['opponent'], 'notebooklm')
             metrics = json.loads((run.run_dir / 'metrics.json').read_text())
             self.assertIsNotNone(metrics['authoring'])
+
+    def test_second_judge_yields_inter_judge_agreement_and_sanity_pipeline_runs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = make_run(config(repeats=1, conditions={'full': {}}), tmp, provider=ScriptedProvider(authoring_script()), run_id='a2')
+            source.execute()
+            cfg = config(pipeline='judge', repeats=1, conditions={'full': {}}, input=str(source.run_dir))
+            run = make_run(cfg, tmp, provider=ScriptedProvider(full_script()), judge_provider=ScriptedProvider(full_script()),
+                           second_judge_provider=ScriptedProvider({**full_script(), 'judge_bloom': {'level': 'apply'}}), run_id='j2')
+            run.execute()
+            rows = list(read_jsonl(run.run_dir / 'items.jsonl'))
+            self.assertTrue(all(r['judgments_second']['bloom'] == 'apply' and r['judgments']['bloom'] == 'analyze' for r in rows))
+            metrics = json.loads((run.run_dir / 'metrics.json').read_text())
+            inter = metrics['judge_agreement']
+            self.assertEqual(inter['pairs'], 10)
+            self.assertEqual(inter['concepts_exact'], 1.0)
+            self.assertEqual(inter['bloom']['observed'], 0.0)
+            sanity_cfg = config(pipeline='judge_sanity', repeats=1, conditions={'full': {}}, input=str(source.run_dir))
+            sanity = make_run(sanity_cfg, tmp, provider=ScriptedProvider({'*': good_judge}), run_id='s2')
+            sanity.execute()
+            summary = json.loads((sanity.run_dir / 'metrics.json').read_text())['judge_sanity']
+            self.assertEqual(summary['tasks'], 10)
+            self.assertTrue(summary['all_pass'], summary)
 
     def test_assessment_agreement_smoke(self):
         with tempfile.TemporaryDirectory() as tmp:

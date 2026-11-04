@@ -15,7 +15,7 @@ from pathlib import Path
 from slidemate.core.policy import ABLATIONS, resolve_policies
 from slidemate.llm.base import GenerationParams
 
-PIPELINES = ('authoring', 'practice', 'simulate', 'baseline_authoring', 'baseline_tutoring', 'judge',
+PIPELINES = ('authoring', 'practice', 'simulate', 'baseline_authoring', 'baseline_tutoring', 'judge', 'judge_sanity',
              'assessment_agreement', 'judge_calibration')
 _VAR = re.compile(r'\$\{([A-Za-z_][A-Za-z0-9_]*)(?::-([^}]*))?\}')
 
@@ -51,6 +51,7 @@ class ExperimentConfig:
     seed: int = 0
     provider: dict = field(default_factory=lambda: {'kind': 'mock'})
     judge_provider: dict | None = None
+    second_judge_provider: dict | None = None   # a second model family; the judge pipeline reports inter-judge agreement
     student_provider: dict | None = None
     params: dict = field(default_factory=dict)
     conditions: dict = field(default_factory=lambda: {'full': {}})
@@ -89,7 +90,7 @@ class ExperimentConfig:
                 if not isinstance(data[key], list) or not all(isinstance(x, str) for x in data[key]):
                     raise ValueError(f'"{key}" must be a list of strings')
                 data[key] = tuple(data[key])
-        for key in ('provider', 'judge_provider', 'student_provider', 'params', 'conditions', 'simulate', 'judging', 'prompts', 'cache', 'output', 'limits', 'pricing'):
+        for key in ('provider', 'judge_provider', 'second_judge_provider', 'student_provider', 'params', 'conditions', 'simulate', 'judging', 'prompts', 'cache', 'output', 'limits', 'pricing'):
             if key in data and data[key] is not None and not isinstance(data[key], dict):
                 raise ValueError(f'"{key}" must be an object')
         if 'conditions' in data:

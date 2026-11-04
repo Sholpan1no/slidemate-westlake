@@ -19,6 +19,7 @@ from . import metrics as metrics_module
 from . import schemas
 from .dataset import record_to_task
 from .judge import Judge, keyword_matches
+from .judge_sanity import run_sanity_checks
 from .simulate import DEFAULT_PERSONA, SimulatedStudent, load_persona, simulate_concept, slides_for, tutoring_condition
 
 # ------------------------------------------------------------------ pipelines
@@ -149,6 +150,19 @@ def judge_unit(run, unit):
     row = next(r for r in run.input_rows if r['item_id'] == unit['target'])
     lecture = run.lecture_by_id.get(row['deck_id'])
     judge = Judge(run.judge_provider or run.provider, prompts=run.prompts, params=run.params_for(unit))
+    judgments = _judge_task(run, judge, row, lecture)
+    stages = list(judge.stages)
+    second = None
+    if run.second_judge_provider is not None:
+        other = Judge(run.second_judge_provider, prompts=run.prompts, params=run.params_for(unit))
+        second = _judge_task(run, other, row, lecture)
+        stages.extend({**stage, 'judge': 'second'} for stage in other.stages)
+    common = run.common_row(unit)
+    return [schemas.judgment_row(common, target_item_id=row['item_id'], judgments=judgments, judgments_second=second, stages=stages)]
+
+
+def _judge_task(run, judge, row, lecture):
+    """Every generation-quality judgment for one authored task (shared by the first and second judge)."""
     task = from_dict(Task, row['task'])
     judgments = {}
     if lecture and lecture.instructor:
@@ -169,8 +183,29 @@ def judge_unit(run, unit):
         rivals = [t for t in baselines_module.notebooklm(lecture) if t.concept_id == concept.id] if opponent == 'notebooklm' else []
         if rivals:
             judgments['pairwise'] = {'opponent': opponent, **judge.pairwise(task, rivals[0], concept, slides)}
+    return judgments
+
+
+def judge_sanity_unit(run, unit):
+    """Planted-defect checks of the judge on one authored task from the input run."""
+    row = next(r for r in run.input_rows if r['item_id'] == unit['target'])
+    lecture = run.lecture_by_id.get(row['deck_id'])
+    judge = Judge(run.judge_provider or run.provider, prompts=run.prompts, params=run.params_for(unit))
+    task = from_dict(Task, row['task'])
+    instructor = lecture.instructor if lecture else None
+    concepts = instructor.concepts if instructor else ()
+    concept = None
+    if instructor and task.concept_id:
+        concept = next((c for c in concepts if c.id == task.concept_id), None)
+    if concept is None and row.get('catalog'):
+        match = next((c for c in row['catalog']['concepts'] if c['id'] == task.concept_id), None)
+        if match:
+            from slidemate.core.types import Concept
+            concept = Concept(id=match['id'], title=match['title'], definition=match.get('definition', ''), page=match.get('page', task.page or 1))
+    checks = run_sanity_checks(judge, task, slides=slides_for(lecture, task) if lecture else (), concepts=concepts,
+                               misconceptions=instructor.misconceptions if instructor else (), concept=concept)
     common = run.common_row(unit)
-    return [schemas.judgment_row(common, target_item_id=row['item_id'], judgments=judgments, stages=judge.stages)]
+    return [schemas.judge_sanity_row(common, target_item_id=row['item_id'], checks=checks, stages=judge.stages)]
 
 def assessment_agreement_unit(run, unit):
     records = synthetic_agreement_records() if run.smoke else run.records
@@ -223,6 +258,7 @@ UNIT_RUNNERS = {
     'simulate': simulate_unit,
     'practice': practice_unit,
     'judge': judge_unit,
+    'judge_sanity': judge_sanity_unit,
     'assessment_agreement': assessment_agreement_unit,
     'judge_calibration': judge_calibration_unit,
 }

@@ -6,6 +6,7 @@ from pathlib import Path
 from slidemate.core.ingest import read_jsonl
 
 from . import metrics as metrics_module
+from .judge_sanity import judge_sanity_metrics
 from .config import ExperimentConfig
 from .evalset import load_lectures
 
@@ -111,6 +112,9 @@ def compute_metrics(rows, config, lectures, *, run_dir=None):
                 for r in judged:
                     out.write(json.dumps(r, ensure_ascii=False) + '\n')
         summary['authoring'] = metrics_module.authoring_metrics(judged, instructor_by_deck=instructor_by_deck) if judged else None
+        summary['judge_agreement'] = metrics_module.judge_agreement(rows)
+    elif pipeline == 'judge_sanity':
+        summary['judge_sanity'] = judge_sanity_metrics([r for r in rows if r.get('kind') == 'judge_sanity'])
     elif pipeline == 'assessment_agreement':
         summary['assessment_agreement'] = next((r['metrics'] for r in rows if r.get('kind') == 'assessment_agreement'), None)
     elif pipeline == 'judge_calibration':
