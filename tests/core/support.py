@@ -56,12 +56,15 @@ def questioner_script(request):
     data = request_data(request)
     tasks = []
     for i, kind in enumerate(data['kinds'], 1):
-        item = {'id': f'q{i}', 'kind': kind, 'bloom': data['bloom_targets'][i - 1] or 'understand',
+        item = {'id': f'q{i}', 'kind': kind, 'bloom': data['bloom_targets'][i - 1] or 'understand', 'stimulus': '', 'planted_misconception_id': None,
                 'question': f'{kind} question {i}?' if not data.get('critique') else f'{kind} revised question {i}?',
                 'reference_answer': 'Vectors on the line are unchanged and the perpendicular direction goes to zero.',
                 'rubric': [{'label': 'line', 'expected': 'unchanged on the line'}, {'label': 'perp', 'expected': 'perpendicular to zero'}],
                 'anticipated_misconceptions': [{'id': 'm1', 'statement': 'Projection reverses the perpendicular direction.'}],
                 'evidence': [{'page': 1, 'quote': 'sends its perpendicular direction to zero'}] if data['evidence'] else []}
+        if kind == 'diagnose':
+            item['stimulus'] = 'The projection flips the perpendicular direction, so one eigenvalue is -1 and the other is 1.'
+            item['planted_misconception_id'] = 'm1'
         if kind == 'mcq':
             item['options'] = [{'id': 'a', 'text': '1 and 0', 'correct': True}, {'id': 'b', 'text': '1 and -1'},
                                {'id': 'c', 'text': '0 and -1'}, {'id': 'd', 'text': '1 and 1'}]

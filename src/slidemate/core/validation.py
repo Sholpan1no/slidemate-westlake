@@ -18,6 +18,20 @@ def optional_field(value, limit, *, what='content'):
     return field(value, limit, what=what)
 
 
+def model_field(value, limit, *, what='content'):
+    """Like `field`, but a violation is the model's fault (ModelOutputError → the caller may re-ask)."""
+    try:
+        return field(value, limit, what=what)
+    except InputError as exc:
+        raise ModelOutputError(f'Model output has an invalid {what}') from exc
+
+
+def optional_model_field(value, limit, *, what='content'):
+    if value in (None, ''):
+        return ''
+    return model_field(value, limit, what=what)
+
+
 def parse_json(answer):
     """Parse a JSON object from model text, tolerating a ```json fence."""
     try:

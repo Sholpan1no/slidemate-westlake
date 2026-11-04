@@ -17,7 +17,8 @@ class PolicyTests(unittest.TestCase):
         for name in ('no_critic', 'no_bloom', 'no_open', 'no_catalog', 'no_evidence', 'no_try_first', 'no_feedback'):
             self.assertIn(name, ABLATIONS)
         a, p = resolve_policies('no_open')
-        self.assertEqual(a.effective_kinds(), ('mcq', 'mcq', 'mcq'))
+        self.assertEqual(a.effective_kinds(), ('mcq',) * 5)
+        self.assertEqual(resolve_policies({'authoring': {'kinds': ['explain', 'contrast']}})[0].effective_kinds(), ('explain', 'contrast'))
         a, p = resolve_policies('answer_first')
         self.assertEqual(p, ANSWER_FIRST)
         with self.assertRaises(ValueError):

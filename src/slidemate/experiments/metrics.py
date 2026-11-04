@@ -244,12 +244,33 @@ def _pooled_share(pairs):
     return _share(sum(c for c, _ in pairs), total)
 
 
+KIND_COLUMNS = ('questions', 'apply_or_above', 'rating_mean', 'rating_by_criterion', 'support_rate', 'contradiction_rate', 'flagged_rate', 'mean_rounds', 'bloom_distribution')
+
+
+def _task_kind(row):
+    task = row.get('task') or {}
+    return task.get('kind') if isinstance(task, dict) else None
+
+
+def authoring_by_kind(rows, instructor_by_deck):
+    """Generation quality per question kind (explain, apply, counterexample, contrast, diagnose, mcq, open)."""
+    out = {}
+    for kind, subset in sorted(_group([r for r in rows if _task_kind(r)], _task_kind).items()):
+        block = _authoring_block(subset, instructor_by_deck, 0, 0)
+        out[kind] = {column: block.get(column) for column in KIND_COLUMNS}
+    return out
+
+
 def authoring_metrics(rows, *, instructor_by_deck, n_boot=1000, seed=0):
     """Generation-quality columns of Table 1 per condition and overall, from authoring rows with judgments."""
     rows = list(rows)
-    conditions = {condition: _authoring_block(subset, instructor_by_deck, n_boot, seed)
-                  for condition, subset in _group(rows, lambda r: r.get('condition')).items()}
-    return {'conditions': conditions, 'overall': _authoring_block(rows, instructor_by_deck, n_boot, seed), 'rows': len(rows)}
+    conditions = {}
+    for condition, subset in _group(rows, lambda r: r.get('condition')).items():
+        conditions[condition] = _authoring_block(subset, instructor_by_deck, n_boot, seed)
+        conditions[condition]['by_kind'] = authoring_by_kind(subset, instructor_by_deck)
+    overall = _authoring_block(rows, instructor_by_deck, n_boot, seed)
+    overall['by_kind'] = authoring_by_kind(rows, instructor_by_deck)
+    return {'conditions': conditions, 'overall': overall, 'rows': len(rows)}
 
 
 # --------------------------------------------------------------------------- simulated students
@@ -297,12 +318,31 @@ def _simulate_block(rows, n_boot, seed):
     return block
 
 
+def simulate_by_kind(rows):
+    """Practice outcomes per question kind from the session task records (attempts, exposure, final labels)."""
+    tasks = [t for r in rows if _ok(r) for t in ((r.get('session') or {}).get('tasks') or []) if t.get('kind')]
+    out = {}
+    for kind, subset in sorted(_group(tasks, lambda t: t['kind']).items()):
+        labels = Counter(t.get('final_label') for t in subset if t.get('final_label'))
+        detected = sum(1 for t in subset for a in t.get('attempts', []) if a.get('misconception_id'))
+        out[kind] = {'tasks': len(subset), 'attempts_mean': mean(len(t.get('attempts', [])) for t in subset),
+                     'hints_mean': mean(t.get('hints_used', 0) for t in subset), 'exposed_rate': _rate(t.get('exposed') for t in subset),
+                     'understood_rate': _share(labels.get('understood', 0), sum(labels.values())),
+                     'misconception_named_rate': _share(detected, sum(len(t.get('attempts', [])) for t in subset)),
+                     'final_labels': dict(labels)}
+    return out
+
+
 def simulate_metrics(rows, *, n_boot=1000, seed=0):
     """Tutoring columns of Table 1 (gains, detection, leakage) plus seeding and session statistics, per condition."""
     rows = list(rows)
-    conditions = {condition: _simulate_block(subset, n_boot, seed)
-                  for condition, subset in _group(rows, lambda r: r.get('condition')).items()}
-    return {'conditions': conditions, 'overall': _simulate_block(rows, n_boot, seed), 'rows': len(rows)}
+    conditions = {}
+    for condition, subset in _group(rows, lambda r: r.get('condition')).items():
+        conditions[condition] = _simulate_block(subset, n_boot, seed)
+        conditions[condition]['by_kind'] = simulate_by_kind(subset)
+    overall = _simulate_block(rows, n_boot, seed)
+    overall['by_kind'] = simulate_by_kind(rows)
+    return {'conditions': conditions, 'overall': overall, 'rows': len(rows)}
 
 
 def compare_conditions(rows, metric_path, a, b):
@@ -467,5 +507,5 @@ def metric_table(metrics_by_condition, columns, *, digits=None):
 
 
 __all__ = ['authoring_metrics', 'simulate_metrics', 'compare_conditions', 'simulator_checks', 'human_correlation',
-           'assessment_agreement', 'agreement', 'assessor_vs_human', 'ppi_corrected', 'metric_table',
+           'authoring_by_kind', 'simulate_by_kind', 'assessment_agreement', 'agreement', 'assessor_vs_human', 'ppi_corrected', 'metric_table',
            'LABELS', 'ASSESSOR_LABELS', 'GAIN_KINDS', 'SEEDING_THRESHOLD']

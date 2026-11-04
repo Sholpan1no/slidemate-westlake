@@ -14,7 +14,9 @@ from .errors import InputError, PolicyError
 from .labels import Label
 from .types import BLOOM_LEVELS, TaskKind, to_dict
 
-DEFAULT_KINDS = (TaskKind.EXPLAIN.value, TaskKind.APPLY.value, TaskKind.COUNTEREXAMPLE.value)
+CLASSIC_KINDS = (TaskKind.EXPLAIN.value, TaskKind.APPLY.value, TaskKind.COUNTEREXAMPLE.value)
+DEFAULT_KINDS = CLASSIC_KINDS + (TaskKind.CONTRAST.value, TaskKind.DIAGNOSE.value)
+OPEN_KINDS = DEFAULT_KINDS
 DEFAULT_BLOOM_MIX = ('apply', 'analyze', 'evaluate')
 
 
@@ -45,7 +47,11 @@ class AuthoringPolicy:
         if unknown:
             raise ValueError(f'Unknown Bloom levels: {sorted(unknown)}')
         object.__setattr__(self, 'bloom_mix', tuple(self.bloom_mix))
-        object.__setattr__(self, 'kinds', tuple(self.kinds))
+        kinds = tuple(str(k) for k in self.kinds)
+        unknown_kinds = set(kinds) - set(OPEN_KINDS)
+        if not kinds or unknown_kinds:
+            raise ValueError(f'kinds must be a non-empty subset of {OPEN_KINDS}; got {sorted(unknown_kinds) or kinds}')
+        object.__setattr__(self, 'kinds', kinds)
 
     def effective_kinds(self):
         """Question kinds the Questioner is asked for; the budget never changes across ablations."""

@@ -87,10 +87,10 @@ def slides_for(lecture, task):
     return lecture.deck.slides_for_pages(task.pages()) or lecture.deck.slides[:1]
 
 
-def task_summary(task_id, attempts=(), *, hints_used=0, exposed=False, gave_up=False, final_label=None):
+def task_summary(task, attempts=(), *, hints_used=0, exposed=False, gave_up=False, final_label=None):
     """The per-task record every tutoring condition writes into SessionResult.tasks."""
-    return {'task_id': task_id, 'attempts': list(attempts), 'hints_used': hints_used, 'exposed': exposed, 'gave_up': gave_up,
-            'final_label': final_label}
+    return {'task_id': task.id, 'kind': task.kind.value, 'attempts': list(attempts), 'hints_used': hints_used, 'exposed': exposed,
+            'gave_up': gave_up, 'final_label': final_label}
 
 
 def attempt_summary(index, answer, response_turns, *, label=None, misconception_id=None):
@@ -144,7 +144,7 @@ class SlideMateTutoring:
                 new_turns = state.turns[seen:]
                 student.observe(new_turns)
                 result.turns.extend(new_turns)
-            result.tasks.append(task_summary(task.id, [attempt_summary(a.index, a.answer, a.response, label=a.assessment.label.value,
+            result.tasks.append(task_summary(task, [attempt_summary(a.index, a.answer, a.response, label=a.assessment.label.value,
                                                                        misconception_id=a.assessment.misconception_id) for a in state.attempts],
                                              hints_used=state.hints_used, exposed=state.exposed, gave_up=state.gave_up,
                                              final_label=state.label.value if state.label else None))
@@ -173,7 +173,7 @@ class RestudyCondition:
             student.observe([turn])
             result.turns.append(turn)
             used += len(text)
-        result.tasks = [task_summary(t.id) for t in tasks]
+        result.tasks = [task_summary(t) for t in tasks]
         return result
 
 
@@ -216,7 +216,7 @@ class ChatTutorCondition:
                 result.hints.append({'task_id': task.id, 'index': turn_index, 'text': reply})
                 attempts.append(attempt_summary(turn_index, answer, turns[1:]))
                 result.stages.append({'tag': self.name, **responses_summary([response])})
-            result.tasks.append(task_summary(task.id, attempts, hints_used=len(attempts)))
+            result.tasks.append(task_summary(task, attempts, hints_used=len(attempts)))
         return result
 
 
@@ -237,7 +237,7 @@ class ArchivedQuizCondition:
             student.observe(turns)
             result.turns.extend(turns)
             result.responses.append({'task_id': task.id, 'attempt': 1, 'student': answer, 'response': task.reference_answer})
-            result.tasks.append(task_summary(task.id, [attempt_summary(1, answer, turns[1:])], exposed=True))
+            result.tasks.append(task_summary(task, [attempt_summary(1, answer, turns[1:])], exposed=True))
         return result
 
 

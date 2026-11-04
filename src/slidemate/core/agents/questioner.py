@@ -2,7 +2,7 @@
 anticipated misconceptions and evidence (paper Section 3.1); MCQ under the -Open ablation."""
 from ..errors import ModelOutputError
 from ..types import BLOOM_LEVELS, Criterion, Misconception, Option, Task, TaskKind, to_dict
-from ..validation import field, optional_field
+from ..validation import model_field, optional_model_field
 from .base import JSON_PARAMS, images_for, json_request, slides_payload
 from .curator import parse_evidence
 
@@ -37,15 +37,15 @@ def parse(data, concept, deck, policy, *, kinds=None, id_prefix='q'):
         if got != kind:
             raise ModelOutputError(f'Task {index} must be of kind {kind}')
         tid = f'{id_prefix}{index}'   # ids are assigned by the pipeline, never taken from the model
-        question = field(item.get('question'), 1500, what='question')
-        answer = field(item.get('reference_answer'), 3000, what='reference answer')
+        question = model_field(item.get('question'), 1500, what='question')
+        answer = model_field(item.get('reference_answer'), 3000, what='reference answer')
         bloom = str(item.get('bloom', '') or '').strip().lower() or None
         if bloom is not None and bloom not in BLOOM_LEVELS:
             raise ModelOutputError('Unknown Bloom level')
         rubric = item.get('rubric') or []
         if not isinstance(rubric, list) or not 1 <= len(rubric) <= 6:
             raise ModelOutputError('Provide 1-6 rubric criteria')
-        criteria = tuple(Criterion(field(c.get('label'), 150, what='criterion label'), field(c.get('expected'), 800, what='criterion'))
+        criteria = tuple(Criterion(model_field(c.get('label'), 150, what='criterion label'), model_field(c.get('expected'), 800, what='criterion'))
                          for c in rubric if isinstance(c, dict))
         if len(criteria) != len(rubric):
             raise ModelOutputError('Invalid rubric criteria')
@@ -56,8 +56,8 @@ def parse(data, concept, deck, policy, *, kinds=None, id_prefix='q'):
         for m_index, m in enumerate(raw_mis, 1):
             if not isinstance(m, dict):
                 raise ModelOutputError('Invalid misconception')
-            mid = optional_field(m.get('id'), 40, what='misconception id') or f'm{m_index}'
-            misconceptions.append(Misconception(mid, field(m.get('statement'), 500, what='misconception'),
+            mid = optional_model_field(m.get('id'), 40, what='misconception id') or f'm{m_index}'
+            misconceptions.append(Misconception(mid, model_field(m.get('statement'), 500, what='misconception'),
                                                 concept.id if concept else None))
         evidence = parse_evidence(item.get('evidence'), deck, required=policy.evidence_spans, what='task evidence') if policy.evidence_spans else ()
         options = ()
@@ -65,13 +65,20 @@ def parse(data, concept, deck, policy, *, kinds=None, id_prefix='q'):
             raw_options = item.get('options')
             if not isinstance(raw_options, list) or len(raw_options) != 4:
                 raise ModelOutputError('A multiple-choice task needs exactly four options')
-            options = tuple(Option(optional_field(o.get('id'), 8, what='option id') or 'abcd'[i],
-                                   field(o.get('text'), 500, what='option'), bool(o.get('correct')))
+            options = tuple(Option(optional_model_field(o.get('id'), 8, what='option id') or 'abcd'[i],
+                                   model_field(o.get('text'), 500, what='option'), bool(o.get('correct')))
                             for i, o in enumerate(raw_options) if isinstance(o, dict))
             if len(options) != 4 or sum(o.correct for o in options) != 1:
                 raise ModelOutputError('Exactly one option must be correct')
+        stimulus, planted = '', None
+        if kind == TaskKind.DIAGNOSE.value:
+            stimulus = model_field(item.get('stimulus'), 3000, what='diagnose stimulus')
+            planted = optional_model_field(item.get('planted_misconception_id'), 40, what='planted misconception id') or None
+            if planted is None or planted not in {m.id for m in misconceptions}:
+                raise ModelOutputError('A diagnose task must name which anticipated misconception its stimulus commits')
         page = evidence[0].page if evidence else (concept.page if concept else (deck.slides[0].page if deck.slides else None))
         out.append(Task(id=tid, kind=TaskKind(kind), question=question, reference_answer=answer,
                         concept_id=concept.id if concept else None, page=page, bloom=bloom, rubric=criteria,
-                        anticipated_misconceptions=tuple(misconceptions), evidence=evidence, options=options))
+                        anticipated_misconceptions=tuple(misconceptions), evidence=evidence, options=options,
+                        stimulus=stimulus, planted_misconception_id=planted))
     return tuple(out)

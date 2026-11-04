@@ -41,6 +41,12 @@ def markdown_table(per_condition, columns, *, title):
     return '\n'.join(lines) + '\n'
 
 
+KIND_AUTHORING_COLUMNS = (('questions', 'N', False), ('apply_or_above', 'App.+', True), ('rating_mean', 'Rating', False),
+                          ('support_rate', 'Sup.', True), ('contradiction_rate', 'Con.', True), ('flagged_rate', 'Flagged', True))
+KIND_SIMULATE_COLUMNS = (('tasks', 'N', False), ('attempts_mean', 'Attempts', False), ('hints_mean', 'Hints', False),
+                         ('exposed_rate', 'Exposed', True), ('understood_rate', 'Understood', True), ('misconception_named_rate', 'Misc. named', True))
+
+
 def render(metrics, manifest=None):
     manifest = manifest or {}
     out = [f'# {manifest.get("experiment", metrics.get("pipeline", "run"))} — {manifest.get("run_id", "")}', '']
@@ -57,9 +63,13 @@ def render(metrics, manifest=None):
     authoring = metrics.get('authoring')
     if authoring and authoring.get('conditions'):
         out.append(markdown_table(authoring['conditions'], AUTHORING_COLUMNS, title='Generation quality (per condition)'))
+        if (authoring.get('overall') or {}).get('by_kind'):
+            out.append(markdown_table(authoring['overall']['by_kind'], KIND_AUTHORING_COLUMNS, title='Generation quality by question kind (all conditions)'))
     simulate = metrics.get('simulate')
     if simulate and simulate.get('conditions'):
         out.append(markdown_table(simulate['conditions'], SIMULATE_COLUMNS, title='Tutoring with simulated students (per condition)'))
+        if (simulate.get('overall') or {}).get('by_kind'):
+            out.append(markdown_table(simulate['overall']['by_kind'], KIND_SIMULATE_COLUMNS, title='Practice outcomes by question kind (all conditions)'))
         checks = metrics.get('simulator_checks')
         if checks:
             out.append('Simulator checks: ' + ', '.join(f'{k}: {_fmt(v)}' for k, v in checks.items() if not isinstance(v, dict)))

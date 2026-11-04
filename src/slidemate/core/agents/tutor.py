@@ -1,7 +1,7 @@
 """Tutor: staged hints conditioned on the assessment, and the worked explanation (Section 3.2)."""
 from ..errors import ModelOutputError
 from ..types import Explanation, Hint, to_dict
-from ..validation import field, normalize_space
+from ..validation import model_field, normalize_space
 from .base import JSON_PARAMS, images_for, json_request, slides_payload
 
 HINT_TAG = 'tutor_hint'
@@ -17,7 +17,7 @@ def build_hint_request(task, slides, assessment, dialogue, previous_hints, hint_
 
 
 def parse_hint(data, task, hint_index, previous_hints=()):
-    text = field(data.get('hint'), 1200, what='hint')
+    text = model_field(data.get('hint'), 1200, what='hint')
     kind = str(data.get('kind', '') or '').strip().lower()
     if kind and kind not in HINT_KINDS:
         kind = ''
@@ -54,4 +54,4 @@ def build_explanation_request(task, slides, dialogue, *, language, prompts, para
 
 
 def parse_explanation(data):
-    return Explanation(field(data.get('explanation'), 4000, what='explanation'), source='tutor')
+    return Explanation(model_field(data.get('explanation'), 4000, what='explanation'), source='tutor')

@@ -229,6 +229,8 @@ class TaskKind(str, enum.Enum):
     EXPLAIN = 'explain'
     APPLY = 'apply'
     COUNTEREXAMPLE = 'counterexample'
+    CONTRAST = 'contrast'          # discriminate the concept from a neighbouring one (contrasting cases)
+    DIAGNOSE = 'diagnose'          # find and fix the planted error in a worked solution (erroneous examples)
     RECALL = 'recall'              # baselines and datasets may contain recall items
     OPEN = 'open'                  # untyped open question (question-generation baselines)
     MCQ = 'mcq'                    # -Open ablation
@@ -255,6 +257,8 @@ class Task:
     evidence: tuple[Evidence, ...] = ()
     hints: tuple[str, ...] = ()                 # pre-authored hints (reviewed bank); Tutor may generate instead
     options: tuple[Option, ...] = ()            # MCQ only
+    stimulus: str = ''                          # diagnose only: the worked solution containing the planted error
+    planted_misconception_id: str | None = None  # diagnose only: which anticipated misconception the stimulus commits
     flagged: bool = False                       # Critic still failing after revision rounds
     critique: str = ''                          # last Critic feedback, for the instructor
 
@@ -264,8 +268,8 @@ class Task:
 
     def public_view(self):
         """Fields a student may see before unlocking the explanation."""
-        return {'id': self.id, 'kind': self.kind.value, 'question': self.question, 'page': self.page,
-                'bloom': self.bloom, 'options': [{'id': o.id, 'text': o.text} for o in self.options]}
+        return {'id': self.id, 'kind': self.kind.value, 'question': self.question, 'page': self.page, 'bloom': self.bloom,
+                'stimulus': self.stimulus, 'options': [{'id': o.id, 'text': o.text} for o in self.options]}
 
 
 @dataclass(frozen=True)

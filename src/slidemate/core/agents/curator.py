@@ -1,7 +1,7 @@
 """Curator: lecture → concept catalog with verified evidence quotes (paper Section 3.1)."""
 from ..errors import InputError, ModelOutputError
 from ..types import Catalog, Concept, Evidence
-from ..validation import field, optional_field, quote_in
+from ..validation import model_field, optional_model_field, quote_in
 from .base import JSON_PARAMS, json_request, slides_payload
 
 TAG = 'curator'
@@ -27,7 +27,7 @@ def parse_evidence(items, deck, *, required, what='evidence'):
     for item in items:
         if not isinstance(item, dict) or item.get('page') not in pages:
             raise ModelOutputError(f'{what} cites a page that does not exist')
-        quote = field(item.get('quote'), 1200, what='quote')
+        quote = model_field(item.get('quote'), 1200, what='quote')
         if not quote_in(quote, pages[item['page']].grounding_text()):
             raise ModelOutputError(f'{what} quote must occur verbatim on the cited page')
         out.append(Evidence(int(item['page']), quote))
@@ -45,15 +45,15 @@ def parse(data, deck, policy):
     for index, item in enumerate(concepts, 1):
         if not isinstance(item, dict):
             raise ModelOutputError('Invalid concept')
-        cid = optional_field(item.get('id'), 40, what='concept id') or f'c{index}'
+        cid = optional_model_field(item.get('id'), 40, what='concept id') or f'c{index}'
         if cid in seen:
             raise ModelOutputError('Duplicate concept id')
         seen.add(cid)
         if item.get('page') not in pages:
             raise ModelOutputError('Concept cites a page that does not exist')
         evidence = parse_evidence(item.get('evidence'), deck, required=policy.evidence_spans, what='concept evidence') if policy.evidence_spans else ()
-        out.append(Concept(id=cid, title=field(item.get('title'), 150, what='title'),
-                           definition=field(item.get('definition'), 800, what='definition'),
+        out.append(Concept(id=cid, title=model_field(item.get('title'), 150, what='title'),
+                           definition=model_field(item.get('definition'), 800, what='definition'),
                            page=int(item['page']), evidence=evidence,
-                           objective=optional_field(item.get('objective'), 500, what='objective')))
+                           objective=optional_model_field(item.get('objective'), 500, what='objective')))
     return Catalog(deck_id=deck.id, revision=deck.revision, concepts=tuple(out))

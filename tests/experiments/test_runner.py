@@ -92,7 +92,7 @@ class AuthoringRunTests(unittest.TestCase):
             run = make_run(config(), tmp, provider=provider, run_id='r1')
             run.execute()
             rows = list(read_jsonl(run.run_dir / 'items.jsonl'))
-            self.assertEqual(len(rows), 4 * 6)  # 2 conditions x 2 repeats x 2 concepts x 3 kinds
+            self.assertEqual(len(rows), 4 * 10)  # 2 conditions x 2 repeats x 2 concepts x 5 kinds
             self.assertTrue(all(r['kind'] == 'authoring' and r['task'] for r in rows))
             calls = list(read_jsonl(run.run_dir / 'calls.jsonl'))
             self.assertEqual(len(calls), provider.counts['curator'] + provider.counts['questioner'] + provider.counts['critic'])
@@ -104,8 +104,10 @@ class AuthoringRunTests(unittest.TestCase):
             self.assertEqual(manifest['prompts']['critic']['file'], 'critic.v1.txt')
             self.assertEqual(len(manifest['prompts']['critic']['sha256']), 64)
             metrics = json.loads((run.run_dir / 'metrics.json').read_text())
-            self.assertEqual(metrics['rows'], 24)
+            self.assertEqual(metrics['rows'], 40)
             self.assertEqual(metrics['calls']['calls'], len(calls))
+            self.assertEqual(sorted(metrics['authoring']['overall']['by_kind']), ['apply', 'contrast', 'counterexample', 'diagnose', 'explain'])
+            self.assertEqual(metrics['authoring']['overall']['by_kind']['diagnose']['questions'], 8)
             self.assertIn('authoring', metrics)
             seeds = {r['seed'] for r in rows}
             self.assertEqual(seeds, {5, 6})
@@ -121,7 +123,7 @@ class AuthoringRunTests(unittest.TestCase):
             second = make_run(config(), tmp, provider=ScriptedProvider(authoring_script()), run_id='r2', shard=(1, 2))
             second.execute()
             metrics = merge(first.run_dir)
-            self.assertEqual(metrics['rows'], 24)
+            self.assertEqual(metrics['rows'], 40)
             manifest = json.loads((first.run_dir / 'manifest.json').read_text())
             self.assertEqual(len(manifest['shards']), 2)
             self.assertEqual(manifest['counts']['done'], 4)
@@ -158,6 +160,9 @@ class OtherPipelineTests(unittest.TestCase):
             self.assertEqual(full_rows[0]['detection']['hint_leaks'], [False, False])
             metrics = json.loads((run.run_dir / 'metrics.json').read_text())
             self.assertIn('simulate', metrics)
+            by_kind = metrics['simulate']['overall']['by_kind']
+            self.assertTrue(by_kind)
+            self.assertTrue(all('attempts_mean' in block for block in by_kind.values()))
 
     def test_judge_pipeline_joins_judgments_onto_an_authoring_run(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -167,7 +172,7 @@ class OtherPipelineTests(unittest.TestCase):
             run = make_run(cfg, tmp, provider=ScriptedProvider(full_script()), run_id='j1')
             run.execute()
             judged = list(read_jsonl(run.run_dir / 'items.judged.jsonl'))
-            self.assertEqual(len(judged), 6)
+            self.assertEqual(len(judged), 10)
             self.assertEqual(judged[0]['judgments']['bloom'], 'analyze')
             self.assertEqual(judged[0]['judgments']['concepts'], ['proj'])
             self.assertEqual(judged[0]['judgments']['pairwise']['opponent'], 'notebooklm')

@@ -11,10 +11,10 @@ class AuthoringPipelineTests(unittest.TestCase):
         provider = ScriptedProvider(full_script())
         outcome = author_deck(deck(), provider, AuthoringPolicy(), prompts=DEFAULT_PROMPTS)
         self.assertEqual(len(outcome.catalog.concepts), 2)
-        self.assertEqual(len(outcome.bank.tasks), 6)
-        self.assertEqual(provider.counts, {'curator': 1, 'questioner': 2, 'critic': 6})
+        self.assertEqual(len(outcome.bank.tasks), 10)
+        self.assertEqual(provider.counts, {'curator': 1, 'questioner': 2, 'critic': 10})
         self.assertTrue(all(i.status == 'ok' and i.rounds == 0 for i in outcome.items))
-        self.assertEqual({t.kind.value for t in outcome.bank.tasks}, {'explain', 'apply', 'counterexample'})
+        self.assertEqual({t.kind.value for t in outcome.bank.tasks}, {'explain', 'apply', 'counterexample', 'contrast', 'diagnose'})
         self.assertEqual(outcome.bank.policy_sha, AuthoringPolicy().sha())
 
     def test_critic_feedback_drives_a_bounded_revision_loop(self):
@@ -49,7 +49,7 @@ class AuthoringPipelineTests(unittest.TestCase):
         outcome = author_deck(d, no_catalog, resolve_policies({'authoring': {'use_catalog': False, 'max_concepts': 2}})[0], prompts=DEFAULT_PROMPTS)
         self.assertNotIn('curator', no_catalog.counts)
         self.assertIsNone(outcome.catalog)
-        self.assertEqual(len(outcome.bank.tasks), 6)
+        self.assertEqual(len(outcome.bank.tasks), 10)
         self.assertTrue(all(t.concept_id is None for t in outcome.bank.tasks))
         no_open = ScriptedProvider(full_script())
         outcome = author_deck(d, no_open, resolve_policies('no_open')[0], prompts=DEFAULT_PROMPTS)

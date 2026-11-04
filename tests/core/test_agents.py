@@ -40,8 +40,12 @@ class QuestionerTests(unittest.TestCase):
         concept = curator.parse(CURATOR_OK, d, policy).concepts[0]
         request = questioner.build_request(concept, d.slides[:1], policy, language='en', prompts=DEFAULT_PROMPTS)
         tasks = questioner.parse(questioner_script(request), concept, d, policy)
-        self.assertEqual([t.kind.value for t in tasks], ['explain', 'apply', 'counterexample'])
-        self.assertEqual([t.bloom for t in tasks], ['apply', 'analyze', 'evaluate'])
+        self.assertEqual([t.kind.value for t in tasks], ['explain', 'apply', 'counterexample', 'contrast', 'diagnose'])
+        self.assertEqual([t.bloom for t in tasks], ['apply', 'analyze', 'evaluate', 'apply', 'analyze'])
+        diagnose = tasks[-1]
+        self.assertIn('flips', diagnose.stimulus)
+        self.assertEqual(diagnose.planted_misconception_id, 'm1')
+        self.assertIn('stimulus', diagnose.public_view())
         self.assertEqual(tasks[0].anticipated_misconceptions[0].concept_id, 'c1')
         data = questioner_script(request)
         data['tasks'].pop()
@@ -55,7 +59,7 @@ class QuestionerTests(unittest.TestCase):
     def test_mcq_needs_four_options_with_one_correct(self):
         d, policy = deck(), AuthoringPolicy(open_questions=False)
         request = questioner.build_request(None, d.slides, policy, language='en', prompts=DEFAULT_PROMPTS)
-        self.assertEqual(request_data(request)['kinds'], ['mcq', 'mcq', 'mcq'])
+        self.assertEqual(request_data(request)['kinds'], ['mcq'] * 5)
         tasks = questioner.parse(questioner_script(request), None, d, policy)
         self.assertEqual(len(tasks[0].options), 4)
         self.assertNotIn('correct', json.dumps(tasks[0].public_view()))
@@ -63,6 +67,20 @@ class QuestionerTests(unittest.TestCase):
         data['tasks'][0]['options'][1]['correct'] = True
         with self.assertRaises(ModelOutputError):
             questioner.parse(data, None, d, policy)
+
+    def test_diagnose_tasks_need_a_stimulus_and_a_planted_misconception(self):
+        d, policy = deck(), AuthoringPolicy(kinds=('diagnose',))
+        request = questioner.build_request(None, d.slides, policy, language='en', prompts=DEFAULT_PROMPTS)
+        data = questioner_script(request)
+        data['tasks'][0]['planted_misconception_id'] = 'm9'
+        with self.assertRaises(ModelOutputError):
+            questioner.parse(data, None, d, policy)
+        data = questioner_script(request)
+        data['tasks'][0]['stimulus'] = ''
+        with self.assertRaises(ModelOutputError):
+            questioner.parse(data, None, d, policy)
+        with self.assertRaises(ValueError):
+            AuthoringPolicy(kinds=('riddle',))
 
     def test_unknown_bloom_level_is_rejected(self):
         d, policy = deck(), AuthoringPolicy()

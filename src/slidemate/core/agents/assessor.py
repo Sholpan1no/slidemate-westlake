@@ -4,7 +4,7 @@ Also carries the legacy criteria check of the app's reviewed bank (learning-asse
 from ..errors import ModelOutputError
 from ..labels import CriterionStatus, Label, aggregate_criteria, parse_criterion_status, parse_label
 from ..types import Assessment, CriterionResult, to_dict
-from ..validation import optional_field, parse_json
+from ..validation import optional_model_field, parse_json
 from .base import JSON_PARAMS, images_for, json_request, slides_payload
 
 TAG = 'assessor'
@@ -62,7 +62,7 @@ def parse(data, task, answer, *, raw=''):
         raise ModelOutputError('Unknown assessment label') from None
     if label is Label.NONATTEMPT:
         return Assessment(label=Label.NONATTEMPT, criteria=tuple(results), raw=raw,
-                          feedback=optional_field(data.get('feedback'), 1500, what='feedback'))
+                          feedback=optional_model_field(data.get('feedback'), 1500, what='feedback'))
     if results:
         derived = aggregate_criteria([r.status for r in results])
         # The whole-answer label may not claim more than the criteria support.
@@ -76,8 +76,8 @@ def parse(data, task, answer, *, raw=''):
         misconception_id = None
     quote = _quote(data.get('quote'), answer, required=label is Label.MISCONCEPTION)
     return Assessment(label=label, criteria=tuple(results), misconception_id=misconception_id if label is Label.MISCONCEPTION else None,
-                      quote=quote, feedback=optional_field(data.get('feedback'), 1500, what='feedback'),
-                      focus=optional_field(data.get('focus'), 600, what='focus'), raw=raw)
+                      quote=quote, feedback=optional_model_field(data.get('feedback'), 1500, what='feedback'),
+                      focus=optional_model_field(data.get('focus'), 600, what='focus'), raw=raw)
 
 
 # ---------------------------------------------------------------- legacy reviewed-bank criteria check
