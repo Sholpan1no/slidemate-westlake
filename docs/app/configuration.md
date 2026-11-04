@@ -6,7 +6,7 @@ Settings are read before server startup; restart after changes. `.env.example` i
 
 `HOST=127.0.0.1`, `PORT=8765`; workspace demo defaults to 8784. `ALLOWED_HOSTS=localhost,127.0.0.1,::1`, `ALLOWED_NETWORKS=127.0.0.0/8,::1/128`. Changing a bind or allowlist is not a public-deployment security design. The server does not trust arbitrary forwarded-IP headers.
 
-`PPT_WEB_ROOT` defaults to the installed `slidemate/web/` package data. `PPT_DECK=deck.html` must be a filename within that directory. `PPT_DECK_ID=slidemate` identifies standalone classroom state; preserve it when intentionally migrating state. `CLASSROOM_DATA_DIR` defaults to `~/.local/share/slidemate/slidemate/`. `WORKSPACE_AUTH_DB` defaults to `CLASSROOM_DATA_DIR/accounts.sqlite3`, must be outside the web root, and should always be outside the repository. Uploads live beside that database in `lecture-files/`.
+`PPT_WEB_ROOT` defaults to the installed `slidemate/app/web/` package data. `PPT_DECK=deck.html` must be a filename within that directory. `PPT_DECK_ID=slidemate` identifies standalone classroom state; preserve it when intentionally migrating state. `CLASSROOM_DATA_DIR` defaults to `~/.local/share/slidemate/slidemate/`. `WORKSPACE_AUTH_DB` defaults to `CLASSROOM_DATA_DIR/accounts.sqlite3`, must be outside the web root, and should always be outside the repository. Uploads live beside that database in `lecture-files/`.
 
 `slidemate demo workspace` uses its own private directory (`~/.local/share/slidemate-demo`) and generated `demo-access.json`; it forces loopback, disables the optional compiler/research configuration, uses university mode and clears inherited operator credentials. It creates no fake activity unless `--mock-events` is explicit. Seeds are idempotent and do not reset edited accounts/courses. Do not reuse a production directory for tests.
 
@@ -26,4 +26,4 @@ For a separately designed HTTPS reverse proxy, `UNIVERSITY_PUBLIC_ORIGIN=https:/
 
 `LEARNING_STUDY_APPROVAL` plus HTTPS `LEARNING_STUDY_INFO` enable separate reviewed-bank research consent controls. Values are declarations, not approval. This does not change course question logging; see privacy documentation.
 
-`CPP_RUNNER_ENABLED=0` by default. For the optional local WASI toolchain install Node 22+ and run `npm ci --ignore-scripts` in `tools/cpp-runner/`; `CPP_RUNNER_NODE` optionally selects an absolute Node executable. The toolchain is not required for the default examples and has not been execution-tested in this release. Do not expose arbitrary code execution publicly.
+The optional C++ runner of the first release was removed; `CPP_RUNNER_*` variables are ignored.

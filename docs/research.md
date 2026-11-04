@@ -8,7 +8,19 @@ Sections 1–3 describe lecture-grounded practice based on retrieval practice, s
 
 The abstract, evaluation sections and appendices still contain `[N]`, `[0.xx]`, `[X]`, `[TBD]`, draft figures and bracketed policy choices. They do not establish completed experiments, measured superiority, sample recruitment, license, publication venue or acceptance. The manuscript's novelty assertions are not independently established by this repository.
 
-## Implemented correspondences and gaps
+## Status after the research restructure (2026-11-03)
+
+The code now follows the manuscript's design directly. `slidemate.core` implements the five agents with the paper's contracts (Curator catalog with verified quotes; Questioner tasks with rubric, anticipated misconceptions and evidence; the Critic's four checks with a bounded revision loop; Assessor criteria, label, named misconception and feedback; staged misconception-conditioned hints and a worked explanation), `core.policy` exposes the seven ablations and the simulator controls as flags, and `slidemate.experiments` provides the runner, baselines, simulated students, judge, metrics and statistics of Section 4. The visual snapshot practice and the two-hint reviewed bank of the first release remain in `slidemate.app` for the browser. Nothing here constitutes a result: the evaluation set, archived baseline outputs, annotations and the user study still have to be collected.
+
+## Inputs: teaching artefacts
+
+The manuscript (Section 3) takes a lecture as slides with text, speaker notes and optionally an aligned transcript segment per slide. In code, `Slide` carries `text`, `notes`, `transcript` and an optional page `image`; the Curator quotes from text, notes and transcript (`Slide.grounding_text`). Recordings enter as transcripts: `core.ingest.transcript` parses SRT/WebVTT/timestamped text and aligns captions to slides by slide change times; speech recognition itself is outside the package. Slide images are attached to the Questioner, Critic, Assessor and Tutor when `use_images` is set and the provider accepts images, which is how multimodal lectures (figures, diagrams) reach the agents without changing the prompts. If the paper wants to claim recordings or multimodal input explicitly, Section 3's input sentence should name transcripts from recordings and slide images; the evaluation currently measures text-only generation unless an `authoring_multimodal` run is reported.
+
+## Audit of the first release (superseded on 2026-11-03)
+
+> The two subsections below describe the code **before** the research restructure. They are kept for provenance; every gap they list has since been implemented (see the status above) unless the status says otherwise.
+
+### Implemented correspondences and gaps (first release)
 
 **Grounding.** Reviewed-bank `app/classroom/learning.py` checks source quotations against slide text/notes and tracks a source/catalog revision. Visual practice hashes a text/image snapshot and validates element references/normalized boxes; registered PDF pixels replace client pixels. HTML snapshots represent a browser render. Neither entails independent verification that the interpretation is correct. Full aligned transcript ingestion is not a separate implemented pipeline.
 
@@ -26,16 +38,9 @@ The abstract, evaluation sections and appendices still contain `[N]`, `[0.xx]`, 
 
 **Evaluation.** `slidemate eval assessment_agreement` computes inter-rater/model agreement, confusion counts, abstentions and false-understood counts from supplied labels; its smoke fixture is synthetic. It does not generate predictions, calibrate a judge, reproduce NotebookLM, implement student simulators, measure transfer/delayed gain, or provide SUS/NASA-TLX results. No real study data or results ship here.
 
-## Evidence needed before research claims
+### Evidence needed before research claims (still applies)
 
 Freeze sources, reviewed questions, model versions, prompt hashes, request settings and treatment definitions. Obtain applicable consent/ethics approval and independently annotate grounding, Bloom demand, rubrics, misconceptions and hint leakage. Keep held-out retention/transfer items separate from practice. Implement documented controls and ablations, calibrate judges against human labels, measure uncertainty, latency and cost, and distinguish synthetic from human evidence. Report completed measurements only; the existing smoke test cannot substantiate efficacy.
 
 The manuscript license is TBD. No repository license or publication metadata is inferred. See `CITATION.bib` and `NOTICE.md`.
 
-## Status after the research restructure (2026-11-03)
-
-The code now follows the manuscript's design directly. `slidemate.core` implements the five agents with the paper's contracts (Curator catalog with verified quotes; Questioner tasks with rubric, anticipated misconceptions and evidence; the Critic's four checks with a bounded revision loop; Assessor criteria, label, named misconception and feedback; staged misconception-conditioned hints and a worked explanation), `core.policy` exposes the seven ablations and the simulator controls as flags, and `slidemate.experiments` provides the runner, baselines, simulated students, judge, metrics and statistics of Section 4. The visual snapshot practice and the two-hint reviewed bank of the first release remain in `slidemate.app` for the browser. Nothing here constitutes a result: the evaluation set, archived baseline outputs, annotations and the user study still have to be collected.
-
-## Inputs: teaching artefacts
-
-The manuscript (Section 3) takes a lecture as slides with text, speaker notes and optionally an aligned transcript segment per slide. In code, `Slide` carries `text`, `notes`, `transcript` and an optional page `image`; the Curator quotes from text, notes and transcript (`Slide.grounding_text`). Recordings enter as transcripts: `core.ingest.transcript` parses SRT/WebVTT/timestamped text and aligns captions to slides by slide change times; speech recognition itself is outside the package. Slide images are attached to the Questioner, Critic, Assessor and Tutor when `use_images` is set and the provider accepts images, which is how multimodal lectures (figures, diagrams) reach the agents without changing the prompts. If the paper wants to claim recordings or multimodal input explicitly, Section 3's input sentence should name transcripts from recordings and slide images; the evaluation currently measures text-only generation unless an `authoring_multimodal` run is reported.

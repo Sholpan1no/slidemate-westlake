@@ -9,3 +9,16 @@
 - **Checkpointing.** Units are appended as they finish; `--requeue` plus the same `--run-id` resumes. The call cache under `$SCRATCH/slidemate-cache` makes reruns cheap across jobs.
 - **Filesystems.** Keep results and caches on scratch (few large JSONL files, not many small ones); copy cleaned `results/` to project when done. Never put virtualenvs in project (file-count quota).
 - **Etiquette.** Do not run experiments on login nodes; use `salloc` for interactive debugging (`salloc --account=def-zhouyang --time=02:00:00 --gpus-per-node=h100:1 --cpus-per-task=14 --mem=64G`). Poll Slurm sparingly.
+
+## Reproduce Table 1 on Nibi
+
+All commands from the repository root with the environment sourced (`VENV_DIR=.venv source slurm/setup_env.sh` on a login node). Set once: `export MODEL_DIR=$SCRATCH/models/<system model>` (downloaded on a login node), `SLIDEMATE_RESULTS=$SCRATCH/slidemate-results`, `SLIDEMATE_CACHE=$SCRATCH/slidemate-cache`, and `mkdir -p logs`.
+
+1. **Ingest** every lecture: `slidemate ingest data/pdfs/<id>.pdf --out data/lectures --language en|zh [--notes ...] [--transcript ... --slide-times ...]`, then write `data/lectures/<id>/instructor.json` ([data.md](data.md)).
+2. **Authoring** (full system and the five authoring ablations): `sbatch --array=0-7%4 slurm/run_vllm.sbatch experiments/configs/authoring_ablation.json`; when the array finishes, `sbatch --dependency=afterany:<job> slurm/merge.sbatch $SLIDEMATE_RESULTS/authoring_ablation/<array job id>`.
+3. **Baselines**: the same with `experiments/configs/baselines_authoring.json` (NotebookLM and Auto-Slides outputs must already be archived per lecture).
+4. **Judge** each finished run: `export SLIDEMATE_JUDGE_INPUT=$SLIDEMATE_RESULTS/authoring_ablation/<run id>`; the judge is a different model family, so point `SLIDEMATE_JUDGE_BASE_URL/MODEL/API_KEY` at an API and submit `sbatch slurm/run_api.sbatch experiments/configs/judge_authoring.json` (CPU job; compute nodes have internet). Repeat for every run. Before trusting the judge, run `experiments/configs/judge_sanity.json` on one run and `judge_calibration.json` on the annotated lectures.
+5. **Tutoring** (the two practice ablations, controls and tutoring baselines): `sbatch --array=0-15%4 slurm/run_vllm.sbatch experiments/configs/simulate_tutoring.json`. The simulated-student model defaults to the same vLLM server; to use a smaller model, start `MODEL_DIR=<student model> PORT=21000 SERVED_NAME=student-model sbatch slurm/serve_model.sbatch` first and export `SLIDEMATE_STUDENT_BASE_URL=http://<node>:21000/v1 SLIDEMATE_STUDENT_MODEL=student-model` (the endpoint is printed in `logs/slidemate-serve-<job>.out`). The judge used for held-out scoring is `judge_provider` in the config.
+6. **Report**: `slidemate report <run dir> > <run dir>/report.md`; `slidemate report <run a> <run b> ...` prints one table across runs.
+
+Each `run_vllm.sbatch` task serves one vLLM instance on port `20000 + task id` and shards the units; `--wait-for-provider 900` is the only waiting mechanism. `MAX_IMAGES` (default 3) sets vLLM's `--limit-mm-per-prompt` for multimodal runs.

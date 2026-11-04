@@ -26,7 +26,7 @@ build/
 PRODUCT.md
 
 # Machine-specific catalog overrides; the shared demo catalog/assets are tracked.
-/src/slidemate/web/assets/courses.local.json
+/src/slidemate/app/web/assets/courses.local.json
 
 # Optional local WebAssembly C++ toolchain.
 /tools/cpp-runner/node_modules/
@@ -46,8 +46,8 @@ demo-access.json
 lecture-files/
 
 # Never bundle locally imported course materials or build environments.
-/src/slidemate/web/assets/private-lectures/
-/src/slidemate/web/assets/lectures/
+/src/slidemate/app/web/assets/private-lectures/
+/src/slidemate/app/web/assets/lectures/
 .wheel-venv/
 .venv-*/
 

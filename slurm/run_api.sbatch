@@ -1,6 +1,6 @@
 #!/bin/bash
-# SlideMate experiment against a hosted OpenAI-compatible API (Nibi compute nodes have internet access). Usage:
-#   sbatch --export=ALL,SLIDEMATE_API_KEY=... --array=0-3 slurm/run_api.sbatch experiments/configs/authoring_full.json
+# SlideMate experiment against a hosted OpenAI-compatible API (Nibi compute nodes have internet access). Run from the repository root:
+#   mkdir -p logs && sbatch --export=ALL,SLIDEMATE_API_KEY=... --array=0-3 slurm/run_api.sbatch experiments/configs/authoring_full.json
 #SBATCH --account=def-zhouyang
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=4G

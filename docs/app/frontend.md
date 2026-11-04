@@ -7,7 +7,7 @@ The classroom app ships two kinds of browser code.
 
 ## The practice panel
 
-`frontend/src/practice/` is the student interface of the paper (Figure 2): the question next to its slide, a free-text attempt, criterion feedback with the named misconception, staged hints, and the worked explanation that unlocks under try-first. It is a small Preact application:
+`frontend/src/practice/` is the student interface of the paper (Figure 2): the question next to its slide, a free-text attempt, criterion feedback, hints, and the worked explanation that unlocks under try-first. **Today it talks to the app's reviewed question bank (`/api/learning`, `app/classroom/learning.py`)**, which scores attempts per criterion and ships two instructor-reviewed hints per question; the paper's Assessor (named misconception, feedback text) and Tutor (three misconception-conditioned hints) live in `slidemate.core` and the experiment pipelines and are not yet wired into this endpoint. The panel is a small Preact application:
 
 | File | Responsibility |
 |---|---|
@@ -16,6 +16,7 @@ The classroom app ships two kinds of browser code.
 | `Panel.jsx` | components: catalogue of reviewed concepts, session view, feedback, hints, explanation |
 | `mount.js` | launcher button and side panel; reads the page's `PPTClassroom` headers and navigates slides through `PPTDeck` |
 | `practice.css` | styles, following the chat panel palette |
+| `../study-events.js` | per-slide study events for logged-in readers (module form of the former classic script) |
 
 The panel does not mount in instructor previews or for teacher roles. The server enforces every gate; the panel only hides controls the condition does not offer.
 
@@ -25,11 +26,12 @@ The panel does not mount in instructor previews or for teacher roles. The server
 
 ```sh
 npm ci                     # Node 22; installs Vite, Preact and Playwright
-npm run build              # writes assets/dist/lecture.js and lecture.css (committed)
+npm run build              # writes src/slidemate/app/web/assets/dist/lecture.js and lecture.css (committed)
 npm run test:frontend      # node:test over the pure modules (state, api)
+PYTHON=.venv/bin/python npm run test:practice   # Playwright: the panel mounts in the reader and scopes requests to the lecture
 ```
 
-The built files are committed so that `pip install` and the cluster never need Node; CI rebuilds and fails if the committed bundle is stale. Output names carry no hashes because `app/server/static.py` serves assets from an explicit allowlist.
+Dependencies (Vite, Preact, Playwright) are declared once in the root `package.json`; `frontend/package.json` only marks the directory as ES modules. The built files are committed so that `pip install` and the cluster never need Node; CI rebuilds and fails if the committed bundle is stale. Output names carry no hashes because `app/server/static.py` serves assets from an explicit allowlist.
 
 ## Adding a page entry
 

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Merge the shards of an array run and compute metrics. Usage:
+# Merge the shards of an array run and compute metrics. Run from the repository root (logs/ must exist):
 #   sbatch --dependency=afterany:<array job id> slurm/merge.sbatch $SLIDEMATE_RESULTS/<experiment>/<run id>
 #SBATCH --account=def-zhouyang
 #SBATCH --cpus-per-task=1

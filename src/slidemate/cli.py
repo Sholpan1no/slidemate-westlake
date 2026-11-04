@@ -22,7 +22,7 @@ def main(argv=None):
     ingest.add_argument('--deck-id', help='Deck id for a single source (default: file stem)')
     ingest.add_argument('--language', default='en', choices=['en', 'zh'])
     ingest.add_argument('--title')
-    ingest.add_argument('--no-render', action='store_true', help='Text only; skip page images')
+    ingest.add_argument('--no-render', action='store_true', help='Text only; skip page images (PDF only; HTML decks never render images)')
     ingest.add_argument('--notes', type=Path, help='JSON {page: text} of speaker notes')
     ingest.add_argument('--transcript', type=Path, help='Lecture transcript: JSON {page: text}, or SRT/VTT/timestamped text (needs --slide-times)')
     ingest.add_argument('--slide-times', type=Path, help='Slide change times for aligning a timed transcript: JSON {page: seconds} or CSV page,start')
@@ -169,6 +169,8 @@ def cmd_ingest(args):
             deck = load_pdf(source, deck_id=deck_id, output_dir=target, render=not args.no_render, language=args.language,
                             title=args.title, notes=mapping(args.notes), transcripts=transcripts)
         elif source.suffix.lower() in ('.html', '.htm'):
+            if args.notes or args.transcript or args.slide_times:
+                raise ValueError('--notes, --transcript and --slide-times apply to PDF sources only')
             deck = parse_deck_html(source.read_text(encoding='utf-8'), deck_id=deck_id, title=args.title or deck_id, language=args.language)
             write_deck(deck, target)
         else:
@@ -194,10 +196,12 @@ def cmd_run(args, *, config_path):
         judge_spec['model'] = args.judge_model
     provider = build_provider(provider_spec, env=os.environ)
     judge_provider = build_provider(judge_spec, env=os.environ) if judge_spec else None
+    second_judge = build_provider(config.second_judge_provider, env=os.environ) if config.second_judge_provider else None
+    student = build_provider(config.student_provider, env=os.environ) if config.student_provider else None
     if args.wait_for_provider and not args.dry_run:
-        for name, candidate in (('provider', provider), ('judge', judge_provider)):
+        for name, candidate in (('provider', provider), ('judge', judge_provider), ('second judge', second_judge), ('student', student)):
             if candidate is not None and not candidate.health(timeout_s=args.wait_for_provider):
-                raise ValueError(f'The {name} did not become healthy within {args.wait_for_provider:.0f}s')
+                raise ValueError(f'The {name} provider did not become healthy within {args.wait_for_provider:.0f}s')
     index, count = (int(x) for x in args.shard.split('/'))
     if args.no_cache:
         config = config.with_overrides(cache={'enabled': False})
@@ -205,7 +209,7 @@ def cmd_run(args, *, config_path):
         config = config.with_overrides(limits={'max_items': args.max_items})
     run = Run(config, env=os.environ, root=PROJECT_ROOT, results_root=results_dir(), cache_root=cache_dir(), run_id=args.run_id,
               shard=(index, count), resume=not args.no_resume, provider=provider, judge_provider=judge_provider,
-              store_text=args.store_text, smoke=args.smoke)
+              second_judge_provider=second_judge, student_provider=student, store_text=args.store_text, smoke=args.smoke)
     if args.dry_run:
         for unit in run.execute(dry_run=True):
             print(json.dumps(unit, ensure_ascii=False))

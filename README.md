@@ -2,7 +2,7 @@
 
 **Turning lecture slides into useful practice.** Research code for the paper *SlideMate: Turning Lecture Slides into Useful Practice* (Amankeldi, Jiang, Zhang; AGI Lab, Westlake University; draft).
 
-SlideMate is a multi-agent system that turns a lecture into practice and checks understanding before it explains. Before class, a **Curator** builds a concept catalog with verified evidence quotes, a **Questioner** drafts explanation, application and counterexample questions with rubrics and anticipated misconceptions, and a **Pedagogy Critic** reviews each draft against four learning-science checks and sends it back for revision. During practice, an **Assessor** marks each rubric criterion, labels the answer (understood, partial, misconception) and names the misconception it reveals, and a **Tutor** releases staged hints only after the student has tried, then a worked explanation. Each design choice maps to a learning-science principle and can be switched off, which gives the seven ablations of the paper.
+SlideMate is a multi-agent system that turns a lecture into practice and checks understanding before it explains. Before class, a **Curator** builds a concept catalog with verified evidence quotes, a **Questioner** drafts five kinds of open questions (explanation, application, counterexample, contrast with a neighbouring concept, diagnosis of a planted error) with rubrics and anticipated misconceptions, and a **Pedagogy Critic** reviews each draft against four learning-science checks and sends it back for revision. During practice, an **Assessor** marks each rubric criterion, labels the answer (understood, partial, misconception) and names the misconception it reveals, and a **Tutor** releases staged hints only after the student has tried, then a worked explanation. Each design choice maps to a learning-science principle and can be switched off, which gives the seven ablations of the paper.
 
 ## Storyline
 
@@ -34,16 +34,18 @@ src/slidemate/
                  prompts/ (versioned prompt files + SHA-256 manifest), ingest/ (PDF, HTML, JSON decks),
                  agents/ (curator, questioner, critic, assessor, tutor), pipelines/ (authoring, practice)
   llm/           Provider protocol, OpenAI-compatible + Responses transports, retry, JSONL cache, call recorder, mock, factory
-  experiments/   config.py, runner.py, evalset.py, baselines.py, simulate.py, judge.py, metrics.py, stats.py, report.py, dataset.py
-  app/           the classroom product (server/, classroom/, auth.py, teaching.py, web/, demos/)
+  experiments/   config.py, runner.py (lifecycle), units.py (one function per pipeline kind), merge.py, evalset.py, baselines.py,
+                 simulate.py, judge.py, judge_sanity.py, metrics.py, stats.py, report.py, dataset.py, schemas.py
+  app/           the classroom product (server/, classroom/, practice/, llm/, auth.py, teaching.py, courses.py, config.py, study.py, web/, demos/)
   cli.py         slidemate ingest | run | merge | eval | report | dataset | prompts | export-study | serve | demo | test
 experiments/configs/   one JSON per experiment of the paper      experiments/personas/   simulated-student personas
 slurm/                 setup_env.sh, run_vllm.sbatch, run_api.sbatch, merge.sbatch, build_wheels.sh
-tests/                 core/ llm/ experiments/ app/ browser/      docs/                  research, experiments, hpc, provider, study, app/
+tests/                 core/ llm/ experiments/ app/ frontend/ browser/ fixtures/     docs/   README (reading order), modules, glossary, data,
+                                                                                experiments, hpc, provider, study, research, architecture, testing, app/
 data/ results/ cache/  private inputs, run outputs and the model-call cache (git-ignored)
 ```
 
-A module-by-module guide for collaborators is in [docs/modules.md](docs/modules.md).
+New here? Start with [docs/README.md](docs/README.md) (reading order), then [docs/modules.md](docs/modules.md) (module guide) and [docs/glossary.md](docs/glossary.md) (paper terms ↔ code names).
 
 ## Install
 
@@ -73,16 +75,18 @@ export SLIDEMATE_BASE_URL=http://127.0.0.1:8000/v1 SLIDEMATE_MODEL=Qwen/Qwen2.5-
 slidemate run --config experiments/configs/authoring_full.json --wait-for-provider 600
 ```
 
-Every run writes `results/<experiment>/<run-id>/` with `manifest.json` (git commit, config hash, prompt hashes, provider, params, seeds, Slurm ids, usage), `items.jsonl` (one row per generated question, simulated student or assessed answer), `calls.jsonl` (every model call), `metrics.json` and `config.resolved.json`. Runs resume by skipping finished units; `--shard i/n` splits a run across a Slurm array and `slidemate merge` recombines the shards.
+Every run writes `results/<experiment>/<run-id>/` with per-shard `manifest.<shard>.json`, `items.<shard>.jsonl`, `calls.<shard>.jsonl` and `log.<shard>.txt`, merged into `manifest.json` (git commit, config hash, prompt hashes, provider, params, seeds, Slurm ids, usage), `items.jsonl` (one row per generated question, simulated student or assessed answer), `calls.jsonl` (every model call), `metrics.json` and `config.resolved.json`. Runs resume by skipping finished units; `--shard i/n` splits a run across a Slurm array and `slidemate merge` recombines the shards.
 
 ## Experiments of the paper
 
 | Config | Pipeline | Measures |
 |---|---|---|
 | `authoring_full` | Curator → Questioner ↔ Critic | the question bank, 10 seeds per lecture |
-| `authoring_ablation` | −Critic, −Bloom, −Open, −Catalog, −Evidence | generation quality per ablation |
+| `authoring_ablation` | −Critic, −Bloom, −Open, −Catalog, −Evidence | generation quality per ablation (the two practice ablations are conditions of `simulate_tutoring`) |
+| `authoring_multimodal` | authoring with and without slide images | effect of multimodal input (vision provider) |
 | `baselines_authoring` | Plain LLM, Bloom-CoT, Auto-Slides + prompt, NotebookLM (archived) | question-generation baselines |
-| `judge_authoring` | LLM judge over a finished run | coverage, claim support/contradiction, Bloom level, 1–5 ratings, pairwise wins |
+| `judge_authoring` | LLM judge over a finished run (`SLIDEMATE_JUDGE_INPUT=<run dir>`); a second judge family gives inter-judge agreement | coverage, claim support/contradiction, Bloom level, 1–5 ratings, pairwise wins |
+| `judge_sanity` | planted-defect checks of the judge on a finished run | the judge's hit rate per metric kind, no annotation needed |
 | `simulate_tutoring` | simulated students under SlideMate, −Try-first, −Feedback, Answer-first, the uninformative and mismatched controls, Restudy, Tutor prompt, LearnLM, NotebookLM | g_ret, g_tr, misconception detection, hint leakage, simulator checks |
 | `practice_calibration` | the Assessor over annotated real answers | quadratic-weighted κ per language |
 | `judge_calibration` | the judge over `annotations.jsonl` | the κ / α gate for using the judge |
@@ -90,13 +94,13 @@ Every run writes `results/<experiment>/<run-id>/` with `manifest.json` (git comm
 
 Conditions are policy overrides, never code edits: `slidemate.core.policy.ABLATIONS` names the seven ablations plus Answer-first and the two simulator controls, and any config can override individual `AuthoringPolicy` / `PracticePolicy` fields. Statistics (Mann–Whitney U, Vargha–Delaney Â12, cluster bootstrap CIs over lectures, sign and Wilcoxon tests, Cohen's κ incl. quadratic weights, Krippendorff's α, prediction-powered inference) live in `slidemate.experiments.stats`. See [docs/experiments.md](docs/experiments.md).
 
-**Evaluation set.** A lecture directory holds `deck.json` (from `slidemate ingest`), `instructor.json` (key concepts with keywords, misconceptions, held-out retention/transfer items), optional `bank.json` (an instructor-reviewed bank), `archive/*.jsonl` (archived NotebookLM or Auto-Slides outputs) and `annotations.jsonl`. `tests/fixtures/decks/demo` is a complete two-slide example.
+**Evaluation set.** A lecture directory holds `deck.json` (from `slidemate ingest`), `instructor.json` (key concepts with keywords, misconceptions, held-out retention/transfer items), optional `bank.json` (an instructor-reviewed bank), `archive/*.jsonl` (archived NotebookLM or Auto-Slides outputs) and `annotations.jsonl`. `tests/fixtures/decks/demo` is a two-slide example with `deck.json`, `instructor.json` and an archived NotebookLM quiz (no page images, bank or annotations); `docs/data.md` documents every file.
 
 **Providers.** `provider` is the system model, `judge_provider` a model from a different family, `student_provider` the small simulated-student model. All speak the OpenAI Chat Completions API (cloud APIs, a campus gateway, or a vLLM server on a GPU node); every call passes through a content-addressed JSONL cache and a call recorder. See [docs/provider.md](docs/provider.md).
 
 ## The classroom app
 
-The student practice panel of the paper's interface (question, attempt, criterion feedback, staged hints, worked explanation) is a small Preact application under `frontend/`, built with Vite into `assets/dist/` and mounted into the lecture page; see [docs/app/frontend.md](docs/app/frontend.md). `slidemate demo workspace` starts the local classroom (student and instructor workspaces, PDF upload, reviewed question bank, visual practice) at http://127.0.0.1:8784/student.html with generated credentials. `slidemate serve` serves a single deck. The app routes its model calls through the same provider abstraction and reads the practice condition for a user-study deployment from `SLIDEMATE_STUDY_CONDITION` (`full`, `no_try_first`, `no_feedback`, `answer_first`); `slidemate export-study` exports de-identified study events. Product documentation is under [docs/app/](docs/app/) and the study protocol under [docs/study.md](docs/study.md).
+The student practice panel of the paper's interface (question, attempt, criterion feedback, staged hints, worked explanation) is a small Preact application under `frontend/`, built with Vite into `src/slidemate/app/web/assets/dist/` and mounted into the lecture page; it currently runs the app's reviewed question bank, not yet the paper's Assessor and Tutor (see docs/app/frontend.md); see [docs/app/frontend.md](docs/app/frontend.md). `slidemate demo workspace` starts the local classroom (student and instructor workspaces, PDF upload, reviewed question bank, visual practice) at http://127.0.0.1:8784/student.html with generated credentials. `slidemate serve` serves a single deck. The app routes its model calls through the same provider abstraction and reads the practice condition for a user-study deployment from `SLIDEMATE_STUDY_CONDITION` (`full`, `no_try_first`, `no_feedback`, `answer_first`); `slidemate export-study` exports de-identified study events. Product documentation is under [docs/app/](docs/app/) and the study protocol under [docs/study.md](docs/study.md).
 
 ## Verify
 

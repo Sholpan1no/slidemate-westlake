@@ -6,7 +6,7 @@ One paragraph per module: what it is for, what goes in and out, and where its te
 
 | Module | Purpose | In → out | Tests |
 |---|---|---|---|
-| `types` | Frozen dataclasses of the paper: `Deck`/`Slide` (lecture input), `Catalog`/`Concept`/`Evidence` (Curator), `Task`/`Criterion`/`Misconception`/`Option` (Questioner), `CriticVerdict`, `Assessment`/`CriterionResult`, `Hint`/`Explanation`/`Turn`/`Attempt`/`PracticeState` (practice), `AuthoredItem`/`Bank`. `to_dict`/`from_dict` make every object JSON-safe. | — | `tests/core/test_types.py` (via other suites) |
+| `types` | Frozen dataclasses of the paper: `Deck`/`Slide` (lecture input), `Catalog`/`Concept`/`Evidence` (Curator), `Task`/`Criterion`/`Misconception`/`Option` (Questioner), `CriticVerdict`, `Assessment`/`CriterionResult`, `Hint`/`Explanation`/`Turn`/`Attempt`/`PracticeState` (practice), `AuthoredItem`/`Bank`. `to_dict`/`from_dict` make every object JSON-safe. | — | exercised by every `tests/core` suite |
 | `labels` | One label vocabulary (`understood`, `partial`, `misconception`, `uncertain`, `nonattempt`; criterion `met`/`missing`/`incorrect`/`uncertain`) and the mappings from the first release's spellings. | strings → `Label` | `tests/core/test_labels.py` |
 | `policy` | Every design choice as a flag: `AuthoringPolicy` (critic, Bloom targeting, open vs MCQ, catalog, evidence, kinds, images), `PracticePolicy` (try-first, feedback, hints, controls). `ABLATIONS` names the paper's conditions; the gate functions (`can_hint`, `can_explain`, `check_answer`) are pure. | condition name or overrides → policies | `tests/core/test_policy.py` |
 | `prompts` | Versioned prompt files (`*.vN.txt`) with a SHA-256 manifest; `PromptSet` maps roles to files; `verify_manifest` fails on drift. Never edit a prompt in place. | role → text | `tests/core/test_prompts.py` |
@@ -48,7 +48,9 @@ One paragraph per module: what it is for, what goes in and out, and where its te
 | `report` | Markdown tables for one run or several. | `test_report.py` |
 | `dataset`, `schemas` | Consent-gated JSONL schema; the row shapes written to `items.jsonl`. | `test_dataset.py` |
 
-## `slidemate.app` — the classroom product (legacy, kept runnable)
+## `slidemate.app` — the classroom product
+
+Status: maintained, not the research main line. It is the vehicle for demos and the user study (practice panel, accounts, uploads, consented event logging); its model calls go through `slidemate.llm`, its reviewed question bank is the first release's two-hint design, and `app/server/app.py` is still one large handler.
 
 `server/app.py` (HTTP routes), `classroom/` (rooms, quizzes, reviewed bank, supplements), `practice/` (visual snapshot practice and the adapters that pick a provider per request and translate core errors), `teaching.py`/`auth.py` (courses, uploads, accounts), `study.py` (de-identified export), `demos/`, `web/` (pages and legacy scripts; `web/assets/dist` is built from `frontend/`). Documentation under `docs/app/`.
 
@@ -63,7 +65,7 @@ Vite + Preact. `src/lib` (api, i18n, storage), `src/practice` (the paper's pract
 ## How do I…
 
 - **add a design choice / ablation?** A field on `AuthoringPolicy` or `PracticePolicy`, read it in the pipeline, name the condition in `ABLATIONS`, add a test under `tests/core`.
-- **change a prompt?** Add `name.vN+1.txt`, register its hash in `prompts/manifest.json`, point the role at it in `DEFAULT_FILES` or per experiment via `"prompts": {role: file}`.
+- **change a prompt?** The current files are listed in `DEFAULT_FILES` in `src/slidemate/core/prompts/__init__.py` (the Questioner uses `questioner.v2.txt`). Add `name.vN+1.txt` next to it, register `sha256sum name.vN+1.txt` in `prompts/manifest.json`, then point the role at it in `DEFAULT_FILES` or per experiment via `"prompts": {role: file}`. Keep the JSON contract the parser enforces (`core/agents/<role>.py: parse`; e.g. the Questioner parser accepts 1–6 rubric criteria and 0–4 misconceptions while the prompt asks for 2–4 and 1–3, and `questioner.v1.txt` cannot produce the contrast/diagnose kinds). Run `tests/core/test_prompts.py` and `test_agents.py`.
 - **add a metric?** Compute it in `experiments/metrics.py` from `items.jsonl` rows (schemas.py), add a column in `report.py`, test with hand-built rows.
 - **add a provider?** Implement the `Provider` protocol in `slidemate.llm`, register the kind in `factory.build_provider`, test with an injected opener.
 - **run on the cluster?** `docs/hpc.md`.

@@ -8,8 +8,9 @@ This page describes how the paper's computational evaluation (Section 4) maps on
 |---|---|---|---|
 | `authoring` | one lecture × condition × repeat → `core.pipelines.author_deck` | `authoring` (one row per generated question) | `authoring_metrics` after judging |
 | `baseline_authoring` | one lecture × baseline × repeat → `experiments.baselines` | `authoring` with `baseline` set | same |
-| `judge` | one authoring row → LLM judge | `judgment` (joined back as `items.judged.jsonl`) | coverage, claims, Bloom, ratings, pairwise |
-| `simulate` | one lecture × condition × repeat × concept × student | `simulate` | `simulate_metrics`, `simulator_checks` |
+| `judge` | one authoring row → LLM judge (and a second judge when configured) | `judgment` (joined back as `items.judged.jsonl`) | coverage, claims, Bloom, ratings, pairwise; `judge_agreement` |
+| `judge_sanity` | one authoring row → planted-defect probes | `judge_sanity` | hit rate per check, pass/fail gate |
+| `simulate` (alias `baseline_tutoring`) | one lecture × condition × repeat × concept × student | `simulate` | `simulate_metrics`, `simulator_checks` |
 | `practice` | one dataset record × condition → the Assessor | `practice` | `assessor_vs_human` (κ_w per language) |
 | `judge_calibration` | all `annotations.jsonl` rows | `judge_calibration` | judge vs adjudicated labels |
 | `assessment_agreement` | supplied labels | `assessment_agreement` | human/model κ, abstentions, false-understood |
@@ -52,6 +53,7 @@ results/<experiment>/<run-id>/
   manifest.json          provenance (git, config sha, prompt hashes, provider, params, seeds, conditions, Slurm ids, usage, cost, latency)
   config.resolved.json   the config after ${VAR} expansion
   items.jsonl            rows (see experiments/schemas.py); items.judged.jsonl for judge runs
+  items.<shard>.jsonl    per-shard files (an unsharded run writes items.main.jsonl and the merged items.jsonl)
   calls.jsonl            one line per model call: tag, request/prompt/image hashes, params, latency, usage, cached, status
   units.*.jsonl          finished units (resume log)
   metrics.json           per-condition metrics with cluster-bootstrap CIs; call summary

@@ -9,4 +9,4 @@ teacher summaries, local saving and public dataset release are separate decision
 Document the applicable ethics approval/exemption before collecting human research data.
 The CLI validates declarations; it cannot verify consent or remove identifying text.
 
-See `experiments/assessment_agreement/README.md` for the current JSONL schema.
+See `docs/data.md` for the lecture-directory layout and the JSONL schemas.

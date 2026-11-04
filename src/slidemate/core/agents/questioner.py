@@ -1,4 +1,4 @@
-"""Questioner: one concept → explanation / application / counterexample tasks with rubric,
+"""Questioner: one concept → open tasks (explain, apply, counterexample, contrast, diagnose) with rubric,
 anticipated misconceptions and evidence (paper Section 3.1); MCQ under the -Open ablation."""
 from ..errors import ModelOutputError
 from ..types import BLOOM_LEVELS, Criterion, Misconception, Option, Task, TaskKind, to_dict

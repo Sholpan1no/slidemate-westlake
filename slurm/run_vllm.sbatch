@@ -1,6 +1,8 @@
 #!/bin/bash
-# SlideMate experiment with a local vLLM server on one H100 (Nibi). Usage:
-#   sbatch --array=0-7%4 slurm/run_vllm.sbatch experiments/configs/authoring_full.json
+# SlideMate experiment with a local vLLM server on one H100 (Nibi). Run from the repository root:
+#   mkdir -p logs && sbatch --array=0-7%4 slurm/run_vllm.sbatch experiments/configs/authoring_full.json
+# The same server answers the system, judge and student roles unless SLIDEMATE_JUDGE_BASE_URL / SLIDEMATE_STUDENT_BASE_URL
+# point elsewhere (an API, or a second job running slurm/serve_model.sbatch).
 # Environment (export before sbatch, or edit here): MODEL_DIR (local weights, pre-downloaded on a login node),
 #   SLIDEMATE_RUN_ID (shared by every array task; default = the array job id), WHEELS, SLIDEMATE_RESULTS, SLIDEMATE_CACHE.
 #SBATCH --account=def-zhouyang
@@ -22,11 +24,13 @@ export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_HOME="${HF_HOME:-$SCRATCH/hf}"
 export SLIDEMATE_RESULTS="${SLIDEMATE_RESULTS:-$SCRATCH/slidemate-results}"
 export SLIDEMATE_CACHE="${SLIDEMATE_CACHE:-$SCRATCH/slidemate-cache}"
 export SLIDEMATE_BASE_URL="http://127.0.0.1:${PORT}/v1" SLIDEMATE_MODEL="slidemate-model"
+export SLIDEMATE_JUDGE_BASE_URL="${SLIDEMATE_JUDGE_BASE_URL:-$SLIDEMATE_BASE_URL}" SLIDEMATE_JUDGE_MODEL="${SLIDEMATE_JUDGE_MODEL:-slidemate-model}"
+export SLIDEMATE_STUDENT_BASE_URL="${SLIDEMATE_STUDENT_BASE_URL:-$SLIDEMATE_BASE_URL}" SLIDEMATE_STUDENT_MODEL="${SLIDEMATE_STUDENT_MODEL:-slidemate-model}"
 WITH_VLLM=1 source slurm/setup_env.sh
 
 python -m vllm.entrypoints.openai.api_server --model "$MODEL_DIR" --served-model-name slidemate-model \
   --host 127.0.0.1 --port "$PORT" --dtype auto --max-model-len "${MAX_MODEL_LEN:-16384}" \
-  --limit-mm-per-prompt image=1 --gpu-memory-utilization 0.90 > "logs/vllm-${SLURM_JOB_ID}.log" 2>&1 &
+  --limit-mm-per-prompt image="${MAX_IMAGES:-3}" --gpu-memory-utilization 0.90 > "logs/vllm-${SLURM_JOB_ID}.log" 2>&1 &
 VLLM_PID=$!
 trap 'kill "$VLLM_PID" 2>/dev/null || true' EXIT
 

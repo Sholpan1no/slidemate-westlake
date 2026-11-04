@@ -1,9 +1,7 @@
 # Experiments
 
-Each experiment is one folder containing `README.md`, `config.json` and `run.py`.
-Run it through `slidemate eval NAME` (or `python -m slidemate eval NAME`).
-Outputs go to ignored `results/NAME/RUN_ID/`. Student data belongs only in ignored `data/`.
-
-- `assessment_agreement`: agreement between two annotators; supplied model predictions versus adjudicated labels; abstention coverage and false-understood errors.
-
-`--smoke` checks infrastructure with generated synthetic records. It is not a model or learning evaluation. This initial experiment consumes already generated predictions and makes no provider calls. Question-quality, hint-leakage and controlled student comparisons remain research work, tracked in `docs/research.md`.
+Experiments are JSON configs under [`configs/`](configs/README.md), run with `slidemate run --config experiments/configs/<name>.json`
+(or `slidemate eval <name>`). Results go to `$SLIDEMATE_RESULTS/<name>/<run id>/` (default `results/`, git-ignored).
+Simulated-student personas live in [`personas/`](personas/). The pipelines, conditions, outputs and judge guards are described in
+[`docs/experiments.md`](../docs/experiments.md); the data formats (lecture directories, `instructor.json`, `bank.json`,
+`annotations.jsonl`, `assessment.jsonl`, archives) in [`docs/data.md`](../docs/data.md).
