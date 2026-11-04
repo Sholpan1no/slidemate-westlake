@@ -460,7 +460,9 @@ class PresentationHandler(SimpleHTTPRequestHandler):
                 return
             source = render_lecture((BASE_DIR / HTML_NAME).read_text(encoding='utf-8'), course, lecture)
             context=json.dumps(dict(course=course['id'],lecture=lecture['id'],preview=preview,notes=teaching().notes(course['id'],lecture['id']))).replace('<','\\u003c')
-            source=source.replace('</body>','<script id="studyContext" type="application/json">'+context+'</script><script src="/assets/study-events.js"></script></body>')
+            # One module entry per page: assets/dist/lecture.js (built by `npm run build`) owns study events and the practice panel.
+            source=source.replace('</body>','<script id="studyContext" type="application/json">'+context+'</script>'
+                                  '<link rel="stylesheet" href="/assets/dist/lecture.css"><script type="module" src="/assets/dist/lecture.js"></script></body>')
             if preview:
                 source=source.replace('</head>','<style>#agentPanel,#agentLauncher,#agentScrim,#sourceAskAssistant,.source-study-tools,#sourceEdit,#sourceNotes,.source-header-tools .source-mode-button{display:none!important}</style></head>')
             body=source.encode('utf-8')

@@ -20,6 +20,9 @@ jobs:
       - run: python -m pip install -e ".[app,ingest,test]"
       - run: python -m pip check
       - run: python -m compileall -q src tests
+      - run: npm ci
+      - run: npm run build
+      - run: git diff --exit-code -- src/slidemate/app/web/assets/dist
       - run: slidemate test --suite unit
       - run: slidemate prompts --verify
       - run: slidemate eval assessment_agreement --smoke
@@ -45,4 +48,5 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run test:student
       - run: npm run test:workflows
+      - run: npm run test:practice
       - run: slidemate test --suite browser

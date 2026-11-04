@@ -7,7 +7,7 @@ async function startWorkspace(){
 const root=path.resolve(__dirname,'../../..');
 const privateRoot=fs.mkdtempSync(path.join(os.tmpdir(),'xiaoxi-student-test-'));
 const env={...process.env,PYTHONPATH:path.join(root,'src'),HOST:'127.0.0.1',PORT:'0',
-  PPT_WEB_ROOT:path.join(root,'src','slidemate','web'),PPT_DECK:'deck.html',PPT_AI_MODE:'operator',
+  PPT_WEB_ROOT:path.join(root,'src','slidemate','app','web'),PPT_DECK:'deck.html',PPT_AI_MODE:'operator',
   PPT_CONFIG_PATH:path.join(privateRoot,'absent.json'),CLASSROOM_DATA_DIR:path.join(privateRoot,'classroom'),
   WORKSPACE_AUTH_DB:path.join(privateRoot,'accounts.sqlite3'),
   ALLOWED_HOSTS:'localhost,127.0.0.1,::1',ALLOWED_NETWORKS:'127.0.0.0/8,::1/128'};

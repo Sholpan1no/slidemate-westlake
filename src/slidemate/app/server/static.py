@@ -5,7 +5,7 @@ from ..courses import catalog
 
 def public_files(base_dir, deck_name):
     # A deployment-time inventory, never a directory listing or extension-only permission.
-    public = {deck_name, "assets/chat.js", "assets/teaching.css", "assets/study-events.js", "assets/chat.css", "assets/i18n.js", "assets/pet.js", "assets/pet.css",
+    public = {deck_name, "assets/chat.js", "assets/teaching.css", "assets/chat.css", "assets/i18n.js", "assets/pet.js", "assets/pet.css",
         "assets/thumbnails.js", "assets/thumbnails.css",
         "assets/highlights.js", "assets/highlights.css",
         "assets/vendor/lucide/highlighter.svg", "assets/vendor/lucide/eraser.svg",
@@ -21,6 +21,9 @@ def public_files(base_dir, deck_name):
                         if p.is_file() and p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"})
     public.update(str(p.relative_to(base_dir)) for p in
         (base_dir / "assets/vendor/mathjax/es5/output/chtml/fonts/woff-v2").glob("*.woff"))
+    public.update(str(p.relative_to(base_dir)) for p in (base_dir / "assets/vendor/inter").glob("*.woff2"))
+    # Built bundles (frontend/ → assets/dist): one entry per page plus their stylesheets.
+    public.update(str(p.relative_to(base_dir)) for p in (base_dir / "assets/dist").glob("*") if p.is_file() and p.suffix in {".js", ".css"})
     public.update({'assets/learning.js', 'assets/learning.css', 'assets/socratic.js', 'assets/socratic.css', 'assets/socratic-progress.js'})
     public.update({'presenter.html', 'assets/presenter.js', 'assets/presenter-view.js',
                    'assets/presenter.css', 'assets/presentation.js', 'assets/presentation.css', 'assets/print.js'})

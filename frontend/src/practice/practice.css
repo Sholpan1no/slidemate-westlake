@@ -1,0 +1,40 @@
+/* Practice panel. Palette and spacing follow the chat panel (chat.css). */
+.sm-practice-launcher{position:fixed;right:20px;bottom:88px;z-index:60;padding:10px 16px;border:1px solid #dce6df;border-radius:999px;
+  background:#2f5d4e;color:#fff;font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 14px rgba(31,58,51,.18)}
+.sm-practice-launcher[aria-expanded="true"]{background:#1f3a33}
+.sm-practice-host{position:fixed;top:0;right:0;bottom:0;z-index:59;width:min(440px,100vw);overflow:auto;background:#fff;color:#1f3a33;
+  border-left:1px solid #dce6df;box-shadow:-8px 0 24px rgba(31,58,51,.12);font-size:15px;line-height:1.55}
+.sm-practice{padding:16px 20px 32px}
+.sm-practice *{box-sizing:border-box}
+.sm-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sm-header h2{margin:0;font-size:18px}
+.sm-close{border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:#587066}
+.sm-condition{margin:4px 0 12px;padding:8px 12px;border-radius:8px;background:#f5f8f5;color:#587066;font-size:13px}
+.sm-muted{color:#587066;font-size:13px}
+.sm-error{padding:8px 12px;border-radius:8px;background:#fdecec;color:#8a1f1f}
+.sm-concept{margin:12px 0;padding:12px;border:1px solid #dce6df;border-radius:10px}
+.sm-concept h3{margin:0 0 4px;font-size:15px}
+.sm-page{color:#587066;font-weight:normal;font-size:12px}
+.sm-tasks{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.sm-task,.sm-actions button{padding:6px 12px;border:1px solid #dce6df;border-radius:8px;background:#fff;color:#1f3a33;font:inherit;font-size:13px;cursor:pointer}
+.sm-task:hover,.sm-actions button:hover:not(:disabled){background:#e1ede3}
+.sm-actions button:disabled{opacity:.5;cursor:default}
+.sm-primary,.sm-actions .sm-primary{background:#2f5d4e;color:#fff;border-color:#2f5d4e}
+.sm-link{border:0;background:none;padding:0;color:#2f5d4e;font:inherit;font-size:13px;cursor:pointer;text-decoration:underline}
+.sm-question{margin:8px 0 12px;font-size:16px;font-weight:600}
+.sm-explanation{margin:12px 0;padding:12px;border-radius:10px;background:#f5f8f5}
+.sm-explanation h4{margin:0 0 6px;font-size:14px}
+.sm-feedback{margin:12px 0}
+.sm-state{font-weight:600}
+.sm-state[data-state="understood"]{color:#2f5d4e}
+.sm-state[data-state="misunderstood"]{color:#8a1f1f}
+.sm-criterion{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:6px 0;border-top:1px solid #dce6df;font-size:14px}
+.sm-criterion blockquote{grid-column:1/-1;margin:4px 0 0;padding-left:10px;border-left:3px solid #dce6df;color:#587066;font-size:13px}
+.sm-criterion[data-status="correct"] .sm-criterion-status{color:#2f5d4e}
+.sm-criterion[data-status="incorrect"] .sm-criterion-status{color:#8a1f1f}
+.sm-hints{margin:12px 0;padding:10px 12px;border-radius:10px;background:#fbf7e6;font-size:14px}
+.sm-hints p{margin:4px 0}
+.sm-attempt textarea{width:100%;padding:10px;border:1px solid #dce6df;border-radius:10px;font:inherit;font-size:14px;resize:vertical}
+.sm-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.sm-busy{margin-top:8px}
+@media (max-width:480px){.sm-practice-launcher{right:12px;bottom:72px}}

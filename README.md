@@ -94,7 +94,7 @@ Conditions are policy overrides, never code edits: `slidemate.core.policy.ABLATI
 
 ## The classroom app
 
-`slidemate demo workspace` starts the local classroom (student and instructor workspaces, PDF upload, reviewed question bank, visual practice) at http://127.0.0.1:8784/student.html with generated credentials. `slidemate serve` serves a single deck. The app routes its model calls through the same provider abstraction and reads the practice condition for a user-study deployment from `SLIDEMATE_STUDY_CONDITION` (`full`, `no_try_first`, `no_feedback`, `answer_first`); `slidemate export-study` exports de-identified study events. Product documentation is under [docs/app/](docs/app/) and the study protocol under [docs/study.md](docs/study.md).
+The student practice panel of the paper's interface (question, attempt, criterion feedback, staged hints, worked explanation) is a small Preact application under `frontend/`, built with Vite into `assets/dist/` and mounted into the lecture page; see [docs/app/frontend.md](docs/app/frontend.md). `slidemate demo workspace` starts the local classroom (student and instructor workspaces, PDF upload, reviewed question bank, visual practice) at http://127.0.0.1:8784/student.html with generated credentials. `slidemate serve` serves a single deck. The app routes its model calls through the same provider abstraction and reads the practice condition for a user-study deployment from `SLIDEMATE_STUDY_CONDITION` (`full`, `no_try_first`, `no_feedback`, `answer_first`); `slidemate export-study` exports de-identified study events. Product documentation is under [docs/app/](docs/app/) and the study protocol under [docs/study.md](docs/study.md).
 
 ## Verify
 
