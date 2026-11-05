@@ -54,7 +54,7 @@ Generation reuses the existing server AI mode: an account-bound university conne
 
 Limits: 200 original pages, 80,000 source characters, 50 additions per account/lecture, one pending preview, 20 undo/redo states and a 2 MiB overlay/history cap. Existing course upload limits still apply. No OCR or image understanding is added; PDF/PPTX mathematics must be reviewed. Schematics represent supported relationships rather than reproducing original figures. Quote matching and model review do not guarantee factual accuracy. If source text/notes change, saved additions are retained but hidden and locked against that changed revision. Legacy studio project rows remain untouched; automatic migration is not provided. Live model quality remains unverified.
 
-The panel visibly credits [Westlake-AGI-Lab / Auto-Slides](https://github.com/Westlake-AGI-Lab/Auto-Slides). Its architectural ideas informed this independent implementation; no reference code or prompts are copied. See [workflow, architecture and limits](docs/slide-generation.md) and run `npm run test:augmentation` for the browser acceptance test using an explicit mocked provider. All work remains local; no commit, push or deployment is authorized.
+The panel visibly credits [Westlake-AGI-Lab / Auto-Slides](https://github.com/Westlake-AGI-Lab/Auto-Slides). Its architectural ideas informed this independent implementation; no reference code or prompts are copied. See [workflow, architecture and limits](docs/slide-generation.md) and run `npm run test:augmentation` for the browser acceptance test using an explicit mocked provider.
 
 ## Architecture
 
@@ -189,4 +189,4 @@ Manuscript supplied by the authors: Sholpan Amankeldi, Wenjia Jiang, and Chi Zha
 
 ## Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md). Keep domain logic independently testable, validate provider outputs at boundaries, keep README.md (Chinese), README.en.md (English), and README.zh-CN.md (Chinese compatibility copy) aligned, and update prompt hashes when changing prompts. Document implemented behavior and pending research separately. Never submit keys, private lectures, student responses or generated account files in issues or pull requests.
+Read [CONTRIBUTING.md](CONTRIBUTING.md). Keep domain logic independently testable, validate provider outputs at boundaries, keep README.md (primary English) and README.en.md (English compatibility copy) identical, keep README.zh-CN.md technically aligned, and update prompt hashes when changing prompts. Document implemented behavior and pending research separately. Never submit keys, private lectures, student responses or generated account files in issues or pull requests.

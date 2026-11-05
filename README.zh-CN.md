@@ -54,7 +54,7 @@ AI 讲解页沿用讲义阅读器的学术视觉、MathJax 和演讲者控件。
 
 限制：最多 200 张原稿、80,000 个来源字符、每账号每讲义 50 张讲解页、一个待确认预览、20 步撤销/重做及 2 MiB 覆盖记录/历史上限；课程原有上传限制仍适用。无新增 OCR 或图像理解；PDF/PPTX 数学符号需人工检查。示意图表达有来源支持的关系，不重建原图。引文匹配与模型审核不能保证事实正确。来源文字/备注变化后，旧讲解页保留，但在新版本中隐藏并锁定。旧 Studio 项目数据不删除，暂无自动迁移。真实模型质量尚未验证。
 
-面板可见地标注 [Westlake-AGI-Lab / Auto-Slides](https://github.com/Westlake-AGI-Lab/Auto-Slides)。本功能参考其架构独立实现，未复制代码或提示词。[流程、架构与限制](docs/slide-generation.md)说明实现细节；`npm run test:augmentation` 使用明确的模拟服务商执行浏览器验收。本次仅本地工作，未授权提交、推送或部署。
+面板可见地标注 [Westlake-AGI-Lab / Auto-Slides](https://github.com/Westlake-AGI-Lab/Auto-Slides)。本功能参考其架构独立实现，未复制代码或提示词。[流程、架构与限制](docs/slide-generation.md)说明实现细节；`npm run test:augmentation` 使用明确的模拟服务商执行浏览器验收。
 
 ## 系统架构
 
@@ -189,4 +189,4 @@ data/                      私有数据，仅保留说明文件
 
 ## 参与贡献
 
-阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。保持领域逻辑可独立测试，在边界校验模型输出，同步中文 README.md、英文 README.en.md 和中文兼容副本 README.zh-CN.md，修改提示词时更新哈希。区分已实现行为与待完成研究。不要在 issue 或 PR 中提交密钥、私有讲义、学生作答或自动生成的账号文件。
+阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。保持领域逻辑可独立测试，在边界校验模型输出，保持英文主文档 README.md 与英文兼容副本 README.en.md 完全一致，并同步中文翻译 README.zh-CN.md 的技术内容，修改提示词时更新哈希。区分已实现行为与待完成研究。不要在 issue 或 PR 中提交密钥、私有讲义、学生作答或自动生成的账号文件。
