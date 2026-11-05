@@ -25,6 +25,16 @@ Install with `python -m pip install -e .`, then run `slidemate demo workspace`. 
 
 The separate `slidemate demo eigen --output /tmp/slidemate-eigen --port 8782` demonstration has five reviewed concepts with uncertain offline assessment. Written attempts unlock staged assistance. It is not model evaluation. The visual Practice action in a vision-enabled standalone operator deck uses a separate stricter two-attempt/revision gate; university mode disables it. Source lecture content remains visible, so assistance gates are not exam access control. See the [research audit](research.md) for paper differences. The optional `slidemate demo determinants --output /tmp/slidemate-determinants --mock --port 8781` flow is scripted. Each output directory must be empty; standalone demos use the local classroom password `local-demo`, separate from workspace accounts. Stop each server with Ctrl+C.
 
+## Add an explanation inside a lecture
+
+1. Open a lecture and select an original slide. Choose **Add explanation** in the reader header. Choose Explain, Simplify, Derive, Example, Diagram or Compare, or type a custom instruction. Optionally specify the learning objective; your account role supplies the audience.
+2. Choose an original anchor and Before/After. The insertion indicator names the gap. Connect through **AI connection**, which opens the reader's existing assistant settings. Requests use the server's existing AI mode. Explicitly consent to sending lecture text and notes.
+3. Select **Generate one slide**. Generation checks source references and separately reviews the explanation. Errors preserve saved additions and the request. Inspect the one-slide preview and source quotes; **Confirm insertion** is required. Discard leaves the lecture unchanged.
+4. Select an AI addition (clearly labeled in the slide and contents) and choose **Edit AI addition**. Edit its title and existing points; expand **Formula and speaker notes** for LaTeX or notes, then **Save changes**. References stay attached; manual edits need review. Expand **Regenerate with AI** for a new structure/example/diagram. A regenerated preview replaces only this addition after confirmation.
+5. Expand **Move this addition** to move it before/after any original anchor or order it before another addition in that slot. Delete, undo and redo affect additions only. Saved additions and 20-step history reopen with your account on the same lecture; other accounts do not see them. Original slide IDs/content/order and uploaded files stay unchanged. Existing personal browser edits are separate from these server-saved additions.
+
+Use the existing reader/presenter controls to present the augmented lecture. No standalone studio, whole-deck generator or generated-deck export is provided. The [feature guide](slide-generation.md) explains source limits, changed-source handling and model-verification limits.
+
 ## Region questions
 
 In the standalone presentation, select an area before choosing a question. Closing the assistant does not cancel the selection; a real viewport resize does, to avoid stale capture coordinates. A local crop preview is not proof of image understanding. Real image questions require explicitly submitted pixels and a compatible operator provider; university mode is text-only.

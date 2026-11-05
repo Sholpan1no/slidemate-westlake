@@ -1136,7 +1136,7 @@
         updateAgentPageContext();
         thumbnails?.update(current);
         window.dispatchEvent(new CustomEvent('ppt-slide-change',{detail:{index:current}}));
-        if (updateHash) history.replaceState(null, '', `#${current + 1}`);
+        if (updateHash) history.replaceState(null, '', document.body.classList.contains('course-player') && slides[current].dataset.id ? '#slide='+encodeURIComponent(slides[current].dataset.id) : `#${current + 1}`);
       }
 
       function next() { if (!editMode) window.WestlakePresentation ? WestlakePresentation.move(1) : showSlide(current + 1); }
@@ -1185,7 +1185,7 @@
       editables.forEach(element=>element.addEventListener('paste',event=>{if(!editMode)return;event.preventDefault();const selection=getSelection();if(!selection.rangeCount)return;const range=selection.getRangeAt(0);if(!element.contains(range.commonAncestorContainer))return;range.deleteContents();const fragment=document.createDocumentFragment();event.clipboardData.getData('text/plain').split(/\r?\n/).forEach((text,i)=>{if(i)fragment.append(document.createElement('br'));fragment.append(document.createTextNode(text));});const last=fragment.lastChild;range.insertNode(fragment);if(last){range.setStartAfter(last);range.collapse(true);selection.removeAllRanges();selection.addRange(range);}saveEdits();}));
       document.addEventListener('keydown', (event) => {
         if(event.altKey||event.ctrlKey||event.metaKey) return;
-        if(event.target.closest('#presentationCatalog')) return;
+        if(event.target.closest('#presentationCatalog,#augmentationPanel')) return;
         if(PPTClassroom.role==='project'||PPTClassroom.role==='teacher') return;
         if(event.target.closest('.class-app,.archive-dialog,.class-launcher')) return;
         if (event.target.closest('#thumbnailPanel, .thumb-launcher')) return;
@@ -1225,7 +1225,7 @@
       });
 
       document.addEventListener('touchstart', (event) => {
-        if(event.target.closest('button,a,video,audio,input,select,dialog,[contenteditable=true],.utility-controls,#agentPanel,#thumbnailPanel,.class-app')){touchStartX=null;return;}
+        if(event.target.closest('button,a,video,audio,input,select,dialog,[contenteditable=true],.utility-controls,#agentPanel,#thumbnailPanel,#augmentationPanel,.class-app')){touchStartX=null;return;}
         const touch = event.changedTouches[0];
         touchStartX = touch.clientX;
         touchStartY = touch.clientY;
@@ -1241,12 +1241,19 @@
         if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.2) dx < 0 ? next() : previous();
       }, { passive: true });
 
+      function routeHash() {
+        const raw = location.hash.slice(1);
+        if(raw.startsWith('slide=')){try{return slides.findIndex(s=>s.dataset.id===decodeURIComponent(raw.slice(6)));}catch{return 0;}}
+        const original = slides.filter(s=>!s.dataset.augmentation);
+        const number = Number.parseInt(raw,10)-1;
+        return document.body.classList.contains('course-player') && original[number] ? slides.indexOf(original[number]) : number;
+      }
       window.addEventListener('hashchange', () => {
-        const index = Number.parseInt(location.hash.replace('#', ''), 10) - 1;
+        const index = routeHash();
         if (Number.isFinite(index)) showSlide(index, false);
       });
 
-      const hashIndex = Number.parseInt(location.hash.replace('#', ''), 10) - 1;
+      const hashIndex = routeHash();
       window.PPTDeck={current:()=>current,navigate:index=>showSlide(index)};
       showSlide(Number.isFinite(hashIndex) ? hashIndex : 0, false);
     })();

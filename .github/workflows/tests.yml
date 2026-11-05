@@ -41,4 +41,5 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run test:student
       - run: npm run test:workflows
+      - run: npm run test:augmentation
       - run: slidemate test --suite browser

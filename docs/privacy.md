@@ -16,9 +16,17 @@ This is a local/internal research prototype, not a production identity platform.
 
 **Visual practice:** a user explicitly starts a request sending frozen slide pixels/text and later dialogue to the operator provider. Sessions retain snapshots, private rubrics and dialogue in bounded process memory (30-minute expiry). Browser text saving is opt-in, capped at 100 records, excluding image pixels, private rubrics and full answers. University mode refuses this feature.
 
-**University tokens:** sent only through same-origin POST and the fixed campus endpoint, held in server memory behind random sessions. Default lifetime two hours; disconnect, expiry or restart invalidates them. Tokens are not returned to the browser or stored in localStorage, SQLite, archives, logs or config. The adapter redacts credential echoes and bounds responses. Remote plain HTTP token entry is rejected; campus connectivity is needed on the server.
+**University tokens:** sent only through same-origin POST and the fixed campus endpoint, held in server memory behind random sessions. Default lifetime two hours; disconnect, workspace logout, expiry or restart invalidates them. Tokens are not returned to the browser or stored in localStorage, SQLite, archives, logs or config. The adapter redacts credential echoes and bounds responses. Remote plain HTTP token entry is rejected; campus connectivity is needed on the server.
 
 Operator Responses requests use `store: false`; campus Chat Completions has its own request format. Neither proves provider-wide non-retention. Do not make a blanket zero-storage claim. Already submitted upstream requests can continue until timeout after local cancellation.
+
+## AI lecture additions
+
+Account-private `lecture_augmentations` rows live in the existing account database, separately from course activity. They store source revision hashes, generated content and supporting quotes, original source/anchor IDs, placement, instructions/objectives, model/review metadata, one pending preview and 20-step undo/redo. No new original-file copies are created; source text/notes are resolved from the authorized lecture when generating. Legacy `slide_projects` rows are retained; they have no automatic migration or expiry.
+
+Explicit source-transfer consent sends full original lecture text/notes, selected/nearby pages, objectives, instructions and the previous addition for regeneration to the existing configured provider. University mode never falls back to operator credentials. A different account cannot see the overlay; teachers do not automatically receive student additions. Generated-slide reads/questions are excluded from original-page analytics to avoid misattribution. Original-page activity retains its existing policy.
+
+There is no automatic expiry. Delete removes an active addition, but persisted undo/redo may still retain it; this is reversible removal, not guaranteed erasure from the database/backups. Include these rows and legacy rows in account-level retention/deletion procedures. No export or database-purge UI is introduced. See [workflow and limits](slide-generation.md).
 
 ## Operational limits
 

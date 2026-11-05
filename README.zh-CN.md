@@ -2,7 +2,7 @@
 
 **阅读讲义，解释推理，修订后再查看答案。**
 
-[快速启动](#快速启动) · [用户指南](docs/user-guide.zh-CN.md) · [架构](docs/architecture.md) · [论文与实现](docs/research.md) · [API](docs/api.md) · [English](README.md)
+[快速启动](#快速启动) · [用户指南](docs/user-guide.zh-CN.md) · [架构](docs/architecture.md) · [论文与实现](docs/research.md) · [API](docs/api.md) · [English](README.en.md)
 
 SlideMate 是将讲义转化为引导式练习的研究原型。它在同一浏览器工作区结合幻灯片阅读、教师审核的问题、自由文本作答与反馈。学生在所学讲义旁练习；教师管理材料，并审核围绕讲义生成的练习。
 
@@ -33,6 +33,8 @@ SlideMate 研究以教师讲义为依据的助手能否让练习更有用：要�
 
 ## 当前可运行功能
 
+- **讲义内 AI 讲解增强：** 在已有幻灯片旁预览并插入一张带来源证据的 AI 讲解页，可编辑、重新生成、移动、保存和重开，原稿保持完整。
+
 - **学生工作区：** 真实本地账号会话、课程搜索/筛选、讲义导航、演讲者视图、中英文控件、文字/区域标注、浏览器本地进度与讨论编辑。切换界面语言不会翻译讲义正文。
 - **教师工作区：** 课程所有权、PDF/PPTX 上传、静态预览、草稿/发布/隐藏/定时、排序与重命名、逐页备注、匿名问题活动与回答标记。部分课程标签及学生/讨论管理仍是占位。
 - **讲义助手：** 学生明确连接自己的大学账号后，使用当前页文字提问；不隐式使用维护者密钥。服务商出错时保留草稿。文字上下文不等于图像理解。
@@ -41,6 +43,18 @@ SlideMate 研究以教师讲义为依据的助手能否让练习更有用：要�
 - **离线演示与研究工具：** 明确返回“不确定”评分的特征向量几何演示、可选的行列式脚本演练、提示词哈希、同意声明数据校验与基于已有标签的一致性指标。合成样例不是实验结果。
 
 仓库包含四门示例课程、七份自包含 HTML 讲义。排除外部提供的讲义 PDF 及其提取文字/图片、本地覆盖文件、论文草稿、学生数据库与内网 Diffusion 讲稿。请上传有权使用的讲义；未删除原项目中的任何原文件。
+
+## 讲义内 AI 讲解增强
+
+打开已有讲义，选择原始幻灯片后点击 **添加讲解 / Add explanation**。教师和学生可请求解释、简化、数学推导、完整例题、示意图、对比或自定义讲解。每次请求**恰好生成一张额外幻灯片**，结合所选原稿、相邻页、完整讲义文字/备注、账号角色及可选学习目标。检查预览和来源引文，明确确认后才插入到原稿之前或之后，也可放在两张原稿之间。无需独立 Slide Studio 页面或演示项目。
+
+AI 讲解页沿用讲义阅读器的学术视觉、MathJax 和演讲者控件。原稿 ID、内容与相对顺序保持完整；讲解页独立存入账号私有 SQLite 覆盖记录，关联来源页及插入位置，采用版本冲突检查和持久化的 20 步撤销/重做。可编辑标题、要点、公式及备注，通过自然语言重新生成，移动、排序或删除讲解页，保存并重新打开同一讲义。手动修改保留引文并标记为需审核；重新生成的预览确认前不会替换已保存页面。
+
+生成复用既有服务端 AI 模式：大学模式使用绑定当前账号的大学连接，operator 模式使用已配置的服务端维护者服务商。大学模式不会回退到维护者密钥。发送讲义文字/备注需明确同意。结构化输出与精确引文检查后单独调用模型审核，最多修正一次并复查。未增加依赖或配置值。
+
+限制：最多 200 张原稿、80,000 个来源字符、每账号每讲义 50 张讲解页、一个待确认预览、20 步撤销/重做及 2 MiB 覆盖记录/历史上限；课程原有上传限制仍适用。无新增 OCR 或图像理解；PDF/PPTX 数学符号需人工检查。示意图表达有来源支持的关系，不重建原图。引文匹配与模型审核不能保证事实正确。来源文字/备注变化后，旧讲解页保留，但在新版本中隐藏并锁定。旧 Studio 项目数据不删除，暂无自动迁移。真实模型质量尚未验证。
+
+面板可见地标注 [Westlake-AGI-Lab / Auto-Slides](https://github.com/Westlake-AGI-Lab/Auto-Slides)。本功能参考其架构独立实现，未复制代码或提示词。[流程、架构与限制](docs/slide-generation.md)说明实现细节；`npm run test:augmentation` 使用明确的模拟服务商执行浏览器验收。本次仅本地工作，未授权提交、推送或部署。
 
 ## 系统架构
 
@@ -116,7 +130,7 @@ slidemate demo determinants --output /tmp/slidemate-determinants --mock --port 8
 
 普通服务使用 `slidemate serve`（回环端口 8765），可传 `--web-root`、`--deck`、`--host`、`--port`。默认是随包通用讲稿，不是私有导入讲义。手动配置工作区时，先用 `python -m slidemate.auth --db /absolute/private/accounts.sqlite3 --password-file /absolute/private/seed.json` 初始化账号（JSON 包含 `student_password`、`teacher_password`，均至少 12 字符），再运行 `python -m slidemate.teaching --db /absolute/private/accounts.sqlite3 --web /absolute/checkout/src/slidemate/web --seed-demo` 导入示例。服务启动时 `WORKSPACE_AUTH_DB` 使用同一数据库。
 
-- 学生默认 `PPT_AI_MODE=university`。模型别名 `deepseek-flash`、`glm-flash`、`Qwen`，端点固定在适配器中；使用完整非流式 Chat Completions，禁用图片/视觉练习，不回退到维护者密钥。课程讲义即使设置 operator 也强制大学模式。
+- 学生默认 `PPT_AI_MODE=university`。模型别名 `deepseek-flash`、`glm-flash`、`Qwen`，端点固定在适配器中；使用完整非流式 Chat Completions，禁用图片/视觉练习，不回退到维护者密钥。课程问答强制大学模式；讲义增强使用已配置的服务端 AI 模式。
 - `PPT_AI_MODE=operator` 为旧独立讲稿启用 Responses 流程，使用 `OPENAI_API_KEY`、`OPENAI_API_BASE`、`OPENAI_MODEL`。视觉练习需要视觉模型。继承的默认模型只是配置值，不保证账号可用或兼容。明确配置后重启；不要用该模式为学生课程提供服务。
 - `WORKSPACE_AUTH_DB`、`CLASSROOM_DATA_DIR` 指向私有持久化目录；上传文件位于账号库旁的 `lecture-files/`，应一起备份。`LIBREOFFICE_BIN` 可指定转换器；`LECTURE_UPLOAD_MB` 默认 40，最多 200 页。
 - Host/网段限制、额度、大学会话、匿名化与独立研究配置见[配置说明](docs/configuration.md)。额度按 HTTP 事务计数，不是内部智能体调用或金额上限。
@@ -175,4 +189,4 @@ data/                      私有数据，仅保留说明文件
 
 ## 参与贡献
 
-阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。保持领域逻辑可独立测试，在边界校验模型输出，同步英文主文档 README.md、英文兼容副本 README.en.md 和中文 README.zh-CN.md，修改提示词时更新哈希。区分已实现行为与待完成研究。不要在 issue 或 PR 中提交密钥、私有讲义、学生作答或自动生成的账号文件。
+阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。保持领域逻辑可独立测试，在边界校验模型输出，同步中文 README.md、英文 README.en.md 和中文兼容副本 README.zh-CN.md，修改提示词时更新哈希。区分已实现行为与待完成研究。不要在 issue 或 PR 中提交密钥、私有讲义、学生作答或自动生成的账号文件。

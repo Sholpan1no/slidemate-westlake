@@ -55,7 +55,7 @@ const {startWorkspace,studentPassword,teacherPassword}=require('./helpers/worksp
   await sp.locator('#agentLauncher').click();await sp.locator('#agentInput').fill('Explain the direction that projection removes.');
   assert.equal(await sp.locator('#agentInput').inputValue(),'Explain the direction that projection removes.');
   await sp.locator('#agentClose').click();
-  await sp.locator('#sourceLanguage').click();assert.match(await sp.locator('.source-header').innerText(),/课程/);
+  await sp.evaluate(()=>PPTI18n.setLanguage('en'));await sp.locator('#sourceLanguage').click();assert.equal(await sp.locator('#sourceLanguage').innerText(),'English');assert.match(await sp.locator('#augmentationToggle').innerText(),/添加讲解/);
   await sp.locator('#sourceLanguage').click();
   fs.mkdirSync(path.join(__dirname,'../results/browser'),{recursive:true});
   await tp.screenshot({path:path.join(__dirname,'../results/browser/teacher.png')});

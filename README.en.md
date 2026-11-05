@@ -33,6 +33,8 @@ This is the paper's proposed methodology. The current implementation provides a 
 
 ## What you can run
 
+- **In-context lecture augmentation:** preview and insert one evidence-linked AI explanation beside an existing slide; edit, regenerate, move, save and reopen without modifying originals.
+
 - **Student workspace:** real local account sessions, course search/filtering, lecture navigation, presenter view, English/Chinese controls, text/region annotations, browser-local progress and discussion composition. Interface language switching does not translate lecture content.
 - **Teacher workspace:** owned courses, PDF/PPTX upload, static slide previews, draft/publish/hide/scheduling, order and title changes, slide notes, anonymized question activity and answer flags. Several course tabs and student/discussion management remain placeholders.
 - **Slide assistant:** current-page text questions through an explicitly connected university account; no implicit use of a maintainer key. Provider errors preserve drafts. Current-page text context is not image understanding.
@@ -41,6 +43,18 @@ This is the paper's proposed methodology. The current implementation provides a 
 - **Offline demonstrations and research tools:** eigenvector geometry with explicitly uncertain assessment, an optional scripted determinant rehearsal, versioned prompt hashes, consent-declaration dataset validation, and agreement metrics over supplied labels. Synthetic fixtures are never study results.
 
 The release includes four example courses with seven self-contained HTML lectures. Externally supplied lecture PDFs, their extracted text/images, local overrides, the paper draft, student databases and the internal Diffusion deck are excluded. Upload a lecture you have permission to use; no original files are removed from the source project.
+
+## In-context lecture augmentation
+
+Open an existing lecture and select **Add explanation**. Teachers and students can ask for an explanation, simplification, derivation, worked example, schematic, comparison or custom clarification. Each request produces **exactly one additional slide** using the selected original slide, nearby slides, full lecture text/notes, the account role and an optional learning objective. Review the preview and quoted evidence, then explicitly confirm insertion before or after an original slide, including between two originals. There is no separate Slide Studio page or presentation project.
+
+AI additions use the lecture viewer's academic theme, MathJax and presenter controls. Original IDs, content and relative order remain intact. Additions are stored separately in account-private SQLite overlays, with source-slide/placement links, optimistic version checks and 20-step persisted undo/redo. Edit title, points, formula and notes; regenerate with natural-language instructions; move, reorder or delete additions; save and reopen the same lecture. Manual changes keep source references and are marked for review. Regeneration preserves the saved slide until its replacement preview is confirmed.
+
+Generation reuses the existing server AI mode: an account-bound university connection in university mode, or the already configured server-side operator provider in operator mode. University mode never falls back to an operator key. Lecture-text/notes transfer requires explicit consent. Structured output and exact source quotes are checked, followed by a separate model review and at most one adjustment/review. No new dependencies or configuration values are required.
+
+Limits: 200 original pages, 80,000 source characters, 50 additions per account/lecture, one pending preview, 20 undo/redo states and a 2 MiB overlay/history cap. Existing course upload limits still apply. No OCR or image understanding is added; PDF/PPTX mathematics must be reviewed. Schematics represent supported relationships rather than reproducing original figures. Quote matching and model review do not guarantee factual accuracy. If source text/notes change, saved additions are retained but hidden and locked against that changed revision. Legacy studio project rows remain untouched; automatic migration is not provided. Live model quality remains unverified.
+
+The panel visibly credits [Westlake-AGI-Lab / Auto-Slides](https://github.com/Westlake-AGI-Lab/Auto-Slides). Its architectural ideas informed this independent implementation; no reference code or prompts are copied. See [workflow, architecture and limits](docs/slide-generation.md) and run `npm run test:augmentation` for the browser acceptance test using an explicit mocked provider. All work remains local; no commit, push or deployment is authorized.
 
 ## Architecture
 
@@ -116,7 +130,7 @@ Each output directory must be empty. These demos use the explicitly local classr
 
 Ordinary serving uses `slidemate serve` (loopback port 8765), with optional `--web-root`, `--deck`, `--host`, `--port`. The default deck is the bundled generic presentation, not an imported private lecture. For an explicitly configured workspace, initialize accounts with `python -m slidemate.auth --db /absolute/private/accounts.sqlite3 --password-file /absolute/private/seed.json` (JSON keys `student_password`, `teacher_password`, each at least 12 characters), then import examples using `python -m slidemate.teaching --db /absolute/private/accounts.sqlite3 --web /absolute/checkout/src/slidemate/web --seed-demo`. Use that same database in `WORKSPACE_AUTH_DB` at startup.
 
-- `PPT_AI_MODE=university` is the default for students. Supported model aliases are `deepseek-flash`, `glm-flash`, `Qwen`; the endpoint is fixed in the adapter. The interface uses complete non-streaming Chat Completions responses. Images/visual practice are disabled. There is no operator-key fallback; catalog lectures enforce this mode even if operator mode is selected.
+- `PPT_AI_MODE=university` is the default for students. Supported model aliases are `deepseek-flash`, `glm-flash`, `Qwen`; the endpoint is fixed in the adapter. The interface uses complete non-streaming Chat Completions responses. Images/visual practice are disabled. There is no operator-key fallback; course Q&A enforces this mode; augmentation follows the configured server AI mode.
 - `PPT_AI_MODE=operator` enables the legacy standalone-deck Responses workflow with `OPENAI_API_KEY`, `OPENAI_API_BASE`, `OPENAI_MODEL`. A vision-capable model is necessary for visual practice. The inherited model default is an application setting, not a guarantee of account availability or provider compatibility. Configure the provider explicitly and restart. This mode is for the standalone deck, not student course serving.
 - `WORKSPACE_AUTH_DB` and `CLASSROOM_DATA_DIR` select private persistence. Uploads live in `lecture-files/` beside the account database. Back them up together. `LIBREOFFICE_BIN` can select the converter; `LECTURE_UPLOAD_MB` defaults to 40 (maximum 200 slides).
 - Host/network allowlists, quotas, university session limits, anonymization and separate research settings are described in [configuration](docs/configuration.md). Rate limits count HTTP transactions, not internal agent calls or money.
@@ -175,4 +189,4 @@ Manuscript supplied by the authors: Sholpan Amankeldi, Wenjia Jiang, and Chi Zha
 
 ## Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md). Keep domain logic independently testable, validate provider outputs at boundaries, keep README.md (primary English), README.en.md (English compatibility copy), and README.zh-CN.md aligned, and update prompt hashes when changing prompts. Document implemented behavior and pending research separately. Never submit keys, private lectures, student responses or generated account files in issues or pull requests.
+Read [CONTRIBUTING.md](CONTRIBUTING.md). Keep domain logic independently testable, validate provider outputs at boundaries, keep README.md (Chinese), README.en.md (English), and README.zh-CN.md (Chinese compatibility copy) aligned, and update prompt hashes when changing prompts. Document implemented behavior and pending research separately. Never submit keys, private lectures, student responses or generated account files in issues or pull requests.

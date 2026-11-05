@@ -14,6 +14,9 @@
     "socratic-assessor.v1.txt": "6ac6105aeef1df3abdef4a2b67339ac3d989f997e31a73f84c7ac83279f2c96b",
     "socratic-questioner.v1.txt": "e2bc776cceab9ea1d734449fe9358c96cc7a508c000b8d9db06f5929cdd1fafd",
     "socratic-tutor.v1.txt": "19ec6dff8b94937f9cad02869d256c1cef79421cd98ab5443744a4cf4a3d9462",
-    "socratic-curator.v1.txt": "fbea6d3884564b1f3e748460bc655b9562ecb85e3383abb841c50ba06065917d"
+    "socratic-curator.v1.txt": "fbea6d3884564b1f3e748460bc655b9562ecb85e3383abb841c50ba06065917d",
+    "augmentation-generate.v1.txt": "ac932fd8562664896915bb1def2c5c695f348c49039e71ab3bd0645c6903c51c",
+    "augmentation-verify.v1.txt": "46bd248032d53bff11ce03d90dcc2159b7049d9514195287079450c026ce09bc",
+    "augmentation-adjust.v1.txt": "5420417e17ce9bf2a12d33ee9fee885647d8f07d934c1630911f6a44ccb9db68"
   }
 }

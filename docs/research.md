@@ -31,3 +31,7 @@ The abstract, evaluation sections and appendices still contain `[N]`, `[0.xx]`, 
 Freeze sources, reviewed questions, model versions, prompt hashes, request settings and treatment definitions. Obtain applicable consent/ethics approval and independently annotate grounding, Bloom demand, rubrics, misconceptions and hint leakage. Keep held-out retention/transfer items separate from practice. Implement documented controls and ablations, calibrate judges against human labels, measure uncertainty, latency and cost, and distinguish synthetic from human evidence. Report completed measurements only; the existing smoke test cannot substantiate efficacy.
 
 The manuscript license is TBD. No repository license or publication metadata is inferred. See `CITATION.bib` and `NOTICE.md`.
+
+## In-context augmentation (2026-11-05)
+
+The [augmentation workflow](slide-generation.md) adds one source-grounded explanatory slide beside an original lecture slide, with preview confirmation, role/objective context, exact-quote checks, separate model review and bounded adjustment. Auto-Slides informs the architecture, with no reference code copied. This replaces the standalone presentation-authoring interface. It does not complete the manuscript's before-class practice pipeline or establish evaluation/learning results. Transport fixtures verify software behavior; live model fidelity, mathematical correctness and pedagogical efficacy require separate evaluation.

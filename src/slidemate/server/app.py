@@ -225,6 +225,9 @@ class PresentationHandler(SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
     def workspace_get(self, route, head):
+        from .generation import get as slides_get
+        if (route in ("/slides", "/slides.html") or (route.startswith("/api/slides/") or route.startswith("/api/lecture-augmentation"))) and slides_get(self, route, head, accounts(), teaching(), BASE_DIR, HTML_NAME):
+            return True
         # DB join on every request also handles deletions and role changes immediately.
         account = accounts().account(self.workspace_token())
         if route in ('/', '/login', '/login/', '/login.html', '/student.html') and account:
@@ -335,6 +338,7 @@ class PresentationHandler(SimpleHTTPRequestHandler):
             else: self.json_response(401, {'error': MESSAGE})
         elif route == '/api/auth/logout':
             accounts().logout(self.workspace_token())
+            university.SESSIONS.remove(self.student_sid())
             self.workspace_response({'redirect': '/student.html'}, '')
         else: self.json_response(404, {'error': 'Not found'})
         return True
@@ -458,13 +462,20 @@ class PresentationHandler(SimpleHTTPRequestHandler):
             if lecture is None:
                 self.send_error(404)
                 return
-            source = render_lecture((BASE_DIR / HTML_NAME).read_text(encoding='utf-8'), course, lecture)
-            context=json.dumps(dict(course=course['id'],lecture=lecture['id'],preview=preview,notes=teaching().notes(course['id'],lecture['id']))).replace('<','\\u003c')
+            from .generation import store as augmentation_store
+            augmentation = None
+            if account:
+                try: augmentation = augmentation_store(accounts(), teaching()).read(account, course['id'], lecture['id'])
+                except TeachingError: pass  # Unextractable sources must remain readable.
+            source = render_lecture((BASE_DIR / HTML_NAME).read_text(encoding='utf-8'), course, lecture, augmentation)
+            route_pages = json.loads(source.split('<script id="sourceLectureData" type="application/json">',1)[1].split('</script>',1)[0])['pages']
+            context=json.dumps(dict(course=course['id'],lecture=lecture['id'],preview=preview,notes=teaching().notes(course['id'],lecture['id']),routePages=[p.get('originPage') for p in route_pages])).replace('<','\\u003c')
             source=source.replace('</body>','<script id="studyContext" type="application/json">'+context+'</script><script src="/assets/study-events.js"></script></body>')
             if preview:
-                source=source.replace('</head>','<style>#agentPanel,#agentLauncher,#agentScrim,#sourceAskAssistant,.source-study-tools,#sourceEdit,#sourceNotes,.source-header-tools .source-mode-button{display:none!important}</style></head>')
+                source=source.replace('</head>','<style>#agentLauncher,#sourceAskAssistant,.source-study-tools,#sourceEdit,#sourceNotes,.source-header-tools .source-mode-button{display:none!important}</style></head>')
             body=source.encode('utf-8')
             self.send_response(200)
+            self.send_header('Cache-Control', 'no-store')
             self.send_header('Content-Type', 'text/html; charset=utf-8')
             self.send_header('Content-Length', str(len(body)))
             self.end_headers()
@@ -577,6 +588,9 @@ class PresentationHandler(SimpleHTTPRequestHandler):
             origin = self.headers.get("Origin")
             expected_origin = university.secure_origin(self) or f"http://{self.headers.get('Host')}"
             route = unquote(urlsplit(self.path).path)
+            from .generation import post as slides_post
+            if (route.startswith("/api/slides/") or route=="/api/lecture-augmentation") and slides_post(self, route, origin, expected_origin, accounts(), teaching(), REQUEST_LIMITS):
+                return
             if self.workspace_post(route, origin, expected_origin):
                 return
             if origin and origin != expected_origin:
@@ -620,7 +634,8 @@ class PresentationHandler(SimpleHTTPRequestHandler):
                 acquired = True
                 self.connection.settimeout(90)
                 university.probe(data.get('token'), data.get('model'))
-                sid = university.SESSIONS.create(data['token'], data['model'])
+                connection_account = accounts().account(self.workspace_token())
+                sid = university.SESSIONS.create(data['token'], data['model'], owner=connection_account['id'] if connection_account else '')
                 university.SESSIONS.remove(self.student_sid())
                 self.student_response({'connected': True, 'model': data['model'],
                     'expiresAt': university.SESSIONS.get(sid).expires}, sid)
