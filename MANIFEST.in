@@ -1,4 +1,4 @@
-include README.md README.en.md NOTICE.md CITATION.bib CONTRIBUTING.md SECURITY.md
+include README.md README.en.md README.zh-CN.md 使用说明.md NOTICE.md CITATION.bib CONTRIBUTING.md SECURITY.md
 include requirements.txt requirements.lock.txt package.json package-lock.json .env.example
 recursive-include docs *.md
 recursive-include tests *.py *.cjs

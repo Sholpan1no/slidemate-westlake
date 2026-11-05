@@ -1,29 +1,37 @@
-# SlideMate
+# SlideMate: Turning Lecture Slides into Useful Practice
 
-**Turning lecture slides into useful practice.**
+**Read the lecture. Explain your reasoning. Revise before revealing the answer.**
 
-[中文](README.md) · [Quick walkthrough](docs/user-guide.md) · [Architecture](docs/architecture.md) · [Paper alignment](docs/research.md) · [API](docs/api.md) · [Verification](docs/testing.md)
+[Quick start](#quick-start) · [User guide](docs/user-guide.md) · [Architecture](docs/architecture.md) · [Paper and implementation](docs/research.md) · [API](docs/api.md) · [中文](README.zh-CN.md)
 
-SlideMate is a local research demo for lecture-grounded learning: read a slide, explain an idea in your own words, receive feedback, and revise before opening an explanation. It combines a bilingual browser workspace, instructor course management, reviewed conceptual practice, and an experimental visual Socratic pipeline.
+SlideMate is a research prototype that turns lecture materials into guided practice. It brings slide reading, instructor-reviewed questions, free-text attempts, and feedback into one browser workspace. Students work next to the lecture they are studying; instructors manage their materials and review the practice built around them.
 
-This is an independent repository derived from [Westlake-AGI-Lab/westlake-html-presentation](https://github.com/Westlake-AGI-Lab/westlake-html-presentation), not a GitHub fork. The existing Xiaoxi student interface and supplied brand assets are preserved. “SlideMate” names the research system; “Xiaoxi / 小西” names its assistant and workspace.
+The accompanying manuscript, *SlideMate: Turning Lecture Slides into Useful Practice*, is by **Sholpan Amankeldi, Wenjia Jiang, and Chi Zhang**, AGI Lab, Westlake University. This repository implements parts of its design. The manuscript is a draft; its placeholder results do not establish completed experiments or learning gains. The [implementation audit](docs/research.md) documents the correspondences and remaining gaps.
 
-> **Research status.** The supplied manuscript, *SlideMate: Turning Lecture Slides into Useful Practice*, is a draft with unresolved design choices and placeholder results. This repository is an executable prototype, not a completed reproduction of every paper claim. No learning gains, comparative scores, user-study results, acceptance, or official institutional authorization are claimed. See [the implementation audit](docs/research.md) before using it in a paper.
+## Why SlideMate?
 
-## Motivation and research objective
+A correct AI-assisted homework answer does not, by itself, show that a student understands a concept. When an assistant supplies the solution immediately, students can finish an exercise without explaining why the solution holds. Instructors also lose an opportunity to see where the reasoning breaks down.
 
-A correct AI-assisted homework answer does not establish understanding. The manuscript investigates whether lecture-grounded assistants can elicit retrieval and self-explanation, target cognitively demanding questions, and provide formative feedback before worked solutions.
+SlideMate investigates whether an assistant grounded in the instructor's own lecture can make practice more useful: ask students to construct an answer, identify what their attempt supports, and guide revision before showing a worked explanation. Its research design connects four learning-science principles to concrete behavior:
 
-Its proposed contributions are a learning-science-informed, removable-component design; a multi-agent system for instructor-reviewed, lecture-grounded practice; and computational and human evaluation. These are research objectives. The bundled code supports parts of this design, while the full ablation framework, baseline comparisons, calibrated judges, transfer study, and reported results remain unimplemented or unverified.
+- **Retrieval practice:** require an attempt before assistance.
+- **Self-explanation:** ask students to explain, apply, or challenge an idea in their own words.
+- **Revised Bloom taxonomy:** target the cognitive process a question requires, including application and evaluation.
+- **Formative assessment:** use criterion-level feedback and staged hints to guide the next attempt.
 
-The paper describes five roles in two phases:
+These principles motivate the design. Their effects on learning still need to be measured.
 
-- **Authoring:** Curator extracts concepts and evidence; Questioner drafts explanation, application and counterexample questions with rubrics; Pedagogy Critic checks grounding, cognitive demand and diagnostic value before instructor review.
-- **Practice:** Assessor checks free-text attempts against criteria; Tutor provides staged assistance after attempts and eventually a worked explanation.
+## Research design: authoring and practice
 
-Retrieval practice motivates try-first assistance; self-explanation motivates open answers; the revised Bloom taxonomy sets intended cognitive demand; formative assessment motivates criterion feedback. Runtime checks and model critiques do not prove that these pedagogical goals are achieved.
+The paper proposes five agent roles in two phases, with instructor review before students see the questions.
 
-## What runs today
+**Before class**, a **Curator** extracts concepts and supporting evidence from slides, speaker notes, and optional aligned transcripts. A **Questioner** drafts explanation, application, and counterexample questions with reference answers, rubric criteria, and anticipated misconceptions. A **Pedagogy Critic** checks grounding, cognitive demand, and diagnostic value, and requests revisions. The instructor reviews the concept catalog and question bank before release.
+
+**During practice**, an **Assessor** checks a student's free-text attempt against the rubric and identifies missing reasoning or a misconception. A **Tutor** uses that assessment to offer staged assistance and invite revision before a worked explanation. Progress summarizes practice outcomes rather than estimating latent mastery.
+
+This is the paper's proposed methodology. The current implementation provides a reviewed question-bank workflow and a separate, on-demand visual pipeline with five versioned role prompts. The complete before-class draft–critique–revise loop, configurable Bloom mixture, aligned-transcript pipeline, and seven paper ablations are not implemented. Ordinary slide Q&A answers directly; try-first behavior belongs to the practice workflows.
+
+## What you can run
 
 - **Student workspace:** real local account sessions, course search/filtering, lecture navigation, presenter view, English/Chinese controls, text/region annotations, browser-local progress and discussion composition. Interface language switching does not translate lecture content.
 - **Teacher workspace:** owned courses, PDF/PPTX upload, static slide previews, draft/publish/hide/scheduling, order and title changes, slide notes, anonymized question activity and answer flags. Several course tabs and student/discussion management remain placeholders.
@@ -60,7 +68,7 @@ Python domain modules own state and validation; HTTP handlers route requests and
 - Node.js **22+** and locked Playwright dependencies for frontend tests only. Optional WASI C++ tooling is separate and disabled by default.
 - No model key is needed to install, sign in, manage courses, read examples, or run the offline tests. Live AI requires a suitable account/provider and server-side network access.
 
-## Install and start
+## Quick start
 
 ```sh
 git clone https://github.com/Sholpan1no/slidemate-westlake.git
@@ -84,6 +92,14 @@ slidemate demo workspace --port 8794 --data-dir /tmp/slidemate-demo-state --mock
 
 The bootstrap forces loopback, isolates provider configuration and clears inherited operator credentials. It does **not** mock AI responses. A student can explicitly connect their own university Private Token in Xiaoxi; connection itself performs an inference probe. Do not use actual campus login passwords. The token remains in server memory and is never written to config or browser storage. University text inference needs campus connectivity/VPN on the **server**, and has not been tested here with a real token.
 
+### Walk through the demo
+
+1. **Read as a student.** Sign in as DEMO2026, find a course, and open a lecture. Navigate, inspect notes, or annotate text. EN/中文 changes controls, not lecture content.
+2. **Review as an instructor.** Sign in as 202400000, manage a course, and upload a permitted PDF or PPTX. Inspect the draft and publish explicitly. PPTX needs LibreOffice; both formats produce static slides.
+3. **Connect AI explicitly, if needed.** Open Xiaoxi and connect your own university Private Token. This is optional for reading and course management; connecting probes inference and may use quota.
+
+See the [user guide](docs/user-guide.md) for privacy boundaries, practice, and troubleshooting.
+
 ### Separate practice demonstrations
 
 ```sh
@@ -102,10 +118,10 @@ Ordinary serving uses `slidemate serve` (loopback port 8765), with optional `--w
 
 - `PPT_AI_MODE=university` is the default for students. Supported model aliases are `deepseek-flash`, `glm-flash`, `Qwen`; the endpoint is fixed in the adapter. The interface uses complete non-streaming Chat Completions responses. Images/visual practice are disabled. There is no operator-key fallback; catalog lectures enforce this mode even if operator mode is selected.
 - `PPT_AI_MODE=operator` enables the legacy standalone-deck Responses workflow with `OPENAI_API_KEY`, `OPENAI_API_BASE`, `OPENAI_MODEL`. A vision-capable model is necessary for visual practice. The inherited model default is an application setting, not a guarantee of account availability or provider compatibility. Configure the provider explicitly and restart. This mode is for the standalone deck, not student course serving.
-- `WORKSPACE_AUTH_DB` and `CLASSROOM_DATA_DIR` select private persistence. Uploads live in `lecture-files/` beside the account database. Back up them together. `LIBREOFFICE_BIN` can select the converter; `LECTURE_UPLOAD_MB` defaults to 40 (maximum 200 slides).
+- `WORKSPACE_AUTH_DB` and `CLASSROOM_DATA_DIR` select private persistence. Uploads live in `lecture-files/` beside the account database. Back them up together. `LIBREOFFICE_BIN` can select the converter; `LECTURE_UPLOAD_MB` defaults to 40 (maximum 200 slides).
 - Host/network allowlists, quotas, university session limits, anonymization and separate research settings are described in [configuration](docs/configuration.md). Rate limits count HTTP transactions, not internal agent calls or money.
 
-## Verify a checkout
+## Reproducibility and verification
 
 ```sh
 python -m pip check
@@ -121,13 +137,6 @@ slidemate prompts
 ```
 
 Tests create disposable local state and use model fixtures; no provider billing or student data is required. Node is needed for `unit`; `--suite python` runs only Python. `--suite browser` checks standalone presentation/annotation workflows. `test:student` checks real local sessions, filters and responsive layouts; `test:workflows` checks teacher upload/publication and student reading with a generated PDF. The optional C++ execution test is skipped without its separate toolchain. [Testing documentation](docs/testing.md) records actual coverage and limitations. Research commands require a source checkout; the installed wheel supports serving and demonstrations.
-
-
-Region selection survives the assistant closing its panel; an actual viewport resize still cancels the selection so stale coordinates are not captured.
-
-Teacher note drafts survive reader-frame loading and slide changes within the open lecture; save explicitly to persist them.
-
-Completed JSON responses release student concurrency slots before the body is sent, so an immediate follow-up model switch or question does not receive a stale busy error.
 
 ## Project structure
 
@@ -158,7 +167,7 @@ Browser annotations, progress, archives and discussions are scoped to the browse
 
 Visual and reviewed-bank practice use different gates and labels. The visual path currently requires two distinct accepted attempts and a supported revision, whereas the manuscript describes a different eventual-explanation policy. The reviewed bank has two hints, not the manuscript's tentative three. The complete offline authoring/critique/revision pipeline and seven paper ablations are not implemented. Prompt/version checks, evidence validation and gates cannot establish understanding, visual accuracy, factuality or absence of answer leakage. Real model behavior, campus compatibility, comparative results and human learning outcomes remain unverified.
 
-No project license is assigned: the paper's license is TBD and the owner has not selected one. Do not treat source availability as an open-source license grant. Third-party notices remain alongside vendor files; university marks and supplied assets do not imply endorsement. See [attribution and provenance](NOTICE.md). The repository is private pending the owner's publication and licensing decisions.
+SlideMate is independently organized from [Westlake-AGI-Lab/westlake-html-presentation](https://github.com/Westlake-AGI-Lab/westlake-html-presentation), not a GitHub fork. SlideMate names the research system; Xiaoxi / 小西 names the assistant and workspace. Supplied content and brand assets are preserved. No project license is assigned: the paper's license is TBD and the owner has not selected one. Do not treat source availability as an open-source license grant. Third-party notices remain alongside vendor files; university marks and supplied assets do not imply endorsement. See [attribution and provenance](NOTICE.md). The repository is private pending the owner's publication and licensing decisions.
 
 ## Citation
 
@@ -166,4 +175,4 @@ Manuscript supplied by the authors: Sholpan Amankeldi, Wenjia Jiang, and Chi Zha
 
 ## Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md). Keep domain logic independently testable, validate provider outputs at boundaries, preserve bilingual documentation, and update prompt hashes when changing prompts. Document implemented behavior and pending research separately. Never submit keys, private lectures, student responses or generated account files in issues or pull requests.
+Read [CONTRIBUTING.md](CONTRIBUTING.md). Keep domain logic independently testable, validate provider outputs at boundaries, keep README.md (primary English), README.en.md (English compatibility copy), and README.zh-CN.md aligned, and update prompt hashes when changing prompts. Document implemented behavior and pending research separately. Never submit keys, private lectures, student responses or generated account files in issues or pull requests.

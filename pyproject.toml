@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "slidemate-westlake"
 version = "0.1.0"
 description = "SlideMate: lecture-grounded practice, classroom workflows, and research tools"
-readme = "README.en.md"
+readme = "README.md"
 requires-python = ">=3.10"
 dependencies = ["Pillow>=11.3.0,<13", "argon2-cffi>=25.1.0,<26", "PyMuPDF>=1.26,<2"]
 

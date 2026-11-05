@@ -1,66 +1,74 @@
-# SlideMate
+# SlideMate: Turning Lecture Slides into Useful Practice
 
-**把课堂幻灯片转化为有用的练习。**
+**Read the lecture. Explain your reasoning. Revise before revealing the answer.**
 
-[English](README.en.md) · [操作指南](docs/user-guide.md) · [架构](docs/architecture.md) · [论文对照](docs/research.md) · [API](docs/api.md) · [验证](docs/testing.md)
+[Quick start](#quick-start) · [User guide](docs/user-guide.md) · [Architecture](docs/architecture.md) · [Paper and implementation](docs/research.md) · [API](docs/api.md) · [中文](README.zh-CN.md)
 
-SlideMate 是面向讲义学习的本地研究演示：阅读幻灯片，用自己的话解释概念，获得反馈，修订答案后再查看讲解。系统结合双语浏览器工作区、教师课程管理、经审核的概念练习与实验性视觉苏格拉底式流程。
+SlideMate is a research prototype that turns lecture materials into guided practice. It brings slide reading, instructor-reviewed questions, free-text attempts, and feedback into one browser workspace. Students work next to the lecture they are studying; instructors manage their materials and review the practice built around them.
 
-本仓库独立整理自 [Westlake-AGI-Lab/westlake-html-presentation](https://github.com/Westlake-AGI-Lab/westlake-html-presentation)，不是 GitHub fork。保留既有小西学生界面与提供的品牌素材。SlideMate 是研究系统名称，Xiaoxi / 小西是助手与工作区名称。
+The accompanying manuscript, *SlideMate: Turning Lecture Slides into Useful Practice*, is by **Sholpan Amankeldi, Wenjia Jiang, and Chi Zhang**, AGI Lab, Westlake University. This repository implements parts of its design. The manuscript is a draft; its placeholder results do not establish completed experiments or learning gains. The [implementation audit](docs/research.md) documents the correspondences and remaining gaps.
 
-> **研究状态。** 作者提供的 *SlideMate: Turning Lecture Slides into Useful Practice* 是含有待定设计与结果占位符的论文草稿。本仓库是可运行原型，并未完整复现论文的全部主张。不声称学习收益、对比得分、用户研究结果、录用或学校官方授权。用于论文前请阅读[实现对照](docs/research.md)。
+## Why SlideMate?
 
-## 研究动机与目标
+A correct AI-assisted homework answer does not, by itself, show that a student understands a concept. When an assistant supplies the solution immediately, students can finish an exercise without explaining why the solution holds. Instructors also lose an opportunity to see where the reasoning breaks down.
 
-借助 AI 得到正确作业答案不能证明学生理解。论文研究讲义驱动的助手能否促进检索练习、自我解释和较高认知要求的问题，并在完整解析之前提供形成性反馈。
+SlideMate investigates whether an assistant grounded in the instructor's own lecture can make practice more useful: ask students to construct an answer, identify what their attempt supports, and guide revision before showing a worked explanation. Its research design connects four learning-science principles to concrete behavior:
 
-论文拟提出：学习科学原则与可移除组件对应的设计；教师审核、讲义驱动的多智能体练习系统；计算实验与真人评估。这些属于研究目标。代码已支持其中部分设计，完整消融框架、基线比较、校准评审、迁移研究与论文结果仍未实现或未验证。
+- **Retrieval practice:** require an attempt before assistance.
+- **Self-explanation:** ask students to explain, apply, or challenge an idea in their own words.
+- **Revised Bloom taxonomy:** target the cognitive process a question requires, including application and evaluation.
+- **Formative assessment:** use criterion-level feedback and staged hints to guide the next attempt.
 
-论文提出两个阶段的五种角色：
+These principles motivate the design. Their effects on learning still need to be measured.
 
-- **课前编写：** Curator 提取概念与证据；Questioner 编写解释、应用和反例题及评分标准；Pedagogy Critic 检查依据、认知要求和诊断价值，之后由教师审核。
-- **练习：** Assessor 按标准评估自由文本作答；Tutor 在尝试后提供分阶段帮助，最终提供完整讲解。
+## Research design: authoring and practice
 
-检索练习对应先尝试后帮助；自我解释对应开放作答；修订版 Bloom 分类对应目标认知要求；形成性评估对应逐标准反馈。程序校验和模型审查不能证明教学目标已实现。
+The paper proposes five agent roles in two phases, with instructor review before students see the questions.
 
-## 当前可运行功能
+**Before class**, a **Curator** extracts concepts and supporting evidence from slides, speaker notes, and optional aligned transcripts. A **Questioner** drafts explanation, application, and counterexample questions with reference answers, rubric criteria, and anticipated misconceptions. A **Pedagogy Critic** checks grounding, cognitive demand, and diagnostic value, and requests revisions. The instructor reviews the concept catalog and question bank before release.
 
-- **学生工作区：** 真实本地账号会话、课程搜索/筛选、讲义导航、演讲者视图、中英文控件、文字/区域标注、浏览器本地进度与讨论编辑。切换界面语言不会翻译讲义正文。
-- **教师工作区：** 课程所有权、PDF/PPTX 上传、静态预览、草稿/发布/隐藏/定时、排序与重命名、逐页备注、匿名问题活动与回答标记。部分课程标签及学生/讨论管理仍是占位。
-- **讲义助手：** 学生明确连接自己的大学账号后，使用当前页文字提问；不隐式使用维护者密钥。服务商出错时保留草稿。文字上下文不等于图像理解。
-- **审核题库练习（`/api/learning`）：** 来源引文检查、教师审核、开放题、逐标准评估、两条已审核提示、解析门槛与独立可选记录/分享。Explore 是明确的另一种模式。
-- **视觉苏格拉底式原型（`/api/socratic`）：** 开始时 Curator → Questioner → Critic；每次有效作答后 Assessor → Tutor → Critic。这是即时视觉练习，不是论文完整课前编写流程。需要支持视觉的维护者模型，大学模式禁用。
-- **离线演示与研究工具：** 明确返回“不确定”评分的特征向量几何演示、可选的行列式脚本演练、提示词哈希、同意声明数据校验与基于已有标签的一致性指标。合成样例不是实验结果。
+**During practice**, an **Assessor** checks a student's free-text attempt against the rubric and identifies missing reasoning or a misconception. A **Tutor** uses that assessment to offer staged assistance and invite revision before a worked explanation. Progress summarizes practice outcomes rather than estimating latent mastery.
 
-仓库包含四门示例课程、七份自包含 HTML 讲义。排除外部提供的讲义 PDF 及其提取文字/图片、本地覆盖文件、论文草稿、学生数据库与内网 Diffusion 讲稿。请上传有权使用的讲义；未删除原项目中的任何原文件。
+This is the paper's proposed methodology. The current implementation provides a reviewed question-bank workflow and a separate, on-demand visual pipeline with five versioned role prompts. The complete before-class draft–critique–revise loop, configurable Bloom mixture, aligned-transcript pipeline, and seven paper ablations are not implemented. Ordinary slide Q&A answers directly; try-first behavior belongs to the practice workflows.
 
-## 系统架构
+## What you can run
+
+- **Student workspace:** real local account sessions, course search/filtering, lecture navigation, presenter view, English/Chinese controls, text/region annotations, browser-local progress and discussion composition. Interface language switching does not translate lecture content.
+- **Teacher workspace:** owned courses, PDF/PPTX upload, static slide previews, draft/publish/hide/scheduling, order and title changes, slide notes, anonymized question activity and answer flags. Several course tabs and student/discussion management remain placeholders.
+- **Slide assistant:** current-page text questions through an explicitly connected university account; no implicit use of a maintainer key. Provider errors preserve drafts. Current-page text context is not image understanding.
+- **Reviewed-bank practice (`/api/learning`):** source-quote checks, instructor review, open tasks, criterion assessment, two reviewed hints, explanation gates and separate optional records/sharing. Explore mode is an explicit alternative to try-first.
+- **Visual Socratic prototype (`/api/socratic`):** Curator → Questioner → Critic at start, then Assessor → Tutor → Critic per accepted attempt. This is on-demand visual practice, not the paper's full before-class authoring loop. It requires a vision-capable operator provider and is disabled in university mode.
+- **Offline demonstrations and research tools:** eigenvector geometry with explicitly uncertain assessment, an optional scripted determinant rehearsal, versioned prompt hashes, consent-declaration dataset validation, and agreement metrics over supplied labels. Synthetic fixtures are never study results.
+
+The release includes four example courses with seven self-contained HTML lectures. Externally supplied lecture PDFs, their extracted text/images, local overrides, the paper draft, student databases and the internal Diffusion deck are excluded. Upload a lecture you have permission to use; no original files are removed from the source project.
+
+## Architecture
 
 ```mermaid
 flowchart LR
-    B[浏览器：学生 / 教师 / 阅读器] --> H[HTTP 路由与访问检查]
-    H --> A[账号与课程服务]
-    A --> D[(私有 SQLite 与讲义文件)]
-    H --> P[审核题库 / 视觉练习]
-    P --> V[版本化提示词与校验]
-    H --> L[LLM 请求构建与传输]
+    B[Browser: student / teacher / reader] --> H[HTTP routes and access checks]
+    H --> A[Account and course services]
+    A --> D[(Private SQLite and lecture files)]
+    H --> P[Reviewed-bank / visual practice]
+    P --> V[Versioned prompts and validation]
+    H --> L[LLM request builder and transport]
     P --> L
-    L --> U[学生大学连接]
-    L --> O[显式维护者服务商]
-    R[离线研究 CLI] --> M[数据校验与一致性指标]
+    L --> U[Student university connection]
+    L --> O[Explicit operator provider]
+    R[Offline research CLI] --> M[Dataset validation and agreement metrics]
 ```
 
-Python 领域模块管理状态与校验；HTTP 层负责路由和边界；模型适配器负责请求格式与有界传输；浏览器管理展示与本地交互状态。提示词保留版本化原始字节（包括空白）；提示词和网页素材均包含在 Python wheel 中。无需前端构建、框架运行时、Redis、队列或预设微服务层。详见[架构与扩展点](docs/architecture.md)。
+Python domain modules own state and validation; HTTP handlers route requests and enforce boundaries; model adapters own request formats and bounded transport; the browser owns presentation and local interaction state. Prompt resources preserve their versioned bytes (including whitespace); web assets and prompts ship inside the Python wheel. No frontend compilation, framework runtime, Redis, queue or speculative service layer is required. See [architecture and extension points](docs/architecture.md).
 
-## 环境要求
+## Requirements
 
-- Python **3.10+**、pip、现代浏览器；SQLite 随 Python 提供。
-- Python 依赖：**Pillow**、**argon2-cffi**、**PyMuPDF**，统一在 `pyproject.toml` 声明。
-- PPTX 转 PDF 可选安装 **LibreOffice**（`soffice`）；直接上传 PDF 不需要。转换为静态页面，无 OCR、动画和媒体播放。
-- 仅前端测试需要 Node.js **22+** 与锁定的 Playwright。可选 WASI C++ 工具独立安装，默认关闭。
-- 安装、登录、课程管理、示例阅读及离线测试不需要模型密钥。真实 AI 需要合适账号/服务商及服务端网络。
+- Python **3.10+**, pip and a modern browser. SQLite is included with Python.
+- Python dependencies: **Pillow**, **argon2-cffi**, **PyMuPDF**, declared once in `pyproject.toml`.
+- Optional **LibreOffice** (`soffice`) for PPTX-to-PDF conversion; PDF upload works without it. Conversion is static, with no OCR, animations or media playback.
+- Node.js **22+** and locked Playwright dependencies for frontend tests only. Optional WASI C++ tooling is separate and disabled by default.
+- No model key is needed to install, sign in, manage courses, read examples, or run the offline tests. Live AI requires a suitable account/provider and server-side network access.
 
-## 安装与启动
+## Quick start
 
 ```sh
 git clone https://github.com/Sholpan1no/slidemate-westlake.git
@@ -71,41 +79,49 @@ python -m pip install -e .
 slidemate demo workspace
 ```
 
-打开 **http://127.0.0.1:8784/student.html**。私有仓库需有 GitHub 访问权限才能克隆。Windows PowerShell 使用 `.venv\Scripts\Activate.ps1` 激活环境。`python -m slidemate` 等价于 `slidemate`；源码目录也可使用 `python run.py`。
+Open **http://127.0.0.1:8784/student.html**. The private repository requires GitHub access for cloning. On Windows, activate with `.venv\Scripts\Activate.ps1` in PowerShell. `python -m slidemate` is equivalent to `slidemate`; from a checkout, `python run.py` is also available.
 
-启动工具将随机密码写入 `~/.local/share/slidemate-demo/demo-access.json`（私有权限），请仅在本机读取，禁止提交。学生账号 **DEMO2026**，教师账号 **202400000**。复用数据目录重启会保留账号、上传和课程修改，不重置密码或覆盖编辑。Ctrl+C 停止。
+The bootstrap creates generated passwords in `~/.local/share/slidemate-demo/demo-access.json` (private file permissions). Read that file locally; never commit it. Sign in as **DEMO2026** for the student view or **202400000** for the teacher view. Restarting with the same data directory retains accounts, uploads and course edits; it does not reset passwords or overwrite edits. Stop with Ctrl+C.
 
 ```sh
-# 指定新的私有目录，创建独立演示。
+# Use a new private directory for an independent demonstration.
 slidemate demo workspace --port 8794 --data-dir /tmp/slidemate-demo-state
-# 可选添加明确标记的虚构教师活动；默认不生成。
+# Optional, clearly fictional teacher activity; not enabled by default.
 slidemate demo workspace --port 8794 --data-dir /tmp/slidemate-demo-state --mock-events
 ```
 
-启动工具强制回环监听、隔离服务商配置并清除继承的维护者凭据，但**不会模拟 AI 回答**。学生可在小西中明确连接大学 Private Token，连接本身会发起一次推理验证。不要输入校园登录密码。令牌只保存在服务端内存，不写入配置或浏览器存储。大学文字推理要求**服务器**具备校园网/VPN，本次未用真实令牌验证。
+The bootstrap forces loopback, isolates provider configuration and clears inherited operator credentials. It does **not** mock AI responses. A student can explicitly connect their own university Private Token in Xiaoxi; connection itself performs an inference probe. Do not use actual campus login passwords. The token remains in server memory and is never written to config or browser storage. University text inference needs campus connectivity/VPN on the **server**, and has not been tested here with a real token.
 
-### 独立练习演示
+### Walk through the demo
+
+1. **Read as a student.** Sign in as DEMO2026, find a course, and open a lecture. Navigate, inspect notes, or annotate text. EN/中文 changes controls, not lecture content.
+2. **Review as an instructor.** Sign in as 202400000, manage a course, and upload a permitted PDF or PPTX. Inspect the draft and publish explicitly. PPTX needs LibreOffice; both formats produce static slides.
+3. **Connect AI explicitly, if needed.** Open Xiaoxi and connect your own university Private Token. This is optional for reading and course management; connecting probes inference and may use quota.
+
+See the [user guide](docs/user-guide.md) for privacy boundaries, practice, and troubleshooting.
+
+### Separate practice demonstrations
 
 ```sh
 slidemate demo eigen --output /tmp/slidemate-eigen --port 8782
-# 或停止上面的服务后，启动脚本化行列式演练：
+# Or, stop that server first and run the scripted determinant rehearsal:
 slidemate demo determinants --output /tmp/slidemate-determinants --mock --port 8781
 ```
 
-输出目录必须为空。这些演示使用仅供本机课堂演练的明确口令 `local-demo`，与随机生成的工作区账号不同。特征向量评分始终为不确定，行列式 `--mock` 为脚本模拟；只能说明交互，不能评估模型。保留 `demo courses --output ...`，用于将特征向量讲稿与课程壳组合；账号工作区推荐 `demo workspace`。
+Each output directory must be empty. These demos use the explicitly local classroom password `local-demo`, separate from generated workspace accounts. Eigen assessment always returns uncertain; determinant `--mock` is scripted. They demonstrate interactions, not model quality. The legacy `demo courses --output ...` command combines the eigen deck with the course shell; `demo workspace` is the recommended account-based entry.
 
-## 配置与真实模型
+## Configuration and real providers
 
-`.env.example` 是配置说明，**不会自动加载**。启动前按需导出环境变量，或通过 `PPT_CONFIG_PATH` 指定包含支持字段的私有 JSON。环境变量优先。独立默认路径为 `~/.config/slidemate/config.json`，不会读取原项目私有配置。
+`.env.example` documents settings; it is **not automatically loaded**. Export only the values you need before startup, or use `PPT_CONFIG_PATH` for a private JSON containing the supported operator settings. Environment values take precedence. The independent default config path is `~/.config/slidemate/config.json`; it does not load the parent project's private configuration.
 
-普通服务使用 `slidemate serve`（回环端口 8765），可传 `--web-root`、`--deck`、`--host`、`--port`。默认是随包通用讲稿，不是私有导入讲义。手动配置工作区时，先用 `python -m slidemate.auth --db /absolute/private/accounts.sqlite3 --password-file /absolute/private/seed.json` 初始化账号（JSON 包含 `student_password`、`teacher_password`，均至少 12 字符），再运行 `python -m slidemate.teaching --db /absolute/private/accounts.sqlite3 --web /absolute/checkout/src/slidemate/web --seed-demo` 导入示例。服务启动时 `WORKSPACE_AUTH_DB` 使用同一数据库。
+Ordinary serving uses `slidemate serve` (loopback port 8765), with optional `--web-root`, `--deck`, `--host`, `--port`. The default deck is the bundled generic presentation, not an imported private lecture. For an explicitly configured workspace, initialize accounts with `python -m slidemate.auth --db /absolute/private/accounts.sqlite3 --password-file /absolute/private/seed.json` (JSON keys `student_password`, `teacher_password`, each at least 12 characters), then import examples using `python -m slidemate.teaching --db /absolute/private/accounts.sqlite3 --web /absolute/checkout/src/slidemate/web --seed-demo`. Use that same database in `WORKSPACE_AUTH_DB` at startup.
 
-- 学生默认 `PPT_AI_MODE=university`。模型别名 `deepseek-flash`、`glm-flash`、`Qwen`，端点固定在适配器中；使用完整非流式 Chat Completions，禁用图片/视觉练习，不回退到维护者密钥。课程讲义即使设置 operator 也强制大学模式。
-- `PPT_AI_MODE=operator` 为旧独立讲稿启用 Responses 流程，使用 `OPENAI_API_KEY`、`OPENAI_API_BASE`、`OPENAI_MODEL`。视觉练习需要视觉模型。继承的默认模型只是配置值，不保证账号可用或兼容。明确配置后重启；不要用该模式为学生课程提供服务。
-- `WORKSPACE_AUTH_DB`、`CLASSROOM_DATA_DIR` 指向私有持久化目录；上传文件位于账号库旁的 `lecture-files/`，应一起备份。`LIBREOFFICE_BIN` 可指定转换器；`LECTURE_UPLOAD_MB` 默认 40，最多 200 页。
-- Host/网段限制、额度、大学会话、匿名化与独立研究配置见[配置说明](docs/configuration.md)。额度按 HTTP 事务计数，不是内部智能体调用或金额上限。
+- `PPT_AI_MODE=university` is the default for students. Supported model aliases are `deepseek-flash`, `glm-flash`, `Qwen`; the endpoint is fixed in the adapter. The interface uses complete non-streaming Chat Completions responses. Images/visual practice are disabled. There is no operator-key fallback; catalog lectures enforce this mode even if operator mode is selected.
+- `PPT_AI_MODE=operator` enables the legacy standalone-deck Responses workflow with `OPENAI_API_KEY`, `OPENAI_API_BASE`, `OPENAI_MODEL`. A vision-capable model is necessary for visual practice. The inherited model default is an application setting, not a guarantee of account availability or provider compatibility. Configure the provider explicitly and restart. This mode is for the standalone deck, not student course serving.
+- `WORKSPACE_AUTH_DB` and `CLASSROOM_DATA_DIR` select private persistence. Uploads live in `lecture-files/` beside the account database. Back them up together. `LIBREOFFICE_BIN` can select the converter; `LECTURE_UPLOAD_MB` defaults to 40 (maximum 200 slides).
+- Host/network allowlists, quotas, university session limits, anonymization and separate research settings are described in [configuration](docs/configuration.md). Rate limits count HTTP transactions, not internal agent calls or money.
 
-## 验证源码
+## Reproducibility and verification
 
 ```sh
 python -m pip check
@@ -120,50 +136,43 @@ slidemate eval assessment_agreement --smoke
 slidemate prompts
 ```
 
-测试使用临时状态与模型样例，不需要付费调用或学生数据。`unit` 需要 Node；`--suite python` 仅运行 Python。`--suite browser` 验证独立演示/标注；`test:student` 验证真实本地会话、筛选与响应式；`test:workflows` 使用生成 PDF 验证教师上传/发布与学生阅读。未安装独立工具链时跳过可选 C++ 执行测试。[验证文档](docs/testing.md)记录实际范围与限制。研究命令需要源码目录；wheel 支持服务和演示。
+Tests create disposable local state and use model fixtures; no provider billing or student data is required. Node is needed for `unit`; `--suite python` runs only Python. `--suite browser` checks standalone presentation/annotation workflows. `test:student` checks real local sessions, filters and responsive layouts; `test:workflows` checks teacher upload/publication and student reading with a generated PDF. The optional C++ execution test is skipped without its separate toolchain. [Testing documentation](docs/testing.md) records actual coverage and limitations. Research commands require a source checkout; the installed wheel supports serving and demonstrations.
 
-
-框选不会因助手面板关闭产生的布局通知而取消；实际视口尺寸变化仍会取消框选，避免使用过期坐标。
-
-同一讲义页面内，教师备注草稿在阅读器加载与切页时保留；需明确保存才会持久化。
-
-完整 JSON 响应会在发送正文前释放学生并发槽位，避免紧接着切换模型或追问时错误显示仍在忙碌。
-
-## 项目结构
+## Project structure
 
 ```text
 src/slidemate/
-  cli.py, config.py         入口与配置
-  auth.py, teaching.py      本地身份、课程归属、讲义生命周期
-  server/                  HTTP 路由、素材清单、请求限制
-  llm/                     请求校验、维护者/大学传输
-  classroom/               课堂、测验、审核题库、补充讲解
-  socratic.py               视觉练习编排与解析门槛
-  prompts/                 版本化提示词与 SHA-256 清单
-  web/                     HTML、可复用浏览器模块、第三方素材
-  demos/                   工作区初始化与独立练习演示
-  research.py, testing.py   本地实验与测试编排
-tests/                     Python、Node、浏览器回归
-experiments/               一致性实验配置与运行器
-docs/                      架构、研究对照、API、隐私、指南
-data/                      私有数据，仅保留说明文件
-.github/                   CI 与问题模板
+  cli.py, config.py         entry point and settings
+  auth.py, teaching.py      local identity, owned courses, lecture lifecycle
+  server/                  HTTP routing, asset inventory, request limits
+  llm/                     request validation, operator/university transport
+  classroom/               rooms, quizzes, reviewed-bank practice, supplements
+  socratic.py              visual practice orchestration and explanation gates
+  prompts/                 versioned prompts and SHA-256 manifest
+  web/                     HTML views, reusable browser modules, vendor assets
+  demos/                   workspace bootstrap and isolated practice examples
+  research.py, testing.py   local evaluation and verification orchestration
+tests/                     Python, Node and browser regression tests
+experiments/               agreement experiment configuration and runner
+docs/                      architecture, research audit, API, privacy, guides
+data/                      private datasets, ignored except guidance
+.github/                   CI and issue templates
 ```
 
-## 限制、隐私与发布状态
+## Limitations, privacy and release status
 
-这是使用 SQLite、进程内会话/额度的单进程开发服务，默认仅本机。更改 LAN 监听**不等于**完成公网安全设计；公网需明确审查 HTTPS、身份、代理、授权与保留策略。普通远程 HTTP 不接受大学令牌。已发布讲义沿用逐资源访问策略，不要因目录需登录而假定所有已发布页面都保密。
+This is a single-process development server with SQLite and process-local sessions/quotas. It defaults to localhost. A LAN bind is **not** a public security design; public deployment requires explicit HTTPS, authentication, proxy, authorization and retention review. Ordinary remote HTTP cannot accept university tokens. Direct published lecture access follows existing per-resource policy; do not assume every published slide is private merely because the catalog requires login.
 
-浏览器标注、进度、档案、讨论按浏览器来源保存，不跨设备，也不按登录账号隔离；浏览器修改不会编辑原讲义文件。另一方面，已登录课程活动会把逐页打开元数据、问题文本与成功 AI 回答存入私有 SQLite，供课程所有者查看，无自动到期删除。默认匿名化仅隐藏教师响应中的账号，不删除存储中的标识。审核题库的分享/研究同意不会关闭这份独立课程活动日志。详见[隐私说明](docs/privacy.md)。
+Browser annotations, progress, archives and discussions are scoped to the browser origin; they are not cross-device records and are not isolated by signed-in account. Browser changes do not edit the original lecture file. In contrast, authenticated course activity stores slide-open metadata, question text and successful AI answers in private SQLite for course owners, with no automatic retention deadline. Default anonymization hides account identifiers in teacher responses; it does not remove identifiers from storage. Reviewed-bank sharing/research consent controls do not disable this separate course activity log. See [privacy](docs/privacy.md).
 
-视觉练习和审核题库使用不同门槛/标签。视觉流程要求两次不同有效作答及一次得到支持的修订，与论文最终解析策略不同；审核题库为两条提示，而不是草稿暂定的三条。完整离线编写/审查/修订及七种论文消融未实现。提示词版本、证据校验和门槛不能证明理解、视觉准确、事实正确或绝不泄露答案。真实模型、大学兼容性、对比结果与真人学习效果均待验证。
+Visual and reviewed-bank practice use different gates and labels. The visual path currently requires two distinct accepted attempts and a supported revision, whereas the manuscript describes a different eventual-explanation policy. The reviewed bank has two hints, not the manuscript's tentative three. The complete offline authoring/critique/revision pipeline and seven paper ablations are not implemented. Prompt/version checks, evidence validation and gates cannot establish understanding, visual accuracy, factuality or absence of answer leakage. Real model behavior, campus compatibility, comparative results and human learning outcomes remain unverified.
 
-未添加项目许可证：论文许可仍为 TBD，所有者尚未选择。代码可见不构成开源许可。第三方许可保留在素材旁；学校标志和提供的素材不表示官方背书。见[来源说明](NOTICE.md)。仓库保持私有，等待所有者决定公开与许可。
+SlideMate is independently organized from [Westlake-AGI-Lab/westlake-html-presentation](https://github.com/Westlake-AGI-Lab/westlake-html-presentation), not a GitHub fork. SlideMate names the research system; Xiaoxi / 小西 names the assistant and workspace. Supplied content and brand assets are preserved. No project license is assigned: the paper's license is TBD and the owner has not selected one. Do not treat source availability as an open-source license grant. Third-party notices remain alongside vendor files; university marks and supplied assets do not imply endorsement. See [attribution and provenance](NOTICE.md). The repository is private pending the owner's publication and licensing decisions.
 
-## 论文引用
+## Citation
 
-作者提供的手稿：Sholpan Amankeldi、Wenjia Jiang、Chi Zhang，*SlideMate: Turning Lecture Slides into Useful Practice*，AGI Lab, Westlake University，草稿。提供的手稿未确定发表会议、年份、URL、DOI 或许可。不得引用结果占位值。[`CITATION.bib`](CITATION.bib) 提供临时 BibTeX，待作者给出正式元数据后更新。
+Manuscript supplied by the authors: Sholpan Amankeldi, Wenjia Jiang, and Chi Zhang. *SlideMate: Turning Lecture Slides into Useful Practice*. Draft, AGI Lab, Westlake University. Publication venue, year, URL, DOI and license are not established by the supplied manuscript. Do not cite placeholder evaluation values. A provisional BibTeX entry is in [`CITATION.bib`](CITATION.bib); replace it when the authors provide final publication metadata.
 
-## 参与贡献
+## Contributing
 
-阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。保持领域逻辑可独立测试，在边界校验模型输出，同步中英文文档，修改提示词时更新哈希。区分已实现行为与待完成研究。不要在 issue 或 PR 中提交密钥、私有讲义、学生作答或自动生成的账号文件。
+Read [CONTRIBUTING.md](CONTRIBUTING.md). Keep domain logic independently testable, validate provider outputs at boundaries, keep README.md (primary English), README.en.md (English compatibility copy), and README.zh-CN.md aligned, and update prompt hashes when changing prompts. Document implemented behavior and pending research separately. Never submit keys, private lectures, student responses or generated account files in issues or pull requests.
