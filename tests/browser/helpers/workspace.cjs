@@ -3,7 +3,7 @@ const {spawn}=require('node:child_process');
 const {once}=require('node:events');
 const studentPassword='FictionalBrowserStudent123!';
 const teacherPassword='FictionalBrowserInstructor123!';
-async function startWorkspace(){
+async function startWorkspace({setup=""}={}){
 const root=path.resolve(__dirname,'../../..');
 const privateRoot=fs.mkdtempSync(path.join(os.tmpdir(),'xiaoxi-student-test-'));
 const env={...process.env,PYTHONPATH:path.join(root,'src'),HOST:'127.0.0.1',PORT:'0',
@@ -27,6 +27,7 @@ from slidemate.app.teaching import Teaching
 accounts=Accounts(os.environ['WORKSPACE_AUTH_DB'])
 accounts.seed('${studentPassword}', '${teacherPassword}')
 Teaching(accounts,os.environ['PPT_WEB_ROOT']).seed()
+${setup}
 from slidemate.app.server.app import main
 main()
 `],{cwd:root,env,stdio:['ignore','pipe','pipe']});

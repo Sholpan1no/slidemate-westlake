@@ -572,7 +572,7 @@
       const schedule=()=>{if(timer===null)timer=setTimeout(()=>{timer=null;this.paint(message);this.persist();},180);};
       const deadline=setTimeout(()=>{this.stopReason='请求超时，回答未完成';this.controller.abort();},180000);
       try {
-        const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/x-ndjson',...window.PPTClassroom?.headers()},body:JSON.stringify({...request,studyContext:window.studyContext?{...window.studyContext,slide:request.currentSlide.number}:undefined}),signal:this.controller.signal});
+        const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/x-ndjson',...window.PPTClassroom?.headers()},body:JSON.stringify({...request,studyContext:window.studyContext&&(!window.studyContext.routePages||window.studyContext.routePages[request.currentSlide.number-1])?{...window.studyContext,slide:window.studyContext.routePages?.[request.currentSlide.number-1]||request.currentSlide.number}:undefined}),signal:this.controller.signal});
         if(!response.ok){const e=await response.json().catch(()=>({}));await this.connectionFailure(response,e);throw Error(e.error||`请求失败（${response.status}）`);}
         if(this.access.required){const result=await response.json();message.text=result.answer||'';done=true;}
         else {

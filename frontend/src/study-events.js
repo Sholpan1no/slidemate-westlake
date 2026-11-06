@@ -9,9 +9,13 @@ if (node) {
   note.style.cssText = 'padding:8px 20px;color:var(--ink,#1f3a33);background:var(--surface,#fff)';
   document.querySelector('.source-footer')?.before(note);
   function update() {
-    const slide = (window.PPTDeck?.current() || 0) + 1;
-    if (last === slide) return;
-    last = slide;
+    // With AI additions inserted, routePages maps each deck position to its original page (null for an addition).
+    const routeIndex = window.PPTDeck?.current() || 0;
+    const slide = context.routePages ? context.routePages[routeIndex] : routeIndex + 1;
+    if (last === routeIndex) return;
+    last = routeIndex;
+    window.studyContext.slide = slide;
+    if (!slide) { note.hidden = true; return; }
     note.textContent = context.notes[slide] || '';
     note.hidden = !note.textContent;
     if (context.preview) { parent.postMessage({ type: 'xiaoxi-slide', slide }, location.origin); return; }

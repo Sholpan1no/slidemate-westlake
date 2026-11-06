@@ -41,3 +41,13 @@ Reviewed practice → reviewed source/catalog revision → written attempt → c
 Add a provider at the transport boundary and test request shape, response bounds, redaction, failures and cancellation. Do not expose arbitrary upstream URLs to student browsers. Add pedagogy behavior to its domain service with explicit state transitions and regression cases. Prompt changes need a new version or updated manifest and a research rationale. Add frontend behavior in the matching module, with desktop/mobile and keyboard/error-state checks. New stored data needs a retention and visibility description.
 
 The server is single-process with SQLite plus memory-only sessions/quotas. There is no multi-worker consistency, durable queue or distributed rate limiter. Introducing these requires a demonstrated deployment need.
+
+## Lecture augmentation boundary
+
+`app/slides/sources.py` resolves authorized original lecture text/notes and its revision. `app/slides/pipeline.py` generates exactly one structured explanation, validates exact source quotes, calls a separate semantic reviewer and permits one bounded repair/review. Three versioned augmentation prompts in `core/prompts/` are hash-checked. No model HTML executes.
+
+`app/slides/store.py` stores account-private overlays in `lecture_augmentations` in existing SQLite: stable original source/anchor IDs, before/after position, addition IDs/content, pending preview, optimistic version and 20-step undo/redo. It never writes teaching tables or source files. Source changes preserve but hide/lock old overlays.
+
+`app/courses.render_lecture` composes saved additions with unchanged original section markup before the existing reader controllers initialize. The `routePages` map in the page's study context keeps study events, teacher notes and the practice panel's evidence links tied to original pages. Stable `#slide=<id>` links preserve identity across insertion; legacy numeric hashes still identify original pages.
+
+`app/server/generation.py` exposes authenticated augmentation state/actions/one-slide preview, reusing the existing model configuration, quotas and transport. `app/web/assets/augmentation.js` and `.css` provide contextual prompts, preview confirmation and editing inside the lecture viewer. See [the feature guide](app/slide-generation.md).

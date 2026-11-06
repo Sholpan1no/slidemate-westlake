@@ -1,37 +1,45 @@
-# User guide / 使用说明
+# User guide
 
-## Start / 启动
+[Project overview](../README.md) · [中文](user-guide.zh-CN.md)
 
-Install with `python -m pip install -e .`, then run `slidemate demo workspace`. Open http://127.0.0.1:8784/student.html. Read generated passwords locally from `~/.local/share/slidemate-demo/demo-access.json`; student ID is DEMO2026 and teacher ID is 202400000. Do not publish that file. A reused data directory preserves edits and accounts. Use `--port` if the port is occupied, `--data-dir` for a new isolated demo. Stop with Ctrl+C.
+## Start
 
-安装后运行上述命令，在本机读取随机密码。复用数据目录会保留账号与修改；端口占用可用 `--port`，独立演示可用 `--data-dir`。不要公开密码文件。
+Install with `python -m pip install -e .`, then run `slidemate demo workspace`. Open [http://127.0.0.1:8784/student.html](http://127.0.0.1:8784/student.html). Read generated passwords locally from `~/.local/share/slidemate-demo/demo-access.json`; student ID is DEMO2026 and teacher ID is 202400000. Do not publish that file. A reused data directory preserves edits and accounts. Use `--port` if the port is occupied, `--data-dir` for a new isolated demo. Stop with Ctrl+C.
 
-## Student / 学生
+## Student
 
 1. Sign in, search/filter a course, select a lecture. Four courses/seven HTML examples are bundled. Interface EN/中文 does not translate content.
 2. Navigate slides, open contents, use notes/highlights or presenter view. Browser annotations remain local and do not modify the source file.
 3. Open Xiaoxi. For real campus text inference, explicitly connect your own Private Token and choose an available alias. Never enter campus login passwords. Connecting probes the provider and may consume quota; it does not send your question draft automatically. Send explicitly, or disconnect to delete the in-memory connection.
 4. My progress and local discussions represent browser activity, not grades, institutional records or cross-device synchronization. Shared profiles retain records after sign-out.
 
-登录→筛选课程→选择讲义；阅读、标注和演讲者模式均可使用。小西需明确连接自己的大学令牌；连接会验证推理但不会自动发送草稿。进度/讨论是浏览器本地数据，不代表成绩，也不按账号隔离。
-
-## Teacher / 教师
+## Teacher
 
 1. Sign in as the generated teacher. Open Courses, manage an example course or create a new one.
 2. Upload a permitted PDF; PPTX additionally requires LibreOffice. Default 40 MiB, at most 200 pages. Processing is synchronous; retry the file on failure. No OCR; image-only PDF text can be empty.
 3. Review the Draft, extracted text and rendering. Publish explicitly. Hide/Unpublish removes student access. Scheduled publication takes effect on the next catalog/resource request.
 4. Inspect per-slide questions/answers, save notes, flag answers. Unsaved note drafts survive reader loading and slide switches within the open lecture; reload/navigation away can discard unsaved drafts. Default anonymization hides IDs in teacher responses, but question/answer text remains stored in SQLite without automatic expiry.
-5. Replacement creates a new Draft and archives the prior version. Deletion removes the lecture, its activity and unshared uploaded versions; unrelated/shared files remain. Back up private database and lecture-files together before destructive operations. No version restoration UI is provided.
+5. Replacement creates a new Draft and archives the prior version. Deletion removes the lecture, its activity and unshared uploaded versions; unrelated/shared files remain. Back up the private database and `lecture-files/` together before destructive operations. No version restoration UI is provided.
 
-教师可创建课程、上传/审核/发布讲义、查看逐页提问与保存备注。PPTX 是静态转换，无原动画；扫描 PDF 无 OCR。课程问题和成功回答会存入私有数据库。替换保留旧版本，删除会清理该讲义及未共享上传版本，操作前一起备份数据库与文件。
+## Practice
 
-## Practice / 练习
+The separate `slidemate demo eigen --output /tmp/slidemate-eigen --port 8782` demonstration has five reviewed concepts with uncertain offline assessment. Written attempts unlock staged assistance. It is not model evaluation. The visual Practice action in a vision-enabled standalone operator deck uses a separate stricter two-attempt/revision gate; university mode disables it. Source lecture content remains visible, so assistance gates are not exam access control. See the [research audit](research.md) for paper differences. The optional `slidemate demo determinants --output /tmp/slidemate-determinants --mock --port 8781` flow is scripted. Each output directory must be empty; standalone demos use the local classroom password `local-demo`, separate from workspace accounts. Stop each server with Ctrl+C.
 
-The separate `slidemate demo eigen --output /tmp/slidemate-eigen` demonstration has five reviewed concepts with uncertain offline assessment. Written attempts unlock staged assistance. It is not model evaluation. The visual Practice action in a vision-enabled standalone operator deck uses a separate stricter two-attempt/revision gate; university mode disables it. Source lecture content remains visible, so assistance gates are not exam access control. See the research audit for paper differences.
+## Add an explanation inside a lecture
 
-独立特征向量演示的离线评分始终“不确定”；视觉练习需要支持视觉的独立维护者模式，大学模式禁用。提示门槛不是考试防作弊。不要据此声称模型准确率或学习收益。
+1. Open a lecture and select an original slide. Choose **Add explanation** in the reader header. Choose Explain, Simplify, Derive, Example, Diagram or Compare, or type a custom instruction. Optionally specify the learning objective; your account role supplies the audience.
+2. Choose an original anchor and Before/After. The insertion indicator names the gap. Connect through **AI connection**, which opens the reader's existing assistant settings. Requests use the server's existing AI mode. Explicitly consent to sending lecture text and notes.
+3. Select **Generate one slide**. Generation checks source references and separately reviews the explanation. Errors preserve saved additions and the request. Inspect the one-slide preview and source quotes; **Confirm insertion** is required. Discard leaves the lecture unchanged.
+4. Select an AI addition (clearly labeled in the slide and contents) and choose **Edit AI addition**. Edit its title and existing points; expand **Formula and speaker notes** for LaTeX or notes, then **Save changes**. References stay attached; manual edits need review. Expand **Regenerate with AI** for a new structure/example/diagram. A regenerated preview replaces only this addition after confirmation.
+5. Expand **Move this addition** to move it before/after any original anchor or order it before another addition in that slot. Delete, undo and redo affect additions only. Saved additions and 20-step history reopen with your account on the same lecture; other accounts do not see them. Original slide IDs/content/order and uploaded files stay unchanged. Existing personal browser edits are separate from these server-saved additions.
 
-## Troubleshooting / 排错
+Use the existing reader/presenter controls to present the augmented lecture. No standalone studio, whole-deck generator or generated-deck export is provided. The [feature guide](slide-generation.md) explains source limits, changed-source handling and model-verification limits.
+
+## Region questions
+
+In the standalone presentation, select an area before choosing a question. Closing the assistant does not cancel the selection; a real viewport resize does, to avoid stale capture coordinates. A local crop preview is not proof of image understanding. Real image questions require explicitly submitted pixels and a compatible operator provider; university mode is text-only.
+
+## Troubleshooting
 
 - `Address already in use`: choose another port; leave the original demo running.
 - AI disconnected: check server campus/VPN connectivity, quota and token; no maintainer-key fallback exists. Do not post tokens or provider response bodies to issues.
@@ -40,8 +48,4 @@ The separate `slidemate demo eigen --output /tmp/slidemate-eigen` demonstration 
 - Browser history seems shared across accounts: local records are origin-scoped; use separate browser profiles for isolation.
 - Missing Node/browser: install test dependencies with `npm ci` and `npx playwright install chromium`; Node is not needed for normal serving.
 
-端口冲突请换端口；AI 排错先检查服务器网络/令牌/额度；PPTX 需转换器；扫描件无文字不等于已理解图片；共用浏览器会保留本地记录。完整配置见 configuration.md。
-
 On macOS with Python 3.14, if an editable install succeeds but the module cannot be imported, check whether the generated `.pth` file is marked hidden. Python skips such files. Clear that local file flag with `chflags nohidden .venv/lib/python*/site-packages/__editable__*.pth`, or use `python run.py` from the checkout. This changes only the generated environment; never commit it.
-
-macOS / Python 3.14 若可编辑安装成功但无法导入，请检查生成的 `.pth` 隐藏标记；上述命令可清除本地标记，也可从源码使用 `python run.py`。不要提交虚拟环境。

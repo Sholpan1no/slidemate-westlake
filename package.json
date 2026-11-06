@@ -7,7 +7,8 @@
     "test:frontend": "node --test tests/frontend/*.test.mjs",
     "test:student": "node tests/browser/test_student_design.cjs",
     "test:workflows": "node tests/browser/test_workflows.cjs",
-    "test:practice": "node tests/browser/test_practice_panel.cjs"
+    "test:practice": "node tests/browser/test_practice_panel.cjs",
+    "test:augmentation": "node tests/browser/test_slide_generation.cjs"
   },
   "devDependencies": {
     "@preact/preset-vite": "^2.10.6",

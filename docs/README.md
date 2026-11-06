@@ -16,3 +16,5 @@
 | [testing.md](testing.md) | current | you add tests or wonder what CI runs |
 | [app/](app/) | legacy product docs, paths updated | you deploy or modify the classroom app |
 | [app/frontend.md](app/frontend.md) | current | you touch browser code |
+| [app/slide-generation.md](app/slide-generation.md) | current | you touch lecture augmentation, the AI-added explanatory slides |
+| [app/README.zh-CN.md](app/README.zh-CN.md), [app/user-guide.zh-CN.md](app/user-guide.zh-CN.md) | Chinese product guides from before the restructure; paths may be outdated | you need the product described in Chinese |

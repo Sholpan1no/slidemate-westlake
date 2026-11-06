@@ -40,6 +40,7 @@ class Student:
     expires: float
     active: bool = False
     recent: list = field(default_factory=list)
+    owner: str = field(default='', repr=False)
 
 
 class Sessions:
@@ -55,13 +56,13 @@ class Sessions:
                 if self.items[sid].expires <= now:
                     self.items.pop(sid).token = ''
 
-    def create(self, token, model):
+    def create(self, token, model, owner=''):
         with self.lock:
             self.prune()
             if len(self.items) >= 1000:
                 fail(503, 'capacity', 'Connections are busy; try later. / 连接繁忙，请稍后重试。')
             sid = secrets.token_urlsafe(32)
-            self.items[sid] = Student(token, model, time.time()+self.lifetime)
+            self.items[sid] = Student(token, model, time.time()+self.lifetime, owner=owner)
             return sid
 
     def get(self, sid):

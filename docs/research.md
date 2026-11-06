@@ -44,3 +44,6 @@ Freeze sources, reviewed questions, model versions, prompt hashes, request setti
 
 The manuscript license is TBD. No repository license or publication metadata is inferred. See `CITATION.bib` and `NOTICE.md`.
 
+## In-context augmentation (2026-11-05)
+
+The [augmentation workflow](app/slide-generation.md) adds one source-grounded explanatory slide beside an original lecture slide, with preview confirmation, role/objective context, exact-quote checks, separate model review and bounded adjustment. Auto-Slides informs the architecture, with no reference code copied. It is a classroom-app feature: it does not complete the manuscript's before-class practice pipeline or establish evaluation/learning results. Transport fixtures verify software behavior; live model fidelity, mathematical correctness and pedagogical efficacy require separate evaluation.

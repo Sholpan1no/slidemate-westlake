@@ -10,7 +10,13 @@ export function mountPractice({ root = document.body, win = window } = {}) {
   const lang = language();
   const scope = win.studyContext ? { course: win.studyContext.course, lecture: win.studyContext.lecture } : {};
   const client = createLearningClient({ language: lang, headers: () => win.PPTClassroom?.headers?.() ?? {}, scope });
-  const navigate = (page) => win.PPTDeck?.navigate?.(Math.max(0, (page || 1) - 1));
+  // Evidence cites original pages; routePages maps them to deck positions when AI additions are inserted.
+  const navigate = (page) => {
+    const target = page || 1;
+    const route = win.studyContext?.routePages;
+    const index = Array.isArray(route) && route.includes(target) ? route.indexOf(target) : target - 1;
+    win.PPTDeck?.navigate?.(Math.max(0, index));
+  };
 
   const launcher = document.createElement('button');
   launcher.type = 'button';

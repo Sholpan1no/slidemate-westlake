@@ -24,6 +24,7 @@ def public_files(base_dir, deck_name):
     public.update(str(p.relative_to(base_dir)) for p in (base_dir / "assets/vendor/inter").glob("*.woff2"))
     # Built bundles (frontend/ → assets/dist): one entry per page plus their stylesheets.
     public.update(str(p.relative_to(base_dir)) for p in (base_dir / "assets/dist").glob("*") if p.is_file() and p.suffix in {".js", ".css"})
+    public.update({'assets/augmentation.js', 'assets/augmentation.css'})
     public.update({'assets/learning.js', 'assets/learning.css', 'assets/socratic.js', 'assets/socratic.css', 'assets/socratic-progress.js'})
     public.update({'presenter.html', 'assets/presenter.js', 'assets/presenter-view.js',
                    'assets/presenter.css', 'assets/presentation.js', 'assets/presentation.css', 'assets/print.js'})
