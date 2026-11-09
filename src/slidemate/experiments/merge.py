@@ -119,4 +119,5 @@ def compute_metrics(rows, config, lectures, *, run_dir=None):
         summary['assessment_agreement'] = next((r['metrics'] for r in rows if r.get('kind') == 'assessment_agreement'), None)
     elif pipeline == 'judge_calibration':
         summary['calibration'] = next((r.get('rows') for r in rows if r.get('kind') == 'judge_calibration'), None)
+        summary['preference'] = next((r.get('preference') for r in rows if r.get('kind') == 'judge_calibration'), None)
     return summary

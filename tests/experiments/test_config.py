@@ -39,9 +39,21 @@ class ConfigTests(unittest.TestCase):
             self.assertEqual(a.generation_params().temperature, 0)
             self.assertEqual(a.condition_policies('full')[0].critic_enabled, True)
 
+    def test_pairwise_opponents_reject_legacy_empty_duplicate_and_unknown(self):
+        for value in ('notebooklm', [], ['notebooklm', 'notebooklm'], ['typo'], [None]):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                ExperimentConfig.from_dict({'name': 'x', 'pipeline': 'judge',
+                                            'judging': {'pairwise_opponent': value, 'pairwise_input': 'baseline.jsonl'}})
+        config = ExperimentConfig.from_dict({'name': 'x', 'pipeline': 'judge',
+                                            'judging': {'pairwise_opponent': ['plain_llm', 'notebooklm'],
+                                                        'pairwise_input': 'baseline.jsonl'}})
+        self.assertEqual(config.judging['pairwise_opponent'], ['plain_llm', 'notebooklm'])
+        with self.assertRaisesRegex(ValueError, 'pairwise_input'):
+            ExperimentConfig.from_dict({'name': 'x', 'pipeline': 'judge', 'judging': {'pairwise_opponent': ['notebooklm']}})
+
     def test_shipped_configs_parse(self):
         folder = Path(__file__).resolve().parents[2] / 'experiments' / 'configs'
-        env = {'SLIDEMATE_JUDGE_INPUT': 'results/x'}
+        env = {'SLIDEMATE_JUDGE_INPUT': 'results/x', 'SLIDEMATE_PAIRWISE_INPUT': 'results/b'}
         names = []
         for path in sorted(folder.glob('*.json')):
             if path.name.startswith('_'):
@@ -49,7 +61,7 @@ class ConfigTests(unittest.TestCase):
             config = ExperimentConfig.from_file(path, env=env)
             names.append(config.name)
             self.assertEqual(config.name, path.stem)
-        for expected in ('assessment_agreement', 'ci_mock', 'authoring_full', 'authoring_ablation', 'simulate_tutoring'):
+        for expected in ('assessment_agreement', 'ci_mock', 'authoring_full', 'authoring_ablation', 'judge_calibration'):
             self.assertIn(expected, names)
 
 

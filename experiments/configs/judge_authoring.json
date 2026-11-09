@@ -43,7 +43,13 @@
   },
   "input": "${SLIDEMATE_JUDGE_INPUT}",
   "judging": {
-    "pairwise_opponent": "notebooklm"
+    "pairwise_opponent": [
+      "plain_llm",
+      "bloom_cot",
+      "autoslides_prompt",
+      "notebooklm"
+    ],
+    "pairwise_input": "${SLIDEMATE_PAIRWISE_INPUT}"
   },
   "second_judge_provider": {
     "kind": "openai_compat",

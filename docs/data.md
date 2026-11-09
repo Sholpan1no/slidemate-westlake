@@ -25,7 +25,7 @@ Everything an experiment reads lives under `data/` (git-ignored) or in `tests/fi
               {"id": "h2", "concept_id": "proj", "kind": "transfer", "question": "...", "reference_answer": "..."}]}
 ```
 
-`keywords` give the exact-match lower bound for coverage; `misconceptions` seed simulated students and anchor detection; `held_out` items never appear in practice. For two-tier items put the options in the question text and the justification criteria in `reference_answer`.
+`keywords` give the exact-match lower bound for coverage; `misconceptions` anchor detection (legacy simulation can also use them; excluded from the paper); `held_out` items never appear in practice. For two-tier items put the options in the question text and the justification criteria in `reference_answer`.
 
 ### `annotations.jsonl` (judge calibration)
 
@@ -38,3 +38,5 @@ Consent-gated rows validated by `slidemate dataset validate`: `id, concept_id, q
 ## Run outputs `results/<experiment>/<run id>/`
 
 `manifest.<shard>.json`, `items.<shard>.jsonl`, `calls.<shard>.jsonl`, `units.<shard>.jsonl`, `log.<shard>.txt` per shard; `manifest.json`, `items.jsonl`, `calls.jsonl`, `metrics.json`, `config.resolved.json`, `report.md` after `slidemate merge` (automatic for unsharded runs). Row shapes are in `src/slidemate/experiments/schemas.py`.
+
+Preference annotations use `metric: "preference"`, canonical `task_a` (SlideMate), `task_b` (baseline), and `adjudicated: "a" | "b" | "tie" | null`; see [the complete calibration protocol](experiments.md#preference-calibration).
