@@ -16,7 +16,7 @@ The paper's thread is: **an instructor's teaching artefacts in → a series of c
 | Educational theory as switches | retrieval practice, self-explanation, revised Bloom taxonomy, formative assessment; seven removable components | `core.policy.AuthoringPolicy` / `PracticePolicy`, `ABLATIONS` |
 | Running the checks | Assessor (criteria, label, named misconception, feedback) and Tutor (try-first, staged hints, worked explanation) | `core.agents.assessor`, `core.agents.tutor`, `core.pipelines.practice` |
 | Multimodal input | questions and feedback next to the slide | `use_images` on both policies attaches the concept's page images to Questioner, Critic, Assessor and Tutor requests (vision providers) |
-| Evidence | generation quality, simulated students, user study | `slidemate.experiments` |
+| Evidence | generation quality, Assessor calibration, user study | `slidemate.experiments` |
 
 This repository holds three things:
 
@@ -82,12 +82,11 @@ Every run writes `results/<experiment>/<run-id>/` with per-shard `manifest.<shar
 | Config | Pipeline | Measures |
 |---|---|---|
 | `authoring_full` | Curator → Questioner ↔ Critic | the question bank, 10 seeds per lecture |
-| `authoring_ablation` | −Critic, −Bloom, −Open, −Catalog, −Evidence | generation quality per ablation (the two practice ablations are conditions of `simulate_tutoring`) |
+| `authoring_ablation` | −Critic, −Bloom, −Open, −Catalog, −Evidence | generation quality per ablation |
 | `authoring_multimodal` | authoring with and without slide images | effect of multimodal input (vision provider) |
 | `baselines_authoring` | Plain LLM, Bloom-CoT, Auto-Slides + prompt, NotebookLM (archived) | question-generation baselines |
 | `judge_authoring` | LLM judge over a finished run (`SLIDEMATE_JUDGE_INPUT=<run dir>`); a second judge family gives inter-judge agreement | coverage, claim support/contradiction, Bloom level, 1–5 ratings, pairwise wins |
 | `judge_sanity` | planted-defect checks of the judge on a finished run | the judge's hit rate per metric kind, no annotation needed |
-| `simulate_tutoring` | simulated students under SlideMate, −Try-first, −Feedback, Answer-first, the uninformative and mismatched controls, Restudy, Tutor prompt, LearnLM, NotebookLM | g_ret, g_tr, misconception detection, hint leakage, simulator checks |
 | `practice_calibration` | the Assessor over annotated real answers | quadratic-weighted κ per language |
 | `judge_calibration` | the judge over `annotations.jsonl` | the κ / α gate for using the judge |
 | `assessment_agreement` | supplied labels only | inter-rater and model agreement (no model calls) |
@@ -122,8 +121,8 @@ Prompt files are versioned (`*.vN.txt`) and never edited in place; `core/prompts
 
 - No evaluation data, archived NotebookLM/LearnLM outputs, annotations or results are included; they must be collected with the instructors' permission and ethics approval.
 - NotebookLM, LearnLM and Auto-Slides are external systems: NotebookLM and Auto-Slides outputs are imported from archives, LearnLM is reached through an OpenAI-compatible endpoint you configure.
-- The paper's tutor prompt baseline paraphrases the public AI-tutor prompt of Mollick & Mollick (2023); verify the wording against the source before reporting.
-- Simulated students are an imperfect proxy; the runner implements the three simulator checks of the paper but cannot replace the human study.
+- Tutoring baselines are excluded from the paper; retained tutoring-comparison code is a legacy utility.
+- Simulated-student evaluation is excluded from the paper; simulation code and personas remain legacy utilities.
 - The app's reviewed bank still uses the two pre-authored hints of the first release; the staged, misconception-conditioned hints of the paper live in `slidemate.core` and the experiment pipelines.
 
 ## Citation and license

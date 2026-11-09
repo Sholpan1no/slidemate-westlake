@@ -222,6 +222,14 @@ def _authoring_block(rows, instructor_by_deck, n_boot, seed):
                  pairwise={'wins': tally['win'], 'losses': tally['loss'], 'ties': tally['tie'],
                            'opponents': sorted({str(o) for _, o in outcomes if o})})
 
+    block['pairwise']['by_opponent'] = {}
+    for opponent in block['pairwise']['opponents']:
+        counts = Counter(outcome for outcome, name in outcomes if name == opponent)
+        block['pairwise']['by_opponent'][opponent] = {
+            'wins': counts['win'], 'losses': counts['loss'], 'ties': counts['tie'],
+            'win_rate': _share(counts['win'], counts['win'] + counts['loss']),
+            'tie_rate': _share(counts['tie'], sum(counts.values()))}
+
     block['flagged_rate'] = _rate(r.get('item_status') == 'flagged' or (r.get('task') or {}).get('flagged') for r in valid)
     block['invalid_rate'] = _share(len(rows) - len(valid), len(rows))
     block['mean_rounds'] = mean(r['rounds'] for r in valid if isinstance(r.get('rounds'), (int, float)))
@@ -498,12 +506,23 @@ def judge_agreement(judgment_rows):
                            and criterion in a['rating'] and criterion in b['rating']] for criterion in RATING_CRITERIA}
     pairwise = [(a['pairwise'].get('preferred'), b['pairwise'].get('preferred')) for a, b in pairs
                 if isinstance(a.get('pairwise'), dict) and isinstance(b.get('pairwise'), dict)]
+    by_opponent = {}
+    for a, b in pairs:
+        def entries(judgments):
+            value = judgments.get('pairwise') or []
+            return value if isinstance(value, list) else [value]
+        first = {e['opponent']: e['preferred'] for e in entries(a) if e.get('opponent')}
+        second = {e['opponent']: e['preferred'] for e in entries(b) if e.get('opponent')}
+        for opponent in first.keys() & second.keys():
+            by_opponent.setdefault(opponent, []).append((first[opponent], second[opponent]))
     support = [(_support_rate(a.get('claims')), _support_rate(b.get('claims'))) for a, b in pairs if a.get('claims') and b.get('claims')]
     out = {'pairs': len(pairs)}
     out['bloom'] = cohen_kappa([x for x, _ in bloom], [y for _, y in bloom]) if bloom else None
     out['concepts_exact'] = _rate(x == y for x, y in concepts) if concepts else None
     out['rating_alpha'] = {criterion: krippendorff_alpha(units, level='interval') if len(units) >= 2 else None for criterion, units in ratings.items()}
     out['pairwise'] = cohen_kappa([x for x, _ in pairwise], [y for _, y in pairwise]) if pairwise else None
+    out['pairwise_by_opponent'] = {name: cohen_kappa([a for a, _ in values], [b for _, b in values], labels=('a', 'b', 'tie'))
+                                   for name, values in by_opponent.items()}
     out['support_rate_gap'] = mean(abs(x - y) for x, y in support if x is not None and y is not None) if support else None
     return out
 

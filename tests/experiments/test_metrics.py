@@ -146,7 +146,8 @@ class AuthoringMetricsTests(unittest.TestCase):
         # full: win (a), loss (b), tie -> win rate 1/2 excluding ties, tie rate 1/3.
         self.assertEqual(self.full['win_rate'], 0.5)
         self.assertAlmostEqual(self.full['tie_rate'], 1 / 3)
-        self.assertEqual(self.full['pairwise'], {'wins': 1, 'losses': 1, 'ties': 1, 'opponents': ['notebooklm']})
+        self.assertEqual(self.full['pairwise'], {'wins': 1, 'losses': 1, 'ties': 1, 'opponents': ['notebooklm'],
+                                               'by_opponent': {'notebooklm': {'wins': 1, 'losses': 1, 'ties': 1, 'win_rate': 0.5, 'tie_rate': 1/3}}})
         self.assertIsNone(self.plain['win_rate'])
         self.assertIsNone(self.plain['tie_rate'])
 

@@ -175,6 +175,11 @@ class Run:
         self.lecture_by_id = {l.id: l for l in self.lectures}
         wants_dataset = self.config.dataset and not (self.smoke and self.config.pipeline == 'assessment_agreement')
         self.records = load_dataset(self.config.resolve_path(self.config.dataset)) if wants_dataset else []
+        self.pairwise_rows = []
+        if self.config.judging.get('pairwise_opponent'):
+            source = self.config.resolve_path(self.config.judging['pairwise_input'])
+            source = source / 'items.jsonl' if source.is_dir() else source
+            self.pairwise_rows = list(read_jsonl(source))
         self.input_rows = []
         if self.config.input:
             source = self.config.resolve_path(self.config.input)

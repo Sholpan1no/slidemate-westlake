@@ -20,7 +20,7 @@ from .stats import cohen_kappa, krippendorff_alpha
 CLAIM_LABELS = ('supported', 'contradicting', 'beyond_correct', 'beyond_incorrect')
 RATING_CRITERIA = ('correctness', 'clarity', 'alignment', 'diagnostic_value')
 PAIRWISE_SIDES = ('a', 'b', 'tie')
-CALIBRATION_KINDS = ('categorical', 'ordinal', 'rating')
+CALIBRATION_KINDS = ('categorical', 'ordinal', 'rating', 'preference')
 CALIBRATION_THRESHOLD = 0.6
 _NULL_WORDS = ('', 'null', 'none')
 
@@ -284,7 +284,13 @@ def calibration(judge_values, human_values, *, kind, labels=None, threshold=CALI
         raise ValueError('judge and human values must have the same length')
     pairs = [(j, h) for j, h in zip(judge_values, human_values) if j is not None and h is not None]
     judge, human = [p[0] for p in pairs], [p[1] for p in pairs]
-    if kind == 'categorical':
+    if kind == 'preference':
+        if labels is not None and tuple(labels) != PAIRWISE_SIDES:
+            raise ValueError('preference labels must be a, b, tie')
+        if any(v is not None and v not in PAIRWISE_SIDES for v in judge_values + human_values):
+            raise ValueError('preference values must be a, b, tie or None')
+        labels = PAIRWISE_SIDES
+    if kind in ('categorical', 'preference'):
         statistic, value = 'kappa', cohen_kappa(judge, human, labels=labels)['kappa']
     elif kind == 'ordinal':
         statistic, value = 'kappa_w', cohen_kappa(judge, human, weights='quadratic', labels=labels)['kappa']

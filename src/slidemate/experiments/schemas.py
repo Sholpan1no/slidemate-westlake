@@ -27,7 +27,7 @@ def authoring_row(common, *, concept_id, page, task, verdicts, rounds, item_stat
 
     judgments (added later by the judge pipeline): {'concepts': [matched instructor concept ids],
     'keyword_concepts': [...], 'bloom': level, 'claims': [{'claim','label'}], 'rating': {criterion: 1-5},
-    'pairwise': {'opponent': name, 'preferred': 'a'|'b'|'tie'}}
+    'pairwise': [{'opponent': name, 'opponent_item_id': id, 'preferred': 'a'|'b'|'tie'}]}
     """
     return {**common, 'kind': 'authoring', 'baseline': baseline, 'concept_id': concept_id, 'page': page,
             'task': to_dict(task) if task is not None else None, 'verdicts': [to_dict(v) for v in verdicts],

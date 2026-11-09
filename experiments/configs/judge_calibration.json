@@ -1,6 +1,6 @@
 {
   "name": "judge_calibration",
-  "description": "Judge labels vs adjudicated annotations (annotations.jsonl per lecture).",
+  "description": "Judge labels vs adjudicated annotations, including canonical a/b/tie preference with nominal Cohen kappa (annotations.jsonl per lecture).",
   "pipeline": "judge_calibration",
   "lectures": [
     "${SLIDEMATE_DATA:-../../data}/lectures/*"

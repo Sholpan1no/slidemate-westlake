@@ -10,7 +10,6 @@ This page describes how the paper's computational evaluation (Section 4) maps on
 | `baseline_authoring` | one lecture × baseline × repeat → `experiments.baselines` | `authoring` with `baseline` set | same |
 | `judge` | one authoring row → LLM judge (and a second judge when configured) | `judgment` (joined back as `items.judged.jsonl`) | coverage, claims, Bloom, ratings, pairwise; `judge_agreement` |
 | `judge_sanity` | one authoring row → planted-defect probes | `judge_sanity` | hit rate per check, pass/fail gate |
-| `simulate` (alias `baseline_tutoring`) | one lecture × condition × repeat × concept × student | `simulate` | `simulate_metrics`, `simulator_checks` |
 | `practice` | one dataset record × condition → the Assessor | `practice` | `assessor_vs_human` (κ_w per language) |
 | `judge_calibration` | all `annotations.jsonl` rows | `judge_calibration` | judge vs adjudicated labels |
 | `assessment_agreement` | supplied labels | `assessment_agreement` | human/model κ, abstentions, false-understood |
@@ -19,7 +18,7 @@ A **unit** is the resume granularity: finished units are listed in `units.<shard
 
 ## Conditions and policies
 
-`core.policy.AuthoringPolicy` and `PracticePolicy` hold every design choice. `ABLATIONS` names the paper's conditions:
+`core.policy.AuthoringPolicy` and `PracticePolicy` hold every design choice. `ABLATIONS` includes the following authoring conditions used in the paper:
 
 | Name | Overrides | Paper |
 |---|---|---|
@@ -29,18 +28,20 @@ A **unit** is the resume granularity: finished units are listed in `units.<shard
 | `no_open` | `authoring.open_questions=False` (multiple choice) | −Open |
 | `no_catalog` | `authoring.use_catalog=False` (draft from slide windows) | −Catalog |
 | `no_evidence` | `authoring.evidence_spans=False` | −Evidence |
-| `no_try_first` | `practice.try_first=False` | −Try-first |
-| `no_feedback` | `practice.feedback=False` | −Feedback |
-| `answer_first` | both practice flags off | Answer-first control |
-| `uninformative` / `mismatched` | `practice.feedback_mode` | simulator controls |
 
 `authoring.kinds` selects the question kinds per concept (default: explain, apply, counterexample, contrast, diagnose; `CLASSIC_KINDS` gives the three of the first draft); metrics report `by_kind` breakdowns for the paper's secondary analysis of question kinds. `use_images` / `max_images` on either policy attach the concept's slide images to the agents (a vision provider is required; the Curator always works from text, notes and transcript). A config's `conditions` map names to an ablation name or an object `{"authoring": {...}, "practice": {...}}`. The policy of every condition is written to the run manifest, and `AuthoringPolicy.sha()` is stored with each bank.
 
-For the `simulate` pipeline the condition name also selects the tutoring condition: SlideMate and its practice variants use `PracticeRunner`; `restudy`, `tutor_prompt`, `learnlm` and `notebooklm` are the baselines of Section 4.2. All tutoring conditions except Restudy and NotebookLM pose SlideMate's questions (`bank: "raw"` authors them once per lecture and seed, cached; `bank: "reviewed"` uses `bank.json`).
+## Tutoring-baseline decision
 
-## Simulated students
+Tutoring baselines (Restudy, Tutor prompt, LearnLM and NotebookLM tutoring) leave the paper; NotebookLM question generation stays.
+Simulated-student evaluation is excluded by the supervisor's brief.
+The existing tutoring implementations in `experiments/simulate.py` require a student session, and Restudy produces no feedback for a fixed-answer comparison.
+The tracked data contains only a README and the test fixtures contain no frozen student-answer feedback benchmark; the current pairwise judge compares questions, not feedback.
+A feedback comparison therefore has no existing frozen input set or compatible evaluation pipeline, so we make no tutoring superiority or learning-gain claims.
 
-`experiments.simulate` implements Section 4.3: a persona (`experiments/personas/*.json`), an optional seeded misconception from `instructor.json`, a pretest on the concept's held-out items (concepts the student already answers perfectly are skipped), the study session, a posttest with only the session in context, and normalized gains `g = (post − pre) / (1 − pre)` for retention and transfer. The judge scores held-out answers against the instructor's reference answer. Detection uses the Assessor's named misconception for SlideMate conditions and the judge for baselines; seeding is checked with the judge (`judge_expresses`); every hint turn is checked for leakage (`judge_leakage`). `metrics.simulator_checks` evaluates the three guards of the paper (gains above both controls, ≥80 % of seeded students express the misconception, correlation with human gains via `human_correlation`).
+Consequences applied: remove `experiments/configs/simulate_tutoring.json`; remove its paper table entries and practice-ablation claims in `README.md` and `experiments/configs/README.md`; remove student-provider defaults from the provider template; remove simulation pipelines, conditions and gain claims from this page's paper design.
+Simulation code, personas and tests remain legacy research utilities outside the paper; references in `docs/data.md` and `experiments/README.md` are flagged accordingly.
+No manuscript or result tables are tracked here; external paper tables must omit tutoring-baseline rows, gains, detection/leakage comparisons and simulation-derived practice-ablation claims.
 
 ## Judge and statistics
 
@@ -65,3 +66,34 @@ results/<experiment>/<run-id>/
 ## Caching and determinism
 
 Every call is keyed by provider description, model, decoding parameters, prompt text and inputs (images by digest) and stored as append-only JSONL shards under `$SLIDEMATE_CACHE/<model>/`. Repeats use `seed + repeat`, so the ten runs of the paper are ten distinct cache keys; `--no-cache` disables caching for sampling studies. Failed or truncated calls are never cached.
+
+## Pairwise authoring protocol
+
+`judging.pairwise_opponent` is a non-empty, duplicate-free list drawn from `plain_llm`, `bloom_cot`, `autoslides_prompt`, `notebooklm`; legacy strings are rejected with a clear error.
+The shipped config lists all four. Run `baselines_authoring.json` first and supply its finished run (or `items.jsonl`) as `SLIDEMATE_PAIRWISE_INPUT`; `SLIDEMATE_JUDGE_INPUT` supplies the SlideMate authoring run.
+Freeze both completed runs before judging, preserve their manifests and item ids, and use matching lecture revisions, languages and repeats.
+For each SlideMate row and every opponent, sort valid baseline rows by item id within lecture revision × language × repeat, sort SlideMate rows within lecture × condition × repeat, and select baseline index `SlideMate_index % baseline_count`.
+This deterministic pairing balances reuse when bank sizes differ; it compares lecture-level quality because baseline generators do not reliably assign concept ids.
+The pairwise judge receives the full lecture and no target concept, using `judge-pairwise.v1.txt`; missing opponent questions fail the unit explicitly.
+Baseline rows themselves are not pairwise targets. Each result records the opponent and its item id in a list; `pairwise.by_opponent` stores wins, losses, ties, decisive win rate and tie rate separately, and `pairwise_by_opponent` reports inter-judge κ.
+
+## Preference calibration
+
+In `annotations.jsonl`, `metric: "preference"` requires `task_a` (SlideMate question) and `task_b` (baseline question), plus `adjudicated` in `{a,b,tie}` or null.
+Raters judge the same frozen pair blind in both display orders: map each display choice back to canonical a=SlideMate/b=baseline; retain an agreed canonical vote, otherwise record tie.
+The model follows the identical two-order rule in `Judge.pairwise`; `orders` records display labels and `votes` records canonical labels.
+`judge_calibration` invokes this judge and passes canonical labels to `judge.calibration(kind="preference")`, reusing nominal, unweighted Cohen's κ over three categories because the choices have no ordinal distance.
+Null labels are pairwise omitted, invalid labels raise ValueError, and no observations or a shared single category (including all-tie) returns `value: null`, `passes: false`, never a silent NaN.
+The gate remains κ ≥ 0.6; κ = (p_o − p_e)/(1 − p_e), with marginals defining p_e.
+The run's `metrics.json.preference` exposes n, statistic, value, threshold and pass/fail; no calibration or experimental results are claimed here.
+
+## Changed paper-design locations
+
+- `docs/experiments.md`: paper pipeline/condition lists, tutoring decision, removed simulation claims, pairwise and calibration protocols.
+- `experiments/configs/simulate_tutoring.json`: removed from the paper configs.
+- `experiments/configs/_provider_defaults.json` → `_provider_defaults.json.template`: removed student-provider block; marked a non-runnable template so every remaining JSON config loads.
+- `experiments/configs/README.md`: removed simulation table/pipeline/provider entries, flagged the legacy `simulate.questions_per_lecture` budget key, and documented the pairwise list and baseline input.
+- `experiments/configs/judge_authoring.json`: all four authoring opponents plus completed-baseline input.
+- `experiments/configs/judge_calibration.json`: explicitly includes preference calibration.
+- `README.md`: removed simulated-tutoring table and practice-ablation claims; flagged retained utilities and removed tutoring-baseline paper claims.
+- `docs/data.md`, `experiments/README.md`: flagged retained simulation references as outside the paper; documented preference annotations in the former.

@@ -18,15 +18,6 @@
     "supports_json_mode": true,
     "text_only": true
   },
-  "student_provider": {
-    "kind": "openai_compat",
-    "base_url": "${SLIDEMATE_STUDENT_BASE_URL:-http://127.0.0.1:8001/v1}",
-    "model": "${SLIDEMATE_STUDENT_MODEL:-student-model}",
-    "api_key_env": "SLIDEMATE_API_KEY",
-    "timeout_s": 120,
-    "supports_json_mode": true,
-    "text_only": true
-  },
   "second_judge_provider": {
     "kind": "openai_compat",
     "base_url": "${SLIDEMATE_JUDGE2_BASE_URL:-https://api.openai.com/v1}",

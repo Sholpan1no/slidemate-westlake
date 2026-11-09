@@ -84,6 +84,8 @@ def render(metrics, manifest=None):
         out.append('### Inter-judge agreement\n')
         out.append(f'- pairs: {inter.get("pairs")} · Bloom κ: {_fmt((inter.get("bloom") or {}).get("kappa"))} · concept match exact: {_fmt(inter.get("concepts_exact"))} · '
                    f'pairwise κ: {_fmt((inter.get("pairwise") or {}).get("kappa"))} · support-rate gap: {_fmt(inter.get("support_rate_gap"))}')
+        for opponent, agreement in (inter.get('pairwise_by_opponent') or {}).items():
+            out.append(f'- {opponent} preference κ: {_fmt(agreement.get("kappa"))} (n={agreement.get("n")})')
         alphas = inter.get('rating_alpha') or {}
         out.append('- rating α: ' + ', '.join(f'{k} {_fmt(v)}' for k, v in alphas.items()))
         out.append('')
