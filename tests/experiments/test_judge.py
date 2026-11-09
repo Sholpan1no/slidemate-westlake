@@ -276,6 +276,17 @@ class CalibrationTests(unittest.TestCase):
             calibration(['a'], ['a'], kind='fuzzy')
 
 
+class PairwisePromptTests(unittest.TestCase):
+    def test_default_instrument_supports_lecture_level_pairs(self):
+        from slidemate.core.prompts import DEFAULT_PROMPTS
+        self.assertEqual(DEFAULT_PROMPTS.file('judge_pairwise'), 'judge-pairwise.v2.txt')
+        prompt = DEFAULT_PROMPTS.text('judge_pairwise')
+        self.assertIn('questions drawn from the same lecture', prompt)
+        self.assertIn('may test different concepts', prompt)
+        self.assertIn('When concept is null', prompt)
+        self.assertNotIn('on the same concept', prompt)
+
+
 class PreferenceCalibrationTests(unittest.TestCase):
     def test_hand_computed_kappa(self):
         # Perfect: po=1, pe=1/3 => 1. Balanced independent 3x3: po=pe=1/3 => 0.

@@ -24,6 +24,7 @@
     "judge-leakage.v1.txt": "ce96b8ddc2ce688cf2b84532c00316541d995b294ce49d9f75abfed3994cf863",
     "judge-misconception.v1.txt": "9ad2d9f61ebd3588354a00b9afcdc6be5a0cb3d24deb8142d60ea4ef51b48f62",
     "judge-pairwise.v1.txt": "3256bd4738124141be9684c48cde472ba1ced0a462b4b1b19094b9c36a56eac4",
+    "judge-pairwise.v2.txt": "a18fe75ebb1f1043ab8a31681062d5f60587478b73a9ae1d9b787bb906def3ba",
     "judge-rating.v1.txt": "f52eccd43c9be981fb9c7a8301058b0435508e31481ed7628ff3ce93bb44f838",
     "learning-assess.v1.txt": "361e9392c86aaa35e709a19248f914d2580f46097a3ee297c9d60199a596eaa0",
     "learning-extract.v1.txt": "18ead8c97c73e1670437a09494fa6e8a424ede361a81f02a4ee5a696b8314677",

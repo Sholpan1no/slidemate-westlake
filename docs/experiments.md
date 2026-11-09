@@ -74,7 +74,7 @@ The shipped config lists all four. Run `baselines_authoring.json` first and supp
 Freeze both completed runs before judging, preserve their manifests and item ids, and use matching lecture revisions, languages and repeats.
 For each SlideMate row and every opponent, sort valid baseline rows by item id within lecture revision × language × repeat, sort SlideMate rows within lecture × condition × repeat, and select baseline index `SlideMate_index % baseline_count`.
 This deterministic pairing balances reuse when bank sizes differ; it compares lecture-level quality because baseline generators do not reliably assign concept ids.
-The pairwise judge receives the full lecture and no target concept, using `judge-pairwise.v1.txt`; missing opponent questions fail the unit explicitly.
+The pairwise judge receives the full lecture and no target concept, using `judge-pairwise.v2.txt` (questions may test different concepts); missing opponent questions fail the unit explicitly.
 Baseline rows themselves are not pairwise targets. Each result records the opponent and its item id in a list; `pairwise.by_opponent` stores wins, losses, ties, decisive win rate and tie rate separately, and `pairwise_by_opponent` reports inter-judge κ.
 
 ## Preference calibration
