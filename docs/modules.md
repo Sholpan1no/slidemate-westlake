@@ -2,6 +2,8 @@
 
 One paragraph per module: what it is for, what goes in and out, and where its tests live. Read this before changing anything; the package docstrings repeat the one-line versions.
 
+This is a code inventory, including legacy simulation, tutoring baselines, student providers and simulator metrics. Those utilities are excluded from the paper; [experiments.md](experiments.md) defines its evaluation scope.
+
 ## `slidemate.core` — the paper's system, pure Python
 
 | Module | Purpose | In → out | Tests |
