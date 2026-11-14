@@ -1,0 +1,324 @@
+# Real format pilot; source limitations and intentional validation failures are documented in format-pilot.md.
+schema_version: 1
+candidates:
+- id: campus-deepseek-flash
+  record_type: candidate
+  publisher:
+    claim: unknown
+    status: unknown
+    source_url: unknown
+    retrieved_on: unknown
+    source_type: unknown
+    evaluation_setting: unknown
+    notes: C1 labels the offering DeepSeek-V4.1-Flash; publisher/deployment ownership is not independently
+      established.
+  family:
+    claim: unknown
+    status: unknown
+    source_url: unknown
+    retrieved_on: unknown
+    source_type: unknown
+    evaluation_setting: unknown
+    notes: unknown
+  exact_model_id:
+    claim: unknown
+    status: unknown
+    source_url: unknown
+    retrieved_on: unknown
+    source_type: unknown
+    evaluation_setting: unknown
+    notes: The requested alias is recorded below. A canonical deployed model ID has not been verified.
+  snapshot_or_alias_note:
+    claim: Catalog label DeepSeek-V4.1-Flash; requested name deepseek-flash; notes identify V4.1-Flash-1017
+      Version.
+    status: partial
+    source_url: unknown
+    retrieved_on: '2026-11-14'
+    source_type: campus_catalog_claim
+    evaluation_setting: unknown
+    notes: 'C1: user-supplied catalog crop opened on the retrieval date. Catalog URL, capture date, and
+      actual deployment revision are unknown. This is a catalog assertion, not an observed response identity.'
+  release_date:
+    claim: unknown
+    status: unknown
+    source_url: unknown
+    retrieved_on: unknown
+    source_type: unknown
+    evaluation_setting: unknown
+    notes: No release date is established by C1; the retrieval date is not a model release date.
+  serving_route:
+    claim: Catalog indicates campus-network service and lists OpenAI and Claude API formats.
+    status: partial
+    source_url: unknown
+    retrieved_on: '2026-11-14'
+    source_type: campus_catalog_claim
+    evaluation_setting: unknown
+    notes: C1; protocol labels do not identify the underlying model or prove compatibility with the frozen
+      judge adapter. No private endpoint address is recorded or contacted.
+  version_guarantee:
+    claim: unknown
+    status: unknown
+    source_url: unknown
+    retrieved_on: unknown
+    source_type: unknown
+    evaluation_setting: unknown
+    notes: A catalog version label does not establish an immutable deployment, update policy, or pinning
+      guarantee.
+  proposed_roles: []
+  modalities:
+    claim:
+    - text
+    - image
+    status: supported
+    source_url: unknown
+    retrieved_on: '2026-11-14'
+    source_type: campus_catalog_claim
+    evaluation_setting: unknown
+    notes: C1 explicitly labels text and image INPUT. Output modalities and workload support remain unknown.
+  context_limit:
+    claim: unknown
+    status: unknown
+    source_url: unknown
+    retrieved_on: '2026-11-14'
+    source_type: campus_catalog_claim
+    evaluation_setting: unknown
+    notes: 'C1 reports Context: 1M. Exact integer token count, input/output accounting, and usable workload
+      limit are unknown; the source notation is preserved without a guessed conversion.'
+  pricing:
+    fact:
+      claim: unknown
+      status: unknown
+      source_url: unknown
+      retrieved_on: unknown
+      source_type: unknown
+      evaluation_setting: unknown
+      notes: C1 supplies no price for this offering; do not substitute publisher API rates or zero.
+    pricing_date: unknown
+  access_status:
+    claim: unknown
+    status: unknown
+    source_url: unknown
+    retrieved_on: unknown
+    source_type: unknown
+    evaluation_setting: unknown
+    notes: Account entitlement, endpoint availability, quota, VPN needs, and verified access are unknown.
+      No endpoint probe was performed.
+  license_and_material_terms:
+    claim: unknown
+    status: unknown
+    source_url: unknown
+    retrieved_on: unknown
+    source_type: unknown
+    evaluation_setting: unknown
+    notes: Campus retention, training, submission permission, and service terms were not established.
+  evidence:
+    frontier:
+    - claim: unknown
+      status: unknown
+      source_url: unknown
+      retrieved_on: unknown
+      source_type: unknown
+      evaluation_setting: unknown
+      notes: No criterion assessment is made in this format pilot. C1 catalog capabilities do not establish
+        this criterion.
+    popularity:
+    - claim: unknown
+      status: unknown
+      source_url: unknown
+      retrieved_on: unknown
+      source_type: unknown
+      evaluation_setting: unknown
+      notes: No criterion assessment is made in this format pilot. C1 catalog capabilities do not establish
+        this criterion.
+    generation_fit:
+    - claim: unknown
+      status: unknown
+      source_url: unknown
+      retrieved_on: unknown
+      source_type: unknown
+      evaluation_setting: unknown
+      notes: No criterion assessment is made in this format pilot. C1 catalog capabilities do not establish
+        this criterion.
+    judge_fit:
+    - claim: unknown
+      status: unknown
+      source_url: unknown
+      retrieved_on: unknown
+      source_type: unknown
+      evaluation_setting: unknown
+      notes: No criterion assessment is made in this format pilot. C1 catalog capabilities do not establish
+        this criterion.
+- id: publisher-mistral-small-2603
+  record_type: candidate
+  publisher:
+    claim: Mistral AI
+    status: supported
+    source_url: https://docs.mistral.ai/models/mistral-small-4-0-26-03
+    retrieved_on: '2026-11-14'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: unknown
+  family:
+    claim: Mistral Small
+    status: supported
+    source_url: https://mistral.ai/news/mistral-small-4/
+    retrieved_on: '2026-11-14'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: unknown
+  exact_model_id:
+    claim: mistral-small-2603
+    status: supported
+    source_url: https://docs.mistral.ai/models/mistral-small-4-0-26-03
+    retrieved_on: '2026-11-14'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: Publisher-documented API identifier; no request was sent and no response metadata was observed.
+  snapshot_or_alias_note:
+    claim: Model page labels Mistral Small 4 as v26.03 and GA.
+    status: partial
+    source_url: https://docs.mistral.ai/models/mistral-small-4-0-26-03
+    retrieved_on: '2026-11-14'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: The dated API ID is preserved. Exact served checkpoint, tokenizer/template revision, numerical
+      precision, and bitwise reproducibility are unknown.
+  release_date:
+    claim: '2026-03-16'
+    status: supported
+    source_url: https://docs.mistral.ai/models/mistral-small-4-0-26-03
+    retrieved_on: '2026-11-14'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: unknown
+  serving_route:
+    claim: 'Mistral API: /v1/chat/completions; /v1/conversations; /v1/agents.'
+    status: partial
+    source_url: https://docs.mistral.ai/models/mistral-small-4-0-26-03
+    retrieved_on: '2026-11-14'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: Documentation lists these API surfaces for this model. Actual endpoint entitlement and repository
+      adapter compatibility are unknown. No endpoint-specific duplicate candidate is created.
+  version_guarantee:
+    claim: Publisher lifecycle policy states GA models receive no silent updates and are supported until
+      retirement.
+    status: partial
+    source_url: https://docs.mistral.ai/inference/model-lifecycle
+    retrieved_on: '2026-11-14'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: General policy only. The model page (https://docs.mistral.ai/models/mistral-small-4-0-26-03,
+      opened 2026-11-14, vendor_claim) supplies the GA label. Alias behavior and actual response identity
+      require separate verification; no immutable serving or deterministic output claim is made.
+  proposed_roles: []
+  modalities:
+    claim:
+    - text
+    - image
+    status: supported
+    source_url: https://mistral.ai/news/mistral-small-4/
+    retrieved_on: '2026-11-14'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: Input modalities only; no lecture workload or frozen payload compatibility has been tested.
+  context_limit:
+    claim: unknown
+    status: unknown
+    source_url: https://docs.mistral.ai/models/mistral-small-4-0-26-03
+    retrieved_on: '2026-11-14'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: Publisher model page https://docs.mistral.ai/models/mistral-small-4-0-26-03 (opened 2026-11-14,
+      vendor_claim) reports 256k. Exact integer expansion and separate maximum output limit are unknown;
+      raw notation is retained.
+  pricing:
+    fact:
+      claim: 'USD per 1M tokens: input 0.15; cached input 0.015; output 0.60.'
+      status: supported
+      source_url: https://docs.mistral.ai/inference/pricing
+      retrieved_on: '2026-11-14'
+      source_type: vendor_claim
+      evaluation_setting: Published generalist-model list rates, observed 2026-11-14; no requests or invoice.
+      notes: As-of observation date, not a claimed rate-effective publication date. Account/tier eligibility,
+        cache writes, reasoning-token billing details, taxes and negotiated rates are unknown. Regional
+        pricing is separately discussed in the report; these rates are not campus rates.
+    pricing_date: '2026-11-14'
+  access_status:
+    claim: unknown
+    status: unknown
+    source_url: unknown
+    retrieved_on: unknown
+    source_type: unknown
+    evaluation_setting: unknown
+    notes: Publisher documents an offering; our account entitlement, quotas, latency and sustained availability
+      are unknown. No endpoint probe was performed.
+  license_and_material_terms:
+    claim: Apache 2.0 for the released model.
+    status: partial
+    source_url: https://mistral.ai/news/mistral-small-4/
+    retrieved_on: '2026-11-14'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: Weight license only. Hosted-service retention/training terms and permission to submit lectures
+      are unknown.
+  evidence:
+    frontier:
+    - claim: unknown
+      status: unknown
+      source_url: unknown
+      retrieved_on: unknown
+      source_type: unknown
+      evaluation_setting: unknown
+      notes: No independent frontier assessment was collected; publisher performance statements are not
+        an external evaluation.
+    popularity:
+    - claim: unknown
+      status: unknown
+      source_url: unknown
+      retrieved_on: unknown
+      source_type: unknown
+      evaluation_setting: unknown
+      notes: No adoption or exact-version paper-usage evidence was collected.
+    generation_fit:
+    - claim: Publisher reports a 40% reduction in end-to-end completion time.
+      status: partial
+      source_url: https://mistral.ai/news/mistral-small-4/
+      retrieved_on: '2026-11-14'
+      source_type: vendor_claim
+      evaluation_setting: 'Publisher performance highlights: latency-optimized setup. Hardware, precision,
+        prompts, workload, sampling and inference budget for that result: unknown. Baseline for this latency
+        bullet: unknown.'
+      notes: Source-reported evaluation setting, not a proposed generator configuration. Educational correctness
+        and grounding remain unknown.
+    - claim: Publisher reports 3x more requests per second compared to Mistral Small 3.
+      status: partial
+      source_url: https://mistral.ai/news/mistral-small-4/
+      retrieved_on: '2026-11-14'
+      source_type: vendor_claim
+      evaluation_setting: 'Publisher performance highlights: throughput-optimized setup. Hardware, precision,
+        prompts, workload, sampling and inference budget for that result: unknown.'
+      notes: A distinct reported setting, not a second model. No comparative ranking or overall generation-fit
+        assessment is made.
+    - claim: Documentation supports reasoning_effort=none for mistral-small-2603.
+      status: partial
+      source_url: https://docs.mistral.ai/inference/conversations/reasoning
+      retrieved_on: '2026-11-14'
+      source_type: vendor_claim
+      evaluation_setting: API configuration documentation, reasoning_effort=none; not a benchmark measurement.
+      notes: Parameter support only; no experiment setting is selected.
+    - claim: Documentation supports reasoning_effort=high for mistral-small-2603.
+      status: partial
+      source_url: https://docs.mistral.ai/inference/conversations/reasoning
+      retrieved_on: '2026-11-14'
+      source_type: vendor_claim
+      evaluation_setting: API configuration documentation, reasoning_effort=high; not a benchmark measurement.
+      notes: Parameter support only; no experiment setting is selected.
+    judge_fit:
+    - claim: unknown
+      status: unknown
+      source_url: unknown
+      retrieved_on: unknown
+      source_type: unknown
+      evaluation_setting: unknown
+      notes: No educational judge evaluation, order-sensitivity check, or human validation was collected.
