@@ -10,26 +10,21 @@
 - **Filesystems.** Keep results and caches on scratch (few large JSONL files, not many small ones); copy cleaned `results/` to project when done. Never put virtualenvs in project (file-count quota).
 - **Etiquette.** Do not run experiments on login nodes; use `salloc` for interactive debugging (`salloc --account=def-zhouyang --time=02:00:00 --gpus-per-node=h100:1 --cpus-per-task=14 --mem=64G`). Poll Slurm sparingly.
 
-## Reproduce Table 1 on Nibi
+## Paper preference reproduction (issue #3)
 
-All commands from the repository root with the environment sourced (`VENV_DIR=.venv source slurm/setup_env.sh` on a login node). Set once: `export MODEL_DIR=$SCRATCH/models/<system model>` (downloaded on a login node), `SLIDEMATE_RESULTS=$SCRATCH/slidemate-results`, `SLIDEMATE_CACHE=$SCRATCH/slidemate-cache`, and `mkdir -p logs`.
+Use the frozen v3 workflow in [protocol/reproduction.md](protocol/reproduction.md):
 
-1. **Ingest** every lecture: `slidemate ingest data/pdfs/<id>.pdf --out data/lectures --language en|zh [--notes ...] [--transcript ... --slide-times ...]`, then write `data/lectures/<id>/instructor.json` ([data.md](data.md)).
-2. **Authoring** (full system and the five authoring ablations): `sbatch --array=0-7%4 slurm/run_vllm.sbatch experiments/configs/authoring_ablation.json`; when the array finishes, `sbatch --dependency=afterany:<job> slurm/merge.sbatch $SLIDEMATE_RESULTS/authoring_ablation/<array job id>`.
-3. **Baselines**: the same with `experiments/configs/baselines_authoring.json` (NotebookLM and Auto-Slides outputs must already be archived per lecture).
-4. **Judge** each finished SlideMate authoring run: `export SLIDEMATE_JUDGE_INPUT=$SLIDEMATE_RESULTS/authoring_ablation/<run id>`; also set `export SLIDEMATE_PAIRWISE_INPUT=$SLIDEMATE_RESULTS/baselines_authoring/<baseline run id>` to the completed baseline run with matching lecture revisions, languages and repeats. The judge is a different model family, so point `SLIDEMATE_JUDGE_BASE_URL/MODEL/API_KEY` at an API and submit `sbatch slurm/run_api.sbatch experiments/configs/judge_authoring.json` (CPU job; compute nodes have internet). Repeat for each SlideMate run; baseline rows themselves are not pairwise targets. Before trusting the judge, run `experiments/configs/judge_sanity.json` on one run and `judge_calibration.json` on the annotated lectures.
-5. **Report**: `slidemate report <run dir> > <run dir>/report.md`; `slidemate report <run a> <run b> ...` prints one table across runs.
+```bash
+python tools/build_frozen_acceptance.py /tmp/frozen-example
+python tools/frozen_preference.py freeze /tmp/frozen-example/inputs.json /tmp/frozen-example/refrozen.json
+python tools/frozen_preference.py analyze /tmp/frozen-example/refrozen.json /tmp/frozen-example/reconstructed.json --records /tmp/frozen-example/orders.jsonl
+python tools/frozen_preference.py human /tmp/frozen-example/refrozen.json /tmp/frozen-example/human.json --records /tmp/frozen-example/orders.jsonl --assignments /tmp/frozen-example/human-assignments.json --labels /tmp/frozen-example/human-labels.json
+```
 
-Each `run_vllm.sbatch` task serves one vLLM instance on port `20000 + task id` and shards the units; `--wait-for-provider 900` is the only waiting mechanism. `MAX_IMAGES` (default 3) sets vLLM's `--limit-mm-per-prompt` for multimodal runs.
+These commands use fictional snapshots and saved/mock outputs only. They validate the engineering path, not Table 1 research results. The integration test executes this freeze → records → analysis/report and fixed-output human path.
 
-Simulated-student evaluation and tutoring baselines are excluded from the paper; the former `simulate_tutoring.json` config was removed. Retained simulation utilities have no paper reproduction step.
+Before any formal HPC acquisition, resolve [pending: Wenjia](protocol/pending-wenjia.md) inputs/budgets/goals, qualify the real inventory/mappings/provenance, freeze actual judge identities and resource limits, and obtain separate authorization for #4. Existing authoring/baseline Slurm configs remain acquisition utilities; they do not establish comparable generation opportunity. Unknown history stays unknown.
 
-## Issue #3 frozen preference path (draft)
+For a reviewed real bundle, `tools/frozen_preference.py judge` accepts only an explicit fresh-context adapter and the exact frozen judge mapping. Save each pair/judge/order attempt; reconstruct with `analyze`. Do not use `judge_authoring.json`, legacy modulo pairing, `judge_calibration.json` preference labels or `slidemate report` as paper preference reproduction. Those compatibility paths retain unrelated assessment/calibration behavior. The frozen report is the JSON written by `analyze`/`human`.
 
-Paper preference uses `tools/frozen_preference.py` and the versioned
-[protocol contract](protocol/contract-v1.md). Legacy `judge`/calibration paths
-are retained for compatibility and are not paper preference evidence.
-Freeze before labels; archive the bundle and independent order JSONL together.
-See [offline reproduction](protocol/reproduction.md) and
-[manuscript dependency](protocol/manuscript-sync.md). No formal run before
-research review and an agreed resource cap.
+Simulated students and tutoring-baseline comparisons remain outside the paper. No formal experiment, paid call or human-label collection is part of this reproduction.

@@ -12,10 +12,12 @@ from slidemate.experiments.frozen_judging import execute
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=['freeze', 'judge', 'analyze'])
+    parser.add_argument('action', choices=['freeze', 'judge', 'analyze', 'human'])
     parser.add_argument('input', type=Path)
     parser.add_argument('output', type=Path)
     parser.add_argument('--records', type=Path)
+    parser.add_argument('--assignments', type=Path)
+    parser.add_argument('--labels', type=Path)
     parser.add_argument('--adapter', help='Explicit module:function provider adapter; never loaded for analysis')
     parser.add_argument('--judges', help='JSON mapping judge identities to model identities')
     args = parser.parse_args()
@@ -35,6 +37,11 @@ def main():
             parser.error('analyze requires --records')
         records = [json.loads(line) for line in args.records.read_text().splitlines() if line.strip()]
         result = analyze(data, records)
+        if args.action == 'human':
+            if not args.assignments or not args.labels:
+                parser.error('human requires --assignments and --labels')
+            from slidemate.experiments.frozen_analysis import human_agreement
+            result = human_agreement(data, json.loads(args.assignments.read_text()), json.loads(args.labels.read_text()), result)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n')
 

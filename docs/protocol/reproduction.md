@@ -1,16 +1,26 @@
-# Offline frozen preference reproduction
+# Frozen paper preference reproduction
 
-From repository root with Python 3.10+:
+The paper preference entry point is `tools/frozen_preference.py`, using registered v3. Legacy `slidemate run --config .../judge_authoring.json` and preference calibration are compatibility utilities, not this protocol. Pending scientific choices are listed in [pending-wenjia.md](pending-wenjia.md).
+
+## Offline engineering reproduction (no provider, no credentials)
+
+From repository root, using Python 3.10+ with declared repository dependencies:
 
 ```
 python tools/build_frozen_acceptance.py /tmp/frozen-example
-python tools/frozen_preference.py analyze /tmp/frozen-example/bundle.json /tmp/frozen-example/report.json --records /tmp/frozen-example/orders.jsonl
+python tools/frozen_preference.py freeze /tmp/frozen-example/inputs.json /tmp/frozen-example/refrozen.json
+python tools/frozen_preference.py analyze /tmp/frozen-example/refrozen.json /tmp/frozen-example/reconstructed.json --records /tmp/frozen-example/orders.jsonl
+python tools/frozen_preference.py human /tmp/frozen-example/refrozen.json /tmp/frozen-example/reconstructed-human.json --records /tmp/frozen-example/orders.jsonl --assignments /tmp/frozen-example/human-assignments.json --labels /tmp/frozen-example/human-labels.json
 ```
 
-The builder uses only fictional inputs and a deterministic local callback, never a provider. `tests/fixtures/frozen_preference` contains original inputs, immutable snapshots/mappings/pairs/coverage, raw orders, expected arithmetic and reconstructed report. Pair IDs are SHA256 identities; `c1` through `c7` correspond to p1 through p7 in the strategy. A primary transport failure on p7 is unresolved, not a tie. The secondary failure on p3 never changes primary success.
+The builder constructs original fictional candidates, mappings, declarations and raw mock order records; it never calls a model provider. Saved artifacts also live in `tests/fixtures/frozen_preference`. The primary result is seven frozen/six valid pairs, W3/L1/T2, score2/3 and decisive-only3/4. Shared judge N5, agreement3/5, kappa7/17. Synthetic human labels exercise mechanics only; primary sampled7/valid6/missing1/shared6, agreement1. These are not research results or collected participant labels.
 
-Copy bundle.json and orders.jsonl alone to another directory: analysis consumes no mutable source lecture paths, no provider adapters, no environment credentials and no original inputs. The acceptance integration test checks this by forbidding provider execution.
+Copy only the bundle and orders to another directory to reconstruct the judge report; mutable generation paths are unnecessary. The acceptance suite forbids original fixture reads, network and provider execution and checks exact report equality. It also runs the commands above as subprocesses.
 
-The separate `freeze` action consumes {inventory,candidates,mappings,protocol} JSON. `judge` requires an explicit module:function callback adapter and JSON judge/model identities, writes append-only order records, validates resume fingerprints, and does not launch unrelated metrics. No built-in paid adapter is enabled. Preserve raw outputs. A changed freeze/prompt/model needs a new execution artifact rather than mixing histories.
+## Preparing a reviewed real freeze
 
-Legacy runner outputs and legacy human calibration are not this paper protocol. Human preference uses frozen saved output linkage in frozen_analysis, not live judges or adjudication. Full instruments/recruitment and remaining #5 analyses are planned. Real inventory evidence, mapping qualification, generation treatment/budgets, provenance and proposed retention/bootstrap policies need Wenjia review. Issue #4 real execution/resources remain separate.
+Use the required [contract](contract-v1.md): preserve originals, explicit lecture revision/language/replicate/instructor concept/goal, acquisition evidence, reviewed mappings and structural reasons. Record known generation slots/calls/failures; retain zero-output strata and unknown historical values. Declare judge/model mapping, registered v3 hash and retry limit before freezing. Record actual generation controls and exceptions; `unknown`/`declared_only` comparability does not authorize a formal run.
+
+`freeze` validates the submitted JSON and writes a new manifest. `judge` requires an explicit `--adapter module:function` callback and `--judges` JSON exactly equal to the frozen model mapping. The callback receives `(model, prompt, payload)` and must issue a fresh-context request and return JSON text/object. No paid adapter or resource cap is supplied here. An approved real adapter must document resolved decoding, model lineage and acquisition/cache behavior before the separately authorized #4 run. Archive raw order records and frozen inputs together. A changed execution contract requires a new freeze/output path; resume rejects incompatible records.
+
+`analyze` never imports a provider adapter. `human` reconstructs the actual saved judge outputs, validates linkage and canonical labels, and reports primary-only agreement with explicit denominators. Independent overlap labels remain separate; no adjudication/substitution or kappa gate. Formal study preparation/collection and additional analyses remain #5.

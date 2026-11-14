@@ -47,9 +47,9 @@ class FrozenExecutionTest(unittest.TestCase):
         cs=[]; ms=[]
         for system in ('slidemate','baseline'):
             content=dict(question='Locate error',reference_answer='Step two',kind='diagnosis',stimulus='Worked example')
-            cs.append({**{k:st[k] for k in ('lecture_id','revision','language','replicate')},'candidate_id':system,'system':system,'run_id':system,'item_id':system,'generation_id':system,'content':content,'content_hash':digest(content),'provenance':{}})
+            cs.append({**{k:st[k] for k in ('lecture_id','revision','language','replicate')},'candidate_id':system,'system':system,'run_id':system,'item_id':system,'generation_id':system,'content':content,'content_hash':digest(content),'provenance':{'acquisition':'synthetic','acquisition_id':system}})
             ms.append(dict(candidate_id=system,concept_id='c',goal_id='g',mapper='m',reviewer='r',eligible=True,reasons=[]))
-        bundle=freeze(dict(version=1,strata=[st]),cs,ms,dict(retention_cap=1,selection_seed=7,systems=['slidemate','baseline']))
+        bundle=freeze(dict(version=1,strata=[st]),cs,ms,dict(version=1,retention_cap=1,selection_seed=7,systems=['slidemate','baseline'],judges={'primary':'primary','secondary':'secondary'},prompt_hash=__import__('hashlib').sha256(__import__('slidemate.experiments.frozen_judging',fromlist=['PROMPT']).PROMPT.read_bytes()).hexdigest(),retry_attempts=2))
         seen=[]
         def call(model,prompt,payload):
             seen.append((model,payload))
@@ -72,3 +72,37 @@ class FrozenExecutionTest(unittest.TestCase):
             path.write_text(''.join(json.dumps(r)+'\n' for r in altered))
             with self.assertRaises(ValueError):
                 execute(bundle,{'primary':'primary','secondary':'secondary'},path,lambda *args:self.fail('tampered resume called provider'))
+
+    def test_frozen_record_contract_and_missingness(self):
+        import copy
+        import hashlib
+        import tempfile
+        from pathlib import Path
+        from tests.experiments.test_pairing import FrozenMatchingTests
+        from slidemate.experiments.pairing import freeze, digest
+        from slidemate.experiments.frozen_judging import execute, validate_record, PROMPT
+        i,c,m,p=FrozenMatchingTests().inputs()
+        p.update(version=1,judges={'primary':'mock'},prompt_hash=hashlib.sha256(PROMPT.read_bytes()).hexdigest(),retry_attempts=2)
+        for candidate in c:
+            candidate['provenance']={'acquisition':'synthetic','acquisition_id':candidate['system']}
+        bundle=freeze(i,c,m,p)
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/'orders.jsonl'
+            records=execute(bundle,p['judges'],path,lambda *a:{'preferred':'a','rationale':'ok'})
+            self.assertEqual(reduce_orders(records[:1])['status'],'missing')
+            keys=('manifest_hash','pair_id','judge','model','order','context_hash','a_hash','b_hash','prompt_hash','request_hash','retry_attempts')
+            for field,value in [('model','other'),('prompt_hash','other'),('retry_attempts',3)]:
+                r=copy.deepcopy(records[0]);r[field]=value;r['fingerprint']=digest({k:r[k] for k in keys})
+                with self.assertRaises(ValueError):validate_record(bundle,r)
+            r=copy.deepcopy(records[0]);r['display_to_canonical']={'a':'b','b':'a'}
+            with self.assertRaises(ValueError):validate_record(bundle,r)
+            with self.assertRaises(ValueError):execute(bundle,{'primary':'changed'},path,lambda *a:self.fail('called'))
+            invalid_path=Path(tmp)/'invalid.jsonl'
+            bad=execute(bundle,p['judges'],invalid_path,lambda *a:{'rationale':set(['bad'])})
+            self.assertEqual(len(bad),4)
+            self.assertEqual(reduce_orders(bad)['status'],'invalid')
+            for r in bad:self.assertTrue(validate_record(bundle,r))
+            failed_path=Path(tmp)/'failed.jsonl'
+            def provider_error(*a):raise ValueError('provider transport failure')
+            failed=execute(bundle,p['judges'],failed_path,provider_error)
+            self.assertEqual(reduce_orders(failed)['status'],'failed')

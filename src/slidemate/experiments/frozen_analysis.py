@@ -1,9 +1,9 @@
 """Offline reconstruction of frozen, opponent-specific preference estimates."""
 import random
-import json
+import copy
 from collections import Counter, defaultdict
 from .pairing import digest, validate_bundle
-from .frozen_judging import reduce_orders
+from .frozen_judging import reduce_orders, validate_record
 from .stats import percentile, cohen_kappa
 
 
@@ -43,55 +43,26 @@ def summarize_pairs(pairs, labels, protocol):
                 interval_scope='exploratory; matched valid subset; does not correct selection bias')
 
 
-def reconstruct(bundle, records, judges):
+def reconstruct(bundle, records, judges=None):
     validate_bundle(bundle)
+    declared = bundle['protocol']['judges']
+    if judges is not None and set(judges) != set(declared):
+        raise ValueError('analysis must include all declared judges')
+    judges = sorted(declared)
+    records = copy.deepcopy(list(records))
     pairs = {p['pair_id']: p for p in bundle['pairs']}
     grouped = defaultdict(list)
-    signatures = {}
-    for r in records:
-        if r['pair_id'] not in pairs or r['judge'] not in judges:
-            raise ValueError('unknown pair or judge')
-        p = pairs[r['pair_id']]
-        signature = (r['model'],r['prompt_hash'],r['retry_attempts'])
-        if r['judge'] in signatures and signatures[r['judge']] != signature:
-            raise ValueError('mixed execution settings')
-        signatures[r['judge']] = signature
-        if type(r.get('attempt')) is not int or not 1 <= r['attempt'] <= r['retry_attempts']:
-            raise ValueError('attempt outside retry policy')
-        if r['order'] not in ('ab','ba'):
-            raise ValueError('invalid order')
-        payload = {k:p[k] for k in ('concept_id','goal_id','concept','goal','context')}
-        payload.update(a=p[r['order'][0]]['content'], b=p[r['order'][1]]['content'])
-        if r['request_hash'] != digest(payload):
-            raise ValueError('request does not match frozen display')
-        expected = {'manifest_hash': bundle['manifest_hash'], 'context_hash': p['context_hash'],
-                    'a_hash': p['a']['content_hash'], 'b_hash': p['b']['content_hash']}
-        if any(r.get(k) != v for k, v in expected.items()):
-            raise ValueError('changed frozen record inputs')
-        keys = ('manifest_hash','pair_id','judge','model','order','context_hash','a_hash','b_hash','prompt_hash','request_hash','retry_attempts')
-        if r.get('fingerprint') != digest({k:r[k] for k in keys}):
-            raise ValueError('record fingerprint mismatch')
-        if 'raw_response' in r:
-            if r.get('raw_response_hash') != digest(r['raw_response']):
-                raise ValueError('raw response mismatch')
-            if r.get('status') == 'ok':
-                parsed = json.loads(r['raw_response']) if isinstance(r['raw_response'],str) else r['raw_response']
-                if parsed.get('preferred') != r.get('raw_choice') or parsed.get('rationale') != r.get('rationale'):
-                    raise ValueError('raw response outcome mismatch')
-        elif r.get('status') == 'ok':
-            raise ValueError('missing raw response')
-        grouped[r['judge'], r['pair_id']].append(r)
+    for record in records:
+        validate_record(bundle, record)
+        grouped[record['judge'], record['pair_id']].append(record)
     labels = {j:{pid: reduce_orders(grouped[j,pid]) for pid in pairs} for j in judges}
-    for j in judges:
-        for pid in pairs:
-            if labels[j][pid]['preferred'] is None:
-                rows = grouped[j,pid]
-                labels[j][pid]['status'] = 'missing' if not rows else 'failed' if any(r.get('status') == 'failed' and r.get('failure_type') != 'ValueError' for r in rows) else 'invalid'
-    reports = {}
-    for opponent in sorted({p['opponent'] for p in pairs.values()}):
-        subset = [p for p in pairs.values() if p['opponent'] == opponent]
-        reports[opponent] = {j:summarize_pairs(subset, labels[j], bundle['protocol']) for j in judges}
+    opponents = sorted((set(bundle['protocol'].get('systems', [])) |
+                        {r['system'] for r in bundle['coverage']} |
+                        {p['opponent'] for p in pairs.values()}) - {'slidemate'})
+    reports = {op:{j:summarize_pairs([p for p in pairs.values() if p['opponent']==op], labels[j], bundle['protocol'])
+                   for j in judges} for op in opponents}
     return {'manifest_hash':bundle['manifest_hash'], 'reports':reports, 'labels':labels,
+            'records':records, 'generation_comparability':copy.deepcopy(bundle['generation_comparability']),
             'inventory_lectures_without_pairs': sorted({s['lecture_id'] for s in bundle['inventory']['strata']} - {p['lecture_id'] for p in pairs.values()})}
 
 
@@ -109,8 +80,7 @@ def judge_agreement(analysis, primary, secondary):
 def human_preference(bundle, assignments, labels, fixed_analysis):
     """One preassigned human display order; overlap never replaces primary labels."""
     validate_bundle(bundle)
-    if fixed_analysis['manifest_hash'] != bundle['manifest_hash']:
-        raise ValueError('judge outputs belong to another freeze')
+    _validate_fixed(bundle, fixed_analysis)
     pairs = {p['pair_id'] for p in bundle['pairs']}
     indexed = {}
     for row in labels:
@@ -139,15 +109,62 @@ def human_preference(bundle, assignments, labels, fixed_analysis):
         if raw not in (None,'a','b','tie'):
             raise ValueError('invalid human choice')
         canonical = raw if raw in (None,'tie') or a['order']=='ab' else {'a':'b','b':'a'}[raw]
+        provided = indexed.get(aid, {})
+        if any(k in provided and provided[k] != a[k] for k in ('pair_id','manifest_hash','rater_id','order')):
+            raise ValueError('human label assignment linkage mismatch')
+        if 'canonical_vote' in provided and provided['canonical_vote'] != canonical:
+            raise ValueError('human canonical vote mismatch')
         result.append({**a,'raw_choice':raw,'canonical_vote':canonical,'status':'missing' if raw is None else 'ok'})
     if set(indexed)-seen:
         raise ValueError('unassigned labels')
     return result
 
 
+def _validate_fixed(bundle, fixed_analysis):
+    if not isinstance(fixed_analysis,dict) or 'records' not in fixed_analysis:
+        raise ValueError('fixed saved judge records required')
+    rebuilt = analyze(bundle, fixed_analysis['records'])
+    if rebuilt != fixed_analysis:
+        raise ValueError('fixed judge analysis does not reconstruct')
+    return rebuilt
+
+
+def human_agreement(bundle, assignments, labels, fixed_analysis):
+    """Descriptive primary-human comparisons; overlap never fills missing primary."""
+    humans = human_preference(bundle, assignments, labels, fixed_analysis)
+    primary = {h['pair_id']:h for h in humans if h['role']=='primary'}
+    output = {}
+    for opponent in fixed_analysis['reports']:
+        ids = {p['pair_id'] for p in bundle['pairs'] if p['opponent']==opponent}
+        sampled = sorted(ids & set(primary))
+        hv = {pid for pid in sampled if primary[pid]['canonical_vote'] is not None}
+        output[opponent] = {}
+        for judge in bundle['protocol']['judges']:
+            outcomes = fixed_analysis['labels'][judge]
+            jv = {pid for pid in sampled if outcomes[pid]['preferred'] is not None}
+            shared = sorted(hv & jv)
+            x = [outcomes[pid]['preferred'] for pid in shared]
+            y = [primary[pid]['canonical_vote'] for pid in shared]
+            output[opponent][judge] = dict(frozen_n=len(ids), sampled_n=len(sampled),
+                unassigned_n=len(ids)-len(sampled), human_valid_n=len(hv), human_missing_n=len(sampled)-len(hv),
+                judge_valid_n=len(jv), judge_unresolved_n=len(sampled)-len(jv), shared_n=len(shared), pair_ids=shared,
+                agreement=sum(a==b for a,b in zip(x,y))/len(shared) if shared else None,
+                kappa=cohen_kappa(x,y) if shared else None,
+                reason=None if shared else 'no shared valid primary-human and judge pairs')
+    return {'manifest_hash':bundle['manifest_hash'], 'reports':output, 'human_records':humans,
+            'overlap_n':sum(h['role']=='overlap' for h in humans)}
+
+
 def analyze(bundle, records):
-    judges = sorted(set(bundle['protocol'].get('judges', [])) | {r['judge'] for r in records})
-    result = reconstruct(bundle, records, judges)
+    result = reconstruct(bundle, records)
+    judges = bundle['protocol']['judges']
     if 'primary' in judges and 'secondary' in judges:
-        result['agreement'] = judge_agreement(result,'primary','secondary')
+        result['agreement'] = {**judge_agreement(result,'primary','secondary'),
+                               'scope':'pooled diagnostic only; not a headline preference score'}
+        result['agreement_by_opponent'] = {}
+        for op in result['reports']:
+            ids = {p['pair_id'] for p in bundle['pairs'] if p['opponent']==op}
+            subset = {'labels':{j:{pid:r for pid,r in rows.items() if pid in ids}
+                                for j,rows in result['labels'].items()}}
+            result['agreement_by_opponent'][op] = judge_agreement(subset,'primary','secondary')
     return result

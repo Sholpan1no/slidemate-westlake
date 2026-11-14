@@ -1,5 +1,5 @@
 {
-  "manifest_hash": "c7144e294503ad58ecf3c61e856cfeafe0f986558ff931b88aaa79a3cbfe240c",
+  "manifest_hash": "909e3ea0ce4c93477e44253b7fd082eb982fcf7f0a4f2b1c68b8b3c60ce0e6ab",
   "reports": {
     "baseline": {
       "primary": {
@@ -60,79 +60,1016 @@
   },
   "labels": {
     "primary": {
-      "4705a14cd38564eb95f0f4d9160aea96692a647369682d829f112341150904ae": {
+      "1df324ba504d84201488c67ee29d7afedeccd7d040fe98ae904b3ce049c0da2b": {
         "preferred": "a",
         "tie_source": null,
         "status": "ok"
       },
-      "fe14503de90b943e12e0e32db0fc1e161975bf0ef51bfb52f44bfcd4454da4a4": {
+      "bbf2d56afa88c3116ec641bacb17d5c2e74a054b5fb884fa5751d2f7221f7552": {
         "preferred": "a",
         "tie_source": null,
         "status": "ok"
       },
-      "b4ccfb28299a091d255737c4ef26271a2cbb5bd31c7069689fdcfe39761ca85b": {
+      "09958284cd8db0bf381052facc27f828024993f8bfe21442ae9d662660f37106": {
         "preferred": "a",
         "tie_source": null,
         "status": "ok"
       },
-      "e160be03425c52f7c0b610c5e598680536f4c2741b7035f38aacf0b9fac9fda8": {
+      "9e278747f286117b7ac3c003f00b400b7fddadce7748c0ea6348261a13630818": {
         "preferred": "tie",
         "tie_source": "explicit",
         "status": "ok"
       },
-      "ac0e5ef0867732576990d908ab3a4a5dbf76b5c1f615f74c46da734cd264adc5": {
+      "062db2954177a6914deb75648edb1ffda73792da6ab0ced34e7fe79b5144b0c1": {
         "preferred": "b",
         "tie_source": null,
         "status": "ok"
       },
-      "ae9c55cbc4fb39168c1543af882c374a0de68ba584ddefd6689443bb16998a5e": {
+      "5bcad462f875ab79a8bd04fad4ca19d71909e8ce72e19c392ab8a02c7f24e3e7": {
         "preferred": "tie",
         "tie_source": "order_disagreement",
         "status": "ok"
       },
-      "0f12e7b9db5b4f73cbbaa0bf5e47a1af119bd8c1fe1a44bfd861b31ff8aec4c2": {
+      "9abc6d8218ecbf593bbdd709dde33140f99638b74c035e1d881fe09b4c5aa37e": {
         "preferred": null,
         "tie_source": null,
         "status": "failed"
       }
     },
     "secondary": {
-      "4705a14cd38564eb95f0f4d9160aea96692a647369682d829f112341150904ae": {
+      "1df324ba504d84201488c67ee29d7afedeccd7d040fe98ae904b3ce049c0da2b": {
         "preferred": "a",
         "tie_source": null,
         "status": "ok"
       },
-      "fe14503de90b943e12e0e32db0fc1e161975bf0ef51bfb52f44bfcd4454da4a4": {
+      "bbf2d56afa88c3116ec641bacb17d5c2e74a054b5fb884fa5751d2f7221f7552": {
         "preferred": "b",
         "tie_source": null,
         "status": "ok"
       },
-      "b4ccfb28299a091d255737c4ef26271a2cbb5bd31c7069689fdcfe39761ca85b": {
+      "09958284cd8db0bf381052facc27f828024993f8bfe21442ae9d662660f37106": {
         "preferred": null,
         "tie_source": null,
         "status": "failed"
       },
-      "e160be03425c52f7c0b610c5e598680536f4c2741b7035f38aacf0b9fac9fda8": {
+      "9e278747f286117b7ac3c003f00b400b7fddadce7748c0ea6348261a13630818": {
         "preferred": "tie",
         "tie_source": "explicit",
         "status": "ok"
       },
-      "ac0e5ef0867732576990d908ab3a4a5dbf76b5c1f615f74c46da734cd264adc5": {
+      "062db2954177a6914deb75648edb1ffda73792da6ab0ced34e7fe79b5144b0c1": {
         "preferred": "b",
         "tie_source": null,
         "status": "ok"
       },
-      "ae9c55cbc4fb39168c1543af882c374a0de68ba584ddefd6689443bb16998a5e": {
+      "5bcad462f875ab79a8bd04fad4ca19d71909e8ce72e19c392ab8a02c7f24e3e7": {
         "preferred": "a",
         "tie_source": null,
         "status": "ok"
       },
-      "0f12e7b9db5b4f73cbbaa0bf5e47a1af119bd8c1fe1a44bfd861b31ff8aec4c2": {
+      "9abc6d8218ecbf593bbdd709dde33140f99638b74c035e1d881fe09b4c5aa37e": {
         "preferred": "a",
         "tie_source": null,
         "status": "ok"
       }
     }
+  },
+  "records": [
+    {
+      "manifest_hash": "909e3ea0ce4c93477e44253b7fd082eb982fcf7f0a4f2b1c68b8b3c60ce0e6ab",
+      "pair_id": "1df324ba504d84201488c67ee29d7afedeccd7d040fe98ae904b3ce049c0da2b",
+      "judge": "primary",
+      "model": "primary",
+      "order": "ab",
+      "context_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5",
+      "a_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "b_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "prompt_hash": "a5b265df17b68973d1acc8a7b56eabdf1758f688e376a61e13888614be4e61a5",
+      "request_hash": "45fd70eab58852b27b6c96055ca27da46b2efdbd9145cd837a556b39631048c4",
+      "retry_attempts": 2,
+      "fingerprint": "6a1c0696b8556be9dc4aebfe31d2a1597d59a345b0809310d3a3b5565e67a9cd",
+      "attempt": 1,
+      "status": "ok",
+      "failure_type": null,
+      "raw_choice": "a",
+      "canonical_vote": "a",
+      "rationale": "Synthetic engineering fixture only",
+      "acquisition": "fresh",
+      "display_to_canonical": {
+        "a": "a",
+        "b": "b"
+      },
+      "raw_response": {
+        "preferred": "a",
+        "rationale": "Synthetic engineering fixture only"
+      },
+      "raw_response_hash": "5f5b7983a835af9072c8d8fd5385503948494fd46290c8e322bbbf2938faf2e3"
+    },
+    {
+      "manifest_hash": "909e3ea0ce4c93477e44253b7fd082eb982fcf7f0a4f2b1c68b8b3c60ce0e6ab",
+      "pair_id": "1df324ba504d84201488c67ee29d7afedeccd7d040fe98ae904b3ce049c0da2b",
+      "judge": "primary",
+      "model": "primary",
+      "order": "ba",
+      "context_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5",
+      "a_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "b_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "prompt_hash": "a5b265df17b68973d1acc8a7b56eabdf1758f688e376a61e13888614be4e61a5",
+      "request_hash": "45fd70eab58852b27b6c96055ca27da46b2efdbd9145cd837a556b39631048c4",
+      "retry_attempts": 2,
+      "fingerprint": "c3e57135b731e2a60156afb37b36fe633cb7efd06fc76974731878f2db15c744",
+      "attempt": 1,
+      "status": "ok",
+      "failure_type": null,
+      "raw_choice": "b",
+      "canonical_vote": "a",
+      "rationale": "Synthetic engineering fixture only",
+      "acquisition": "fresh",
+      "display_to_canonical": {
+        "a": "b",
+        "b": "a"
+      },
+      "raw_response": {
+        "preferred": "b",
+        "rationale": "Synthetic engineering fixture only"
+      },
+      "raw_response_hash": "ecea68bd2ca3d10c025d54e21fc810930104ac546d5b1ff6c21d0adf658f4d21"
+    },
+    {
+      "manifest_hash": "909e3ea0ce4c93477e44253b7fd082eb982fcf7f0a4f2b1c68b8b3c60ce0e6ab",
+      "pair_id": "1df324ba504d84201488c67ee29d7afedeccd7d040fe98ae904b3ce049c0da2b",
+      "judge": "secondary",
+      "model": "secondary",
+      "order": "ab",
+      "context_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5",
+      "a_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "b_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "prompt_hash": "a5b265df17b68973d1acc8a7b56eabdf1758f688e376a61e13888614be4e61a5",
+      "request_hash": "45fd70eab58852b27b6c96055ca27da46b2efdbd9145cd837a556b39631048c4",
+      "retry_attempts": 2,
+      "fingerprint": "85e64bdb7ef543c6bcdfce098b18477cd989962702946bf9ecc7641b40da6351",
+      "attempt": 1,
+      "status": "ok",
+      "failure_type": null,
+      "raw_choice": "a",
+      "canonical_vote": "a",
+      "rationale": "Synthetic engineering fixture only",
+      "acquisition": "fresh",
+      "display_to_canonical": {
+        "a": "a",
+        "b": "b"
+      },
+      "raw_response": {
+        "preferred": "a",
+        "rationale": "Synthetic engineering fixture only"
+      },
+      "raw_response_hash": "5f5b7983a835af9072c8d8fd5385503948494fd46290c8e322bbbf2938faf2e3"
+    },
+    {
+      "manifest_hash": "909e3ea0ce4c93477e44253b7fd082eb982fcf7f0a4f2b1c68b8b3c60ce0e6ab",
+      "pair_id": "1df324ba504d84201488c67ee29d7afedeccd7d040fe98ae904b3ce049c0da2b",
+      "judge": "secondary",
+      "model": "secondary",
+      "order": "ba",
+      "context_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5",
+      "a_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "b_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "prompt_hash": "a5b265df17b68973d1acc8a7b56eabdf1758f688e376a61e13888614be4e61a5",
+      "request_hash": "45fd70eab58852b27b6c96055ca27da46b2efdbd9145cd837a556b39631048c4",
+      "retry_attempts": 2,
+      "fingerprint": "75d98cd5c8266340380b6f093512509fed7969af81fd21ab0b231a275c633168",
+      "attempt": 1,
+      "status": "ok",
+      "failure_type": null,
+      "raw_choice": "b",
+      "canonical_vote": "a",
+      "rationale": "Synthetic engineering fixture only",
+      "acquisition": "fresh",
+      "display_to_canonical": {
+        "a": "b",
+        "b": "a"
+      },
+      "raw_response": {
+        "preferred": "b",
+        "rationale": "Synthetic engineering fixture only"
+      },
+      "raw_response_hash": "ecea68bd2ca3d10c025d54e21fc810930104ac546d5b1ff6c21d0adf658f4d21"
+    },
+    {
+      "manifest_hash": "909e3ea0ce4c93477e44253b7fd082eb982fcf7f0a4f2b1c68b8b3c60ce0e6ab",
+      "pair_id": "bbf2d56afa88c3116ec641bacb17d5c2e74a054b5fb884fa5751d2f7221f7552",
+      "judge": "primary",
+      "model": "primary",
+      "order": "ab",
+      "context_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5",
+      "a_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "b_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "prompt_hash": "a5b265df17b68973d1acc8a7b56eabdf1758f688e376a61e13888614be4e61a5",
+      "request_hash": "6adfa98016f7b69ca930cb36eac63dc86b8ec3e275a33d6268e8839bfa70d659",
+      "retry_attempts": 2,
+      "fingerprint": "b9f83f5c8a0adc881d33594ffbb5c018ec554765d04eb6d1af7628f1eec3c42b",
+      "attempt": 1,
+      "status": "ok",
+      "failure_type": null,
+      "raw_choice": "a",
+      "canonical_vote": "a",
+      "rationale": "Synthetic engineering fixture only",
+      "acquisition": "fresh",
+      "display_to_canonical": {
+        "a": "a",
+        "b": "b"
+      },
+      "raw_response": {
+        "preferred": "a",
+        "rationale": "Synthetic engineering fixture only"
+      },
+      "raw_response_hash": "5f5b7983a835af9072c8d8fd5385503948494fd46290c8e322bbbf2938faf2e3"
+    },
+    {
+      "manifest_hash": "909e3ea0ce4c93477e44253b7fd082eb982fcf7f0a4f2b1c68b8b3c60ce0e6ab",
+      "pair_id": "bbf2d56afa88c3116ec641bacb17d5c2e74a054b5fb884fa5751d2f7221f7552",
+      "judge": "primary",
+      "model": "primary",
+      "order": "ba",
+      "context_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5",
+      "a_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "b_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "prompt_hash": "a5b265df17b68973d1acc8a7b56eabdf1758f688e376a61e13888614be4e61a5",
+      "request_hash": "6adfa98016f7b69ca930cb36eac63dc86b8ec3e275a33d6268e8839bfa70d659",
+      "retry_attempts": 2,
+      "fingerprint": "37bd0519fc51df0e433884afcce1f1a635e7196bd6451d187ae48f7cd396ee46",
+      "attempt": 1,
+      "status": "ok",
+      "failure_type": null,
+      "raw_choice": "b",
+      "canonical_vote": "a",
+      "rationale": "Synthetic engineering fixture only",
+      "acquisition": "fresh",
+      "display_to_canonical": {
+        "a": "b",
+        "b": "a"
+      },
+      "raw_response": {
+        "preferred": "b",
+        "rationale": "Synthetic engineering fixture only"
+      },
+      "raw_response_hash": "ecea68bd2ca3d10c025d54e21fc810930104ac546d5b1ff6c21d0adf658f4d21"
+    },
+    {
+      "manifest_hash": "909e3ea0ce4c93477e44253b7fd082eb982fcf7f0a4f2b1c68b8b3c60ce0e6ab",
+      "pair_id": "bbf2d56afa88c3116ec641bacb17d5c2e74a054b5fb884fa5751d2f7221f7552",
+      "judge": "secondary",
+      "model": "secondary",
+      "order": "ab",
+      "context_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5",
+      "a_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "b_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "prompt_hash": "a5b265df17b68973d1acc8a7b56eabdf1758f688e376a61e13888614be4e61a5",
+      "request_hash": "6adfa98016f7b69ca930cb36eac63dc86b8ec3e275a33d6268e8839bfa70d659",
+      "retry_attempts": 2,
+      "fingerprint": "5dc17ac82e39a73a56e632eb6241d3419b05e20d2bf0d38d45f7d9313830ee93",
+      "attempt": 1,
+      "status": "ok",
+      "failure_type": null,
+      "raw_choice": "b",
+      "canonical_vote": "b",
+      "rationale": "Synthetic engineering fixture only",
+      "acquisition": "fresh",
+      "display_to_canonical": {
+        "a": "a",
+        "b": "b"
+      },
+      "raw_response": {
+        "preferred": "b",
+        "rationale": "Synthetic engineering fixture only"
+      },
+      "raw_response_hash": "ecea68bd2ca3d10c025d54e21fc810930104ac546d5b1ff6c21d0adf658f4d21"
+    },
+    {
+      "manifest_hash": "909e3ea0ce4c93477e44253b7fd082eb982fcf7f0a4f2b1c68b8b3c60ce0e6ab",
+      "pair_id": "bbf2d56afa88c3116ec641bacb17d5c2e74a054b5fb884fa5751d2f7221f7552",
+      "judge": "secondary",
+      "model": "secondary",
+      "order": "ba",
+      "context_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5",
+      "a_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "b_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "prompt_hash": "a5b265df17b68973d1acc8a7b56eabdf1758f688e376a61e13888614be4e61a5",
+      "request_hash": "6adfa98016f7b69ca930cb36eac63dc86b8ec3e275a33d6268e8839bfa70d659",
+      "retry_attempts": 2,
+      "fingerprint": "c71c402d9e85a94c8bc2ad6cc9fb4ae8af2fae12eb7547ab5eb66d9a1cc852d1",
+      "attempt": 1,
+      "status": "ok",
+      "failure_type": null,
+      "raw_choice": "a",
+      "canonical_vote": "b",
+      "rationale": "Synthetic engineering fixture only",
+      "acquisition": "fresh",
+      "display_to_canonical": {
+        "a": "b",
+        "b": "a"
+      },
+      "raw_response": {
+        "preferred": "a",
+        "rationale": "Synthetic engineering fixture only"
+      },
+      "raw_response_hash": "5f5b7983a835af9072c8d8fd5385503948494fd46290c8e322bbbf2938faf2e3"
+    },
+    {
+      "manifest_hash": "909e3ea0ce4c93477e44253b7fd082eb982fcf7f0a4f2b1c68b8b3c60ce0e6ab",
+      "pair_id": "09958284cd8db0bf381052facc27f828024993f8bfe21442ae9d662660f37106",
+      "judge": "primary",
+      "model": "primary",
+      "order": "ab",
+      "context_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5",
+      "a_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "b_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "prompt_hash": "a5b265df17b68973d1acc8a7b56eabdf1758f688e376a61e13888614be4e61a5",
+      "request_hash": "655bc11d09a95e4cd49b03371bccaffad9fe5c7a6e8cf29cd2584aa1bb5547f6",
+      "retry_attempts": 2,
+      "fingerprint": "a7db4cb4971f44450c313f1070eaadaf99364101ad534b8f294a102c276b923c",
+      "attempt": 1,
+      "status": "ok",
+      "failure_type": null,
+      "raw_choice": "a",
+      "canonical_vote": "a",
+      "rationale": "Synthetic engineering fixture only",
+      "acquisition": "fresh",
+      "display_to_canonical": {
+        "a": "a",
+        "b": "b"
+      },
+      "raw_response": {
+        "preferred": "a",
+        "rationale": "Synthetic engineering fixture only"
+      },
+      "raw_response_hash": "5f5b7983a835af9072c8d8fd5385503948494fd46290c8e322bbbf2938faf2e3"
+    },
+    {
+      "manifest_hash": "909e3ea0ce4c93477e44253b7fd082eb982fcf7f0a4f2b1c68b8b3c60ce0e6ab",
+      "pair_id": "09958284cd8db0bf381052facc27f828024993f8bfe21442ae9d662660f37106",
+      "judge": "primary",
+      "model": "primary",
+      "order": "ba",
+      "context_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5",
+      "a_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "b_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "prompt_hash": "a5b265df17b68973d1acc8a7b56eabdf1758f688e376a61e13888614be4e61a5",
+      "request_hash": "655bc11d09a95e4cd49b03371bccaffad9fe5c7a6e8cf29cd2584aa1bb5547f6",
+      "retry_attempts": 2,
+      "fingerprint": "4bc9f488283fc216d60b096d7c874ca9541459bcb5a68dc5e408b085c865a06a",
+      "attempt": 1,
+      "status": "ok",
+      "failure_type": null,
+      "raw_choice": "b",
+      "canonical_vote": "a",
+      "rationale": "Synthetic engineering fixture only",
+      "acquisition": "fresh",
+      "display_to_canonical": {
+        "a": "b",
+        "b": "a"
+      },
+      "raw_response": {
+        "preferred": "b",
+        "rationale": "Synthetic engineering fixture only"
+      },
+      "raw_response_hash": "ecea68bd2ca3d10c025d54e21fc810930104ac546d5b1ff6c21d0adf658f4d21"
+    },
+    {
+      "manifest_hash": "909e3ea0ce4c93477e44253b7fd082eb982fcf7f0a4f2b1c68b8b3c60ce0e6ab",
+      "pair_id": "09958284cd8db0bf381052facc27f828024993f8bfe21442ae9d662660f37106",
+      "judge": "secondary",
+      "model": "secondary",
+      "order": "ab",
+      "context_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5",
+      "a_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "b_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "prompt_hash": "a5b265df17b68973d1acc8a7b56eabdf1758f688e376a61e13888614be4e61a5",
+      "request_hash": "655bc11d09a95e4cd49b03371bccaffad9fe5c7a6e8cf29cd2584aa1bb5547f6",
+      "retry_attempts": 2,
+      "fingerprint": "cdb8a86a100a7fc5e2de72d62778733b848a06cd2ab23e0336f57fc29951709a",
+      "attempt": 1,
+      "status": "failed",
+      "failure_type": "provider_error",
+      "raw_choice": null,
+      "canonical_vote": null,
+      "rationale": null,
+      "acquisition": "fresh",
+      "display_to_canonical": {
+        "a": "a",
+        "b": "b"
+      },
+      "error": "synthetic transport failure"
+    },
+    {
+      "manifest_hash": "909e3ea0ce4c93477e44253b7fd082eb982fcf7f0a4f2b1c68b8b3c60ce0e6ab",
+      "pair_id": "09958284cd8db0bf381052facc27f828024993f8bfe21442ae9d662660f37106",
+      "judge": "secondary",
+      "model": "secondary",
+      "order": "ab",
+      "context_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5",
+      "a_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "b_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "prompt_hash": "a5b265df17b68973d1acc8a7b56eabdf1758f688e376a61e13888614be4e61a5",
+      "request_hash": "655bc11d09a95e4cd49b03371bccaffad9fe5c7a6e8cf29cd2584aa1bb5547f6",
+      "retry_attempts": 2,
+      "fingerprint": "cdb8a86a100a7fc5e2de72d62778733b848a06cd2ab23e0336f57fc29951709a",
+      "attempt": 2,
+      "status": "failed",
+      "failure_type": "provider_error",
+      "raw_choice": null,
+      "canonical_vote": null,
+      "rationale": null,
+      "acquisition": "retry",
+      "display_to_canonical": {
+        "a": "a",
+        "b": "b"
+      },
+      "error": "synthetic transport failure"
+    },
+    {
+      "manifest_hash": "909e3ea0ce4c93477e44253b7fd082eb982fcf7f0a4f2b1c68b8b3c60ce0e6ab",
+      "pair_id": "09958284cd8db0bf381052facc27f828024993f8bfe21442ae9d662660f37106",
+      "judge": "secondary",
+      "model": "secondary",
+      "order": "ba",
+      "context_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5",
+      "a_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "b_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "prompt_hash": "a5b265df17b68973d1acc8a7b56eabdf1758f688e376a61e13888614be4e61a5",
+      "request_hash": "655bc11d09a95e4cd49b03371bccaffad9fe5c7a6e8cf29cd2584aa1bb5547f6",
+      "retry_attempts": 2,
+      "fingerprint": "ae8e10c3a3191096a8bd88e5c7a1a1cc5f057c7a8224dc858e7102a2c360440b",
+      "attempt": 1,
+      "status": "failed",
+      "failure_type": "provider_error",
+      "raw_choice": null,
+      "canonical_vote": null,
+      "rationale": null,
+      "acquisition": "fresh",
+      "display_to_canonical": {
+        "a": "b",
+        "b": "a"
+      },
+      "error": "synthetic transport failure"
+    },
+    {
+      "manifest_hash": "909e3ea0ce4c93477e44253b7fd082eb982fcf7f0a4f2b1c68b8b3c60ce0e6ab",
+      "pair_id": "09958284cd8db0bf381052facc27f828024993f8bfe21442ae9d662660f37106",
+      "judge": "secondary",
+      "model": "secondary",
+      "order": "ba",
+      "context_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5",
+      "a_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "b_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "prompt_hash": "a5b265df17b68973d1acc8a7b56eabdf1758f688e376a61e13888614be4e61a5",
+      "request_hash": "655bc11d09a95e4cd49b03371bccaffad9fe5c7a6e8cf29cd2584aa1bb5547f6",
+      "retry_attempts": 2,
+      "fingerprint": "ae8e10c3a3191096a8bd88e5c7a1a1cc5f057c7a8224dc858e7102a2c360440b",
+      "attempt": 2,
+      "status": "failed",
+      "failure_type": "provider_error",
+      "raw_choice": null,
+      "canonical_vote": null,
+      "rationale": null,
+      "acquisition": "retry",
+      "display_to_canonical": {
+        "a": "b",
+        "b": "a"
+      },
+      "error": "synthetic transport failure"
+    },
+    {
+      "manifest_hash": "909e3ea0ce4c93477e44253b7fd082eb982fcf7f0a4f2b1c68b8b3c60ce0e6ab",
+      "pair_id": "9e278747f286117b7ac3c003f00b400b7fddadce7748c0ea6348261a13630818",
+      "judge": "primary",
+      "model": "primary",
+      "order": "ab",
+      "context_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5",
+      "a_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "b_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "prompt_hash": "a5b265df17b68973d1acc8a7b56eabdf1758f688e376a61e13888614be4e61a5",
+      "request_hash": "38eb3daeac1224530b155aea253db5f2d95143f3bdae00704b4f5378433af365",
+      "retry_attempts": 2,
+      "fingerprint": "d05a5382d76317178292e5cc5561e9ba17a44bf2140db0c7b6da812755188c9b",
+      "attempt": 1,
+      "status": "ok",
+      "failure_type": null,
+      "raw_choice": "tie",
+      "canonical_vote": "tie",
+      "rationale": "Synthetic engineering fixture only",
+      "acquisition": "fresh",
+      "display_to_canonical": {
+        "a": "a",
+        "b": "b"
+      },
+      "raw_response": {
+        "preferred": "tie",
+        "rationale": "Synthetic engineering fixture only"
+      },
+      "raw_response_hash": "e626b7d879753a6b51e6b92465f6cafda55dcdef7f8f7462089b014414c1beaf"
+    },
+    {
+      "manifest_hash": "909e3ea0ce4c93477e44253b7fd082eb982fcf7f0a4f2b1c68b8b3c60ce0e6ab",
+      "pair_id": "9e278747f286117b7ac3c003f00b400b7fddadce7748c0ea6348261a13630818",
+      "judge": "primary",
+      "model": "primary",
+      "order": "ba",
+      "context_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5",
+      "a_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "b_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "prompt_hash": "a5b265df17b68973d1acc8a7b56eabdf1758f688e376a61e13888614be4e61a5",
+      "request_hash": "38eb3daeac1224530b155aea253db5f2d95143f3bdae00704b4f5378433af365",
+      "retry_attempts": 2,
+      "fingerprint": "c424b16db071939d8bde7e5f2e48f71153eb1d5b9ffc47954938a6c1c2a12abf",
+      "attempt": 1,
+      "status": "ok",
+      "failure_type": null,
+      "raw_choice": "tie",
+      "canonical_vote": "tie",
+      "rationale": "Synthetic engineering fixture only",
+      "acquisition": "fresh",
+      "display_to_canonical": {
+        "a": "b",
+        "b": "a"
+      },
+      "raw_response": {
+        "preferred": "tie",
+        "rationale": "Synthetic engineering fixture only"
+      },
+      "raw_response_hash": "e626b7d879753a6b51e6b92465f6cafda55dcdef7f8f7462089b014414c1beaf"
+    },
+    {
+      "manifest_hash": "909e3ea0ce4c93477e44253b7fd082eb982fcf7f0a4f2b1c68b8b3c60ce0e6ab",
+      "pair_id": "9e278747f286117b7ac3c003f00b400b7fddadce7748c0ea6348261a13630818",
+      "judge": "secondary",
+      "model": "secondary",
+      "order": "ab",
+      "context_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5",
+      "a_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "b_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "prompt_hash": "a5b265df17b68973d1acc8a7b56eabdf1758f688e376a61e13888614be4e61a5",
+      "request_hash": "38eb3daeac1224530b155aea253db5f2d95143f3bdae00704b4f5378433af365",
+      "retry_attempts": 2,
+      "fingerprint": "4133cf0ada2098f5e8bfcbc285b76d68de01aa225fa2bcd417a279ff9aca2e73",
+      "attempt": 1,
+      "status": "ok",
+      "failure_type": null,
+      "raw_choice": "tie",
+      "canonical_vote": "tie",
+      "rationale": "Synthetic engineering fixture only",
+      "acquisition": "fresh",
+      "display_to_canonical": {
+        "a": "a",
+        "b": "b"
+      },
+      "raw_response": {
+        "preferred": "tie",
+        "rationale": "Synthetic engineering fixture only"
+      },
+      "raw_response_hash": "e626b7d879753a6b51e6b92465f6cafda55dcdef7f8f7462089b014414c1beaf"
+    },
+    {
+      "manifest_hash": "909e3ea0ce4c93477e44253b7fd082eb982fcf7f0a4f2b1c68b8b3c60ce0e6ab",
+      "pair_id": "9e278747f286117b7ac3c003f00b400b7fddadce7748c0ea6348261a13630818",
+      "judge": "secondary",
+      "model": "secondary",
+      "order": "ba",
+      "context_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5",
+      "a_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "b_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "prompt_hash": "a5b265df17b68973d1acc8a7b56eabdf1758f688e376a61e13888614be4e61a5",
+      "request_hash": "38eb3daeac1224530b155aea253db5f2d95143f3bdae00704b4f5378433af365",
+      "retry_attempts": 2,
+      "fingerprint": "01be572a0d8eeb9741383d1f1423715a6bc86e029ea1decca4b8feaee373b071",
+      "attempt": 1,
+      "status": "ok",
+      "failure_type": null,
+      "raw_choice": "tie",
+      "canonical_vote": "tie",
+      "rationale": "Synthetic engineering fixture only",
+      "acquisition": "fresh",
+      "display_to_canonical": {
+        "a": "b",
+        "b": "a"
+      },
+      "raw_response": {
+        "preferred": "tie",
+        "rationale": "Synthetic engineering fixture only"
+      },
+      "raw_response_hash": "e626b7d879753a6b51e6b92465f6cafda55dcdef7f8f7462089b014414c1beaf"
+    },
+    {
+      "manifest_hash": "909e3ea0ce4c93477e44253b7fd082eb982fcf7f0a4f2b1c68b8b3c60ce0e6ab",
+      "pair_id": "062db2954177a6914deb75648edb1ffda73792da6ab0ced34e7fe79b5144b0c1",
+      "judge": "primary",
+      "model": "primary",
+      "order": "ab",
+      "context_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5",
+      "a_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "b_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "prompt_hash": "a5b265df17b68973d1acc8a7b56eabdf1758f688e376a61e13888614be4e61a5",
+      "request_hash": "dd5c9a6d0f0db59810cfd3adf769f614f8e6e598f1f497de5433c0274bdfed65",
+      "retry_attempts": 2,
+      "fingerprint": "ef26e89edaa18e8820c94db57c0372fa01abf64f0f51fcd9dacdb4517fd95d3a",
+      "attempt": 1,
+      "status": "ok",
+      "failure_type": null,
+      "raw_choice": "b",
+      "canonical_vote": "b",
+      "rationale": "Synthetic engineering fixture only",
+      "acquisition": "fresh",
+      "display_to_canonical": {
+        "a": "a",
+        "b": "b"
+      },
+      "raw_response": {
+        "preferred": "b",
+        "rationale": "Synthetic engineering fixture only"
+      },
+      "raw_response_hash": "ecea68bd2ca3d10c025d54e21fc810930104ac546d5b1ff6c21d0adf658f4d21"
+    },
+    {
+      "manifest_hash": "909e3ea0ce4c93477e44253b7fd082eb982fcf7f0a4f2b1c68b8b3c60ce0e6ab",
+      "pair_id": "062db2954177a6914deb75648edb1ffda73792da6ab0ced34e7fe79b5144b0c1",
+      "judge": "primary",
+      "model": "primary",
+      "order": "ba",
+      "context_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5",
+      "a_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "b_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "prompt_hash": "a5b265df17b68973d1acc8a7b56eabdf1758f688e376a61e13888614be4e61a5",
+      "request_hash": "dd5c9a6d0f0db59810cfd3adf769f614f8e6e598f1f497de5433c0274bdfed65",
+      "retry_attempts": 2,
+      "fingerprint": "4ac238ffb87bf3b34059d169b325d98f703e7cba668b89796b759d56f1dc3c3e",
+      "attempt": 1,
+      "status": "ok",
+      "failure_type": null,
+      "raw_choice": "a",
+      "canonical_vote": "b",
+      "rationale": "Synthetic engineering fixture only",
+      "acquisition": "fresh",
+      "display_to_canonical": {
+        "a": "b",
+        "b": "a"
+      },
+      "raw_response": {
+        "preferred": "a",
+        "rationale": "Synthetic engineering fixture only"
+      },
+      "raw_response_hash": "5f5b7983a835af9072c8d8fd5385503948494fd46290c8e322bbbf2938faf2e3"
+    },
+    {
+      "manifest_hash": "909e3ea0ce4c93477e44253b7fd082eb982fcf7f0a4f2b1c68b8b3c60ce0e6ab",
+      "pair_id": "062db2954177a6914deb75648edb1ffda73792da6ab0ced34e7fe79b5144b0c1",
+      "judge": "secondary",
+      "model": "secondary",
+      "order": "ab",
+      "context_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5",
+      "a_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "b_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "prompt_hash": "a5b265df17b68973d1acc8a7b56eabdf1758f688e376a61e13888614be4e61a5",
+      "request_hash": "dd5c9a6d0f0db59810cfd3adf769f614f8e6e598f1f497de5433c0274bdfed65",
+      "retry_attempts": 2,
+      "fingerprint": "b0be585e2d659b820a562658c60799e2307cb56206028dc59ea6d712a9005fc0",
+      "attempt": 1,
+      "status": "ok",
+      "failure_type": null,
+      "raw_choice": "b",
+      "canonical_vote": "b",
+      "rationale": "Synthetic engineering fixture only",
+      "acquisition": "fresh",
+      "display_to_canonical": {
+        "a": "a",
+        "b": "b"
+      },
+      "raw_response": {
+        "preferred": "b",
+        "rationale": "Synthetic engineering fixture only"
+      },
+      "raw_response_hash": "ecea68bd2ca3d10c025d54e21fc810930104ac546d5b1ff6c21d0adf658f4d21"
+    },
+    {
+      "manifest_hash": "909e3ea0ce4c93477e44253b7fd082eb982fcf7f0a4f2b1c68b8b3c60ce0e6ab",
+      "pair_id": "062db2954177a6914deb75648edb1ffda73792da6ab0ced34e7fe79b5144b0c1",
+      "judge": "secondary",
+      "model": "secondary",
+      "order": "ba",
+      "context_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5",
+      "a_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "b_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "prompt_hash": "a5b265df17b68973d1acc8a7b56eabdf1758f688e376a61e13888614be4e61a5",
+      "request_hash": "dd5c9a6d0f0db59810cfd3adf769f614f8e6e598f1f497de5433c0274bdfed65",
+      "retry_attempts": 2,
+      "fingerprint": "155cbab39f96d611bf5d8d7c38407a06ca5b6b124e9babd9e08b644964eb5a6b",
+      "attempt": 1,
+      "status": "ok",
+      "failure_type": null,
+      "raw_choice": "a",
+      "canonical_vote": "b",
+      "rationale": "Synthetic engineering fixture only",
+      "acquisition": "fresh",
+      "display_to_canonical": {
+        "a": "b",
+        "b": "a"
+      },
+      "raw_response": {
+        "preferred": "a",
+        "rationale": "Synthetic engineering fixture only"
+      },
+      "raw_response_hash": "5f5b7983a835af9072c8d8fd5385503948494fd46290c8e322bbbf2938faf2e3"
+    },
+    {
+      "manifest_hash": "909e3ea0ce4c93477e44253b7fd082eb982fcf7f0a4f2b1c68b8b3c60ce0e6ab",
+      "pair_id": "5bcad462f875ab79a8bd04fad4ca19d71909e8ce72e19c392ab8a02c7f24e3e7",
+      "judge": "primary",
+      "model": "primary",
+      "order": "ab",
+      "context_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5",
+      "a_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "b_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "prompt_hash": "a5b265df17b68973d1acc8a7b56eabdf1758f688e376a61e13888614be4e61a5",
+      "request_hash": "0b4cb2f2cdad2714fafaa72420fe913c9ecef3ca9be317e5792b205e93d6814e",
+      "retry_attempts": 2,
+      "fingerprint": "ce226fb52183d650dcfb19b19b8647cf16c5ecb3a25b23b25d7c467f527ce79e",
+      "attempt": 1,
+      "status": "ok",
+      "failure_type": null,
+      "raw_choice": "a",
+      "canonical_vote": "a",
+      "rationale": "Synthetic engineering fixture only",
+      "acquisition": "fresh",
+      "display_to_canonical": {
+        "a": "a",
+        "b": "b"
+      },
+      "raw_response": {
+        "preferred": "a",
+        "rationale": "Synthetic engineering fixture only"
+      },
+      "raw_response_hash": "5f5b7983a835af9072c8d8fd5385503948494fd46290c8e322bbbf2938faf2e3"
+    },
+    {
+      "manifest_hash": "909e3ea0ce4c93477e44253b7fd082eb982fcf7f0a4f2b1c68b8b3c60ce0e6ab",
+      "pair_id": "5bcad462f875ab79a8bd04fad4ca19d71909e8ce72e19c392ab8a02c7f24e3e7",
+      "judge": "primary",
+      "model": "primary",
+      "order": "ba",
+      "context_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5",
+      "a_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "b_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "prompt_hash": "a5b265df17b68973d1acc8a7b56eabdf1758f688e376a61e13888614be4e61a5",
+      "request_hash": "0b4cb2f2cdad2714fafaa72420fe913c9ecef3ca9be317e5792b205e93d6814e",
+      "retry_attempts": 2,
+      "fingerprint": "0108c452381e1813912c86b7f8a249a0c268e7032d0bc10651e7bcb81e9ee6a6",
+      "attempt": 1,
+      "status": "ok",
+      "failure_type": null,
+      "raw_choice": "a",
+      "canonical_vote": "b",
+      "rationale": "Synthetic engineering fixture only",
+      "acquisition": "fresh",
+      "display_to_canonical": {
+        "a": "b",
+        "b": "a"
+      },
+      "raw_response": {
+        "preferred": "a",
+        "rationale": "Synthetic engineering fixture only"
+      },
+      "raw_response_hash": "5f5b7983a835af9072c8d8fd5385503948494fd46290c8e322bbbf2938faf2e3"
+    },
+    {
+      "manifest_hash": "909e3ea0ce4c93477e44253b7fd082eb982fcf7f0a4f2b1c68b8b3c60ce0e6ab",
+      "pair_id": "5bcad462f875ab79a8bd04fad4ca19d71909e8ce72e19c392ab8a02c7f24e3e7",
+      "judge": "secondary",
+      "model": "secondary",
+      "order": "ab",
+      "context_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5",
+      "a_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "b_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "prompt_hash": "a5b265df17b68973d1acc8a7b56eabdf1758f688e376a61e13888614be4e61a5",
+      "request_hash": "0b4cb2f2cdad2714fafaa72420fe913c9ecef3ca9be317e5792b205e93d6814e",
+      "retry_attempts": 2,
+      "fingerprint": "7d6e7517bea59fa111338724fa0d5cb38d39fca99350a89feab49685a7a93fcd",
+      "attempt": 1,
+      "status": "ok",
+      "failure_type": null,
+      "raw_choice": "a",
+      "canonical_vote": "a",
+      "rationale": "Synthetic engineering fixture only",
+      "acquisition": "fresh",
+      "display_to_canonical": {
+        "a": "a",
+        "b": "b"
+      },
+      "raw_response": {
+        "preferred": "a",
+        "rationale": "Synthetic engineering fixture only"
+      },
+      "raw_response_hash": "5f5b7983a835af9072c8d8fd5385503948494fd46290c8e322bbbf2938faf2e3"
+    },
+    {
+      "manifest_hash": "909e3ea0ce4c93477e44253b7fd082eb982fcf7f0a4f2b1c68b8b3c60ce0e6ab",
+      "pair_id": "5bcad462f875ab79a8bd04fad4ca19d71909e8ce72e19c392ab8a02c7f24e3e7",
+      "judge": "secondary",
+      "model": "secondary",
+      "order": "ba",
+      "context_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5",
+      "a_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "b_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "prompt_hash": "a5b265df17b68973d1acc8a7b56eabdf1758f688e376a61e13888614be4e61a5",
+      "request_hash": "0b4cb2f2cdad2714fafaa72420fe913c9ecef3ca9be317e5792b205e93d6814e",
+      "retry_attempts": 2,
+      "fingerprint": "723400a9e1351a6daf08fdebbbd788d1458b6180967a6dbcc715e63afcaec22e",
+      "attempt": 1,
+      "status": "ok",
+      "failure_type": null,
+      "raw_choice": "b",
+      "canonical_vote": "a",
+      "rationale": "Synthetic engineering fixture only",
+      "acquisition": "fresh",
+      "display_to_canonical": {
+        "a": "b",
+        "b": "a"
+      },
+      "raw_response": {
+        "preferred": "b",
+        "rationale": "Synthetic engineering fixture only"
+      },
+      "raw_response_hash": "ecea68bd2ca3d10c025d54e21fc810930104ac546d5b1ff6c21d0adf658f4d21"
+    },
+    {
+      "manifest_hash": "909e3ea0ce4c93477e44253b7fd082eb982fcf7f0a4f2b1c68b8b3c60ce0e6ab",
+      "pair_id": "9abc6d8218ecbf593bbdd709dde33140f99638b74c035e1d881fe09b4c5aa37e",
+      "judge": "primary",
+      "model": "primary",
+      "order": "ab",
+      "context_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5",
+      "a_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "b_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "prompt_hash": "a5b265df17b68973d1acc8a7b56eabdf1758f688e376a61e13888614be4e61a5",
+      "request_hash": "dc6c6558b26c6e8d7819dba7b8ece1829c2b7d6d47f2d8550a6c9183faa2c5ce",
+      "retry_attempts": 2,
+      "fingerprint": "b68676c6964d46e5fb9e88d1a591091dd36bae2690883f748b502749249e9cb9",
+      "attempt": 1,
+      "status": "failed",
+      "failure_type": "provider_error",
+      "raw_choice": null,
+      "canonical_vote": null,
+      "rationale": null,
+      "acquisition": "fresh",
+      "display_to_canonical": {
+        "a": "a",
+        "b": "b"
+      },
+      "error": "synthetic transport failure"
+    },
+    {
+      "manifest_hash": "909e3ea0ce4c93477e44253b7fd082eb982fcf7f0a4f2b1c68b8b3c60ce0e6ab",
+      "pair_id": "9abc6d8218ecbf593bbdd709dde33140f99638b74c035e1d881fe09b4c5aa37e",
+      "judge": "primary",
+      "model": "primary",
+      "order": "ab",
+      "context_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5",
+      "a_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "b_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "prompt_hash": "a5b265df17b68973d1acc8a7b56eabdf1758f688e376a61e13888614be4e61a5",
+      "request_hash": "dc6c6558b26c6e8d7819dba7b8ece1829c2b7d6d47f2d8550a6c9183faa2c5ce",
+      "retry_attempts": 2,
+      "fingerprint": "b68676c6964d46e5fb9e88d1a591091dd36bae2690883f748b502749249e9cb9",
+      "attempt": 2,
+      "status": "failed",
+      "failure_type": "provider_error",
+      "raw_choice": null,
+      "canonical_vote": null,
+      "rationale": null,
+      "acquisition": "retry",
+      "display_to_canonical": {
+        "a": "a",
+        "b": "b"
+      },
+      "error": "synthetic transport failure"
+    },
+    {
+      "manifest_hash": "909e3ea0ce4c93477e44253b7fd082eb982fcf7f0a4f2b1c68b8b3c60ce0e6ab",
+      "pair_id": "9abc6d8218ecbf593bbdd709dde33140f99638b74c035e1d881fe09b4c5aa37e",
+      "judge": "primary",
+      "model": "primary",
+      "order": "ba",
+      "context_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5",
+      "a_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "b_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "prompt_hash": "a5b265df17b68973d1acc8a7b56eabdf1758f688e376a61e13888614be4e61a5",
+      "request_hash": "dc6c6558b26c6e8d7819dba7b8ece1829c2b7d6d47f2d8550a6c9183faa2c5ce",
+      "retry_attempts": 2,
+      "fingerprint": "b4fc2279a733cc51a31d4a3d4333d9918a8e6dda394deaf611c0907c5064b86b",
+      "attempt": 1,
+      "status": "failed",
+      "failure_type": "provider_error",
+      "raw_choice": null,
+      "canonical_vote": null,
+      "rationale": null,
+      "acquisition": "fresh",
+      "display_to_canonical": {
+        "a": "b",
+        "b": "a"
+      },
+      "error": "synthetic transport failure"
+    },
+    {
+      "manifest_hash": "909e3ea0ce4c93477e44253b7fd082eb982fcf7f0a4f2b1c68b8b3c60ce0e6ab",
+      "pair_id": "9abc6d8218ecbf593bbdd709dde33140f99638b74c035e1d881fe09b4c5aa37e",
+      "judge": "primary",
+      "model": "primary",
+      "order": "ba",
+      "context_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5",
+      "a_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "b_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "prompt_hash": "a5b265df17b68973d1acc8a7b56eabdf1758f688e376a61e13888614be4e61a5",
+      "request_hash": "dc6c6558b26c6e8d7819dba7b8ece1829c2b7d6d47f2d8550a6c9183faa2c5ce",
+      "retry_attempts": 2,
+      "fingerprint": "b4fc2279a733cc51a31d4a3d4333d9918a8e6dda394deaf611c0907c5064b86b",
+      "attempt": 2,
+      "status": "failed",
+      "failure_type": "provider_error",
+      "raw_choice": null,
+      "canonical_vote": null,
+      "rationale": null,
+      "acquisition": "retry",
+      "display_to_canonical": {
+        "a": "b",
+        "b": "a"
+      },
+      "error": "synthetic transport failure"
+    },
+    {
+      "manifest_hash": "909e3ea0ce4c93477e44253b7fd082eb982fcf7f0a4f2b1c68b8b3c60ce0e6ab",
+      "pair_id": "9abc6d8218ecbf593bbdd709dde33140f99638b74c035e1d881fe09b4c5aa37e",
+      "judge": "secondary",
+      "model": "secondary",
+      "order": "ab",
+      "context_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5",
+      "a_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "b_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "prompt_hash": "a5b265df17b68973d1acc8a7b56eabdf1758f688e376a61e13888614be4e61a5",
+      "request_hash": "dc6c6558b26c6e8d7819dba7b8ece1829c2b7d6d47f2d8550a6c9183faa2c5ce",
+      "retry_attempts": 2,
+      "fingerprint": "ba89087ad6d89170fa320922ccb78416cef0195076aa461fa8cef9eff35e9d5b",
+      "attempt": 1,
+      "status": "ok",
+      "failure_type": null,
+      "raw_choice": "a",
+      "canonical_vote": "a",
+      "rationale": "Synthetic engineering fixture only",
+      "acquisition": "fresh",
+      "display_to_canonical": {
+        "a": "a",
+        "b": "b"
+      },
+      "raw_response": {
+        "preferred": "a",
+        "rationale": "Synthetic engineering fixture only"
+      },
+      "raw_response_hash": "5f5b7983a835af9072c8d8fd5385503948494fd46290c8e322bbbf2938faf2e3"
+    },
+    {
+      "manifest_hash": "909e3ea0ce4c93477e44253b7fd082eb982fcf7f0a4f2b1c68b8b3c60ce0e6ab",
+      "pair_id": "9abc6d8218ecbf593bbdd709dde33140f99638b74c035e1d881fe09b4c5aa37e",
+      "judge": "secondary",
+      "model": "secondary",
+      "order": "ba",
+      "context_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5",
+      "a_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "b_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "prompt_hash": "a5b265df17b68973d1acc8a7b56eabdf1758f688e376a61e13888614be4e61a5",
+      "request_hash": "dc6c6558b26c6e8d7819dba7b8ece1829c2b7d6d47f2d8550a6c9183faa2c5ce",
+      "retry_attempts": 2,
+      "fingerprint": "47079d3f383ea42f4a9095f1874bbb86d9c4079f202d06815509f41a6271e039",
+      "attempt": 1,
+      "status": "ok",
+      "failure_type": null,
+      "raw_choice": "b",
+      "canonical_vote": "a",
+      "rationale": "Synthetic engineering fixture only",
+      "acquisition": "fresh",
+      "display_to_canonical": {
+        "a": "b",
+        "b": "a"
+      },
+      "raw_response": {
+        "preferred": "b",
+        "rationale": "Synthetic engineering fixture only"
+      },
+      "raw_response_hash": "ecea68bd2ca3d10c025d54e21fc810930104ac546d5b1ff6c21d0adf658f4d21"
+    }
+  ],
+  "generation_comparability": {
+    "status": "declared_only",
+    "missing_controls": [],
+    "missing_requested_slot_strata": [],
+    "missing_candidate_input_hashes": [],
+    "reason": "Declarations do not certify generation execution or comparable opportunity; research review required."
   },
   "inventory_lectures_without_pairs": [],
   "agreement": {
@@ -140,11 +1077,11 @@
     "secondary_n": 6,
     "shared_n": 5,
     "pair_ids": [
-      "4705a14cd38564eb95f0f4d9160aea96692a647369682d829f112341150904ae",
-      "ac0e5ef0867732576990d908ab3a4a5dbf76b5c1f615f74c46da734cd264adc5",
-      "ae9c55cbc4fb39168c1543af882c374a0de68ba584ddefd6689443bb16998a5e",
-      "e160be03425c52f7c0b610c5e598680536f4c2741b7035f38aacf0b9fac9fda8",
-      "fe14503de90b943e12e0e32db0fc1e161975bf0ef51bfb52f44bfcd4454da4a4"
+      "062db2954177a6914deb75648edb1ffda73792da6ab0ced34e7fe79b5144b0c1",
+      "1df324ba504d84201488c67ee29d7afedeccd7d040fe98ae904b3ce049c0da2b",
+      "5bcad462f875ab79a8bd04fad4ca19d71909e8ce72e19c392ab8a02c7f24e3e7",
+      "9e278747f286117b7ac3c003f00b400b7fddadce7748c0ea6348261a13630818",
+      "bbf2d56afa88c3116ec641bacb17d5c2e74a054b5fb884fa5751d2f7221f7552"
     ],
     "agreement": 0.6,
     "kappa": {
@@ -153,6 +1090,29 @@
       "expected": 0.31999999999999995,
       "kappa": 0.4117647058823529
     },
-    "reason": null
+    "reason": null,
+    "scope": "pooled diagnostic only; not a headline preference score"
+  },
+  "agreement_by_opponent": {
+    "baseline": {
+      "primary_n": 6,
+      "secondary_n": 6,
+      "shared_n": 5,
+      "pair_ids": [
+        "062db2954177a6914deb75648edb1ffda73792da6ab0ced34e7fe79b5144b0c1",
+        "1df324ba504d84201488c67ee29d7afedeccd7d040fe98ae904b3ce049c0da2b",
+        "5bcad462f875ab79a8bd04fad4ca19d71909e8ce72e19c392ab8a02c7f24e3e7",
+        "9e278747f286117b7ac3c003f00b400b7fddadce7748c0ea6348261a13630818",
+        "bbf2d56afa88c3116ec641bacb17d5c2e74a054b5fb884fa5751d2f7221f7552"
+      ],
+      "agreement": 0.6,
+      "kappa": {
+        "n": 5,
+        "observed": 0.6,
+        "expected": 0.31999999999999995,
+        "kappa": 0.4117647058823529
+      },
+      "reason": null
+    }
   }
 }
