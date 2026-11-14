@@ -1,0 +1,623 @@
+artifact_type: external_evaluation_observations
+candidate_collection: false
+inspection_date: '2026-11-15'
+interpretation: Evidence observations, not a candidate roster. Provenance envelopes follow v2 evidence
+  fields; observations retain data v2 candidate fields cannot express. Metadata within each observation
+  derives from its evidence source unless explicitly unknown. B references identify local collection records,
+  not verified deployment matches. AA result.version is the currently displayed index version, not a verified
+  historical execution/run version; execution dates remain unknown. General temperatures do not establish
+  per-model overrides.
+methods:
+- id: AA-METHOD
+  evidence:
+    claim: 'Index v5.0.1 combines nine evaluations with four equally weighted categories: knowledge work,
+      coding, science, and general.'
+    status: supported
+    source_kind: public_http
+    source_url: https://artificialanalysis.ai/methodology/intelligence-benchmarking
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: external_evaluation
+    evaluation_setting: 'Primarily text/English; some image inputs. Mixed task-specific tools and grading.
+      General temperatures: 0 non-reasoning, 0.6 reasoning unless lab recommends otherwise; reasoning
+      output cap is model-specific.'
+    notes: General methodology is not a per-model request transcript; exact override values remain unknown.
+- id: ARENA-METHOD
+  evidence:
+    claim: Arena describes Bradley-Terry ratings from pairwise community votes.
+    status: supported
+    source_kind: public_http
+    source_url: https://arena.ai/faq
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: external_evaluation
+    evaluation_setting: Text community preferences; style-control option exists. Exact collection harness
+      and per-model sampling settings not established.
+    notes: Preference evidence is not educational correctness or judge validation.
+observations:
+- id: C-AA-claude-fable-5-2
+  reported_model_label: Claude Fable 5.2
+  scope: evaluator_version_label
+  b_candidate_ref: B-claude-fable-5-2
+  match_status: partial
+  exact_evaluated_api_id: unknown
+  snapshot_guarantee: unknown
+  result:
+    metric: Artificial Analysis Intelligence Index
+    version: 5.0.1
+    value: 65
+    unit: index points
+    effort_label: Max, Default Fallback
+    uncertainty: unknown
+    model_specific_sample_size: unknown
+    execution_date: unknown
+    comparison_population: unknown
+  evidence:
+    claim: Artificial Analysis reports Intelligence Index score 65 for Claude Fable 5.2 (Max, Default
+      Fallback).
+    status: supported
+    source_kind: public_http
+    source_url: https://artificialanalysis.ai/models/claude-fable-5-2
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: external_evaluation
+    evaluation_setting: Intelligence Index v5.0.1; displayed effort Max, Default Fallback; see AA-METHOD
+      for general settings; exact model-specific parameter overrides/tools/budget unknown.
+    notes: No frontier/suitability decision; deployment equivalence is unverified.
+  additional_effort_observations:
+    xhigh_default_fallback: 62
+    high_default_fallback: 62
+    medium_default_fallback: 56
+    low_default_fallback: 54
+- id: C-AA-claude-opus-5-5
+  reported_model_label: Claude Opus 5.5
+  scope: evaluator_version_label
+  b_candidate_ref: B-claude-opus-5-5
+  match_status: partial
+  exact_evaluated_api_id: unknown
+  snapshot_guarantee: unknown
+  result:
+    metric: Artificial Analysis Intelligence Index
+    version: 5.0.1
+    value: 59
+    unit: index points
+    effort_label: Max, Default Fallback
+    uncertainty: unknown
+    model_specific_sample_size: unknown
+    execution_date: unknown
+    comparison_population: unknown
+  evidence:
+    claim: Artificial Analysis reports Intelligence Index score 59 for Claude Opus 5.5 (Max, Default Fallback).
+    status: supported
+    source_kind: public_http
+    source_url: https://artificialanalysis.ai/models/claude-opus-5-5
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: external_evaluation
+    evaluation_setting: Intelligence Index v5.0.1; displayed effort Max, Default Fallback; see AA-METHOD
+      for general settings; exact model-specific parameter overrides/tools/budget unknown.
+    notes: No frontier/suitability decision; deployment equivalence is unverified.
+- id: C-AA-gemini-4-carbon
+  reported_model_label: Gemini 4 Carbon
+  scope: evaluator_version_label
+  b_candidate_ref: B-gemini-4-carbon
+  match_status: partial
+  exact_evaluated_api_id: unknown
+  snapshot_guarantee: unknown
+  result:
+    metric: Artificial Analysis Intelligence Index
+    version: 5.0.1
+    value: 60
+    unit: index points
+    effort_label: High
+    uncertainty: unknown
+    model_specific_sample_size: unknown
+    execution_date: unknown
+    comparison_population: unknown
+  evidence:
+    claim: Artificial Analysis reports Intelligence Index score 60 for Gemini 4 Carbon (High).
+    status: supported
+    source_kind: public_http
+    source_url: https://artificialanalysis.ai/models/gemini-4-carbon
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: external_evaluation
+    evaluation_setting: Intelligence Index v5.0.1; displayed effort High; see AA-METHOD for general settings;
+      exact model-specific parameter overrides/tools/budget unknown.
+    notes: No frontier/suitability decision; deployment equivalence is unverified.
+- id: C-AA-gemini-4-argon
+  reported_model_label: Gemini 4 Argon
+  scope: evaluator_version_label
+  b_candidate_ref: B-gemini-4-argon
+  match_status: partial
+  exact_evaluated_api_id: unknown
+  snapshot_guarantee: unknown
+  result:
+    metric: Artificial Analysis Intelligence Index
+    version: 5.0.1
+    value: 50
+    unit: index points
+    effort_label: High
+    uncertainty: unknown
+    model_specific_sample_size: unknown
+    execution_date: unknown
+    comparison_population: unknown
+  evidence:
+    claim: Artificial Analysis reports Intelligence Index score 50 for Gemini 4 Argon (High).
+    status: supported
+    source_kind: public_http
+    source_url: https://artificialanalysis.ai/models/gemini-4-argon
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: external_evaluation
+    evaluation_setting: Intelligence Index v5.0.1; displayed effort High; see AA-METHOD for general settings;
+      exact model-specific parameter overrides/tools/budget unknown.
+    notes: No frontier/suitability decision; deployment equivalence is unverified.
+- id: C-AA-gpt-6-astra
+  reported_model_label: GPT-6 Astra
+  scope: evaluator_version_label
+  b_candidate_ref: B-gpt-6-astra
+  match_status: partial
+  exact_evaluated_api_id: unknown
+  snapshot_guarantee: unknown
+  result:
+    metric: Artificial Analysis Intelligence Index
+    version: 5.0.1
+    value: 57
+    unit: index points
+    effort_label: Max
+    uncertainty: unknown
+    model_specific_sample_size: unknown
+    execution_date: unknown
+    comparison_population: unknown
+  evidence:
+    claim: Artificial Analysis reports Intelligence Index score 57 for GPT-6 Astra (Max).
+    status: supported
+    source_kind: public_http
+    source_url: https://artificialanalysis.ai/models/gpt-6-astra
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: external_evaluation
+    evaluation_setting: Intelligence Index v5.0.1; displayed effort Max; see AA-METHOD for general settings;
+      exact model-specific parameter overrides/tools/budget unknown.
+    notes: No frontier/suitability decision; deployment equivalence is unverified.
+- id: C-AA-gpt-6-1-sol
+  reported_model_label: GPT-6.1 Sol
+  scope: evaluator_version_label
+  b_candidate_ref: B-gpt-6.1-sol
+  match_status: partial
+  exact_evaluated_api_id: unknown
+  snapshot_guarantee: unknown
+  result:
+    metric: Artificial Analysis Intelligence Index
+    version: 5.0.1
+    value: 55
+    unit: index points
+    effort_label: Max
+    uncertainty: unknown
+    model_specific_sample_size: unknown
+    execution_date: unknown
+    comparison_population: unknown
+  evidence:
+    claim: Artificial Analysis reports Intelligence Index score 55 for GPT-6.1 Sol (Max).
+    status: supported
+    source_kind: public_http
+    source_url: https://artificialanalysis.ai/models/gpt-6-1-sol
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: external_evaluation
+    evaluation_setting: Intelligence Index v5.0.1; displayed effort Max; see AA-METHOD for general settings;
+      exact model-specific parameter overrides/tools/budget unknown.
+    notes: No frontier/suitability decision; deployment equivalence is unverified.
+- id: C-AA-deepseek-v4-1-flash-1017
+  reported_model_label: DeepSeek V4.1 Flash 1017
+  scope: evaluator_version_label
+  b_candidate_ref: B-deepseek-flash
+  match_status: partial
+  exact_evaluated_api_id: unknown
+  snapshot_guarantee: unknown
+  result:
+    metric: Artificial Analysis Intelligence Index
+    version: 5.0.1
+    value: 33
+    unit: index points
+    effort_label: Max
+    uncertainty: unknown
+    model_specific_sample_size: unknown
+    execution_date: unknown
+    comparison_population: unknown
+  evidence:
+    claim: Artificial Analysis reports Intelligence Index score 33 for DeepSeek V4.1 Flash 1017 (Max).
+    status: supported
+    source_kind: public_http
+    source_url: https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: external_evaluation
+    evaluation_setting: Intelligence Index v5.0.1; displayed effort Max; see AA-METHOD for general settings;
+      exact model-specific parameter overrides/tools/budget unknown.
+    notes: Evaluator explicitly labels 1017. This does not verify the campus deployment or prove the current
+      publisher alias was the evaluated endpoint.
+- id: C-AA-glm-5-3
+  reported_model_label: GLM-5.3
+  scope: evaluator_version_label
+  b_candidate_ref: B-glm-5.3
+  match_status: partial
+  exact_evaluated_api_id: unknown
+  snapshot_guarantee: unknown
+  result:
+    metric: Artificial Analysis Intelligence Index
+    version: 5.0.1
+    value: 32
+    unit: index points
+    effort_label: Max
+    uncertainty: unknown
+    model_specific_sample_size: unknown
+    execution_date: unknown
+    comparison_population: unknown
+  evidence:
+    claim: Artificial Analysis reports Intelligence Index score 32 for GLM-5.3 (Max).
+    status: supported
+    source_kind: public_http
+    source_url: https://artificialanalysis.ai/models/glm-5-3
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: external_evaluation
+    evaluation_setting: Intelligence Index v5.0.1; displayed effort Max; see AA-METHOD for general settings;
+      exact model-specific parameter overrides/tools/budget unknown.
+    notes: No frontier/suitability decision; deployment equivalence is unverified.
+- id: C-AA-mistral-large-4
+  reported_model_label: Mistral Large 4
+  scope: evaluator_version_label
+  b_candidate_ref: B-mistral-large-4
+  match_status: partial
+  exact_evaluated_api_id: unknown
+  snapshot_guarantee: unknown
+  result:
+    metric: Artificial Analysis Intelligence Index
+    version: 5.0.1
+    value: 26
+    unit: index points
+    effort_label: High
+    uncertainty: unknown
+    model_specific_sample_size: unknown
+    execution_date: unknown
+    comparison_population: unknown
+  evidence:
+    claim: Artificial Analysis reports Intelligence Index score 26 for Mistral Large 4 (High).
+    status: supported
+    source_kind: public_http
+    source_url: https://artificialanalysis.ai/models/mistral-large-4
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: external_evaluation
+    evaluation_setting: Intelligence Index v5.0.1; displayed effort High; see AA-METHOD for general settings;
+      exact model-specific parameter overrides/tools/budget unknown.
+    notes: No frontier/suitability decision; deployment equivalence is unverified.
+- id: C-AA-qwen3-8-max
+  reported_model_label: Qwen3.8 Max (0902)
+  scope: evaluator_version_label
+  b_candidate_ref: unknown
+  match_status: unknown
+  exact_evaluated_api_id: unknown
+  snapshot_guarantee: unknown
+  result:
+    metric: Artificial Analysis Intelligence Index
+    version: 5.0.1
+    value: 34
+    unit: index points
+    effort_label: unknown
+    uncertainty: unknown
+    model_specific_sample_size: unknown
+    execution_date: unknown
+    comparison_population: unknown
+  evidence:
+    claim: Artificial Analysis reports Intelligence Index score 34 for Qwen3.8 Max (0902) (unknown).
+    status: supported
+    source_kind: public_http
+    source_url: https://artificialanalysis.ai/models/qwen3-8-max
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: external_evaluation
+    evaluation_setting: Intelligence Index v5.0.1; displayed effort unknown; see AA-METHOD for general
+      settings; exact model-specific parameter overrides/tools/budget unknown.
+    notes: 'Adjacent historical evaluator version only: do not transfer this result to stream B qwen4-max-preview.
+      No exact-version Qwen4 result was established.'
+- id: C-ARENA-01
+  reported_model_label: Gemini 4 Carbon (High)
+  scope: evaluator_version_label
+  b_candidate_ref: B-gemini-4-carbon
+  match_status: partial
+  exact_evaluated_api_id: unknown
+  snapshot_guarantee: unknown
+  result:
+    metric: Text Arena Overall rating
+    version: unknown
+    value: 1526
+    displayed_plus_minus: 10
+    votes: 4273
+    preliminary: true
+    leaderboard_date: '2026-11-11'
+    execution_date: unknown
+    temperature: unknown
+    output_budget: unknown
+    uncertainty_interpretation: unknown
+    comparison_population: unknown
+    displayed_model_population: 421
+    displayed_total_votes: 9122174
+  evidence:
+    claim: 'Text Arena displays Gemini 4 Carbon (High): rating 1526 plus/minus 10, 4273 votes.'
+    status: supported
+    source_kind: public_http
+    source_url: https://arena.ai/leaderboard/chat/text
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: external_evaluation
+    evaluation_setting: Text Arena Overall; displayed model effort only; no assumption that settings equal
+      AA.
+    notes: Displayed uncertainty retained without inventing its confidence level. No rank extracted.
+- id: C-ARENA-02
+  reported_model_label: Gemini 4 Argon (High)
+  scope: evaluator_version_label
+  b_candidate_ref: B-gemini-4-argon
+  match_status: partial
+  exact_evaluated_api_id: unknown
+  snapshot_guarantee: unknown
+  result:
+    metric: Text Arena Overall rating
+    version: unknown
+    value: 1522
+    displayed_plus_minus: 5
+    votes: 20779
+    preliminary: false
+    leaderboard_date: '2026-11-11'
+    execution_date: unknown
+    temperature: unknown
+    output_budget: unknown
+    uncertainty_interpretation: unknown
+    comparison_population: unknown
+    displayed_model_population: 421
+    displayed_total_votes: 9122174
+  evidence:
+    claim: 'Text Arena displays Gemini 4 Argon (High): rating 1522 plus/minus 5, 20779 votes.'
+    status: supported
+    source_kind: public_http
+    source_url: https://arena.ai/leaderboard/chat/text
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: external_evaluation
+    evaluation_setting: Text Arena Overall; displayed model effort only; no assumption that settings equal
+      AA.
+    notes: Displayed uncertainty retained without inventing its confidence level. No rank extracted.
+- id: C-ARENA-03
+  reported_model_label: Claude Opus 5.5 (High)
+  scope: evaluator_version_label
+  b_candidate_ref: B-claude-opus-5-5
+  match_status: partial
+  exact_evaluated_api_id: unknown
+  snapshot_guarantee: unknown
+  result:
+    metric: Text Arena Overall rating
+    version: unknown
+    value: 1507
+    displayed_plus_minus: 6
+    votes: 15793
+    preliminary: false
+    leaderboard_date: '2026-11-11'
+    execution_date: unknown
+    temperature: unknown
+    output_budget: unknown
+    uncertainty_interpretation: unknown
+    comparison_population: unknown
+    displayed_model_population: 421
+    displayed_total_votes: 9122174
+  evidence:
+    claim: 'Text Arena displays Claude Opus 5.5 (High): rating 1507 plus/minus 6, 15793 votes.'
+    status: supported
+    source_kind: public_http
+    source_url: https://arena.ai/leaderboard/chat/text
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: external_evaluation
+    evaluation_setting: Text Arena Overall; displayed model effort only; no assumption that settings equal
+      AA.
+    notes: Displayed uncertainty retained without inventing its confidence level. No rank extracted.
+- id: C-ARENA-04
+  reported_model_label: GPT-6 Astra (Max)
+  scope: evaluator_version_label
+  b_candidate_ref: B-gpt-6-astra
+  match_status: partial
+  exact_evaluated_api_id: unknown
+  snapshot_guarantee: unknown
+  result:
+    metric: Text Arena Overall rating
+    version: unknown
+    value: 1474
+    displayed_plus_minus: 6
+    votes: 18745
+    preliminary: false
+    leaderboard_date: '2026-11-11'
+    execution_date: unknown
+    temperature: unknown
+    output_budget: unknown
+    uncertainty_interpretation: unknown
+    comparison_population: unknown
+    displayed_model_population: 421
+    displayed_total_votes: 9122174
+  evidence:
+    claim: 'Text Arena displays GPT-6 Astra (Max): rating 1474 plus/minus 6, 18745 votes.'
+    status: supported
+    source_kind: public_http
+    source_url: https://arena.ai/leaderboard/chat/text
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: external_evaluation
+    evaluation_setting: Text Arena Overall; displayed model effort only; no assumption that settings equal
+      AA.
+    notes: Displayed uncertainty retained without inventing its confidence level. No rank extracted.
+- id: C-ARENA-05
+  reported_model_label: GPT-6.1 Sol (Max)
+  scope: evaluator_version_label
+  b_candidate_ref: B-gpt-6.1-sol
+  match_status: partial
+  exact_evaluated_api_id: unknown
+  snapshot_guarantee: unknown
+  result:
+    metric: Text Arena Overall rating
+    version: unknown
+    value: 1481
+    displayed_plus_minus: 6
+    votes: 13498
+    preliminary: false
+    leaderboard_date: '2026-11-11'
+    execution_date: unknown
+    temperature: unknown
+    output_budget: unknown
+    uncertainty_interpretation: unknown
+    comparison_population: unknown
+    displayed_model_population: 421
+    displayed_total_votes: 9122174
+  evidence:
+    claim: 'Text Arena displays GPT-6.1 Sol (Max): rating 1481 plus/minus 6, 13498 votes.'
+    status: supported
+    source_kind: public_http
+    source_url: https://arena.ai/leaderboard/chat/text
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: external_evaluation
+    evaluation_setting: Text Arena Overall; displayed model effort only; no assumption that settings equal
+      AA.
+    notes: Displayed uncertainty retained without inventing its confidence level. No rank extracted.
+- id: C-ARENA-06
+  reported_model_label: GLM-5.3 (Max)
+  scope: evaluator_version_label
+  b_candidate_ref: B-glm-5.3
+  match_status: partial
+  exact_evaluated_api_id: unknown
+  snapshot_guarantee: unknown
+  result:
+    metric: Text Arena Overall rating
+    version: unknown
+    value: 1482
+    displayed_plus_minus: 5
+    votes: 31604
+    preliminary: false
+    leaderboard_date: '2026-11-11'
+    execution_date: unknown
+    temperature: unknown
+    output_budget: unknown
+    uncertainty_interpretation: unknown
+    comparison_population: unknown
+    displayed_model_population: 421
+    displayed_total_votes: 9122174
+  evidence:
+    claim: 'Text Arena displays GLM-5.3 (Max): rating 1482 plus/minus 5, 31604 votes.'
+    status: supported
+    source_kind: public_http
+    source_url: https://arena.ai/leaderboard/chat/text
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: external_evaluation
+    evaluation_setting: Text Arena Overall; displayed model effort only; no assumption that settings equal
+      AA.
+    notes: Displayed uncertainty retained without inventing its confidence level. No rank extracted.
+- id: C-ARENA-07
+  reported_model_label: Mistral Large 4
+  scope: evaluator_version_label
+  b_candidate_ref: B-mistral-large-4
+  match_status: partial
+  exact_evaluated_api_id: unknown
+  snapshot_guarantee: unknown
+  result:
+    metric: Text Arena Overall rating
+    version: unknown
+    value: 1420
+    displayed_plus_minus: 8
+    votes: 6423
+    preliminary: false
+    leaderboard_date: '2026-11-11'
+    execution_date: unknown
+    temperature: unknown
+    output_budget: unknown
+    uncertainty_interpretation: unknown
+    comparison_population: unknown
+    displayed_model_population: 421
+    displayed_total_votes: 9122174
+  evidence:
+    claim: 'Text Arena displays Mistral Large 4: rating 1420 plus/minus 8, 6423 votes.'
+    status: supported
+    source_kind: public_http
+    source_url: https://arena.ai/leaderboard/chat/text
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: external_evaluation
+    evaluation_setting: Text Arena Overall; displayed model effort only; no assumption that settings equal
+      AA.
+    notes: Displayed uncertainty retained without inventing its confidence level. No rank extracted.
+- id: C-ARENA-08
+  reported_model_label: Qwen3.8-Max
+  scope: evaluator_version_label
+  b_candidate_ref: unknown
+  match_status: unknown
+  exact_evaluated_api_id: unknown
+  snapshot_guarantee: unknown
+  result:
+    metric: Text Arena Overall rating
+    version: unknown
+    value: 1484
+    displayed_plus_minus: 5
+    votes: 36936
+    preliminary: false
+    leaderboard_date: '2026-11-11'
+    execution_date: unknown
+    temperature: unknown
+    output_budget: unknown
+    uncertainty_interpretation: unknown
+    comparison_population: unknown
+    displayed_model_population: 421
+    displayed_total_votes: 9122174
+  evidence:
+    claim: 'Text Arena displays Qwen3.8-Max: rating 1484 plus/minus 5, 36936 votes.'
+    status: supported
+    source_kind: public_http
+    source_url: https://arena.ai/leaderboard/chat/text
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: external_evaluation
+    evaluation_setting: Text Arena Overall; displayed model effort only; no assumption that settings equal
+      AA.
+    notes: No exact dated snapshot in this label. Do not assume equivalence to AA 0902 or B Qwen4 preview.
+- id: C-ARENA-09
+  reported_model_label: DeepSeek-V4.1-Flash-20260910 (Max)
+  scope: evaluator_version_label
+  b_candidate_ref: unknown
+  match_status: unknown
+  exact_evaluated_api_id: unknown
+  snapshot_guarantee: unknown
+  result:
+    metric: Text Arena Overall rating
+    version: unknown
+    value: 1475
+    displayed_plus_minus: 6
+    votes: 13547
+    preliminary: false
+    leaderboard_date: '2026-11-11'
+    execution_date: unknown
+    temperature: unknown
+    output_budget: unknown
+    uncertainty_interpretation: unknown
+    comparison_population: unknown
+    displayed_model_population: 421
+    displayed_total_votes: 9122174
+  evidence:
+    claim: 'Text Arena displays DeepSeek-V4.1-Flash-20260910 (Max): rating 1475 plus/minus 6, 13547 votes.'
+    status: supported
+    source_kind: public_http
+    source_url: https://arena.ai/leaderboard/chat/text
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: external_evaluation
+    evaluation_setting: Text Arena Overall; displayed model effort only; no assumption that settings equal
+      AA.
+    notes: Dated 20260910 label differs from AA 1017 and current publisher mapping; preserve as unmatched
+      historical evidence, not corroboration for 1017.
