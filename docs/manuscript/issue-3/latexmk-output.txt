@@ -1,0 +1,1215 @@
+Rc files read (in order):
+  NONE
+Latexmk: This is Latexmk, John Collins, 9 March 2026. Version 4.88.
+Latexmk: Changing directory to '<SOURCE>/'
+No existing .aux file, so I'll make a simple one, and require run of *latex.
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Category 'other':
+  Rerun of 'pdflatex' forced or previously required:
+    Reason or flag: 'Initial setup'
+
+------------
+Run number 1 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -halt-on-error -recorder -output-directory="<BUILD>"  "main.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./main.tex
+LaTeX2e <2026-06-01>
+L3 programming layer <2026-05-26>
+(<TEXLIVE>/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(<TEXLIVE>/texmf-dist/tex/latex/base/size11.clo)) (./acl.sty
+Conference Style for ACL
+(<TEXLIVE>/texmf-dist/tex/latex/xcolor/xcolor.sty (<TEXLIVE>/texmf-dist/tex/latex/graphics-cfg/color.cfg) (<TEXLIVE>/texmf-dist/tex/latex/graphics-def/pdftex.def) (<TEXLIVE>/texmf-dist/tex/latex/graphics/mathcolor.ltx)) (<TEXLIVE>/texmf-dist/tex/latex/geometry/geometry.sty (<TEXLIVE>/texmf-dist/tex/latex/graphics/keyval.sty) (<TEXLIVE>/texmf-dist/tex/generic/iftex/ifvtex.sty (<TEXLIVE>/texmf-dist/tex/generic/iftex/iftex.sty))) (<TEXLIVE>/texmf-dist/tex/latex/caption/caption.sty (<TEXLIVE>/texmf-dist/tex/latex/caption/caption3.sty)) (<TEXLIVE>/texmf-dist/tex/latex/natbib/natbib.sty) (<TEXLIVE>/texmf-dist/tex/latex/hyperref/hyperref.sty (<TEXLIVE>/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty) (<TEXLIVE>/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty) (<TEXLIVE>/texmf-dist/tex/generic/pdfescape/pdfescape.sty (<TEXLIVE>/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty) (<TEXLIVE>/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty (<TEXLIVE>/texmf-dist/tex/generic/infwarerr/infwarerr.sty))) (<TEXLIVE>/texmf-dist/tex/latex/hycolor/hycolor.sty) (<TEXLIVE>/texmf-dist/tex/latex/hyperref/nameref.sty (<TEXLIVE>/texmf-dist/tex/latex/refcount/refcount.sty) (<TEXLIVE>/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty (<TEXLIVE>/texmf-dist/tex/latex/kvoptions/kvoptions.sty))) (<TEXLIVE>/texmf-dist/tex/latex/etoolbox/etoolbox.sty) (<TEXLIVE>/texmf-dist/tex/generic/stringenc/stringenc.sty) (<TEXLIVE>/texmf-dist/tex/latex/hyperref/pd1enc.def) (<TEXLIVE>/texmf-dist/tex/generic/intcalc/intcalc.sty) (<TEXLIVE>/texmf-dist/tex/latex/hyperref/puenc.def) (<TEXLIVE>/texmf-dist/tex/latex/url/url.sty) (<TEXLIVE>/texmf-dist/tex/generic/bitset/bitset.sty (<TEXLIVE>/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))) (<TEXLIVE>/texmf-dist/tex/latex/hyperref/hpdftex.def (<TEXLIVE>/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty (<TEXLIVE>/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))) (<TEXLIVE>/texmf-dist/tex/latex/base/fontenc.sty) (<TEXLIVE>/texmf-dist/tex/latex/base/inputenc.sty) (<TEXLIVE>/texmf-dist/tex/latex/psnfss/times.sty) (<TEXLIVE>/texmf-dist/tex/latex/base/latexsym.sty) (<TEXLIVE>/texmf-dist/tex/latex/microtype/microtype.sty (<TEXLIVE>/texmf-dist/tex/latex/microtype/microtype-pdftex.def) (<TEXLIVE>/texmf-dist/tex/latex/microtype/microtype.cfg)) (<TEXLIVE>/texmf-dist/tex/latex/graphics/graphicx.sty (<TEXLIVE>/texmf-dist/tex/latex/graphics/graphics.sty (<TEXLIVE>/texmf-dist/tex/latex/graphics/trig.sty) (<TEXLIVE>/texmf-dist/tex/latex/graphics-cfg/graphics.cfg))) (<TEXLIVE>/texmf-dist/tex/latex/booktabs/booktabs.sty) (<TEXLIVE>/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(<TEXLIVE>/texmf-dist/tex/latex/amsmath/amstext.sty (<TEXLIVE>/texmf-dist/tex/latex/amsmath/amsgen.sty)) (<TEXLIVE>/texmf-dist/tex/latex/amsmath/amsbsy.sty) (<TEXLIVE>/texmf-dist/tex/latex/amsmath/amsopn.sty)) (<TEXLIVE>/texmf-dist/tex/latex/tools/array.sty) (<TEXLIVE>/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty (<TEXLIVE>/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty (<TEXLIVE>/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty (<TEXLIVE>/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def) (<TEXLIVE>/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex (<TEXLIVE>/texmf-dist/tex/generic/pgf/pgf.revision.tex))) (<TEXLIVE>/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty (<TEXLIVE>/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty (<TEXLIVE>/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex (<TEXLIVE>/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex (<TEXLIVE>/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered.code.tex)) (<TEXLIVE>/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg) (<TEXLIVE>/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-pdftex.def (<TEXLIVE>/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.def))) (<TEXLIVE>/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex)) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonometric.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerarithmetics.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex)) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfint.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformations.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex))) (<TEXLIVE>/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex) (<TEXLIVE>/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65.sty) (<TEXLIVE>/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18.sty)) (<TEXLIVE>/texmf-dist/tex/latex/pgf/utilities/pgffor.sty (<TEXLIVE>/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty (<TEXLIVE>/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex)) (<TEXLIVE>/texmf-dist/tex/latex/pgf/math/pgfmath.sty (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex)) (<TEXLIVE>/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex)) (<TEXLIVE>/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex (<TEXLIVE>/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex))) (<TEXLIVE>/texmf-dist/tex/generic/pgf/libraries/pgflibraryarrows.meta.code.tex) (<TEXLIVE>/texmf-dist/tex/latex/psnfss/t1ptm.fd) (<TEXLIVE>/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def) (<BUILD>/main.aux) (<TEXLIVE>/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty (<TEXLIVE>/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(<TEXLIVE>/texmf-dist/tex/latex/microtype/mt-ptm.cfg) (<TEXLIVE>/texmf-dist/tex/latex/psnfss/t1pcr.fd) (<TEXLIVE>/texmf-dist/tex/latex/microtype/mt-cmr.cfg) (<TEXLIVE>/texmf-dist/tex/latex/base/ulasy.fd)
+
+Package hyperref Warning: Ignoring empty anchor on input line 36.
+
+(./sections/00_abstract.tex) (./figures/motivation.tex
+
+Package natbib Warning: Citation `bastani2025generative' on page 1 undefined on input line 6.
+
+) (./sections/01_introduction.tex
+
+Package natbib Warning: Citation `hepi2026survey' on page 1 undefined on input line 4.
+
+
+LaTeX Warning: Reference `fig:motivation' on page 1 undefined on input line 6.
+
+
+Package natbib Warning: Citation `openai2025study' on page 1 undefined on input line 8.
+
+
+Package natbib Warning: Citation `notebooklm' on page 1 undefined on input line 8.
+
+
+Package natbib Warning: Citation `macina2023mathdial' on page 1 undefined on input line 8.
+
+
+Package natbib Warning: Citation `maurya2025unifying' on page 1 undefined on input line 8.
+
+
+Underfull \hbox (badness 7133) in paragraph at lines 8--9
+[]\T1/ptm/m/n/10.95 (+20) Existing tools fall short in three ways.
+
+Package natbib Warning: Citation `bastani2025generative' on page 1 undefined on input line 10.
+
+[1{<TEXLIVE>/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{<TEXLIVE>/texmf-dist/fonts/enc/dvips/base/8r.enc}]
+
+Package natbib Warning: Citation `roediger2006test' on page 2 undefined on input line 12.
+
+
+Package natbib Warning: Citation `chi1989self' on page 2 undefined on input line 12.
+
+
+Package natbib Warning: Citation `chi2014icap' on page 2 undefined on input line 12.
+
+
+Package natbib Warning: Citation `dunlosky2013improving' on page 2 undefined on input line 12.
+
+
+LaTeX Warning: Reference `fig:overview' on page 2 undefined on input line 12.
+
+
+Package natbib Warning: Citation `krathwohl2002revision' on page 2 undefined on input line 14.
+
+
+LaTeX Warning: Reference `sec:principles' on page 2 undefined on input line 14.
+
+(./figures/overview.tex) (<TEXLIVE>/texmf-dist/tex/latex/psnfss/ts1ptm.fd)
+
+LaTeX Warning: Reference `app:license' on page 2 undefined on input line 23.
+
+) (./sections/02_related_work.tex
+
+Package natbib Warning: Citation `wang2024llmedu' on page 2 undefined on input line 5.
+
+
+Package natbib Warning: Citation `kurdi2020systematic' on page 2 undefined on input line 5.
+
+
+Package natbib Warning: Citation `bastani2025generative' on page 2 undefined on input line 5.
+
+
+Package natbib Warning: Citation `learnlm2024' on page 2 undefined on input line 5.
+
+
+Package natbib Warning: Citation `mollick2023assigning' on page 2 undefined on input line 5.
+
+
+Package natbib Warning: Citation `li2026scaffoldlm' on page 2 undefined on input line 5.
+
+
+Package natbib Warning: Citation `zhao2026shape' on page 2 undefined on input line 5.
+
+
+Package natbib Warning: Citation `lee2026jit' on page 2 undefined on input line 5.
+
+
+Package natbib Warning: Citation `macina2023mathdial' on page 2 undefined on input line 5.
+
+
+Package natbib Warning: Citation `maurya2025unifying' on page 2 undefined on input line 5.
+
+
+Package natbib Warning: Citation `notebooklm' on page 2 undefined on input line 5.
+
+
+Package natbib Warning: Citation `scaria2024automated' on page 2 undefined on input line 5.
+
+
+Package natbib Warning: Citation `yang2025autoslides' on page 2 undefined on input line 5.
+
+
+Package natbib Warning: Citation `dzikovska2013semeval' on page 2 undefined on input line 5.
+
+) [2] (./sections/03_system.tex
+
+LaTeX Warning: Reference `fig:overview' on page 3 undefined on input line 4.
+
+
+LaTeX Warning: Reference `fig:interface' on page 3 undefined on input line 4.
+
+
+LaTeX Warning: Reference `app:implementation' on page 3 undefined on input line 4.
+
+
+LaTeX Warning: Reference `tab:principles' on page 3 undefined on input line 9.
+
+
+LaTeX Warning: Reference `sec:ablations' on page 3 undefined on input line 9.
+
+
+Package natbib Warning: Citation `roediger2006test' on page 3 undefined on input line 12.
+
+
+Package natbib Warning: Citation `dunlosky2013improving' on page 3 undefined on input line 12.
+
+
+Package natbib Warning: Citation `bjork1994desirable' on page 3 undefined on input line 12.
+
+
+Package natbib Warning: Citation `chi1989self' on page 3 undefined on input line 15.
+
+
+Package natbib Warning: Citation `chi2014icap' on page 3 undefined on input line 15.
+
+
+Package natbib Warning: Citation `schwartz1998time' on page 3 undefined on input line 15.
+
+
+Package natbib Warning: Citation `grosse2007finding' on page 3 undefined on input line 15.
+
+[3]
+
+Package natbib Warning: Citation `krathwohl2002revision' on page 4 undefined on input line 18.
+
+
+Package natbib Warning: Citation `black1998assessment' on page 4 undefined on input line 21.
+
+
+Package natbib Warning: Citation `shute2008feedback' on page 4 undefined on input line 21.
+
+
+Package natbib Warning: Citation `butterfield2001hypercorrection' on page 4 undefined on input line 21.
+
+
+Package natbib Warning: Citation `wood1976scaffolding' on page 4 undefined on input line 21.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 21--22
+ []\T1/ptm/b/n/10.95 (+20) Formative as-sess-ment.[] \T1/ptm/m/n/10.95 (+20) Feed-back im-proves
+(./tables/principles.tex
+
+Package natbib Warning: Citation `roediger2006test' on page 4 undefined on input line 9.
+
+
+Underfull \hbox (badness 2772) in paragraph at lines 9--9
+[]|\T1/ptm/m/n/9 (+20) Retrieval prac-
+
+Package natbib Warning: Citation `chi1989self' on page 4 undefined on input line 10.
+
+
+Package natbib Warning: Citation `schwartz1998time' on page 4 undefined on input line 10.
+
+
+Package natbib Warning: Citation `grosse2007finding' on page 4 undefined on input line 10.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 10--10
+[]|\T1/ptm/m/n/9 (+20) Self-
+
+Underfull \hbox (badness 10000) in paragraph at lines 10--10
+\T1/ptm/m/n/9 (+20) explanation
+
+Underfull \hbox (badness 1275) in paragraph at lines 10--10
+\T1/ptm/m/n/9 (+20) pli-ca-tion, coun-terex-
+
+Package natbib Warning: Citation `krathwohl2002revision' on page 4 undefined on input line 11.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 11--11
+[]|\T1/ptm/m/n/9 (+20) target level Ap-ply
+
+Package natbib Warning: Citation `black1998assessment' on page 4 undefined on input line 12.
+
+
+Package natbib Warning: Citation `shute2008feedback' on page 4 undefined on input line 12.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 12--12
+[]|\T1/ptm/m/n/9 (+20) Formative
+
+Underfull \hbox (badness 10000) in paragraph at lines 12--12
+[]|\T1/ptm/m/n/9 (+20) criterion feed-back,
+
+Underfull \hbox (badness 10000) in paragraph at lines 13--13
+\T1/ptm/m/n/9 (+20) ver-i-fied ev-i-dence
+
+Underfull \hbox (badness 10000) in paragraph at lines 13--14
+[]|$\OMS/cmsy/m/n/9 ^^@$\T1/ptm/m/n/9 (+20) Catalog,
+
+Underfull \hbox (badness 2005) in paragraph at lines 13--14
+\OMS/cmsy/m/n/9 ^^@$\T1/ptm/m/n/9 (+20) Evidence; Cov.,
+
+LaTeX Warning: Reference `tab:main' on page 4 undefined on input line 16.
+
+
+LaTeX Warning: Reference `tab:main' on page 4 undefined on input line 16.
+
+)
+
+LaTeX Warning: Reference `sec:principles' on page 4 undefined on input line 35.
+
+
+Package natbib Warning: Citation `dunlosky2013improving' on page 4 undefined on input line 35.
+
+
+LaTeX Warning: Reference `sec:ablations' on page 4 undefined on input line 35.
+
+
+LaTeX Warning: Reference `sec:principles' on page 4 undefined on input line 38.
+
+[4]
+
+LaTeX Warning: Reference `sec:principles' on page 5 undefined on input line 44.
+
+
+Package natbib Warning: Citation `shute2008feedback' on page 5 undefined on input line 44.
+
+
+Package natbib Warning: Citation `butterfield2001hypercorrection' on page 5 undefined on input line 44.
+
+
+Package natbib Warning: Citation `corbett1994knowledge' on page 5 undefined on input line 44.
+
+
+LaTeX Warning: Reference `sec:principles' on page 5 undefined on input line 47.
+
+
+Package natbib Warning: Citation `wood1976scaffolding' on page 5 undefined on input line 47.
+
+
+LaTeX Warning: Reference `fig:interface' on page 5 undefined on input line 47.
+
+(./figures/interface.tex)) (./sections/04_evaluation.tex
+
+LaTeX Warning: Reference `sec:ablations' on page 5 undefined on input line 4.
+
+
+Underfull \vbox (badness 5637) has occurred while \output is active
+
+Package natbib Warning: Citation `treagust1988development' on page 5 undefined on input line 9.
+
+
+LaTeX Warning: Reference `app:user-study' on page 5 undefined on input line 9.
+
+[5]
+
+Package natbib Warning: Citation `scaria2024automated' on page 6 undefined on input line 13.
+
+
+Package natbib Warning: Citation `yang2025autoslides' on page 6 undefined on input line 13.
+
+
+LaTeX Warning: Reference `app:baselines' on page 6 undefined on input line 13.
+
+
+Underfull \hbox (badness 1377) in paragraph at lines 13--14
+\T1/ptm/m/n/10.95 (+20) con-fig-u-ra-tions. The shared gen-er-a-tor is [][re-
+
+Underfull \hbox (badness 2726) in paragraph at lines 20--21
+ []\T1/ptm/b/n/10.95 (+20) Frozen pairs and com-mon ev-i-dence.[] \T1/ptm/m/n/10.95 (+20) The
+
+LaTeX Warning: Reference `app:pairwise' on page 6 undefined on input line 23.
+
+
+Package natbib Warning: Citation `zheng2023judging' on page 6 undefined on input line 23.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 23--24
+ []\T1/ptm/b/n/10.95 (+20) Rubric and pre-sen-ta-tion or-ders.[]
+
+Underfull \hbox (badness 10000) in paragraph at lines 23--24
+\T1/ptm/m/n/10.95 (+20) The frozen run-ner uses the reg-is-tered
+
+Underfull \hbox (badness 2088) in paragraph at lines 23--24
+\T1/pcr/m/n/10.95 judge-pairwise.v3.txt \T1/ptm/m/n/10.95 (+20) prompt, quoted
+
+LaTeX Warning: Reference `app:human-validation' on page 6 undefined on input line 29.
+
+[6]
+
+Package natbib Warning: Citation `brooke1996sus' on page 7 undefined on input line 39.
+
+
+Package natbib Warning: Citation `hart1988nasa' on page 7 undefined on input line 39.
+
+
+LaTeX Warning: Reference `app:user-study' on page 7 undefined on input line 39.
+
+
+Package natbib Warning: Citation `hake1998interactive' on page 7 undefined on input line 41.
+
+
+LaTeX Warning: Reference `app:ci' on page 7 undefined on input line 46.
+
+
+LaTeX Warning: Reference `sec:qualitative' on page 7 undefined on input line 46.
+
+) [7] (./sections/05_conclusion.tex) (./sections/06_limitations_ethics.tex) (./sections/07_acknowledgments.tex)
+No file main.bbl.
+(./sections/08_appendix.tex
+
+LaTeX Warning: Reference `sec:ablations' on page 8 undefined on input line 6.
+
+
+LaTeX Warning: Reference `app:human-validation' on page 8 undefined on input line 15.
+
+
+Package natbib Warning: Citation `krathwohl2002revision' on page 8 undefined on input line 21.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 24--25
+ []\T1/ptm/b/n/10.95 (+20) Question rat-ings (1--5).[] \T1/ptm/m/it/10.95 (+20) Cor-rect-ness \T1/ptm/m/n/10.95 (+20) asks
+[8]
+Underfull \hbox (badness 10000) in paragraph at lines 43--44
+ []\T1/ptm/b/n/10.95 (+20) Inputs and source cues.[]
+
+Underfull \hbox (badness 1430) in paragraph at lines 43--44
+\T1/ptm/m/n/10.95 (+20) val-i-da-tion checks re-quired text pres-ence, not
+
+Underfull \hbox (badness 1496) in paragraph at lines 46--47
+\T1/pcr/m/n/10.95 judge-pairwise.v3.txt\T1/ptm/m/n/10.95 (+20) , reg-is-tered with
+[9]
+Underfull \hbox (badness 1430) in paragraph at lines 70--71
+ []\T1/ptm/b/n/10.95 (+20) Outcome de-nom-i-na-tors and re-pro-ducibil-ity.[]
+[10]
+
+LaTeX Warning: Reference `app:pairwise' on page 11 undefined on input line 81.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active [11]
+
+LaTeX Warning: Reference `sec:baselines' on page 12 undefined on input line 101.
+
+
+Package natbib Warning: Citation `scaria2024automated' on page 12 undefined on input line 101.
+
+
+LaTeX Warning: Reference `sec:principles' on page 12 undefined on input line 107.
+
+
+LaTeX Warning: Reference `sec:judge' on page 12 undefined on input line 112.
+
+
+Package natbib Warning: Citation `min2023factscore' on page 12 undefined on input line 112.
+
+
+LaTeX Warning: Reference `app:annotation' on page 12 undefined on input line 112.
+
+
+LaTeX Warning: Reference `app:pairwise' on page 12 undefined on input line 112.
+
+[12] (./tables/results.tex
+
+LaTeX Warning: Reference `sec:metrics' on page 13 undefined on input line 26.
+
+
+LaTeX Warning: Reference `sec:ablations' on page 13 undefined on input line 26.
+
+
+LaTeX Warning: Reference `app:ci' on page 13 undefined on input line 26.
+
+
+LaTeX Warning: Reference `sec:metrics' on page 13 undefined on input line 26.
+
+
+LaTeX Warning: Reference `sec:ablations' on page 13 undefined on input line 26.
+
+
+LaTeX Warning: Reference `app:ci' on page 13 undefined on input line 26.
+
+) (./figures/analysis.tex)
+
+LaTeX Warning: Reference `tab:main' on page 13 undefined on input line 126.
+
+
+LaTeX Warning: Reference `app:pairwise' on page 13 undefined on input line 126.
+
+
+LaTeX Warning: Reference `app:human-validation' on page 13 undefined on input line 126.
+
+
+LaTeX Warning: Reference `fig:user-study' on page 13 undefined on input line 135.
+
+
+LaTeX Warning: Reference `sec:results' on page 13 undefined on input line 135.
+
+(./figures/user_study.tex)
+
+LaTeX Warning: Reference `fig:case-study' on page 13 undefined on input line 147.
+
+
+LaTeX Warning: Reference `fig:interface' on page 13 undefined on input line 147.
+
+
+LaTeX Warning: Reference `sec:qualitative' on page 13 undefined on input line 147.
+
+(./figures/case_study.tex))
+
+Package natbib Warning: There were undefined citations.
+
+[13] [14] [15] (<BUILD>/main.aux)
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `main.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+ )
+(see the transcript file for additional information)<<TEXLIVE>/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><<TEXLIVE>/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb><<TEXLIVE>/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb><<TEXLIVE>/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb><<TEXLIVE>/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb><<TEXLIVE>/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb><<TEXLIVE>/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb><<TEXLIVE>/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb><<TEXLIVE>/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb><<TEXLIVE>/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb><<TEXLIVE>/texmf-dist/fonts/type1/urw/times/utmb8a.pfb><<TEXLIVE>/texmf-dist/fonts/type1/urw/times/utmr8a.pfb><<TEXLIVE>/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on <BUILD>/main.pdf (15 pages, 224525 bytes).
+Transcript written on <BUILD>/main.log.
+Latexmk: Getting log file '<BUILD>/main.log'
+Latexmk: Examining '<BUILD>/main.fls'
+Latexmk: Examining '<BUILD>/main.log'
+Latexmk: Missing bbl file '<BUILD>/main.bbl' in following:
+ No file main.bbl.
+Latexmk: References changed.
+Latexmk: References changed.
+Latexmk: Log file says output to '<BUILD>/main.pdf'
+Latexmk: Using bibtex to make bibliography file(s).
+  ===Source file '<BUILD>/main.bbl' for 'pdflatex'
+Create bibtex <BUILD>/main
+Latexmk: Found bibliography file(s):
+  ./references.bib
+Latexmk: applying rule 'bibtex <BUILD>/main'...
+Rule 'bibtex <BUILD>/main':  Reasons for rerun
+Category 'other':
+  Rerun of 'bibtex <BUILD>/main' forced or previously required:
+    Reason or flag: 'Initial set up of rule'
+
+------------
+Run number 1 of rule 'bibtex <BUILD>/main'
+------------
+Latexmk: Change directory to '<BUILD>/'.
+To assist finding of files in document directory, I set
+  BIBINPUTS='/private<SOURCE>:<BUILD>:'
+  BSTINPUTS='/private<SOURCE>:'.
+------------
+Running 'bibtex  "main.aux"'
+------------
+This is BibTeX, Version 0.99e (TeX Live 2026)
+The top-level auxiliary file: main.aux
+The style file: acl_natbib.bst
+Database file #1: references.bib
+Latexmk: Change directory back to '<SOURCE>'
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Changed files or newly in use/created:
+  <BUILD>/main.aux
+  <BUILD>/main.bbl
+  <BUILD>/main.out
+
+------------
+Run number 2 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -halt-on-error -recorder -output-directory="<BUILD>"  "main.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./main.tex
+LaTeX2e <2026-06-01>
+L3 programming layer <2026-05-26>
+(<TEXLIVE>/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(<TEXLIVE>/texmf-dist/tex/latex/base/size11.clo)) (./acl.sty
+Conference Style for ACL
+(<TEXLIVE>/texmf-dist/tex/latex/xcolor/xcolor.sty (<TEXLIVE>/texmf-dist/tex/latex/graphics-cfg/color.cfg) (<TEXLIVE>/texmf-dist/tex/latex/graphics-def/pdftex.def) (<TEXLIVE>/texmf-dist/tex/latex/graphics/mathcolor.ltx)) (<TEXLIVE>/texmf-dist/tex/latex/geometry/geometry.sty (<TEXLIVE>/texmf-dist/tex/latex/graphics/keyval.sty) (<TEXLIVE>/texmf-dist/tex/generic/iftex/ifvtex.sty (<TEXLIVE>/texmf-dist/tex/generic/iftex/iftex.sty))) (<TEXLIVE>/texmf-dist/tex/latex/caption/caption.sty (<TEXLIVE>/texmf-dist/tex/latex/caption/caption3.sty)) (<TEXLIVE>/texmf-dist/tex/latex/natbib/natbib.sty) (<TEXLIVE>/texmf-dist/tex/latex/hyperref/hyperref.sty (<TEXLIVE>/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty) (<TEXLIVE>/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty) (<TEXLIVE>/texmf-dist/tex/generic/pdfescape/pdfescape.sty (<TEXLIVE>/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty) (<TEXLIVE>/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty (<TEXLIVE>/texmf-dist/tex/generic/infwarerr/infwarerr.sty))) (<TEXLIVE>/texmf-dist/tex/latex/hycolor/hycolor.sty) (<TEXLIVE>/texmf-dist/tex/latex/hyperref/nameref.sty (<TEXLIVE>/texmf-dist/tex/latex/refcount/refcount.sty) (<TEXLIVE>/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty (<TEXLIVE>/texmf-dist/tex/latex/kvoptions/kvoptions.sty))) (<TEXLIVE>/texmf-dist/tex/latex/etoolbox/etoolbox.sty) (<TEXLIVE>/texmf-dist/tex/generic/stringenc/stringenc.sty) (<TEXLIVE>/texmf-dist/tex/latex/hyperref/pd1enc.def) (<TEXLIVE>/texmf-dist/tex/generic/intcalc/intcalc.sty) (<TEXLIVE>/texmf-dist/tex/latex/hyperref/puenc.def) (<TEXLIVE>/texmf-dist/tex/latex/url/url.sty) (<TEXLIVE>/texmf-dist/tex/generic/bitset/bitset.sty (<TEXLIVE>/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))) (<TEXLIVE>/texmf-dist/tex/latex/hyperref/hpdftex.def (<TEXLIVE>/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty (<TEXLIVE>/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))) (<TEXLIVE>/texmf-dist/tex/latex/base/fontenc.sty) (<TEXLIVE>/texmf-dist/tex/latex/base/inputenc.sty) (<TEXLIVE>/texmf-dist/tex/latex/psnfss/times.sty) (<TEXLIVE>/texmf-dist/tex/latex/base/latexsym.sty) (<TEXLIVE>/texmf-dist/tex/latex/microtype/microtype.sty (<TEXLIVE>/texmf-dist/tex/latex/microtype/microtype-pdftex.def) (<TEXLIVE>/texmf-dist/tex/latex/microtype/microtype.cfg)) (<TEXLIVE>/texmf-dist/tex/latex/graphics/graphicx.sty (<TEXLIVE>/texmf-dist/tex/latex/graphics/graphics.sty (<TEXLIVE>/texmf-dist/tex/latex/graphics/trig.sty) (<TEXLIVE>/texmf-dist/tex/latex/graphics-cfg/graphics.cfg))) (<TEXLIVE>/texmf-dist/tex/latex/booktabs/booktabs.sty) (<TEXLIVE>/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(<TEXLIVE>/texmf-dist/tex/latex/amsmath/amstext.sty (<TEXLIVE>/texmf-dist/tex/latex/amsmath/amsgen.sty)) (<TEXLIVE>/texmf-dist/tex/latex/amsmath/amsbsy.sty) (<TEXLIVE>/texmf-dist/tex/latex/amsmath/amsopn.sty)) (<TEXLIVE>/texmf-dist/tex/latex/tools/array.sty) (<TEXLIVE>/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty (<TEXLIVE>/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty (<TEXLIVE>/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty (<TEXLIVE>/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def) (<TEXLIVE>/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex (<TEXLIVE>/texmf-dist/tex/generic/pgf/pgf.revision.tex))) (<TEXLIVE>/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty (<TEXLIVE>/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty (<TEXLIVE>/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex (<TEXLIVE>/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex (<TEXLIVE>/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered.code.tex)) (<TEXLIVE>/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg) (<TEXLIVE>/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-pdftex.def (<TEXLIVE>/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.def))) (<TEXLIVE>/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex)) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonometric.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerarithmetics.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex)) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfint.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformations.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex))) (<TEXLIVE>/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex) (<TEXLIVE>/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65.sty) (<TEXLIVE>/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18.sty)) (<TEXLIVE>/texmf-dist/tex/latex/pgf/utilities/pgffor.sty (<TEXLIVE>/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty (<TEXLIVE>/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex)) (<TEXLIVE>/texmf-dist/tex/latex/pgf/math/pgfmath.sty (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex)) (<TEXLIVE>/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex)) (<TEXLIVE>/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex (<TEXLIVE>/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex))) (<TEXLIVE>/texmf-dist/tex/generic/pgf/libraries/pgflibraryarrows.meta.code.tex) (<TEXLIVE>/texmf-dist/tex/latex/psnfss/t1ptm.fd) (<TEXLIVE>/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def) (<BUILD>/main.aux) (<TEXLIVE>/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty (<TEXLIVE>/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(<BUILD>/main.out) (<BUILD>/main.out) (<TEXLIVE>/texmf-dist/tex/latex/microtype/mt-ptm.cfg) (<TEXLIVE>/texmf-dist/tex/latex/psnfss/t1pcr.fd) (<TEXLIVE>/texmf-dist/tex/latex/microtype/mt-cmr.cfg) (<TEXLIVE>/texmf-dist/tex/latex/base/ulasy.fd)
+
+Package hyperref Warning: Ignoring empty anchor on input line 36.
+
+(./sections/00_abstract.tex) (./figures/motivation.tex
+
+Package natbib Warning: Citation `bastani2025generative' on page 1 undefined on input line 6.
+
+) (./sections/01_introduction.tex
+
+Package natbib Warning: Citation `hepi2026survey' on page 1 undefined on input line 4.
+
+
+Package natbib Warning: Citation `openai2025study' on page 1 undefined on input line 8.
+
+
+Package natbib Warning: Citation `notebooklm' on page 1 undefined on input line 8.
+
+
+Package natbib Warning: Citation `macina2023mathdial' on page 1 undefined on input line 8.
+
+
+Package natbib Warning: Citation `maurya2025unifying' on page 1 undefined on input line 8.
+
+
+Underfull \hbox (badness 7133) in paragraph at lines 8--9
+[]\T1/ptm/m/n/10.95 (+20) Existing tools fall short in three ways.
+
+Package natbib Warning: Citation `bastani2025generative' on page 1 undefined on input line 10.
+
+[1{<TEXLIVE>/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{<TEXLIVE>/texmf-dist/fonts/enc/dvips/base/8r.enc}]
+
+Package natbib Warning: Citation `roediger2006test' on page 2 undefined on input line 12.
+
+
+Package natbib Warning: Citation `chi1989self' on page 2 undefined on input line 12.
+
+
+Package natbib Warning: Citation `chi2014icap' on page 2 undefined on input line 12.
+
+
+Package natbib Warning: Citation `dunlosky2013improving' on page 2 undefined on input line 12.
+
+
+Package natbib Warning: Citation `krathwohl2002revision' on page 2 undefined on input line 14.
+
+(./figures/overview.tex) (<TEXLIVE>/texmf-dist/tex/latex/psnfss/ts1ptm.fd)) (./sections/02_related_work.tex
+
+Package natbib Warning: Citation `wang2024llmedu' on page 2 undefined on input line 5.
+
+
+Package natbib Warning: Citation `kurdi2020systematic' on page 2 undefined on input line 5.
+
+
+Package natbib Warning: Citation `bastani2025generative' on page 2 undefined on input line 5.
+
+
+Package natbib Warning: Citation `learnlm2024' on page 2 undefined on input line 5.
+
+
+Package natbib Warning: Citation `mollick2023assigning' on page 2 undefined on input line 5.
+
+
+Package natbib Warning: Citation `li2026scaffoldlm' on page 2 undefined on input line 5.
+
+
+Package natbib Warning: Citation `zhao2026shape' on page 2 undefined on input line 5.
+
+
+Package natbib Warning: Citation `lee2026jit' on page 2 undefined on input line 5.
+
+
+Package natbib Warning: Citation `macina2023mathdial' on page 2 undefined on input line 5.
+
+
+Package natbib Warning: Citation `maurya2025unifying' on page 2 undefined on input line 5.
+
+
+Package natbib Warning: Citation `notebooklm' on page 2 undefined on input line 5.
+
+
+Package natbib Warning: Citation `scaria2024automated' on page 2 undefined on input line 5.
+
+
+Package natbib Warning: Citation `yang2025autoslides' on page 2 undefined on input line 5.
+
+
+Package natbib Warning: Citation `dzikovska2013semeval' on page 2 undefined on input line 5.
+
+) [2] (./sections/03_system.tex
+
+Package natbib Warning: Citation `roediger2006test' on page 3 undefined on input line 12.
+
+
+Package natbib Warning: Citation `dunlosky2013improving' on page 3 undefined on input line 12.
+
+
+Package natbib Warning: Citation `bjork1994desirable' on page 3 undefined on input line 12.
+
+
+Package natbib Warning: Citation `chi1989self' on page 3 undefined on input line 15.
+
+
+Package natbib Warning: Citation `chi2014icap' on page 3 undefined on input line 15.
+
+
+Package natbib Warning: Citation `schwartz1998time' on page 3 undefined on input line 15.
+
+
+Package natbib Warning: Citation `grosse2007finding' on page 3 undefined on input line 15.
+
+[3]
+
+Package natbib Warning: Citation `krathwohl2002revision' on page 4 undefined on input line 18.
+
+
+Package natbib Warning: Citation `black1998assessment' on page 4 undefined on input line 21.
+
+
+Package natbib Warning: Citation `shute2008feedback' on page 4 undefined on input line 21.
+
+
+Package natbib Warning: Citation `butterfield2001hypercorrection' on page 4 undefined on input line 21.
+
+
+Package natbib Warning: Citation `wood1976scaffolding' on page 4 undefined on input line 21.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 21--22
+ []\T1/ptm/b/n/10.95 (+20) Formative as-sess-ment.[] \T1/ptm/m/n/10.95 (+20) Feed-back im-proves
+(./tables/principles.tex
+
+Package natbib Warning: Citation `roediger2006test' on page 4 undefined on input line 9.
+
+
+Underfull \hbox (badness 2772) in paragraph at lines 9--9
+[]|\T1/ptm/m/n/9 (+20) Retrieval prac-
+
+Package natbib Warning: Citation `chi1989self' on page 4 undefined on input line 10.
+
+
+Package natbib Warning: Citation `schwartz1998time' on page 4 undefined on input line 10.
+
+
+Package natbib Warning: Citation `grosse2007finding' on page 4 undefined on input line 10.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 10--10
+[]|\T1/ptm/m/n/9 (+20) Self-
+
+Underfull \hbox (badness 10000) in paragraph at lines 10--10
+\T1/ptm/m/n/9 (+20) explanation
+
+Underfull \hbox (badness 1275) in paragraph at lines 10--10
+\T1/ptm/m/n/9 (+20) pli-ca-tion, coun-terex-
+
+Package natbib Warning: Citation `krathwohl2002revision' on page 4 undefined on input line 11.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 11--11
+[]|\T1/ptm/m/n/9 (+20) target level Ap-ply
+
+Package natbib Warning: Citation `black1998assessment' on page 4 undefined on input line 12.
+
+
+Package natbib Warning: Citation `shute2008feedback' on page 4 undefined on input line 12.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 12--12
+[]|\T1/ptm/m/n/9 (+20) Formative
+
+Underfull \hbox (badness 10000) in paragraph at lines 12--12
+[]|\T1/ptm/m/n/9 (+20) criterion feed-back,
+
+Underfull \hbox (badness 10000) in paragraph at lines 13--13
+\T1/ptm/m/n/9 (+20) ver-i-fied ev-i-dence
+
+Underfull \hbox (badness 10000) in paragraph at lines 13--14
+[]|$\OMS/cmsy/m/n/9 ^^@$\T1/ptm/m/n/9 (+20) Catalog,
+
+Underfull \hbox (badness 2005) in paragraph at lines 13--14
+\OMS/cmsy/m/n/9 ^^@$\T1/ptm/m/n/9 (+20) Evidence; Cov.,
+)
+
+Package natbib Warning: Citation `dunlosky2013improving' on page 4 undefined on input line 35.
+
+[4]
+
+Package natbib Warning: Citation `shute2008feedback' on page 5 undefined on input line 44.
+
+
+Package natbib Warning: Citation `butterfield2001hypercorrection' on page 5 undefined on input line 44.
+
+
+Package natbib Warning: Citation `corbett1994knowledge' on page 5 undefined on input line 44.
+
+
+Package natbib Warning: Citation `wood1976scaffolding' on page 5 undefined on input line 47.
+
+(./figures/interface.tex)) (./sections/04_evaluation.tex
+Underfull \vbox (badness 5637) has occurred while \output is active
+
+Package natbib Warning: Citation `treagust1988development' on page 5 undefined on input line 9.
+
+[5]
+
+Package natbib Warning: Citation `scaria2024automated' on page 6 undefined on input line 13.
+
+
+Package natbib Warning: Citation `yang2025autoslides' on page 6 undefined on input line 13.
+
+
+Underfull \hbox (badness 1377) in paragraph at lines 13--14
+\T1/ptm/m/n/10.95 (+20) con-fig-u-ra-tions. The shared gen-er-a-tor is [][re-
+
+Underfull \hbox (badness 2726) in paragraph at lines 20--21
+ []\T1/ptm/b/n/10.95 (+20) Frozen pairs and com-mon ev-i-dence.[] \T1/ptm/m/n/10.95 (+20) The
+
+Package natbib Warning: Citation `zheng2023judging' on page 6 undefined on input line 23.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 23--24
+ []\T1/ptm/b/n/10.95 (+20) Rubric and pre-sen-ta-tion or-ders.[]
+
+Underfull \hbox (badness 10000) in paragraph at lines 23--24
+\T1/ptm/m/n/10.95 (+20) The frozen run-ner uses the reg-is-tered
+
+Underfull \hbox (badness 2088) in paragraph at lines 23--24
+\T1/pcr/m/n/10.95 judge-pairwise.v3.txt \T1/ptm/m/n/10.95 (+20) prompt, quoted
+
+Underfull \hbox (badness 1803) in paragraph at lines 29--30
+\T1/ptm/m/n/10.95 (+20) spec-i-fies the planned in-de-pen-dent non-author
+[6]
+
+Package natbib Warning: Citation `brooke1996sus' on page 7 undefined on input line 39.
+
+
+Package natbib Warning: Citation `hart1988nasa' on page 7 undefined on input line 39.
+
+
+Package natbib Warning: Citation `hake1998interactive' on page 7 undefined on input line 41.
+
+) [7] (./sections/05_conclusion.tex) (./sections/06_limitations_ethics.tex) (./sections/07_acknowledgments.tex) (<BUILD>/main.bbl
+Underfull \hbox (badness 1028) in paragraph at lines 5--8
+\T1/ptm/m/it/10 (+20) ceed-ings of the Na-tional Academy of Sci-ences\T1/ptm/m/n/10 (+20) ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 55--58
+[]\T1/ptm/m/n/10 (+20) Google. 2026.  Note-bookLM.  [][]$\T1/pcr/m/n/10 https :
+[8]
+Underfull \hbox (badness 1205) in paragraph at lines 95--98
+\T1/ptm/m/n/10 (+20) adap-tive feed-back: En-hanc-ing stu-dent learn-ing
+) (./sections/08_appendix.tex [9]
+
+Package natbib Warning: Citation `krathwohl2002revision' on page 10 undefined on input line 21.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 24--25
+ []\T1/ptm/b/n/10.95 (+20) Question rat-ings (1--5).[] \T1/ptm/m/it/10.95 (+20) Cor-rect-ness \T1/ptm/m/n/10.95 (+20) asks
+[10]
+Underfull \hbox (badness 10000) in paragraph at lines 43--44
+ []\T1/ptm/b/n/10.95 (+20) Inputs and source cues.[]
+
+Underfull \hbox (badness 1430) in paragraph at lines 43--44
+\T1/ptm/m/n/10.95 (+20) val-i-da-tion checks re-quired text pres-ence, not
+
+Underfull \hbox (badness 1496) in paragraph at lines 46--47
+\T1/pcr/m/n/10.95 judge-pairwise.v3.txt\T1/ptm/m/n/10.95 (+20) , reg-is-tered with
+[11]
+Underfull \hbox (badness 1430) in paragraph at lines 70--71
+ []\T1/ptm/b/n/10.95 (+20) Outcome de-nom-i-na-tors and re-pro-ducibil-ity.[]
+
+Underfull \vbox (badness 10000) has occurred while \output is active [12]
+
+Package natbib Warning: Citation `scaria2024automated' on page 13 undefined on input line 101.
+
+[13]
+
+Package natbib Warning: Citation `min2023factscore' on page 14 undefined on input line 112.
+
+(./tables/results.tex) (./figures/analysis.tex) [14] (./figures/user_study.tex) [15] (./figures/case_study.tex))
+
+Package natbib Warning: There were undefined citations.
+
+[16] [17] (<BUILD>/main.aux
+
+Package natbib Warning: Citation(s) may have changed.
+(natbib)                Rerun to get citations correct.
+
+)
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+ )
+(see the transcript file for additional information)
+pdfTeX warning (dest): name{figure.caption.51} has been referenced but does not exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.caption.47} has been referenced but does not exist, replaced by a fixed one
+
+<<TEXLIVE>/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><<TEXLIVE>/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb><<TEXLIVE>/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb><<TEXLIVE>/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb><<TEXLIVE>/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb><<TEXLIVE>/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb><<TEXLIVE>/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb><<TEXLIVE>/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb><<TEXLIVE>/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb><<TEXLIVE>/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb><<TEXLIVE>/texmf-dist/fonts/type1/urw/times/utmb8a.pfb><<TEXLIVE>/texmf-dist/fonts/type1/urw/times/utmr8a.pfb><<TEXLIVE>/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on <BUILD>/main.pdf (17 pages, 244563 bytes).
+Transcript written on <BUILD>/main.log.
+Latexmk: Getting log file '<BUILD>/main.log'
+Latexmk: Examining '<BUILD>/main.fls'
+Latexmk: Examining '<BUILD>/main.log'
+Latexmk: Found input bbl file '<BUILD>/main.bbl'
+Latexmk: References changed.
+Latexmk: References changed.
+Latexmk: Log file says output to '<BUILD>/main.pdf'
+Latexmk: Using bibtex to make bibliography file(s).
+  ===Source file '<BUILD>/main.bbl' for 'pdflatex'
+Latexmk: Found bibliography file(s):
+  ./references.bib
+Latexmk: applying rule 'bibtex <BUILD>/main'...
+Rule 'bibtex <BUILD>/main':  Reasons for rerun
+Changed files or newly in use/created:
+  <BUILD>/main.aux
+
+------------
+Run number 2 of rule 'bibtex <BUILD>/main'
+------------
+Latexmk: Change directory to '<BUILD>/'.
+To assist finding of files in document directory, I set
+  BIBINPUTS='/private<SOURCE>:<BUILD>:'
+  BSTINPUTS='/private<SOURCE>:'.
+------------
+Running 'bibtex  "main.aux"'
+------------
+This is BibTeX, Version 0.99e (TeX Live 2026)
+The top-level auxiliary file: main.aux
+The style file: acl_natbib.bst
+Database file #1: references.bib
+Latexmk: Change directory back to '<SOURCE>'
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Changed files or newly in use/created:
+  <BUILD>/main.aux
+
+------------
+Run number 3 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -halt-on-error -recorder -output-directory="<BUILD>"  "main.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./main.tex
+LaTeX2e <2026-06-01>
+L3 programming layer <2026-05-26>
+(<TEXLIVE>/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(<TEXLIVE>/texmf-dist/tex/latex/base/size11.clo)) (./acl.sty
+Conference Style for ACL
+(<TEXLIVE>/texmf-dist/tex/latex/xcolor/xcolor.sty (<TEXLIVE>/texmf-dist/tex/latex/graphics-cfg/color.cfg) (<TEXLIVE>/texmf-dist/tex/latex/graphics-def/pdftex.def) (<TEXLIVE>/texmf-dist/tex/latex/graphics/mathcolor.ltx)) (<TEXLIVE>/texmf-dist/tex/latex/geometry/geometry.sty (<TEXLIVE>/texmf-dist/tex/latex/graphics/keyval.sty) (<TEXLIVE>/texmf-dist/tex/generic/iftex/ifvtex.sty (<TEXLIVE>/texmf-dist/tex/generic/iftex/iftex.sty))) (<TEXLIVE>/texmf-dist/tex/latex/caption/caption.sty (<TEXLIVE>/texmf-dist/tex/latex/caption/caption3.sty)) (<TEXLIVE>/texmf-dist/tex/latex/natbib/natbib.sty) (<TEXLIVE>/texmf-dist/tex/latex/hyperref/hyperref.sty (<TEXLIVE>/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty) (<TEXLIVE>/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty) (<TEXLIVE>/texmf-dist/tex/generic/pdfescape/pdfescape.sty (<TEXLIVE>/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty) (<TEXLIVE>/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty (<TEXLIVE>/texmf-dist/tex/generic/infwarerr/infwarerr.sty))) (<TEXLIVE>/texmf-dist/tex/latex/hycolor/hycolor.sty) (<TEXLIVE>/texmf-dist/tex/latex/hyperref/nameref.sty (<TEXLIVE>/texmf-dist/tex/latex/refcount/refcount.sty) (<TEXLIVE>/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty (<TEXLIVE>/texmf-dist/tex/latex/kvoptions/kvoptions.sty))) (<TEXLIVE>/texmf-dist/tex/latex/etoolbox/etoolbox.sty) (<TEXLIVE>/texmf-dist/tex/generic/stringenc/stringenc.sty) (<TEXLIVE>/texmf-dist/tex/latex/hyperref/pd1enc.def) (<TEXLIVE>/texmf-dist/tex/generic/intcalc/intcalc.sty) (<TEXLIVE>/texmf-dist/tex/latex/hyperref/puenc.def) (<TEXLIVE>/texmf-dist/tex/latex/url/url.sty) (<TEXLIVE>/texmf-dist/tex/generic/bitset/bitset.sty (<TEXLIVE>/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))) (<TEXLIVE>/texmf-dist/tex/latex/hyperref/hpdftex.def (<TEXLIVE>/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty (<TEXLIVE>/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))) (<TEXLIVE>/texmf-dist/tex/latex/base/fontenc.sty) (<TEXLIVE>/texmf-dist/tex/latex/base/inputenc.sty) (<TEXLIVE>/texmf-dist/tex/latex/psnfss/times.sty) (<TEXLIVE>/texmf-dist/tex/latex/base/latexsym.sty) (<TEXLIVE>/texmf-dist/tex/latex/microtype/microtype.sty (<TEXLIVE>/texmf-dist/tex/latex/microtype/microtype-pdftex.def) (<TEXLIVE>/texmf-dist/tex/latex/microtype/microtype.cfg)) (<TEXLIVE>/texmf-dist/tex/latex/graphics/graphicx.sty (<TEXLIVE>/texmf-dist/tex/latex/graphics/graphics.sty (<TEXLIVE>/texmf-dist/tex/latex/graphics/trig.sty) (<TEXLIVE>/texmf-dist/tex/latex/graphics-cfg/graphics.cfg))) (<TEXLIVE>/texmf-dist/tex/latex/booktabs/booktabs.sty) (<TEXLIVE>/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(<TEXLIVE>/texmf-dist/tex/latex/amsmath/amstext.sty (<TEXLIVE>/texmf-dist/tex/latex/amsmath/amsgen.sty)) (<TEXLIVE>/texmf-dist/tex/latex/amsmath/amsbsy.sty) (<TEXLIVE>/texmf-dist/tex/latex/amsmath/amsopn.sty)) (<TEXLIVE>/texmf-dist/tex/latex/tools/array.sty) (<TEXLIVE>/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty (<TEXLIVE>/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty (<TEXLIVE>/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty (<TEXLIVE>/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def) (<TEXLIVE>/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex (<TEXLIVE>/texmf-dist/tex/generic/pgf/pgf.revision.tex))) (<TEXLIVE>/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty (<TEXLIVE>/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty (<TEXLIVE>/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex (<TEXLIVE>/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex (<TEXLIVE>/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered.code.tex)) (<TEXLIVE>/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg) (<TEXLIVE>/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-pdftex.def (<TEXLIVE>/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.def))) (<TEXLIVE>/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex)) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonometric.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerarithmetics.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex)) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfint.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformations.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex))) (<TEXLIVE>/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex) (<TEXLIVE>/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65.sty) (<TEXLIVE>/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18.sty)) (<TEXLIVE>/texmf-dist/tex/latex/pgf/utilities/pgffor.sty (<TEXLIVE>/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty (<TEXLIVE>/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex)) (<TEXLIVE>/texmf-dist/tex/latex/pgf/math/pgfmath.sty (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex)) (<TEXLIVE>/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex)) (<TEXLIVE>/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex (<TEXLIVE>/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex))) (<TEXLIVE>/texmf-dist/tex/generic/pgf/libraries/pgflibraryarrows.meta.code.tex) (<TEXLIVE>/texmf-dist/tex/latex/psnfss/t1ptm.fd) (<TEXLIVE>/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def) (<BUILD>/main.aux) (<TEXLIVE>/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty (<TEXLIVE>/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(<BUILD>/main.out) (<BUILD>/main.out) (<TEXLIVE>/texmf-dist/tex/latex/microtype/mt-ptm.cfg) (<TEXLIVE>/texmf-dist/tex/latex/psnfss/t1pcr.fd) (<TEXLIVE>/texmf-dist/tex/latex/microtype/mt-cmr.cfg) (<TEXLIVE>/texmf-dist/tex/latex/base/ulasy.fd)
+
+Package hyperref Warning: Ignoring empty anchor on input line 36.
+
+(./sections/00_abstract.tex) (./figures/motivation.tex) (./sections/01_introduction.tex
+Underfull \hbox (badness 7133) in paragraph at lines 8--9
+[]\T1/ptm/m/n/10.95 (+20) Existing tools fall short in three ways.
+[1{<TEXLIVE>/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{<TEXLIVE>/texmf-dist/fonts/enc/dvips/base/8r.enc}] (./figures/overview.tex) (<TEXLIVE>/texmf-dist/tex/latex/psnfss/ts1ptm.fd)) (./sections/02_related_work.tex) [2] (./sections/03_system.tex [3]
+Underfull \hbox (badness 10000) in paragraph at lines 21--22
+ []\T1/ptm/b/n/10.95 (+20) Formative as-sess-ment.[] \T1/ptm/m/n/10.95 (+20) Feed-back im-proves
+
+Underfull \hbox (badness 1132) in paragraph at lines 21--22
+\T1/ptm/m/n/10.95 (+20) with con-fi-dence are cor-rected es-pe-cially well
+(./tables/principles.tex
+Underfull \hbox (badness 2772) in paragraph at lines 9--9
+[]|\T1/ptm/m/n/9 (+20) Retrieval prac-
+
+Underfull \hbox (badness 4608) in paragraph at lines 9--9
+\T1/ptm/m/n/9 (+20) tice ([][]Roedi-ger
+
+Underfull \hbox (badness 10000) in paragraph at lines 9--9
+\T1/ptm/m/n/9 (+20) and Karpicke[][],
+
+Underfull \hbox (badness 10000) in paragraph at lines 10--10
+[]|\T1/ptm/m/n/9 (+20) Self-
+
+Underfull \hbox (badness 10000) in paragraph at lines 10--10
+\T1/ptm/m/n/9 (+20) explanation
+
+Underfull \hbox (badness 10000) in paragraph at lines 10--10
+\T1/ptm/m/n/9 (+20) ([][]Chi et al.[][],
+
+Underfull \hbox (badness 10000) in paragraph at lines 10--10
+[][]\T1/ptm/m/n/9 (+20) 1989[][]); con-
+
+Underfull \hbox (badness 10000) in paragraph at lines 10--10
+\T1/ptm/m/n/9 (+20) trast-ing cases
+
+Underfull \hbox (badness 3872) in paragraph at lines 10--10
+\T1/ptm/m/n/9 (+20) ([][]Schwartz and
+
+Underfull \hbox (badness 10000) in paragraph at lines 10--10
+\T1/ptm/m/n/9 (+20) Brans-ford[][],
+
+Underfull \hbox (badness 10000) in paragraph at lines 10--10
+[][]\T1/ptm/m/n/9 (+20) 1998[][]); er-ro-
+
+Underfull \hbox (badness 10000) in paragraph at lines 10--10
+\T1/ptm/m/n/9 (+20) ([][]Gro�e and
+
+Underfull \hbox (badness 1275) in paragraph at lines 10--10
+\T1/ptm/m/n/9 (+20) pli-ca-tion, coun-terex-
+
+Underfull \hbox (badness 10000) in paragraph at lines 11--11
+\T1/ptm/m/n/9 (+20) tax-on-omy
+
+Underfull \hbox (badness 10000) in paragraph at lines 11--11
+\T1/ptm/m/n/9 (+20) ([][]Krath-wohl[][],
+
+Underfull \hbox (badness 10000) in paragraph at lines 11--11
+[]|\T1/ptm/m/n/9 (+20) target level Ap-ply
+
+Underfull \hbox (badness 10000) in paragraph at lines 12--12
+[]|\T1/ptm/m/n/9 (+20) Formative
+
+Underfull \hbox (badness 10000) in paragraph at lines 12--12
+\T1/ptm/m/n/9 (+20) as-sess-ment
+
+Underfull \hbox (badness 10000) in paragraph at lines 12--12
+\T1/ptm/m/n/9 (+20) ([][]Black and
+
+Underfull \hbox (badness 6526) in paragraph at lines 12--12
+\T1/ptm/m/n/9 (+20) Wil-iam[][], [][]1998[][];
+
+Underfull \hbox (badness 10000) in paragraph at lines 12--12
+[]|\T1/ptm/m/n/9 (+20) criterion feed-back,
+
+Underfull \hbox (badness 10000) in paragraph at lines 13--13
+\T1/ptm/m/n/9 (+20) ver-i-fied ev-i-dence
+
+Underfull \hbox (badness 10000) in paragraph at lines 13--14
+[]|$\OMS/cmsy/m/n/9 ^^@$\T1/ptm/m/n/9 (+20) Catalog,
+
+Underfull \hbox (badness 2005) in paragraph at lines 13--14
+\OMS/cmsy/m/n/9 ^^@$\T1/ptm/m/n/9 (+20) Evidence; Cov.,
+) [4] (./figures/interface.tex)) (./sections/04_evaluation.tex [5]
+Underfull \hbox (badness 2726) in paragraph at lines 20--21
+ []\T1/ptm/b/n/10.95 (+20) Frozen pairs and com-mon ev-i-dence.[] \T1/ptm/m/n/10.95 (+20) The
+
+Underfull \hbox (badness 10000) in paragraph at lines 23--24
+ []\T1/ptm/b/n/10.95 (+20) Rubric and pre-sen-ta-tion or-ders.[]
+
+Underfull \hbox (badness 10000) in paragraph at lines 23--24
+\T1/ptm/m/n/10.95 (+20) The frozen run-ner uses the reg-is-tered
+
+Underfull \hbox (badness 2088) in paragraph at lines 23--24
+\T1/pcr/m/n/10.95 judge-pairwise.v3.txt \T1/ptm/m/n/10.95 (+20) prompt, quoted
+[6]
+Underfull \hbox (badness 1803) in paragraph at lines 29--30
+\T1/ptm/m/n/10.95 (+20) spec-i-fies the planned in-de-pen-dent non-author
+[7]) (./sections/05_conclusion.tex) (./sections/06_limitations_ethics.tex) (./sections/07_acknowledgments.tex) (<BUILD>/main.bbl
+Underfull \hbox (badness 1028) in paragraph at lines 5--8
+\T1/ptm/m/it/10 (+20) ceed-ings of the Na-tional Academy of Sci-ences\T1/ptm/m/n/10 (+20) ,
+[8]
+Underfull \hbox (badness 10000) in paragraph at lines 55--58
+[]\T1/ptm/m/n/10 (+20) Google. 2026.  Note-bookLM.  [][]$\T1/pcr/m/n/10 https :
+
+Underfull \hbox (badness 1205) in paragraph at lines 95--98
+\T1/ptm/m/n/10 (+20) adap-tive feed-back: En-hanc-ing stu-dent learn-ing
+[9]) (./sections/08_appendix.tex
+Underfull \hbox (badness 10000) in paragraph at lines 24--25
+ []\T1/ptm/b/n/10.95 (+20) Question rat-ings (1--5).[] \T1/ptm/m/it/10.95 (+20) Cor-rect-ness \T1/ptm/m/n/10.95 (+20) asks
+[10]
+Underfull \hbox (badness 10000) in paragraph at lines 43--44
+ []\T1/ptm/b/n/10.95 (+20) Inputs and source cues.[]
+
+Underfull \hbox (badness 1430) in paragraph at lines 43--44
+\T1/ptm/m/n/10.95 (+20) val-i-da-tion checks re-quired text pres-ence, not
+
+Underfull \hbox (badness 1496) in paragraph at lines 46--47
+\T1/pcr/m/n/10.95 judge-pairwise.v3.txt\T1/ptm/m/n/10.95 (+20) , reg-is-tered with
+[11]
+Underfull \hbox (badness 1430) in paragraph at lines 70--71
+ []\T1/ptm/b/n/10.95 (+20) Outcome de-nom-i-na-tors and re-pro-ducibil-ity.[]
+[12] [13] [14] (./tables/results.tex) (./figures/analysis.tex) (./figures/user_study.tex) (./figures/case_study.tex)) [15] [16] [17] (<BUILD>/main.aux)
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+ )
+(see the transcript file for additional information)<<TEXLIVE>/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><<TEXLIVE>/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb><<TEXLIVE>/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb><<TEXLIVE>/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb><<TEXLIVE>/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb><<TEXLIVE>/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb><<TEXLIVE>/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb><<TEXLIVE>/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb><<TEXLIVE>/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb><<TEXLIVE>/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb><<TEXLIVE>/texmf-dist/fonts/type1/urw/times/utmb8a.pfb><<TEXLIVE>/texmf-dist/fonts/type1/urw/times/utmr8a.pfb><<TEXLIVE>/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on <BUILD>/main.pdf (17 pages, 250746 bytes).
+Transcript written on <BUILD>/main.log.
+Latexmk: Getting log file '<BUILD>/main.log'
+Latexmk: Examining '<BUILD>/main.fls'
+Latexmk: Examining '<BUILD>/main.log'
+Latexmk: Found input bbl file '<BUILD>/main.bbl'
+Latexmk: References changed.
+Latexmk: Log file says output to '<BUILD>/main.pdf'
+Latexmk: Using bibtex to make bibliography file(s).
+  ===Source file '<BUILD>/main.bbl' for 'pdflatex'
+Latexmk: Found bibliography file(s):
+  ./references.bib
+Latexmk: applying rule 'bibtex <BUILD>/main'...
+Rule 'bibtex <BUILD>/main':  Reasons for rerun
+Changed files or newly in use/created:
+  <BUILD>/main.aux
+
+------------
+Run number 3 of rule 'bibtex <BUILD>/main'
+------------
+Latexmk: Change directory to '<BUILD>/'.
+To assist finding of files in document directory, I set
+  BIBINPUTS='/private<SOURCE>:<BUILD>:'
+  BSTINPUTS='/private<SOURCE>:'.
+------------
+Running 'bibtex  "main.aux"'
+------------
+This is BibTeX, Version 0.99e (TeX Live 2026)
+The top-level auxiliary file: main.aux
+The style file: acl_natbib.bst
+Database file #1: references.bib
+Latexmk: Change directory back to '<SOURCE>'
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Changed files or newly in use/created:
+  <BUILD>/main.aux
+
+------------
+Run number 4 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -halt-on-error -recorder -output-directory="<BUILD>"  "main.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./main.tex
+LaTeX2e <2026-06-01>
+L3 programming layer <2026-05-26>
+(<TEXLIVE>/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(<TEXLIVE>/texmf-dist/tex/latex/base/size11.clo)) (./acl.sty
+Conference Style for ACL
+(<TEXLIVE>/texmf-dist/tex/latex/xcolor/xcolor.sty (<TEXLIVE>/texmf-dist/tex/latex/graphics-cfg/color.cfg) (<TEXLIVE>/texmf-dist/tex/latex/graphics-def/pdftex.def) (<TEXLIVE>/texmf-dist/tex/latex/graphics/mathcolor.ltx)) (<TEXLIVE>/texmf-dist/tex/latex/geometry/geometry.sty (<TEXLIVE>/texmf-dist/tex/latex/graphics/keyval.sty) (<TEXLIVE>/texmf-dist/tex/generic/iftex/ifvtex.sty (<TEXLIVE>/texmf-dist/tex/generic/iftex/iftex.sty))) (<TEXLIVE>/texmf-dist/tex/latex/caption/caption.sty (<TEXLIVE>/texmf-dist/tex/latex/caption/caption3.sty)) (<TEXLIVE>/texmf-dist/tex/latex/natbib/natbib.sty) (<TEXLIVE>/texmf-dist/tex/latex/hyperref/hyperref.sty (<TEXLIVE>/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty) (<TEXLIVE>/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty) (<TEXLIVE>/texmf-dist/tex/generic/pdfescape/pdfescape.sty (<TEXLIVE>/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty) (<TEXLIVE>/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty (<TEXLIVE>/texmf-dist/tex/generic/infwarerr/infwarerr.sty))) (<TEXLIVE>/texmf-dist/tex/latex/hycolor/hycolor.sty) (<TEXLIVE>/texmf-dist/tex/latex/hyperref/nameref.sty (<TEXLIVE>/texmf-dist/tex/latex/refcount/refcount.sty) (<TEXLIVE>/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty (<TEXLIVE>/texmf-dist/tex/latex/kvoptions/kvoptions.sty))) (<TEXLIVE>/texmf-dist/tex/latex/etoolbox/etoolbox.sty) (<TEXLIVE>/texmf-dist/tex/generic/stringenc/stringenc.sty) (<TEXLIVE>/texmf-dist/tex/latex/hyperref/pd1enc.def) (<TEXLIVE>/texmf-dist/tex/generic/intcalc/intcalc.sty) (<TEXLIVE>/texmf-dist/tex/latex/hyperref/puenc.def) (<TEXLIVE>/texmf-dist/tex/latex/url/url.sty) (<TEXLIVE>/texmf-dist/tex/generic/bitset/bitset.sty (<TEXLIVE>/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))) (<TEXLIVE>/texmf-dist/tex/latex/hyperref/hpdftex.def (<TEXLIVE>/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty (<TEXLIVE>/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))) (<TEXLIVE>/texmf-dist/tex/latex/base/fontenc.sty) (<TEXLIVE>/texmf-dist/tex/latex/base/inputenc.sty) (<TEXLIVE>/texmf-dist/tex/latex/psnfss/times.sty) (<TEXLIVE>/texmf-dist/tex/latex/base/latexsym.sty) (<TEXLIVE>/texmf-dist/tex/latex/microtype/microtype.sty (<TEXLIVE>/texmf-dist/tex/latex/microtype/microtype-pdftex.def) (<TEXLIVE>/texmf-dist/tex/latex/microtype/microtype.cfg)) (<TEXLIVE>/texmf-dist/tex/latex/graphics/graphicx.sty (<TEXLIVE>/texmf-dist/tex/latex/graphics/graphics.sty (<TEXLIVE>/texmf-dist/tex/latex/graphics/trig.sty) (<TEXLIVE>/texmf-dist/tex/latex/graphics-cfg/graphics.cfg))) (<TEXLIVE>/texmf-dist/tex/latex/booktabs/booktabs.sty) (<TEXLIVE>/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(<TEXLIVE>/texmf-dist/tex/latex/amsmath/amstext.sty (<TEXLIVE>/texmf-dist/tex/latex/amsmath/amsgen.sty)) (<TEXLIVE>/texmf-dist/tex/latex/amsmath/amsbsy.sty) (<TEXLIVE>/texmf-dist/tex/latex/amsmath/amsopn.sty)) (<TEXLIVE>/texmf-dist/tex/latex/tools/array.sty) (<TEXLIVE>/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty (<TEXLIVE>/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty (<TEXLIVE>/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty (<TEXLIVE>/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def) (<TEXLIVE>/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex (<TEXLIVE>/texmf-dist/tex/generic/pgf/pgf.revision.tex))) (<TEXLIVE>/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty (<TEXLIVE>/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty (<TEXLIVE>/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex (<TEXLIVE>/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex (<TEXLIVE>/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered.code.tex)) (<TEXLIVE>/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg) (<TEXLIVE>/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-pdftex.def (<TEXLIVE>/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.def))) (<TEXLIVE>/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex)) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonometric.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerarithmetics.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex)) (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfint.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformations.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex))) (<TEXLIVE>/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex) (<TEXLIVE>/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65.sty) (<TEXLIVE>/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18.sty)) (<TEXLIVE>/texmf-dist/tex/latex/pgf/utilities/pgffor.sty (<TEXLIVE>/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty (<TEXLIVE>/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex)) (<TEXLIVE>/texmf-dist/tex/latex/pgf/math/pgfmath.sty (<TEXLIVE>/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex)) (<TEXLIVE>/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex)) (<TEXLIVE>/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex (<TEXLIVE>/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex) (<TEXLIVE>/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex))) (<TEXLIVE>/texmf-dist/tex/generic/pgf/libraries/pgflibraryarrows.meta.code.tex) (<TEXLIVE>/texmf-dist/tex/latex/psnfss/t1ptm.fd) (<TEXLIVE>/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def) (<BUILD>/main.aux) (<TEXLIVE>/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty (<TEXLIVE>/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(<BUILD>/main.out) (<BUILD>/main.out) (<TEXLIVE>/texmf-dist/tex/latex/microtype/mt-ptm.cfg) (<TEXLIVE>/texmf-dist/tex/latex/psnfss/t1pcr.fd) (<TEXLIVE>/texmf-dist/tex/latex/microtype/mt-cmr.cfg) (<TEXLIVE>/texmf-dist/tex/latex/base/ulasy.fd)
+
+Package hyperref Warning: Ignoring empty anchor on input line 36.
+
+(./sections/00_abstract.tex) (./figures/motivation.tex) (./sections/01_introduction.tex
+Underfull \hbox (badness 7133) in paragraph at lines 8--9
+[]\T1/ptm/m/n/10.95 (+20) Existing tools fall short in three ways.
+[1{<TEXLIVE>/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{<TEXLIVE>/texmf-dist/fonts/enc/dvips/base/8r.enc}] (./figures/overview.tex) (<TEXLIVE>/texmf-dist/tex/latex/psnfss/ts1ptm.fd)) (./sections/02_related_work.tex) [2] (./sections/03_system.tex [3]
+Underfull \hbox (badness 10000) in paragraph at lines 21--22
+ []\T1/ptm/b/n/10.95 (+20) Formative as-sess-ment.[] \T1/ptm/m/n/10.95 (+20) Feed-back im-proves
+
+Underfull \hbox (badness 1132) in paragraph at lines 21--22
+\T1/ptm/m/n/10.95 (+20) with con-fi-dence are cor-rected es-pe-cially well
+(./tables/principles.tex
+Underfull \hbox (badness 2772) in paragraph at lines 9--9
+[]|\T1/ptm/m/n/9 (+20) Retrieval prac-
+
+Underfull \hbox (badness 4608) in paragraph at lines 9--9
+\T1/ptm/m/n/9 (+20) tice ([][]Roedi-ger
+
+Underfull \hbox (badness 10000) in paragraph at lines 9--9
+\T1/ptm/m/n/9 (+20) and Karpicke[][],
+
+Underfull \hbox (badness 10000) in paragraph at lines 10--10
+[]|\T1/ptm/m/n/9 (+20) Self-
+
+Underfull \hbox (badness 10000) in paragraph at lines 10--10
+\T1/ptm/m/n/9 (+20) explanation
+
+Underfull \hbox (badness 10000) in paragraph at lines 10--10
+\T1/ptm/m/n/9 (+20) ([][]Chi et al.[][],
+
+Underfull \hbox (badness 10000) in paragraph at lines 10--10
+[][]\T1/ptm/m/n/9 (+20) 1989[][]); con-
+
+Underfull \hbox (badness 10000) in paragraph at lines 10--10
+\T1/ptm/m/n/9 (+20) trast-ing cases
+
+Underfull \hbox (badness 3872) in paragraph at lines 10--10
+\T1/ptm/m/n/9 (+20) ([][]Schwartz and
+
+Underfull \hbox (badness 10000) in paragraph at lines 10--10
+\T1/ptm/m/n/9 (+20) Brans-ford[][],
+
+Underfull \hbox (badness 10000) in paragraph at lines 10--10
+[][]\T1/ptm/m/n/9 (+20) 1998[][]); er-ro-
+
+Underfull \hbox (badness 10000) in paragraph at lines 10--10
+\T1/ptm/m/n/9 (+20) ([][]Gro�e and
+
+Underfull \hbox (badness 1275) in paragraph at lines 10--10
+\T1/ptm/m/n/9 (+20) pli-ca-tion, coun-terex-
+
+Underfull \hbox (badness 10000) in paragraph at lines 11--11
+\T1/ptm/m/n/9 (+20) tax-on-omy
+
+Underfull \hbox (badness 10000) in paragraph at lines 11--11
+\T1/ptm/m/n/9 (+20) ([][]Krath-wohl[][],
+
+Underfull \hbox (badness 10000) in paragraph at lines 11--11
+[]|\T1/ptm/m/n/9 (+20) target level Ap-ply
+
+Underfull \hbox (badness 10000) in paragraph at lines 12--12
+[]|\T1/ptm/m/n/9 (+20) Formative
+
+Underfull \hbox (badness 10000) in paragraph at lines 12--12
+\T1/ptm/m/n/9 (+20) as-sess-ment
+
+Underfull \hbox (badness 10000) in paragraph at lines 12--12
+\T1/ptm/m/n/9 (+20) ([][]Black and
+
+Underfull \hbox (badness 6526) in paragraph at lines 12--12
+\T1/ptm/m/n/9 (+20) Wil-iam[][], [][]1998[][];
+
+Underfull \hbox (badness 10000) in paragraph at lines 12--12
+[]|\T1/ptm/m/n/9 (+20) criterion feed-back,
+
+Underfull \hbox (badness 10000) in paragraph at lines 13--13
+\T1/ptm/m/n/9 (+20) ver-i-fied ev-i-dence
+
+Underfull \hbox (badness 10000) in paragraph at lines 13--14
+[]|$\OMS/cmsy/m/n/9 ^^@$\T1/ptm/m/n/9 (+20) Catalog,
+
+Underfull \hbox (badness 2005) in paragraph at lines 13--14
+\OMS/cmsy/m/n/9 ^^@$\T1/ptm/m/n/9 (+20) Evidence; Cov.,
+) [4] (./figures/interface.tex)) (./sections/04_evaluation.tex [5]
+Underfull \hbox (badness 2726) in paragraph at lines 20--21
+ []\T1/ptm/b/n/10.95 (+20) Frozen pairs and com-mon ev-i-dence.[] \T1/ptm/m/n/10.95 (+20) The
+
+Underfull \hbox (badness 10000) in paragraph at lines 23--24
+ []\T1/ptm/b/n/10.95 (+20) Rubric and pre-sen-ta-tion or-ders.[]
+
+Underfull \hbox (badness 10000) in paragraph at lines 23--24
+\T1/ptm/m/n/10.95 (+20) The frozen run-ner uses the reg-is-tered
+
+Underfull \hbox (badness 2088) in paragraph at lines 23--24
+\T1/pcr/m/n/10.95 judge-pairwise.v3.txt \T1/ptm/m/n/10.95 (+20) prompt, quoted
+[6]
+Underfull \hbox (badness 1803) in paragraph at lines 29--30
+\T1/ptm/m/n/10.95 (+20) spec-i-fies the planned in-de-pen-dent non-author
+[7]) (./sections/05_conclusion.tex) (./sections/06_limitations_ethics.tex) (./sections/07_acknowledgments.tex) (<BUILD>/main.bbl
+Underfull \hbox (badness 1028) in paragraph at lines 5--8
+\T1/ptm/m/it/10 (+20) ceed-ings of the Na-tional Academy of Sci-ences\T1/ptm/m/n/10 (+20) ,
+[8]
+Underfull \hbox (badness 10000) in paragraph at lines 55--58
+[]\T1/ptm/m/n/10 (+20) Google. 2026.  Note-bookLM.  [][]$\T1/pcr/m/n/10 https :
+
+Underfull \hbox (badness 1205) in paragraph at lines 95--98
+\T1/ptm/m/n/10 (+20) adap-tive feed-back: En-hanc-ing stu-dent learn-ing
+[9]) (./sections/08_appendix.tex
+Underfull \hbox (badness 10000) in paragraph at lines 24--25
+ []\T1/ptm/b/n/10.95 (+20) Question rat-ings (1--5).[] \T1/ptm/m/it/10.95 (+20) Cor-rect-ness \T1/ptm/m/n/10.95 (+20) asks
+[10]
+Underfull \hbox (badness 10000) in paragraph at lines 43--44
+ []\T1/ptm/b/n/10.95 (+20) Inputs and source cues.[]
+
+Underfull \hbox (badness 1430) in paragraph at lines 43--44
+\T1/ptm/m/n/10.95 (+20) val-i-da-tion checks re-quired text pres-ence, not
+
+Underfull \hbox (badness 1496) in paragraph at lines 46--47
+\T1/pcr/m/n/10.95 judge-pairwise.v3.txt\T1/ptm/m/n/10.95 (+20) , reg-is-tered with
+[11]
+Underfull \hbox (badness 1430) in paragraph at lines 70--71
+ []\T1/ptm/b/n/10.95 (+20) Outcome de-nom-i-na-tors and re-pro-ducibil-ity.[]
+[12] [13] [14] (./tables/results.tex) (./figures/analysis.tex) (./figures/user_study.tex) (./figures/case_study.tex)) [15] [16] [17] (<BUILD>/main.aux) )
+(see the transcript file for additional information)<<TEXLIVE>/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><<TEXLIVE>/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb><<TEXLIVE>/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb><<TEXLIVE>/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb><<TEXLIVE>/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb><<TEXLIVE>/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb><<TEXLIVE>/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb><<TEXLIVE>/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb><<TEXLIVE>/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb><<TEXLIVE>/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb><<TEXLIVE>/texmf-dist/fonts/type1/urw/times/utmb8a.pfb><<TEXLIVE>/texmf-dist/fonts/type1/urw/times/utmr8a.pfb><<TEXLIVE>/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on <BUILD>/main.pdf (17 pages, 250746 bytes).
+Transcript written on <BUILD>/main.log.
+Latexmk: Getting log file '<BUILD>/main.log'
+Latexmk: Examining '<BUILD>/main.fls'
+Latexmk: Examining '<BUILD>/main.log'
+Latexmk: Found input bbl file '<BUILD>/main.bbl'
+Latexmk: Log file says output to '<BUILD>/main.pdf'
+Latexmk: Using bibtex to make bibliography file(s).
+  ===Source file '<BUILD>/main.bbl' for 'pdflatex'
+Latexmk: Found bibliography file(s):
+  ./references.bib
+Latexmk: All targets (<BUILD>/main.pdf) are up-to-date
+Latexmk: Undoing directory change

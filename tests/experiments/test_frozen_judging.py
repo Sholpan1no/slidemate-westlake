@@ -68,6 +68,13 @@ class FrozenExecutionTest(unittest.TestCase):
                 execute(bundle,{'primary':'changed','secondary':'secondary'},path,call)
             import json
             altered=[json.loads(line) for line in path.read_text().splitlines()]
+            original = path.read_text()
+            altered[0]['display_to_canonical'] = {'a':'b', 'b':'a'}
+            path.write_text(''.join(json.dumps(r)+'\n' for r in altered))
+            with self.assertRaises(ValueError):
+                execute(bundle,{'primary':'primary','secondary':'secondary'},path,lambda *args:self.fail('mapping-tampered resume called provider'))
+            path.write_text(original)
+            altered=[json.loads(line) for line in path.read_text().splitlines()]
             altered[0]['raw_response']['preferred']='a'
             path.write_text(''.join(json.dumps(r)+'\n' for r in altered))
             with self.assertRaises(ValueError):
