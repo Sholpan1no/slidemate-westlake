@@ -1,0 +1,209 @@
+# Reused campus evidence; original dates and private reference retained.
+schema_version: 2
+candidates:
+- id: campus-deepseek-flash
+  record_type: candidate
+  publisher:
+    claim: unknown
+    status: unknown
+    source_url: unknown
+    retrieved_on: unknown
+    source_type: unknown
+    evaluation_setting: unknown
+    notes: C1 labels the offering DeepSeek-V4.1-Flash; publisher/deployment ownership is not independently
+      established.
+    source_kind: unknown
+    private_artifact: unknown
+  family:
+    claim: unknown
+    status: unknown
+    source_url: unknown
+    retrieved_on: unknown
+    source_type: unknown
+    evaluation_setting: unknown
+    notes: unknown
+    source_kind: unknown
+    private_artifact: unknown
+  exact_model_id:
+    claim: unknown
+    status: unknown
+    source_url: unknown
+    retrieved_on: unknown
+    source_type: unknown
+    evaluation_setting: unknown
+    notes: The requested alias is recorded below. A canonical deployed model ID has not been verified.
+    source_kind: unknown
+    private_artifact: unknown
+  snapshot_or_alias_note:
+    claim: Catalog label DeepSeek-V4.1-Flash; requested name deepseek-flash; notes identify V4.1-Flash-1017
+      Version.
+    status: partial
+    source_url: unknown
+    retrieved_on: '2026-11-14'
+    source_type: campus_catalog_claim
+    evaluation_setting: unknown
+    notes: C1 first inspected 2026-11-14; same file re-inspected and SHA-256 computed 2026-11-15. No original
+      live catalog URL, capture date, or actual deployment revision has been established. This is traceable
+      catalog evidence, not a verified response identity.
+    source_kind: private_artifact
+    private_artifact:
+      evidence_ref: C1-campus-catalog-crop
+      sha256: 359cc96875cfc76f89f8f05655b8bb4cde82f149d3550bda0e6ad48bafe3014a
+      inspected_on: '2026-11-15'
+      description: Research owner holds the original image supplied in this PR work session on 2026-11-14;
+        request evidence C1-campus-catalog-crop. It shows the HPC AI AGENT catalog table, with DeepSeek-V4.1-Flash
+        in the first row. Capture date and original URL are unknown.
+  release_date:
+    claim: unknown
+    status: unknown
+    source_url: unknown
+    retrieved_on: unknown
+    source_type: unknown
+    evaluation_setting: unknown
+    notes: No release date is established by C1; the retrieval date is not a model release date.
+    source_kind: unknown
+    private_artifact: unknown
+  serving_route:
+    claim: Catalog indicates campus-network service and lists OpenAI and Claude API formats.
+    status: partial
+    source_url: unknown
+    retrieved_on: '2026-11-14'
+    source_type: campus_catalog_claim
+    evaluation_setting: unknown
+    notes: C1; protocol labels do not identify the underlying model or prove compatibility with the frozen
+      judge adapter. No private endpoint address is recorded or contacted. The official university facilities
+      page links to its HPC homepage, but the current live catalog/guide could not be retrieved on 2026-11-15;
+      see format-pilot.md. No inference is made from inaccessible documentation.
+    source_kind: private_artifact
+    private_artifact:
+      evidence_ref: C1-campus-catalog-crop
+      sha256: 359cc96875cfc76f89f8f05655b8bb4cde82f149d3550bda0e6ad48bafe3014a
+      inspected_on: '2026-11-15'
+      description: Research owner holds the original image supplied in this PR work session on 2026-11-14;
+        request evidence C1-campus-catalog-crop. It shows the HPC AI AGENT catalog table, with DeepSeek-V4.1-Flash
+        in the first row. Capture date and original URL are unknown.
+  version_guarantee:
+    claim: unknown
+    status: unknown
+    source_url: unknown
+    retrieved_on: unknown
+    source_type: unknown
+    evaluation_setting: unknown
+    notes: A catalog version label does not establish an immutable deployment, update policy, or pinning
+      guarantee.
+    source_kind: unknown
+    private_artifact: unknown
+  proposed_roles: []
+  modalities:
+    claim:
+    - text
+    - image
+    status: supported
+    source_url: unknown
+    retrieved_on: '2026-11-14'
+    source_type: campus_catalog_claim
+    evaluation_setting: unknown
+    notes: C1 explicitly labels text and image INPUT. Output modalities and workload support remain unknown.
+    source_kind: private_artifact
+    private_artifact:
+      evidence_ref: C1-campus-catalog-crop
+      sha256: 359cc96875cfc76f89f8f05655b8bb4cde82f149d3550bda0e6ad48bafe3014a
+      inspected_on: '2026-11-15'
+      description: Research owner holds the original image supplied in this PR work session on 2026-11-14;
+        request evidence C1-campus-catalog-crop. It shows the HPC AI AGENT catalog table, with DeepSeek-V4.1-Flash
+        in the first row. Capture date and original URL are unknown.
+  context_limit:
+    claim: unknown
+    status: unknown
+    source_url: unknown
+    retrieved_on: '2026-11-14'
+    source_type: campus_catalog_claim
+    evaluation_setting: unknown
+    notes: 'C1 reports Context: 1M. Exact integer token count, input/output accounting, and usable workload
+      limit are unknown; the source notation is preserved without a guessed conversion.'
+    source_kind: private_artifact
+    private_artifact:
+      evidence_ref: C1-campus-catalog-crop
+      sha256: 359cc96875cfc76f89f8f05655b8bb4cde82f149d3550bda0e6ad48bafe3014a
+      inspected_on: '2026-11-15'
+      description: Research owner holds the original image supplied in this PR work session on 2026-11-14;
+        request evidence C1-campus-catalog-crop. It shows the HPC AI AGENT catalog table, with DeepSeek-V4.1-Flash
+        in the first row. Capture date and original URL are unknown.
+  pricing:
+    fact:
+      claim: unknown
+      status: unknown
+      source_url: unknown
+      retrieved_on: unknown
+      source_type: unknown
+      evaluation_setting: unknown
+      notes: C1 supplies no price for this offering; do not substitute publisher API rates or zero.
+      source_kind: unknown
+      private_artifact: unknown
+    pricing_date: unknown
+  access_status:
+    claim: unknown
+    status: unknown
+    source_url: unknown
+    retrieved_on: unknown
+    source_type: unknown
+    evaluation_setting: unknown
+    notes: Account entitlement, endpoint availability, quota, VPN needs, and verified access are unknown.
+      No endpoint probe was performed.
+    source_kind: unknown
+    private_artifact: unknown
+  license_and_material_terms:
+    claim: unknown
+    status: unknown
+    source_url: unknown
+    retrieved_on: unknown
+    source_type: unknown
+    evaluation_setting: unknown
+    notes: Campus retention, training, submission permission, and service terms were not established.
+    source_kind: unknown
+    private_artifact: unknown
+  evidence:
+    frontier:
+    - claim: unknown
+      status: unknown
+      source_url: unknown
+      retrieved_on: unknown
+      source_type: unknown
+      evaluation_setting: unknown
+      notes: No criterion assessment is made in this format pilot. C1 catalog capabilities do not establish
+        this criterion.
+      source_kind: unknown
+      private_artifact: unknown
+    popularity:
+    - claim: unknown
+      status: unknown
+      source_url: unknown
+      retrieved_on: unknown
+      source_type: unknown
+      evaluation_setting: unknown
+      notes: No criterion assessment is made in this format pilot. C1 catalog capabilities do not establish
+        this criterion.
+      source_kind: unknown
+      private_artifact: unknown
+    generation_fit:
+    - claim: unknown
+      status: unknown
+      source_url: unknown
+      retrieved_on: unknown
+      source_type: unknown
+      evaluation_setting: unknown
+      notes: No criterion assessment is made in this format pilot. C1 catalog capabilities do not establish
+        this criterion.
+      source_kind: unknown
+      private_artifact: unknown
+    judge_fit:
+    - claim: unknown
+      status: unknown
+      source_url: unknown
+      retrieved_on: unknown
+      source_type: unknown
+      evaluation_setting: unknown
+      notes: No criterion assessment is made in this format pilot. C1 catalog capabilities do not establish
+        this criterion.
+      source_kind: unknown
+      private_artifact: unknown
