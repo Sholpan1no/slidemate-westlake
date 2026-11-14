@@ -1,0 +1,158 @@
+{
+  "manifest_hash": "c7144e294503ad58ecf3c61e856cfeafe0f986558ff931b88aaa79a3cbfe240c",
+  "reports": {
+    "baseline": {
+      "primary": {
+        "frozen_n": 7,
+        "valid_n": 6,
+        "W": 3,
+        "L": 1,
+        "T": 2,
+        "win_share": 0.5,
+        "loss_share": 0.16666666666666666,
+        "tie_share": 0.3333333333333333,
+        "explicit_ties": 1,
+        "disagreement_ties": 1,
+        "score": 0.6666666666666666,
+        "decisive_rate": 0.75,
+        "undefined_reason": null,
+        "decisive_reason": null,
+        "failures": {
+          "failed": 1
+        },
+        "contributing_lectures": 2,
+        "ci95": [
+          0.25,
+          0.875
+        ],
+        "ci_reason": null,
+        "excluded_lectures": [],
+        "interval_scope": "exploratory; matched valid subset; does not correct selection bias"
+      },
+      "secondary": {
+        "frozen_n": 7,
+        "valid_n": 6,
+        "W": 3,
+        "L": 2,
+        "T": 1,
+        "win_share": 0.5,
+        "loss_share": 0.3333333333333333,
+        "tie_share": 0.16666666666666666,
+        "explicit_ties": 1,
+        "disagreement_ties": 0,
+        "score": 0.5833333333333334,
+        "decisive_rate": 0.6,
+        "undefined_reason": null,
+        "decisive_reason": null,
+        "failures": {
+          "failed": 1
+        },
+        "contributing_lectures": 2,
+        "ci95": [
+          0.5,
+          0.6666666666666666
+        ],
+        "ci_reason": null,
+        "excluded_lectures": [],
+        "interval_scope": "exploratory; matched valid subset; does not correct selection bias"
+      }
+    }
+  },
+  "labels": {
+    "primary": {
+      "4705a14cd38564eb95f0f4d9160aea96692a647369682d829f112341150904ae": {
+        "preferred": "a",
+        "tie_source": null,
+        "status": "ok"
+      },
+      "fe14503de90b943e12e0e32db0fc1e161975bf0ef51bfb52f44bfcd4454da4a4": {
+        "preferred": "a",
+        "tie_source": null,
+        "status": "ok"
+      },
+      "b4ccfb28299a091d255737c4ef26271a2cbb5bd31c7069689fdcfe39761ca85b": {
+        "preferred": "a",
+        "tie_source": null,
+        "status": "ok"
+      },
+      "e160be03425c52f7c0b610c5e598680536f4c2741b7035f38aacf0b9fac9fda8": {
+        "preferred": "tie",
+        "tie_source": "explicit",
+        "status": "ok"
+      },
+      "ac0e5ef0867732576990d908ab3a4a5dbf76b5c1f615f74c46da734cd264adc5": {
+        "preferred": "b",
+        "tie_source": null,
+        "status": "ok"
+      },
+      "ae9c55cbc4fb39168c1543af882c374a0de68ba584ddefd6689443bb16998a5e": {
+        "preferred": "tie",
+        "tie_source": "order_disagreement",
+        "status": "ok"
+      },
+      "0f12e7b9db5b4f73cbbaa0bf5e47a1af119bd8c1fe1a44bfd861b31ff8aec4c2": {
+        "preferred": null,
+        "tie_source": null,
+        "status": "failed"
+      }
+    },
+    "secondary": {
+      "4705a14cd38564eb95f0f4d9160aea96692a647369682d829f112341150904ae": {
+        "preferred": "a",
+        "tie_source": null,
+        "status": "ok"
+      },
+      "fe14503de90b943e12e0e32db0fc1e161975bf0ef51bfb52f44bfcd4454da4a4": {
+        "preferred": "b",
+        "tie_source": null,
+        "status": "ok"
+      },
+      "b4ccfb28299a091d255737c4ef26271a2cbb5bd31c7069689fdcfe39761ca85b": {
+        "preferred": null,
+        "tie_source": null,
+        "status": "failed"
+      },
+      "e160be03425c52f7c0b610c5e598680536f4c2741b7035f38aacf0b9fac9fda8": {
+        "preferred": "tie",
+        "tie_source": "explicit",
+        "status": "ok"
+      },
+      "ac0e5ef0867732576990d908ab3a4a5dbf76b5c1f615f74c46da734cd264adc5": {
+        "preferred": "b",
+        "tie_source": null,
+        "status": "ok"
+      },
+      "ae9c55cbc4fb39168c1543af882c374a0de68ba584ddefd6689443bb16998a5e": {
+        "preferred": "a",
+        "tie_source": null,
+        "status": "ok"
+      },
+      "0f12e7b9db5b4f73cbbaa0bf5e47a1af119bd8c1fe1a44bfd861b31ff8aec4c2": {
+        "preferred": "a",
+        "tie_source": null,
+        "status": "ok"
+      }
+    }
+  },
+  "inventory_lectures_without_pairs": [],
+  "agreement": {
+    "primary_n": 6,
+    "secondary_n": 6,
+    "shared_n": 5,
+    "pair_ids": [
+      "4705a14cd38564eb95f0f4d9160aea96692a647369682d829f112341150904ae",
+      "ac0e5ef0867732576990d908ab3a4a5dbf76b5c1f615f74c46da734cd264adc5",
+      "ae9c55cbc4fb39168c1543af882c374a0de68ba584ddefd6689443bb16998a5e",
+      "e160be03425c52f7c0b610c5e598680536f4c2741b7035f38aacf0b9fac9fda8",
+      "fe14503de90b943e12e0e32db0fc1e161975bf0ef51bfb52f44bfcd4454da4a4"
+    ],
+    "agreement": 0.6,
+    "kappa": {
+      "n": 5,
+      "observed": 0.6,
+      "expected": 0.31999999999999995,
+      "kappa": 0.4117647058823529
+    },
+    "reason": null
+  }
+}

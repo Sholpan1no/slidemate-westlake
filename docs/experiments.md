@@ -100,3 +100,13 @@ The run's `metrics.json.preference` exposes n, statistic, value, threshold and p
 
 Follow-up audit corrections: `docs/hpc.md` removes the deleted tutoring-config command and supplies the baseline input for judging; `docs/research.md` distinguishes the earlier draft from current evaluation; `docs/modules.md` flags legacy capabilities; `README.md` specifies five paper authoring ablations and marks remaining simulation references as outside the paper.
 `docs/study.md` flags the legacy simulation-correlation analysis as excluded; `docs/glossary.md` distinguishes the five paper authoring ablations from retained practice variants and flags simulation and tutoring-baseline entries as excluded.
+
+## Issue #3 frozen preference path (draft)
+
+Paper preference uses `tools/frozen_preference.py` and the versioned
+[protocol contract](protocol/contract-v1.md). Legacy `judge`/calibration paths
+are retained for compatibility and are not paper preference evidence.
+Freeze before labels; archive the bundle and independent order JSONL together.
+See [offline reproduction](protocol/reproduction.md) and
+[manuscript dependency](protocol/manuscript-sync.md). No formal run before
+research review and an agreed resource cap.

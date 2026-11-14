@@ -39,6 +39,7 @@
     "socratic-tutor.v1.txt": "19ec6dff8b94937f9cad02869d256c1cef79421cd98ab5443744a4cf4a3d9462",
     "student.v1.txt": "6c5b2ba06950505ab13e87c1059fe88806fd87bbd70d78bd5fc0038e8c1e9ac6",
     "tutor-explanation.v1.txt": "86ad8536b16e80892196d032d920285747b667f1b2c2969e04b08b5e33ca423c",
-    "tutor-hint.v1.txt": "47ab4a521c992896c357ff345bb00eafb5e16e43c3564bd09a50a505e1c3df14"
+    "tutor-hint.v1.txt": "47ab4a521c992896c357ff345bb00eafb5e16e43c3564bd09a50a505e1c3df14",
+    "judge-pairwise.v3.txt": "a5b265df17b68973d1acc8a7b56eabdf1758f688e376a61e13888614be4e61a5"
   }
 }

@@ -40,3 +40,13 @@ Consent-gated rows validated by `slidemate dataset validate`: `id, concept_id, q
 `manifest.<shard>.json`, `items.<shard>.jsonl`, `calls.<shard>.jsonl`, `units.<shard>.jsonl`, `log.<shard>.txt` per shard; `manifest.json`, `items.jsonl`, `calls.jsonl`, `metrics.json`, `config.resolved.json`, `report.md` after `slidemate merge` (automatic for unsharded runs). Row shapes are in `src/slidemate/experiments/schemas.py`.
 
 Preference annotations use `metric: "preference"`, canonical `task_a` (SlideMate), `task_b` (baseline), and `adjudicated: "a" | "b" | "tie" | null`; see [the complete calibration protocol](experiments.md#preference-calibration).
+
+## Issue #3 frozen preference path (draft)
+
+Paper preference uses `tools/frozen_preference.py` and the versioned
+[protocol contract](protocol/contract-v1.md). Legacy `judge`/calibration paths
+are retained for compatibility and are not paper preference evidence.
+Freeze before labels; archive the bundle and independent order JSONL together.
+See [offline reproduction](protocol/reproduction.md) and
+[manuscript dependency](protocol/manuscript-sync.md). No formal run before
+research review and an agreed resource cap.

@@ -23,3 +23,13 @@ All commands from the repository root with the environment sourced (`VENV_DIR=.v
 Each `run_vllm.sbatch` task serves one vLLM instance on port `20000 + task id` and shards the units; `--wait-for-provider 900` is the only waiting mechanism. `MAX_IMAGES` (default 3) sets vLLM's `--limit-mm-per-prompt` for multimodal runs.
 
 Simulated-student evaluation and tutoring baselines are excluded from the paper; the former `simulate_tutoring.json` config was removed. Retained simulation utilities have no paper reproduction step.
+
+## Issue #3 frozen preference path (draft)
+
+Paper preference uses `tools/frozen_preference.py` and the versioned
+[protocol contract](protocol/contract-v1.md). Legacy `judge`/calibration paths
+are retained for compatibility and are not paper preference evidence.
+Freeze before labels; archive the bundle and independent order JSONL together.
+See [offline reproduction](protocol/reproduction.md) and
+[manuscript dependency](protocol/manuscript-sync.md). No formal run before
+research review and an agreed resource cap.
