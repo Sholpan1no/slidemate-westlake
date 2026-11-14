@@ -4,8 +4,10 @@ This directory supplies a collection contract, not a model roster or ranking.
 The two records in `candidates.example.yaml` are marked `EXAMPLE`. All model
 facts remain `unknown`; role assignments demonstrate syntax only.
 
-The supplied working research criteria are at `docs/research/model-selection.md`
-in the author's workspace; this change does not publish that separate draft.
+The versioned working research criteria are at
+[`docs/research/model-selection.md`](../docs/research/model-selection.md).
+Their working status is preserved; versioning does not approve a selection.
+The first bounded research pass is indexed in [`research/README.md`](research/README.md).
 
 Install the optional validation tools and run entirely offline after installation:
 

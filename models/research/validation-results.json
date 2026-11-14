@@ -1,0 +1,50 @@
+{
+  "campus_record_reused_unchanged": true,
+  "checked_on": "2026-11-15",
+  "criteria_sha256": "d2e69a5f5335adaca4a901b6dd6d63433379d462445f707f5a3a4a3d478e3a4b",
+  "criteria_unchanged": true,
+  "limits": "Structural checks only; no source authenticity, factual support, private digest content, evaluated-deployment match, frontier status, or role suitability is established.",
+  "results": [
+    {
+      "diagnostics": [],
+      "exit_code": 0,
+      "path": "models/research/A-university/candidates.yaml",
+      "records": 1,
+      "validation": "schema_v2_candidate_collection"
+    },
+    {
+      "diagnostics": [],
+      "exit_code": 0,
+      "path": "models/research/B-publishers/candidates.yaml",
+      "records": 10,
+      "validation": "schema_v2_candidate_collection"
+    },
+    {
+      "exit_code": 0,
+      "path": "models/research/C-evaluations/evidence.yaml",
+      "validation": "YAML syntax; not a candidate collection"
+    },
+    {
+      "exit_code": 0,
+      "path": "models/research/D-papers/evidence.yaml",
+      "validation": "YAML syntax; not a candidate collection"
+    },
+    {
+      "diagnostics": [],
+      "envelopes": 21,
+      "exit_code": 0,
+      "path": "models/research/C-evaluations/evidence.yaml",
+      "validation": "v2 evidence-envelope subset and local B reference existence; not deployment equivalence"
+    },
+    {
+      "diagnostics": [],
+      "exit_code": 0,
+      "path": "models/research/D-papers/evidence.yaml",
+      "records": 12,
+      "validation": "required observation provenance/date/status/URL/local paper reference sanity; no candidate-contract validation"
+    }
+  ],
+  "source_type": "measured_locally",
+  "timezone": "Asia/Shanghai",
+  "validator_revision": "ac59b8705d4de97fda3446c04ab836bfd160f0f2"
+}
