@@ -1,5 +1,109 @@
 # Candidate-format pilot
 
+## Update: 2026-11-15 — traceable private provenance and university search
+
+The active YAML is explicitly migrated to **schema version 2**. This update
+changes provenance only; it does not redesign identity/deployments, pricing,
+role settings, or make a selection. The original v1 findings and inspection
+dates are preserved below as a historical record, not current validation output.
+The publisher sources retain their 2026-11-14 retrieval dates and claims; this
+update does not represent a fresh publisher-document inspection.
+
+### Private evidence C1
+
+The same user-supplied image was re-inspected and its actual file bytes hashed
+on **2026-11-15 (Asia/Shanghai)**. Its original inspection date remains
+`retrieved_on: 2026-11-14`. No screenshot, filename, local path, credential,
+private endpoint, or private reference-to-location map is committed.
+
+- `source_kind: private_artifact`
+- `evidence_ref: C1-campus-catalog-crop`
+- `source_type: campus_catalog_claim`
+- `inspected_on: 2026-11-15`
+- `sha256: 359cc96875cfc76f89f8f05655b8bb4cde82f149d3550bda0e6ad48bafe3014a`
+- Custodian/locator: the research owner holds the original image supplied in
+  this PR work session on 2026-11-14; request C1-campus-catalog-crop. It shows
+  the HPC AI AGENT catalog table with DeepSeek-V4.1-Flash in its first row.
+  Image capture date and original catalog URL remain unknown.
+
+The four screenshot-derived fields now carry that explicit private locator,
+rather than relying on an unknown URL alone. The digest identifies the bytes
+inspected here; it does not authenticate the image, establish that the catalog
+is current, or verify any deployment. The validator checks the declared metadata
+and reference consistency. **It does not read private artifacts or verify their
+contents/digests.** An authorized reviewer must obtain the file from its custodian
+and compare its hash independently.
+
+### Official university documentation investigated
+
+- **U1 — [Westlake Office of Laboratories and Research Equipment: Research
+  Facilities](https://facilities.westlake.edu.cn/bmjs/kypt.htm)**.
+  `source_kind: public_http`; `retrieved_on: 2026-11-15`;
+  `source_type: campus_catalog_claim`. This official page identifies the
+  Westlake University Supercomputer Center and links to
+  [its HPC homepage](https://hpc.westlake.edu.cn/). This establishes the official
+  center/site discovery route, not the model offering or the origin of C1.
+- **U2 — HPC homepage** at the U1 link. Inspection attempted 2026-11-15;
+  `retrieved_on: unknown`; `source_type: unknown` for model/deployment claims.
+  The web fetch failed with **502 Bad Gateway**. No current catalog content
+  was obtained from this homepage.
+- **U3 — [university AI guide](https://hpc.westlake.edu.cn/document/science/soft/more/ai.html)**.
+  The exact URL was found in the repository's
+  [university adapter source](../src/slidemate/app/llm/university.py), not guessed.
+  Inspection attempted 2026-11-15; `retrieved_on: unknown`;
+  `source_type: unknown` for its unobserved content. The web tool reported the
+  URL inaccessible. A documentation-only GET first failed sandbox DNS, then
+  outside the sandbox failed with curl exit **35**, `LibreSSL SSL_connect:
+  SSL_ERROR_SYSCALL`, HTTP **000**. No page content was obtained. This does not
+  establish whether campus networking, VPN, authentication, TLS configuration,
+  or a service fault caused the failure. No credential or network setting was changed.
+
+Searches included `site:westlake.edu.cn "deepseek-flash"`, Westlake HPC/AI
+queries, and `site:hpc.westlake.edu.cn` searches for AI, deepseek, and GUIDE.
+The facilities page was opened and its HPC link followed. Search results from
+other universities, publisher pages, and third-party mirrors were not used as
+evidence about Westlake's current deployment. Existing adapter comments are a
+discovery lead, not a fresh inspection of university documentation. No inference,
+API model listing, endpoint probe, staff contact, or paid call was made.
+
+**What is established:** C1 is now traceable to a specific privately held file;
+its alias/version/modality/context wording was inspected. U1 establishes an
+official Westlake HPC discovery route. **What is not established:** a readable
+current catalog linked to C1, canonical served revision, pinning/update policy,
+current modalities or exact limits, account entitlement, VPN requirements,
+quota/concurrency, campus price, retention/training policy, or permission to
+submit lecture materials. Those facts remain unknown; publisher terms and
+prices are not substituted. The actual live catalog URL or readable university
+AI documentation, and appropriate authorized access if needed, remain blockers.
+
+### Current validation and remaining gaps
+
+The active v2 pilot passes normal and strict validation without
+`--allow-examples`, including with `--as-of 2026-11-15`. A cutoff of 2026-11-14
+now correctly rejects the four C1 private inspection dates, which are newer
+than the original retrieval dates. Structural success establishes neither
+factual correctness nor access.
+
+```sh
+python scripts/validate_candidates.py models/candidates.pilot.yaml --strict --format json
+python scripts/validate_candidates.py models/candidates.pilot.yaml --as-of 2026-11-15 --strict --format json
+```
+
+Local checks on 2026-11-15 (`source_type: measured_locally`): 142 focused
+validator tests passed. The repository unit suite passed with 536 Python tests,
+2 skips, 9 passing subtests, and 14 Node tests. Example and pilot validation,
+dependency checks, compilation, frontend build with unchanged generated assets,
+prompt verification, mock smoke runs, wheel build and release-boundary checks
+also passed. None of these checks reads or authenticates C1's private contents.
+
+The historical gap 1 below is addressed by the v2 private-artifact contract;
+the university documentation/access blocker remains. Gaps concerning
+identity/deployments, typed limits/pricing, multiple sources/assessments, and
+role-specific settings remain deferred. No new identity, pricing, or role
+structure is introduced here. The research criteria draft remains untouched.
+
+## Original pilot: 2026-11-14 (schema version 1)
+
 Collected on **2026-11-14** against schema version 1 and validator commit
 `713e53737b1978fdbc1189f92c29578539b68633` on PR #8. This is a format exercise,
 not a shortlist, readiness approval, frontier assessment, or model selection.

@@ -24,7 +24,9 @@ def fact(claim="EXAMPLE synthetic observation"):
     return {
         "claim": claim,
         "status": "partial",
+        "source_kind": "public_http",
         "source_url": "https://example.invalid/EXAMPLE",
+        "private_artifact": "unknown",
         "retrieved_on": CUTOFF.isoformat(),
         "source_type": "unknown",
         "evaluation_setting": "EXAMPLE synthetic test setting",
@@ -66,7 +68,7 @@ def test_required_evidence_blocks(document, block, mutation):
 
 
 @pytest.mark.parametrize("field", [
-    "claim", "status", "source_url", "retrieved_on", "source_type", "evaluation_setting", "notes",
+    "claim", "status", "source_kind", "source_url", "private_artifact", "retrieved_on", "source_type", "evaluation_setting", "notes",
 ])
 def test_required_evidence_fields(document, field):
     del document["candidates"][0]["publisher"][field]
@@ -163,7 +165,7 @@ def test_settings_stay_inside_one_model(document):
     assert validate(document) == ([], [])
 
 
-@pytest.mark.parametrize("value", [None, [], {}, {"schema_version": 1, "candidates": [None]}])
+@pytest.mark.parametrize("value", [None, [], {}, {"schema_version": 2, "candidates": [None]}])
 def test_malformed_roots_fail_without_crashing(value):
     assert validate(value)[0]
 
@@ -326,6 +328,7 @@ def test_json_warnings_keep_severity_when_strict(document, tmp_path, capsys):
 def test_json_is_deterministic_and_inputs_are_unchanged(document, tmp_path):
     import os
 
+    document["candidates"][0]["publisher"] = fact()
     document["candidates"][0]["publisher"]["source_url"] = "https:///missing-host"
     document["candidates"][0]["publisher"]["retrieved_on"] = "2026-11-15"
     for candidate in document["candidates"]:
@@ -358,3 +361,142 @@ def test_validation_does_not_mutate_document(document):
     before = json.dumps(document, sort_keys=True)
     validate_candidates(document, allow_examples=True, as_of=CUTOFF)
     assert json.dumps(document, sort_keys=True) == before
+
+
+def private_fact():
+    item = fact()
+    item.update(source_kind="private_artifact", source_url="unknown", source_type="campus_catalog_claim")
+    item["private_artifact"] = {
+        "evidence_ref": "EXAMPLE-private-catalog",
+        "sha256": "ab" * 32,
+        "inspected_on": CUTOFF.isoformat(),
+        "description": "Synthetic test only: research owner holds catalog item EXAMPLE-private-catalog.",
+    }
+    return item
+
+
+def test_known_private_claim_has_complete_traceable_provenance(document):
+    document["candidates"][0]["modalities"] = private_fact()
+    document["candidates"][0]["modalities"]["claim"] = ["text", "image"]
+    assert validate(document) == ([], [])
+
+
+@pytest.mark.parametrize("field", ["evidence_ref", "sha256", "inspected_on", "description"])
+def test_private_artifact_requires_each_locator_field(document, field):
+    item = private_fact()
+    del item["private_artifact"][field]
+    document["candidates"][0]["publisher"] = item
+    assert validate(document)[0]
+
+
+@pytest.mark.parametrize("digest", ["unknown", "", "ab" * 31, "ab" * 33, "AB" * 32, "g" * 64, 42])
+def test_malformed_private_digests_are_rejected(document, digest):
+    item = private_fact()
+    item["private_artifact"]["sha256"] = digest
+    document["candidates"][0]["publisher"] = item
+    assert validate(document)[0]
+
+
+@pytest.mark.parametrize("ref", ["unknown", "", "/tmp/fixture", "file:///tmp/fixture", "../fixture", "a b"])
+def test_incomplete_or_path_like_private_refs_are_rejected(document, ref):
+    item = private_fact()
+    item["private_artifact"]["evidence_ref"] = ref
+    document["candidates"][0]["publisher"] = item
+    assert validate(document)[0]
+
+
+@pytest.mark.parametrize("field,value", [
+    ("source_kind", "unknown"), ("source_url", "https://example.invalid/EXAMPLE"),
+    ("source_type", "unknown"), ("retrieved_on", "unknown"), ("private_artifact", "unknown"),
+])
+def test_private_source_cannot_use_incomplete_or_mixed_provenance(document, field, value):
+    item = private_fact()
+    item[field] = value
+    document["candidates"][0]["publisher"] = item
+    assert validate(document)[0]
+
+
+def test_unknown_url_is_not_a_shortcut_for_known_public_claim(document):
+    item = fact()
+    item["source_url"] = "unknown"
+    document["candidates"][0]["publisher"] = item
+    assert validate(document)[0]
+    item["source_kind"] = "unknown"
+    assert validate(document)[0]
+
+
+def test_public_and_private_locators_cannot_be_combined(document):
+    item = fact()
+    item["private_artifact"] = private_fact()["private_artifact"]
+    document["candidates"][0]["publisher"] = item
+    assert validate(document)[0]
+
+
+@pytest.mark.parametrize("description", ["unknown", " ", "Find it at /tmp/synthetic-artifact.",
+                                          "Find it at file:///tmp/synthetic-artifact.",
+                                          "Find it at C:\\synthetic\\artifact."])
+def test_private_descriptions_require_content_and_no_filesystem_path(document, description):
+    item = private_fact()
+    item["private_artifact"]["description"] = description
+    document["candidates"][0]["publisher"] = item
+    assert validate(document)[0]
+
+
+@pytest.mark.parametrize("inspected,cutoff,code", [
+    ("2026-11-14", "2026-11-14", None),
+    ("2026-11-15", "2026-11-15", None),
+    ("2026-11-15", "2026-11-14", "date.after_as_of"),
+    ("2026-11-13", "2026-11-15", "source.inspection_before_retrieval"),
+    ("2026-02-30", "2026-11-15", "schema.anyOf"),
+    ("unknown", "2026-11-15", "schema.anyOf"),
+])
+def test_private_inspection_dates_and_explicit_cutoff(document, inspected, cutoff, code):
+    item = private_fact()
+    item["private_artifact"]["inspected_on"] = inspected
+    document["candidates"][0]["publisher"] = item
+    errors, warnings = validate_candidates(document, allow_examples=True, as_of=date.fromisoformat(cutoff))
+    assert not warnings
+    if code is None:
+        assert not errors
+    else:
+        assert any(e["code"] == code for e in errors)
+
+
+def test_private_reference_identifies_one_digest_across_records(document):
+    document["candidates"][0]["publisher"] = private_fact()
+    document["candidates"][1]["publisher"] = private_fact()
+    assert validate(document) == ([], [])
+    document["candidates"][1]["publisher"]["private_artifact"]["sha256"] = "cd" * 32
+    errors, _ = validate(document)
+    assert any(e["code"] == "source.private_ref_conflict" and e["record_id"] == "EXAMPLE_B" for e in errors)
+
+
+def test_validator_does_not_open_private_files_or_certify_digest(document, monkeypatch):
+    from pathlib import Path
+
+    def forbidden_read(*args, **kwargs):
+        raise AssertionError("private artifact reads are not part of metadata validation")
+
+    document["candidates"][0]["publisher"] = private_fact()
+    monkeypatch.setattr(Path, "read_bytes", forbidden_read)
+    # Synthetic digest has no corresponding file. Acceptance checks format only.
+    assert validate(document) == ([], [])
+
+
+def test_v1_is_rejected_with_explicit_migration_diagnostic(document, tmp_path, capsys):
+    document["schema_version"] = 1
+    path = tmp_path / "v1.yaml"
+    path.write_text(json.dumps(document))
+    before = path.read_bytes()
+    assert main([str(path), "--allow-examples", "--format", "json"]) == 1
+    output = json.loads(capsys.readouterr().out)
+    assert output["diagnostics"][0]["code"] == "version.unsupported"
+    assert "migrate" in output["diagnostics"][0]["message"]
+    assert path.read_bytes() == before
+
+
+def test_committed_pilot_has_two_non_example_records_and_valid_metadata():
+    pilot = load_yaml(ROOT / "models" / "candidates.pilot.yaml")
+    assert len(pilot["candidates"]) == 2
+    assert all(item["record_type"] == "candidate" for item in pilot["candidates"])
+    assert validate_candidates(pilot, as_of=date(2026, 11, 15)) == ([], [])

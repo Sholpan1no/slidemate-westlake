@@ -1,12 +1,14 @@
 # EXAMPLE fixtures only. No model identity, access, rate or capability is asserted.
-schema_version: 1
+schema_version: 2
 candidates:
   - id: EXAMPLE_A
     record_type: EXAMPLE
     publisher: &unknown
       claim: unknown
       status: unknown
+      source_kind: unknown
       source_url: unknown
+      private_artifact: unknown
       retrieved_on: unknown
       source_type: unknown
       evaluation_setting: unknown

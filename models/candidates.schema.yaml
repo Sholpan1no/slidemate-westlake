@@ -5,7 +5,7 @@ additionalProperties: false
 required: [schema_version, candidates]
 properties:
   schema_version:
-    const: 1
+    const: 2
   candidates:
     type: array
     items:
@@ -14,7 +14,7 @@ $defs:
   evidence:
     type: object
     additionalProperties: false
-    required: [claim, status, source_url, retrieved_on, source_type, evaluation_setting, notes]
+    required: [claim, status, source_kind, source_url, private_artifact, retrieved_on, source_type, evaluation_setting, notes]
     properties:
       claim:
         oneOf:
@@ -26,6 +26,12 @@ $defs:
             items: {type: string, minLength: 1, pattern: '\S'}
       status:
         enum: [supported, partial, unknown, contradicted]
+      source_kind:
+        enum: [public_http, private_artifact, unknown]
+      private_artifact:
+        anyOf:
+          - {const: unknown}
+          - {$ref: '#/$defs/private_artifact'}
       source_url:
         type: string
         anyOf:
@@ -48,8 +54,48 @@ $defs:
             status: {const: unknown}
         else:
           properties:
-            source_url: {type: string, pattern: '^https?://[^\s]+$'}
+            source_kind: {enum: [public_http, private_artifact]}
             retrieved_on: {type: string, format: date, not: {const: unknown}}
+      - if:
+          properties:
+            source_kind: {const: public_http}
+        then:
+          properties:
+            source_url: {type: string, pattern: '^https?://[^\s]+$'}
+            private_artifact: {const: unknown}
+            retrieved_on: {type: string, format: date, not: {const: unknown}}
+      - if:
+          properties:
+            source_kind: {const: private_artifact}
+        then:
+          properties:
+            source_url: {const: unknown}
+            private_artifact: {$ref: '#/$defs/private_artifact'}
+            source_type: {not: {const: unknown}}
+            retrieved_on: {type: string, format: date, not: {const: unknown}}
+      - if:
+          properties:
+            source_kind: {const: unknown}
+        then:
+          properties:
+            source_url: {const: unknown}
+            private_artifact: {const: unknown}
+  private_artifact:
+    type: object
+    additionalProperties: false
+    required: [evidence_ref, sha256, inspected_on, description]
+    properties:
+      evidence_ref:
+        type: string
+        pattern: '^[A-Za-z][A-Za-z0-9._:-]{2,127}$'
+        not: {const: unknown}
+      sha256: {type: string, pattern: '^[0-9a-f]{64}$'}
+      inspected_on: {type: string, format: date}
+      description:
+        type: string
+        minLength: 20
+        pattern: '\S'
+        not: {const: unknown}
   string_fact:
     allOf:
       - {$ref: '#/$defs/evidence'}

@@ -103,10 +103,18 @@ def validate_candidates(document, *, schema_path=SCHEMA_PATH, as_of=None, allow_
 
     Dates receive syntax validation only unless an explicit date cutoff is
     supplied. No system clock is consulted. Unknown IDs do not assert identity.
+    Private evidence metadata is checked; private artifacts are never opened.
     """
     schema = load_yaml(Path(schema_path))
     Draft202012Validator.check_schema(schema)
     validator = Draft202012Validator(schema, format_checker=FormatChecker())
+    if isinstance(document, dict) and "schema_version" in document and document["schema_version"] != 2:
+        return [_diagnostic(
+            "version.unsupported",
+            "expected schema_version 2; migrate source_kind and private_artifact explicitly; "
+            "private claims require the inspected file's digest and locator description",
+            path=("schema_version",), document=document,
+        )], []
     errors = [_diagnostic(f"schema.{error.validator}", error.message,
                           path=tuple(error.absolute_path), document=document)
               for error in validator.iter_errors(document)]
@@ -121,6 +129,7 @@ def validate_candidates(document, *, schema_path=SCHEMA_PATH, as_of=None, allow_
     if errors:
         return sorted(errors, key=_diagnostic_key), []
 
+    private_refs = {}
     for path, item in _evidence_items(document):
         url = item["source_url"]
         if url != "unknown":
@@ -144,6 +153,33 @@ def validate_candidates(document, *, schema_path=SCHEMA_PATH, as_of=None, allow_
                 "date.after_as_of", f"retrieval date is after explicit cutoff {as_of.isoformat()}",
                 path=(*path, "retrieved_on"), document=document,
             ))
+        if item["source_kind"] == "private_artifact":
+            artifact = item["private_artifact"]
+            artifact_path = (*path, "private_artifact")
+            inspected = date.fromisoformat(artifact["inspected_on"])
+            if as_of is not None and inspected > as_of:
+                errors.append(_diagnostic(
+                    "date.after_as_of", f"private inspection date is after explicit cutoff {as_of.isoformat()}",
+                    path=(*artifact_path, "inspected_on"), document=document,
+                ))
+            if inspected < date.fromisoformat(retrieved):
+                errors.append(_diagnostic(
+                    "source.inspection_before_retrieval", "private inspection date precedes original retrieval date",
+                    path=(*artifact_path, "inspected_on"), document=document,
+                ))
+            ref, digest = artifact["evidence_ref"], artifact["sha256"]
+            if ref in private_refs and private_refs[ref] != digest:
+                errors.append(_diagnostic(
+                    "source.private_ref_conflict", "one private evidence reference identifies different digests; use a new reference for changed bytes",
+                    path=(*artifact_path, "evidence_ref"), document=document,
+                ))
+            else:
+                private_refs[ref] = digest
+            if re.search(r"(?:file://|(?:^|\s)(?:[/~]|[A-Za-z]:[\\/]|\.\.?[/\\])|\\\\)", artifact["description"]):
+                errors.append(_diagnostic(
+                    "source.private_path", "private locator descriptions must not contain filesystem paths; use a custodian and evidence reference",
+                    path=(*artifact_path, "description"), document=document,
+                ))
 
     ids, exact_ids, bases = set(), {}, {}
     warnings = []
