@@ -21,7 +21,7 @@ jobs:
       - run: python -m pip check
       - run: python -m compileall -q src tests
       - run: python -m pytest tests/models -q
-      - run: python scripts/validate_candidates.py models/candidates.example.yaml --strict
+      - run: python scripts/validate_candidates.py models/candidates.example.yaml --allow-examples --strict --format json
       - run: npm ci
       - run: npm run build
       - run: git diff --exit-code -- src/slidemate/app/web/assets/dist

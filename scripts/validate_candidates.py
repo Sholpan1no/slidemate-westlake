@@ -5,13 +5,14 @@ from __future__ import annotations
 
 import argparse
 from datetime import date
+import json
 from pathlib import Path
 import re
 import sys
 from urllib.parse import urlsplit
 
 import yaml
-from jsonschema import Draft202012Validator, FormatChecker
+from jsonschema import Draft202012Validator, FormatChecker, SchemaError
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -49,15 +50,15 @@ def load_yaml(path: Path):
     return yaml.load(path.read_text(encoding="utf-8"), Loader=StrictLoader)
 
 
-def _evidence_items(value, path=""):
+def _evidence_items(value, path=()):
     if isinstance(value, dict):
         if "claim" in value:
             yield path, value
         for key, child in value.items():
-            yield from _evidence_items(child, f"{path}.{key}" if path else str(key))
+            yield from _evidence_items(child, (*path, key))
     elif isinstance(value, list):
         for index, child in enumerate(value):
-            yield from _evidence_items(child, f"{path}[{index}]")
+            yield from _evidence_items(child, (*path, index))
 
 
 # This heuristic only flags a possible conflation. It never rewrites an ID or
@@ -79,23 +80,47 @@ def _base_id(model_id):
     return EFFORT_SUFFIX.sub("", EFFORT_QUERY.sub("", model_id.strip()))
 
 
-def validate_candidates(document, *, schema_path=SCHEMA_PATH, today=None):
-    """Return (errors, warnings); unknown IDs do not assert a shared identity.
+def _diagnostic(code, message, *, path=(), document=None, severity="error"):
+    record_id = None
+    if len(path) >= 2 and path[0] == "candidates" and isinstance(document, dict):
+        candidates = document.get("candidates")
+        if isinstance(candidates, list) and isinstance(path[1], int):
+            candidate = candidates[path[1]]
+            if isinstance(candidate, dict) and isinstance(candidate.get("id"), str):
+                record_id = candidate["id"]
+    pointer = "".join("/" + str(part).replace("~", "~0").replace("/", "~1") for part in path)
+    return {"code": code, "severity": severity, "record_id": record_id,
+            "path": pointer, "message": message}
 
-    Retrieval dates must be real ISO dates, not in the future. Historical
-    evidence remains usable; new collection should use today's retrieval date.
+
+def _diagnostic_key(item):
+    return (item["severity"] != "error", item["path"], item["code"],
+            item["record_id"] or "", item["message"])
+
+
+def validate_candidates(document, *, schema_path=SCHEMA_PATH, as_of=None, allow_examples=False):
+    """Return (errors, warnings), each a list of diagnostic dictionaries.
+
+    Dates receive syntax validation only unless an explicit date cutoff is
+    supplied. No system clock is consulted. Unknown IDs do not assert identity.
     """
     schema = load_yaml(Path(schema_path))
     Draft202012Validator.check_schema(schema)
     validator = Draft202012Validator(schema, format_checker=FormatChecker())
-    errors = [
-        f"{'.'.join(map(str, error.absolute_path)) or '$'}: {error.message}"
-        for error in sorted(validator.iter_errors(document), key=lambda e: str(list(e.absolute_path)))
-    ]
+    errors = [_diagnostic(f"schema.{error.validator}", error.message,
+                          path=tuple(error.absolute_path), document=document)
+              for error in validator.iter_errors(document)]
+    candidates = document.get("candidates") if isinstance(document, dict) else None
+    if not allow_examples and isinstance(candidates, list):
+        for index, candidate in enumerate(candidates):
+            if isinstance(candidate, dict) and candidate.get("record_type") == "EXAMPLE":
+                errors.append(_diagnostic(
+                    "example.not_allowed", "EXAMPLE records require --allow-examples",
+                    path=("candidates", index, "record_type"), document=document,
+                ))
     if errors:
-        return errors, []
+        return sorted(errors, key=_diagnostic_key), []
 
-    today = today or date.today()
     for path, item in _evidence_items(document):
         url = item["source_url"]
         if url != "unknown":
@@ -109,57 +134,118 @@ def validate_candidates(document, *, schema_path=SCHEMA_PATH, today=None):
             except ValueError:
                 valid = False
             if not valid:
-                errors.append(f"{path}.source_url: expected an absolute HTTP(S) URL without credentials")
+                errors.append(_diagnostic(
+                    "source.invalid_url", "expected an absolute HTTP(S) URL without credentials",
+                    path=(*path, "source_url"), document=document,
+                ))
         retrieved = item["retrieved_on"]
-        if retrieved != "unknown" and date.fromisoformat(retrieved) > today:
-            errors.append(f"{path}.retrieved_on: retrieval date is in the future")
+        if as_of is not None and retrieved != "unknown" and date.fromisoformat(retrieved) > as_of:
+            errors.append(_diagnostic(
+                "date.after_as_of", f"retrieval date is after explicit cutoff {as_of.isoformat()}",
+                path=(*path, "retrieved_on"), document=document,
+            ))
 
     ids, exact_ids, bases = set(), {}, {}
     warnings = []
     for index, candidate in enumerate(document["candidates"]):
-        label = f"candidates[{index}] ({candidate['id']})"
+        path = ("candidates", index)
         if candidate["id"] in ids:
-            errors.append(f"{label}: duplicate candidate id")
+            errors.append(_diagnostic("identity.duplicate_candidate_id", "duplicate candidate id",
+                                      path=(*path, "id"), document=document))
         ids.add(candidate["id"])
         model_id = candidate["exact_model_id"]["claim"].strip()
         if model_id == "unknown":
             continue
         if model_id in exact_ids:
-            errors.append(f"{label}: duplicate exact_model_id {model_id!r}; first at {exact_ids[model_id]}")
-        exact_ids[model_id] = label
+            errors.append(_diagnostic(
+                "identity.duplicate_model_id",
+                f"duplicate exact_model_id {model_id!r}; first at candidates[{exact_ids[model_id]}]",
+                path=(*path, "exact_model_id", "claim"), document=document,
+            ))
+        else:
+            exact_ids[model_id] = index
         base = _base_id(model_id)
         if base != model_id:
-            warnings.append(
-                f"{label}: possible reasoning-effort variant in exact_model_id {model_id!r}; "
-                "record effort in evaluation_setting, not as a separate model"
-            )
+            warnings.append(_diagnostic(
+                "identity.possible_effort_variant",
+                f"possible reasoning-effort variant in exact_model_id {model_id!r}; "
+                "record effort in evaluation_setting, not as a separate model",
+                path=(*path, "exact_model_id", "claim"), document=document, severity="warning",
+            ))
         if base in bases and bases[base] != model_id:
-            warnings.append(
-                f"{label}: possible reasoning-effort variants counted as separate models: "
-                f"{bases[base]!r}, {model_id!r}"
-            )
+            warnings.append(_diagnostic(
+                "identity.possible_effort_duplicates",
+                "possible reasoning-effort variants counted as separate models: "
+                f"{bases[base]!r}, {model_id!r}",
+                path=(*path, "exact_model_id", "claim"), document=document, severity="warning",
+            ))
         bases[base] = model_id
-    return errors, warnings
+    return sorted(errors, key=_diagnostic_key), sorted(warnings, key=_diagnostic_key)
+
+
+class UsageError(ValueError):
+    pass
+
+
+class DiagnosticParser(argparse.ArgumentParser):
+    def error(self, message):
+        raise UsageError(message)
+
+
+def _as_of_date(value):
+    if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value):
+        raise argparse.ArgumentTypeError("expected a calendar date in YYYY-MM-DD format")
+    try:
+        return date.fromisoformat(value)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError("expected a valid calendar date in YYYY-MM-DD format") from exc
+
+
+def _report(diagnostics, exit_code, output_format, *, candidates=None):
+    diagnostics = sorted(diagnostics, key=_diagnostic_key)
+    if output_format == "json":
+        print(json.dumps({"diagnostics": diagnostics, "exit_code": exit_code},
+                         ensure_ascii=True, sort_keys=True))
+    else:
+        for item in diagnostics:
+            record = f" ({item['record_id']})" if item["record_id"] is not None else ""
+            print(f"{item['severity'].upper()} [{item['code']}] "
+                  f"{item['path'] or '$'}{record}: {item['message']}", file=sys.stderr)
+        if exit_code == 0:
+            print(f"Valid candidate collection: {candidates}")
+    return exit_code
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+    argv = list(sys.argv[1:] if argv is None else argv)
+    # Retain machine-readable invocation errors, even if argument parsing fails.
+    output_format = "json" if any(
+        arg == "--format=json" or (arg == "--format" and argv[i + 1:i + 2] == ["json"])
+        for i, arg in enumerate(argv)
+    ) else "text"
+    parser = DiagnosticParser(description=__doc__, prog="validate_candidates.py", allow_abbrev=False)
     parser.add_argument("candidates", type=Path)
     parser.add_argument("--strict", action="store_true", help="also fail on reasoning-effort warnings")
-    args = parser.parse_args(argv)
+    parser.add_argument("--as-of", type=_as_of_date, metavar="YYYY-MM-DD",
+                        help="reject retrieval dates after this explicit cutoff (inclusive)")
+    parser.add_argument("--allow-examples", action="store_true", help="allow structurally valid EXAMPLE fixtures")
+    parser.add_argument("--format", choices=("text", "json"), default="text", help="diagnostic output format")
     try:
-        errors, warnings = validate_candidates(load_yaml(args.candidates))
-    except (OSError, ValueError, yaml.YAMLError) as exc:
-        print(f"ERROR: {exc}", file=sys.stderr)
-        return 1
-    for message in errors:
-        print(f"ERROR: {message}", file=sys.stderr)
-    for message in warnings:
-        print(f"WARNING: {message}", file=sys.stderr)
-    if errors or (args.strict and warnings):
-        return 1
-    print(f"Valid candidate collection: {args.candidates}")
-    return 0
+        args = parser.parse_args(argv)
+    except UsageError as exc:
+        return _report([_diagnostic("cli.arguments", str(exc))], 2, output_format)
+    try:
+        document = load_yaml(args.candidates)
+    except OSError as exc:
+        return _report([_diagnostic("input.read", str(exc))], 2, args.format)
+    except (ValueError, yaml.YAMLError) as exc:
+        return _report([_diagnostic("input.yaml", str(exc))], 1, args.format)
+    try:
+        errors, warnings = validate_candidates(document, as_of=args.as_of, allow_examples=args.allow_examples)
+    except (OSError, ValueError, yaml.YAMLError, SchemaError) as exc:
+        return _report([_diagnostic("schema.load", str(exc))], 2, args.format)
+    exit_code = 1 if errors or (args.strict and warnings) else 0
+    return _report(errors + warnings, exit_code, args.format, candidates=args.candidates)
 
 
 if __name__ == "__main__":
