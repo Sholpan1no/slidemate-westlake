@@ -1,0 +1,290 @@
+artifact_type: paper_role_observations
+inspected_on: '2026-11-15'
+timezone: Asia/Shanghai
+provenance_rule: Each paper record source/provenance applies to its reported roles, settings, publication
+  description and notes. This is not a candidate collection; no schema change is proposed.
+papers:
+- id: D01
+  title: 'Instructional Agents: Reducing Teaching Faculty Workload through Multi-Agent Instructional Design'
+  source_url: https://aclanthology.org/2026.eacl-long.191.pdf
+  retrieved_on: '2026-11-15'
+  source_type: paper_reported
+  source_kind: public_http
+  private_artifact: unknown
+  status: supported
+  publication_status: EACL 2026 long paper
+  source_location: Section 4.1 (PDF page 6); Section 4.2 (PDF page 7, later default backend); Appendix
+    A/Table A.1 (PDF page 12); Appendix D.2 (PDF page 15)
+  inclusion_rationale: Course-level instructional and assessment generation; automated reviewers.
+  reported_roles:
+  - role: content-generation backends and automated reviewers
+    reported_models:
+    - gpt-4o
+    - gpt-4o-mini
+    - o1-preview
+    exact_snapshot_ids: unknown
+  - role: additional backend comparisons, not default roles
+    reported_models:
+    - Qwen 2.5 72B
+    - LLaMA 3.1 70B
+    exact_snapshot_ids: unknown
+  evaluation_setting: 'Appendix A: temperature 1.0, top-p 1.0, presence/frequency penalties 0.0, one deliberation
+    round, default slide length 30.'
+  notes: Paper reports gpt-4o-mini as later default. Snapshot IDs and parameter exceptions for o1-preview
+    are unknown. Automated review includes reviewing own generated material; no family independence is
+    established.
+- id: D02
+  title: 'CriticalBrew at CQs-Gen 2025: Collaborative Multi-Agent Generation and Evaluation of Critical
+    Questions for Arguments'
+  source_url: https://aclanthology.org/2025.argmining-1.30.pdf
+  retrieved_on: '2026-11-15'
+  source_type: paper_reported
+  source_kind: public_http
+  private_artifact: unknown
+  status: partial
+  publication_status: ArgMining 2025 workshop paper
+  source_location: Sections 4.1–4.2 and 5.1; Appendix D (PDF page 8)
+  inclusion_rationale: Question generation, debate/reflection and evaluator selection.
+  reported_roles:
+  - role: generation societies and LLM evaluators
+    reported_models:
+    - meta-llama/Llama-3.1-8B-Instruct
+    - meta-llama/Llama-3.3-70B-Instruct
+    exact_snapshot_ids: unknown
+  - role: Mistral generation/evaluation backend
+    reported_models:
+    - Mistral Small 24B
+    exact_model_id: unknown
+  evaluation_setting: TogetherAI via LangGraph/LangChain; Appendix D reports temperature 0.7; evaluators
+    use basic, scoring, ranking and two-step prompts.
+  notes: 'Contradictions preserved: introduction says Llama-3.3 8B and Mistral Small 3.1; Section 5.1/Appendix
+    D instead identify Llama-3.3 70B and a Mistral identifier ending 2501. Mistral ID typography/extraction
+    is unresolved; no corrected identifier is invented.'
+- id: D03
+  title: 'Chain-of-Exemplar: Enhancing Distractor Generation for Multimodal Educational Question Generation'
+  source_url: https://aclanthology.org/2024.acl-long.432.pdf
+  retrieved_on: '2026-11-15'
+  source_type: paper_reported
+  source_kind: public_http
+  private_artifact: unknown
+  status: supported
+  publication_status: ACL 2024 long paper
+  source_location: Appendix A (PDF page 13), Section 4 experimental baselines
+  inclusion_rationale: Multimodal questions, rationales and distractors; distinct retrieval backbone.
+  reported_roles:
+  - role: question/rationale/distractor generation
+    reported_models:
+    - Qwen-7B
+    exact_checkpoint_id: unknown
+  - role: CER retrieval encoder
+    reported_models:
+    - AnglE-LLaMA-7B
+    exact_checkpoint_id: unknown
+  - role: zero/few-shot generation baselines
+    reported_models:
+    - gpt-3.5-turbo-1106
+    exact_model_id: gpt-3.5-turbo-1106
+  evaluation_setting: Q-LoRA; maximum input/output sequence lengths 2048, batch size 2, up to five epochs.
+    Baselines use zero, one and three exemplars.
+  notes: No LLM judge identity is extracted here. Published generator labels are not immutable checkpoint
+    revisions. Do not assume the named text backbone alone describes the complete multimodal pipeline.
+- id: D04
+  title: Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena
+  source_url: https://arxiv.org/html/2306.05685
+  retrieved_on: '2026-11-15'
+  source_type: paper_reported
+  source_kind: public_http
+  private_artifact: unknown
+  status: supported
+  publication_status: arXiv v4, 24 December 2023; venue status not verified in this pass
+  source_location: Sections 3.3–3.5, 4.1 and Appendices A/D
+  inclusion_rationale: Foundational judge bias, presentation orders and human agreement.
+  reported_roles:
+  - role: LLM judges
+    reported_models:
+    - GPT-4
+    - GPT-3.5
+    - Claude-v1
+    exact_snapshot_ids: unknown
+  - role: answer-generation comparison population
+    reported_models:
+    - GPT-4
+    - GPT-3.5
+    - Claude-V1
+    - Vicuna-13B
+    - Alpaca-13B
+    - LLaMA-13B
+    exact_snapshot_ids: unknown
+  evaluation_setting: 'MT-bench: 80 two-turn questions, pairwise and single-answer grading; zero/few-shot,
+    reference-guided and position-swapped variants. Appendix A supplies prompts.'
+  notes: Reports position, verbosity and self-enhancement biases. Broad preference agreement does not
+    validate an educational correctness judge. Family/alias evidence only; no modern API snapshot is inferred.
+- id: D05
+  title: 'Conversational Education at Scale: A Multi-LLM Agent Workflow for Procedural Learning and Pedagogic
+    Quality Assessment'
+  source_url: https://aclanthology.org/2025.findings-emnlp.161.pdf
+  retrieved_on: '2026-11-15'
+  source_type: paper_reported
+  source_kind: public_http
+  private_artifact: unknown
+  status: partial
+  publication_status: Findings of EMNLP 2025
+  source_location: Algorithm 1/Section 2; Section 5; Appendix A (PDF page 11)
+  inclusion_rationale: Teacher/learner conversation and rubric evaluator roles.
+  reported_roles:
+  - role: workflow backbone pool; specific teacher/learner/evaluator binding unresolved
+    reported_models:
+    - DeepSeek 7B
+    - Qwen2 7B
+    - Gemma 7B
+    - OLMo2 7B
+    - OpenChat 7B
+    - Llama3 8B
+    - Phi4 14B
+    - GPT-4
+    exact_model_ids: unknown
+  evaluation_setting: 'Appendix A: Ollama for open models; API for GPT-4; token maximum 4096, interaction
+    maximum 40, temperature 0.0, inference batch 16.'
+  notes: Appendix calls GPT-4 while citing a GPT-4o system card; identity cannot be repaired from that
+    citation. Its claim that temperature zero ensures determinism is paper-reported only. Role-specific
+    model bindings require code/config verification.
+- id: D06
+  title: Multi-Agent Collaborative Framework For Math Problem Generation
+  source_url: https://educationaldatamining.org/EDM2025/proceedings/2025.EDM.poster-demo-papers.288/2025.EDM.poster-demo-papers.288.pdf
+  retrieved_on: '2026-11-15'
+  source_type: paper_reported
+  source_kind: public_http
+  private_artifact: unknown
+  status: partial
+  publication_status: EDM 2025 poster/demo proceedings
+  source_location: Sections 2.2–2.6; Section 3 limitations (PDF pages 2–4)
+  inclusion_rationale: Math question generation, criticism, consensus and Bloom curation.
+  reported_roles:
+  - role: Teacher, Generic Critic, Consensus CEO, Versatile Agent, Bloom Agent
+    reported_models: unknown
+    exact_model_ids: unknown
+  - role: automated final evaluation
+    reported_models:
+    - GPT-4
+    exact_model_id: unknown
+  evaluation_setting: Teacher-Critic Cycle and Collective Consensus; two to five discussion rounds. Consensus
+    workflow randomizes per-agent seed and temperature; exact values unknown.
+  notes: Do not infer that all agents use GPT-4 from the final-evaluator description. Authors explicitly
+    flag automated-evaluation bias and future human evaluation. Linked author repository is a follow-up
+    route.
+- id: D07
+  title: 'EduAgentQG: Multi-Agent Personalized Mathematics Question Generation with Explicit Diversity
+    and Objective-Aware Evaluation'
+  source_url: https://arxiv.org/html/2511.11635
+  retrieved_on: '2026-11-15'
+  source_type: paper_reported
+  source_kind: public_http
+  private_artifact: unknown
+  status: supported
+  publication_status: arXiv v2, 26 August 2026; journal publication not independently verified
+  source_location: Section 4.2 implementation details; Appendix A judge prompts
+  inclusion_rationale: Objective-conditioned planning, generation, solver/educator feedback and judging.
+  reported_roles:
+  - role: generation backbone conditions
+    reported_models:
+    - Gemini-2.5-Flash
+    - GPT-4o-mini
+    - Qwen2.5-72B-Instruct
+    exact_snapshot_ids: unknown
+  - role: automatic judges whose scores are averaged
+    reported_models:
+    - DeepSeek-V3
+    - GPT-4o
+    exact_snapshot_ids: unknown
+  evaluation_setting: Temperature 1.0, top-p 0.9. Appendix A contains Objective Consistency and Win Rate
+    prompts; methods control backbone per condition but do not claim identical inference budgets.
+  notes: Current v2 differs from the original 2025 discovery title. Snapshot/API revisions are unknown.
+    GitHub blob fetches failed; raw author configuration was subsequently inspected separately below,
+    with role/model and top-p differences preserved.
+- id: D08
+  title: 'EducationQ: Evaluating LLMs’ Teaching Capabilities Through Multi-Agent Dialogue Framework'
+  source_url: https://aclanthology.org/2025.acl-long.1576/
+  retrieved_on: '2026-11-15'
+  source_type: paper_reported
+  source_kind: public_http
+  private_artifact: unknown
+  status: partial
+  publication_status: ACL 2025 long paper
+  source_location: Anthology metadata inspected; methods PDF unavailable to web tool
+  inclusion_rationale: Teacher/learner/evaluator architecture is a relevant discovery lead.
+  reported_roles:
+  - role: all agent models
+    reported_models: unknown
+    exact_model_ids: unknown
+  evaluation_setting: unknown
+  notes: 'PDF https://aclanthology.org/2025.acl-long.1576.pdf fetch failed: content length too large (10857289
+    bytes). No model-role claim is extracted from its abstract.'
+author_config_observations:
+- id: D07-config
+  paper_ref: D07
+  source_url: https://raw.githubusercontent.com/ECNU-RAIL/EduAgentQG-IPM2026/main/config.py
+  retrieved_on: '2026-11-15'
+  source_type: paper_reported
+  source_kind: public_http
+  private_artifact: unknown
+  status: partial
+  source_location: EXTERNAL_MODEL_CONFIG*, PLANNER_CONFIG, WRITER_CONFIG, SOLVER_CONFIG, EDUCATOR_CONFIG,
+    TEACHER_CONFIG, get_model_config
+  source_scope: Moving author repository defaults; linkage to the published experiment is unknown.
+  reported_roles:
+  - role: Planner and Teacher defaults
+    reported_model: gemini-2.0-flash
+    exact_snapshot_id: unknown
+  - role: Writer, Solver and Educator configuration model fields
+    reported_model: gemini-2.5-flash
+    exact_snapshot_id: unknown
+  evaluation_setting: Writer temperature 1.0/top_p 0.95; Planner temperature 1.0/top_p 0.9.
+  notes: These defaults differ from the paper’s homogeneous backbone description/top-p 0.9. Solver comment
+    also names a different model from its configuration field. Preserve the discrepancy; do not overwrite
+    paper observations. Endpoint, credential and machine-local fields are intentionally not copied.
+- id: D07-config-unified
+  paper_ref: D07
+  source_url: https://raw.githubusercontent.com/ECNU-RAIL/EduAgentQG-IPM2026/main/config_unified.py
+  retrieved_on: '2026-11-15'
+  source_type: paper_reported
+  source_kind: public_http
+  private_artifact: unknown
+  status: partial
+  source_location: DEFAULT_METHOD; GENERATION_CONFIGS; PRESET_SCENARIOS
+  source_scope: Moving author repository presets; experimental-run linkage unknown.
+  claim: Defines fast, standard and thorough generation presets with differing retrieval/evaluation settings.
+  evaluation_setting: Presets differ in batch sizes and retrieval placement; no unique historical experiment
+    preset established.
+  notes: Machine-local file locations were not copied. No code was executed.
+- id: D06-code
+  paper_ref: D06
+  source_url: https://raw.githubusercontent.com/aminsmd/QA_GEN/main/agents.py
+  retrieved_on: '2026-11-15'
+  source_type: paper_reported
+  source_kind: public_http
+  private_artifact: unknown
+  status: partial
+  source_location: CustomLLMClient.create; get_agent
+  source_scope: Moving author repository implementation; paper-run commit unknown.
+  reported_roles:
+  - role: custom client serving teacher/critic/CEO/versatile branches
+    reported_model: gpt-4o-mini
+    exact_snapshot_id: unknown
+  evaluation_setting: CustomLLMClient.create hardcodes gpt-4o-mini; wrapper accepts temperature/seed/model
+    parameters but the shown create call does not forward temperature or seed.
+  notes: Do not infer paper generator identities from this moving code. Paper final evaluation says GPT-4;
+    code concerns generation/agent client, a different role. No execution or endpoint call performed.
+- id: D06-utils
+  paper_ref: D06
+  source_url: https://raw.githubusercontent.com/aminsmd/QA_GEN/main/utils.py
+  retrieved_on: '2026-11-15'
+  source_type: paper_reported
+  source_kind: public_http
+  private_artifact: unknown
+  status: partial
+  source_location: CustomLLMClient.create
+  source_scope: Moving author repository helper; run linkage unknown.
+  claim: Custom client request also specifies gpt-4o-mini.
+  evaluation_setting: Structured-response extraction through an OpenAI-compatible client; historical sampling
+    overrides unknown.
+  notes: No credential values or endpoint settings copied; the helper was inspected as text only.
