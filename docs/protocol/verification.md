@@ -1,6 +1,6 @@
 # Verification of confirmed issue #3 fixes
 
-Implementation revision: `30e2a10ac9ec98cc54a2ec4c85aacfdab4fd1498`, on the existing PR #7 branch. The following delivery commit adds reviewer artifacts and strengthens an existing saved-display-mapping regression without changing implementation. Scientific choices remain [pending: Wenjia](pending-wenjia.md).
+Implementation revision: `30e2a10ac9ec98cc54a2ec4c85aacfdab4fd1498`, on the existing PR #7 branch. The following delivery commit adds reviewer artifacts and strengthens saved-display-mapping and portable original-data-read regressions without changing implementation. Scientific choices remain [pending: Wenjia](pending-wenjia.md).
 
 ## Executed checks
 

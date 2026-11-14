@@ -1,6 +1,6 @@
 # Paper-to-code acceptance map
 
-Implementation revision: `30e2a10ac9ec98cc54a2ec4c85aacfdab4fd1498`. The delivery commit adds this review material and a stronger saved-mapping regression, without changing that implementation. Overleaf source inspected/fetched: `57ebaff80d6b1adadcb576c949673bfa06c34c33`.
+Implementation revision: `30e2a10ac9ec98cc54a2ec4c85aacfdab4fd1498`. The delivery commit adds this review material and stronger saved-mapping and portable source-read regressions, without changing that implementation. Overleaf source inspected/fetched: `57ebaff80d6b1adadcb576c949673bfa06c34c33`.
 
 [manuscript.patch](manuscript.patch) is the complete seven-file correction against that source, not an Overleaf commit. [manifest.json](manifest.json) identifies the patch, compiled source files and PDF digest. [latexmk-output.txt](latexmk-output.txt) records the successful sanitized build. **Synchronization remains pending; no Overleaf push was made.** Scientific decisions are [pending: Wenjia](../../protocol/pending-wenjia.md).
 

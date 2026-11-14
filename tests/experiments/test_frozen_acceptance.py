@@ -64,7 +64,7 @@ class FrozenAcceptanceTests(unittest.TestCase):
                 if isinstance(file,(str,Path)) and str(source.resolve()) in str(Path(file).resolve()):
                     raise AssertionError('original data unavailable')
                 return real_open(file,*args,**kwargs)
-            with patch.object(builtins,'open',guarded),patch.object(io,'open',guarded),patch.object(socket,'socket',side_effect=AssertionError('network disabled')),patch('slidemate.experiments.frozen_judging.execute',side_effect=AssertionError('providers disabled')):
+            with patch.object(Path,'open',guarded),patch.object(builtins,'open',guarded),patch.object(io,'open',guarded),patch.object(socket,'socket',side_effect=AssertionError('network disabled')),patch('slidemate.experiments.frozen_judging.execute',side_effect=AssertionError('providers disabled')):
                 with self.assertRaises(AssertionError):(source/'inputs.json').read_text()
                 b=json.loads((Path(tmp)/'bundle.json').read_text())
                 r=[json.loads(line) for line in (Path(tmp)/'orders.jsonl').read_text().splitlines()]
