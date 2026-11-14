@@ -1,0 +1,966 @@
+# Publisher discovery only; no selection or access claim. All new source inspections: 2026-11-15 Asia/Shanghai.
+schema_version: 2
+candidates:
+- id: B-gpt-6-astra
+  record_type: candidate
+  publisher:
+    claim: OpenAI
+    status: supported
+    source_kind: public_http
+    source_url: https://developers.openai.com/api/docs/models/gpt-6-astra
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: unknown
+  family:
+    claim: GPT-6
+    status: supported
+    source_kind: public_http
+    source_url: https://developers.openai.com/api/docs/models/gpt-6-astra
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: unknown
+  exact_model_id:
+    claim: gpt-6-astra
+    status: supported
+    source_kind: public_http
+    source_url: https://developers.openai.com/api/docs/models/gpt-6-astra
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: Publisher API identifier. It is not response-observed deployment identity.
+  snapshot_or_alias_note:
+    claim: Snapshot section lists gpt-6-astra; no dated snapshot suffix is supplied.
+    status: partial
+    source_kind: public_http
+    source_url: https://developers.openai.com/api/docs/models/gpt-6-astra
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: unknown
+  release_date: &id001
+    claim: unknown
+    status: unknown
+    source_kind: unknown
+    source_url: unknown
+    private_artifact: unknown
+    retrieved_on: unknown
+    source_type: unknown
+    evaluation_setting: unknown
+    notes: Not established in this bounded publisher pass; no inference or access test was performed.
+  serving_route: *id001
+  version_guarantee: *id001
+  proposed_roles: []
+  modalities:
+    claim:
+    - text
+    - image
+    status: supported
+    source_kind: public_http
+    source_url: https://developers.openai.com/api/docs/models/gpt-6-astra
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: Text input/output; image input only.
+  context_limit:
+    claim: 1050000
+    status: supported
+    source_kind: public_http
+    source_url: https://developers.openai.com/api/docs/models/gpt-6-astra
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: Page explicitly states this context count; maximum output 128000 is separate. Workload effectiveness
+      unknown.
+  pricing:
+    fact:
+      claim: 'USD per 1M text tokens: input 10; cached input 1; cache write 12.50; output 50.'
+      status: supported
+      source_kind: public_http
+      source_url: https://developers.openai.com/api/docs/models/gpt-6-astra
+      private_artifact: unknown
+      retrieved_on: '2026-11-15'
+      source_type: vendor_claim
+      evaluation_setting: unknown
+      notes: For prompts above 272K input tokens the page states 2x input/cache and 1.5x output rates
+        for the full request; Batch/Flex 50%, Fast 2x. Actual tier, eligibility and tax unknown.
+    pricing_date: '2026-11-15'
+  access_status: *id001
+  license_and_material_terms: *id001
+  evidence:
+    frontier:
+    - *id001
+    popularity:
+    - *id001
+    generation_fit:
+    - *id001
+    judge_fit:
+    - *id001
+- id: B-gpt-6.1-sol
+  record_type: candidate
+  publisher:
+    claim: OpenAI
+    status: supported
+    source_kind: public_http
+    source_url: https://developers.openai.com/api/docs/models
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: unknown
+  family:
+    claim: GPT-6.1
+    status: supported
+    source_kind: public_http
+    source_url: https://developers.openai.com/api/docs/models
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: unknown
+  exact_model_id:
+    claim: gpt-6.1-sol
+    status: supported
+    source_kind: public_http
+    source_url: https://developers.openai.com/api/docs/models
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: Publisher API identifier. It is not response-observed deployment identity.
+  snapshot_or_alias_note:
+    claim: Catalog supplies this model ID; pinned checkpoint and update guarantee are unknown in this
+      pass.
+    status: partial
+    source_kind: public_http
+    source_url: https://developers.openai.com/api/docs/models
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: unknown
+  release_date: *id001
+  serving_route: *id001
+  version_guarantee: *id001
+  proposed_roles: []
+  modalities:
+    claim:
+    - text
+    - image
+    status: supported
+    source_kind: public_http
+    source_url: https://developers.openai.com/api/docs/models
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: Catalog states latest models have text/image input and text output.
+  context_limit:
+    claim: unknown
+    status: unknown
+    source_kind: public_http
+    source_url: https://developers.openai.com/api/docs/models
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: Catalog reports 1.05M context and 128K maximum output. Exact expansion not assumed; model detail
+      page remains a follow-up.
+  pricing:
+    fact: *id001
+    pricing_date: unknown
+  access_status: *id001
+  license_and_material_terms: *id001
+  evidence:
+    frontier:
+    - *id001
+    popularity:
+    - *id001
+    generation_fit:
+    - *id001
+    judge_fit:
+    - *id001
+- id: B-claude-fable-5-2
+  record_type: candidate
+  publisher:
+    claim: Anthropic
+    status: supported
+    source_kind: public_http
+    source_url: https://platform.claude.com/docs/en/models/fable-5-2/overview
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: unknown
+  family:
+    claim: Claude
+    status: supported
+    source_kind: public_http
+    source_url: https://platform.claude.com/docs/en/models/fable-5-2/overview
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: unknown
+  exact_model_id:
+    claim: claude-fable-5-2
+    status: supported
+    source_kind: public_http
+    source_url: https://platform.claude.com/docs/en/models/fable-5-2/overview
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: Publisher API identifier. It is not response-observed deployment identity.
+  snapshot_or_alias_note:
+    claim: Dateless versioned Claude API ID; see publisher version-policy evidence.
+    status: partial
+    source_kind: public_http
+    source_url: https://platform.claude.com/docs/en/models/fable-5-2/overview
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: unknown
+  release_date:
+    claim: '2026-11-09'
+    status: supported
+    source_kind: public_http
+    source_url: https://platform.claude.com/docs/en/models/fable-5-2/overview
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: unknown
+  serving_route: *id001
+  version_guarantee:
+    claim: Dateless current model IDs identify fixed snapshots, but serving infrastructure can change.
+    status: partial
+    source_kind: public_http
+    source_url: https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: Publisher guarantee about ID and weights, not bitwise output reproducibility.
+  proposed_roles: []
+  modalities:
+    claim:
+    - text
+    - image
+    status: supported
+    source_kind: public_http
+    source_url: https://platform.claude.com/docs/en/models/fable-5-2/overview
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: Input modalities; text output. No educational workload test.
+  context_limit:
+    claim: unknown
+    status: unknown
+    source_kind: public_http
+    source_url: https://platform.claude.com/docs/en/models/fable-5-2/overview
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: Page reports 1M context; exact expansion is not assumed. Regular maximum output is 128K.
+  pricing:
+    fact: *id001
+    pricing_date: unknown
+  access_status: *id001
+  license_and_material_terms:
+    claim: This model requires 30-day retention; zero data retention requires express Anthropic authorization.
+    status: partial
+    source_kind: public_http
+    source_url: https://platform.claude.com/docs/en/models/fable-5-2/overview
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: Service requirement from model page. Submission permission for our lectures and all other terms
+      remain unknown.
+  evidence:
+    frontier:
+    - *id001
+    popularity:
+    - *id001
+    generation_fit:
+    - *id001
+    judge_fit:
+    - *id001
+- id: B-claude-opus-5-5
+  record_type: candidate
+  publisher:
+    claim: Anthropic
+    status: supported
+    source_kind: public_http
+    source_url: https://platform.claude.com/docs/en/models/opus-5-5/overview
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: unknown
+  family:
+    claim: Claude
+    status: supported
+    source_kind: public_http
+    source_url: https://platform.claude.com/docs/en/models/opus-5-5/overview
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: unknown
+  exact_model_id:
+    claim: claude-opus-5-5
+    status: supported
+    source_kind: public_http
+    source_url: https://platform.claude.com/docs/en/models/opus-5-5/overview
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: Publisher API identifier. It is not response-observed deployment identity.
+  snapshot_or_alias_note:
+    claim: Dateless versioned Claude API ID; see publisher version-policy evidence.
+    status: partial
+    source_kind: public_http
+    source_url: https://platform.claude.com/docs/en/models/opus-5-5/overview
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: unknown
+  release_date:
+    claim: '2026-09-22'
+    status: supported
+    source_kind: public_http
+    source_url: https://platform.claude.com/docs/en/models/opus-5-5/overview
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: unknown
+  serving_route: *id001
+  version_guarantee:
+    claim: Dateless current model IDs identify fixed snapshots, but serving infrastructure can change.
+    status: partial
+    source_kind: public_http
+    source_url: https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: Publisher guarantee about ID and weights, not bitwise output reproducibility.
+  proposed_roles: []
+  modalities:
+    claim:
+    - text
+    - image
+    status: supported
+    source_kind: public_http
+    source_url: https://platform.claude.com/docs/en/models/opus-5-5/overview
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: Input modalities; text output. No educational workload test.
+  context_limit:
+    claim: unknown
+    status: unknown
+    source_kind: public_http
+    source_url: https://platform.claude.com/docs/en/models/opus-5-5/overview
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: Page reports 1M context; exact expansion is not assumed. Regular maximum output is 128K.
+  pricing:
+    fact: *id001
+    pricing_date: unknown
+  access_status: *id001
+  license_and_material_terms: *id001
+  evidence:
+    frontier:
+    - *id001
+    popularity:
+    - *id001
+    generation_fit:
+    - *id001
+    judge_fit:
+    - *id001
+- id: B-gemini-4-carbon
+  record_type: candidate
+  publisher:
+    claim: Google
+    status: supported
+    source_kind: public_http
+    source_url: https://aistudio.google.com/docs/models/gemini-4-carbon
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: unknown
+  family:
+    claim: Gemini 4
+    status: supported
+    source_kind: public_http
+    source_url: https://aistudio.google.com/docs/models/gemini-4-carbon
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: unknown
+  exact_model_id:
+    claim: gemini-4-carbon
+    status: supported
+    source_kind: public_http
+    source_url: https://aistudio.google.com/docs/models/gemini-4-carbon
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: Publisher API identifier. It is not response-observed deployment identity.
+  snapshot_or_alias_note:
+    claim: Page supplies this model code. Exact served checkpoint and update guarantee remain unknown.
+    status: partial
+    source_kind: public_http
+    source_url: https://aistudio.google.com/docs/models/gemini-4-carbon
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: unknown
+  release_date: *id001
+  serving_route: *id001
+  version_guarantee: *id001
+  proposed_roles: []
+  modalities:
+    claim:
+    - text
+    - image
+    - video
+    - audio
+    - PDF
+    status: supported
+    source_kind: public_http
+    source_url: https://aistudio.google.com/docs/models/gemini-4-carbon
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: Inputs; text output.
+  context_limit:
+    claim: 1048576
+    status: supported
+    source_kind: public_http
+    source_url: https://aistudio.google.com/docs/models/gemini-4-carbon
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: Unified input/output limit. Default synchronous output 65536; long decode up to 1048576 is
+      separately conditional.
+  pricing:
+    fact: *id001
+    pricing_date: unknown
+  access_status: *id001
+  license_and_material_terms: *id001
+  evidence:
+    frontier:
+    - *id001
+    popularity:
+    - *id001
+    generation_fit:
+    - claim: Publisher documents structured output and thinking support.
+      status: partial
+      source_kind: public_http
+      source_url: https://aistudio.google.com/docs/models/gemini-4-carbon
+      private_artifact: unknown
+      retrieved_on: '2026-11-15'
+      source_type: vendor_claim
+      evaluation_setting: Thinking levels low, medium, high. No tools, prompt or benchmark configuration
+        is selected for SlideMate.
+      notes: Feature support only, not educational generation validation.
+    judge_fit:
+    - *id001
+- id: B-gemini-4-argon
+  record_type: candidate
+  publisher:
+    claim: Google
+    status: supported
+    source_kind: public_http
+    source_url: https://aistudio.google.com/docs/models/gemini-4-argon
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: unknown
+  family:
+    claim: Gemini 4
+    status: supported
+    source_kind: public_http
+    source_url: https://aistudio.google.com/docs/models/gemini-4-argon
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: unknown
+  exact_model_id:
+    claim: gemini-4-argon
+    status: supported
+    source_kind: public_http
+    source_url: https://aistudio.google.com/docs/models/gemini-4-argon
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: Publisher API identifier. It is not response-observed deployment identity.
+  snapshot_or_alias_note:
+    claim: Versions section labels this code stable; no dated snapshot is supplied.
+    status: partial
+    source_kind: public_http
+    source_url: https://aistudio.google.com/docs/models/gemini-4-argon
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: unknown
+  release_date: *id001
+  serving_route: *id001
+  version_guarantee: *id001
+  proposed_roles: []
+  modalities:
+    claim:
+    - text
+    - image
+    - video
+    - audio
+    - PDF
+    status: supported
+    source_kind: public_http
+    source_url: https://aistudio.google.com/docs/models/gemini-4-argon
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: Inputs; text output.
+  context_limit:
+    claim: 1048576
+    status: supported
+    source_kind: public_http
+    source_url: https://aistudio.google.com/docs/models/gemini-4-argon
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: Unified input/output limit. Default synchronous output 65536; long decode up to 1048576 is
+      separately conditional.
+  pricing:
+    fact: *id001
+    pricing_date: unknown
+  access_status: *id001
+  license_and_material_terms: *id001
+  evidence:
+    frontier:
+    - *id001
+    popularity:
+    - *id001
+    generation_fit:
+    - claim: Publisher documents structured output and thinking support.
+      status: partial
+      source_kind: public_http
+      source_url: https://aistudio.google.com/docs/models/gemini-4-argon
+      private_artifact: unknown
+      retrieved_on: '2026-11-15'
+      source_type: vendor_claim
+      evaluation_setting: Thinking levels low, medium, high. No tools, prompt or benchmark configuration
+        is selected for SlideMate.
+      notes: Feature support only, not educational generation validation.
+    judge_fit:
+    - *id001
+- id: B-deepseek-flash
+  record_type: candidate
+  publisher:
+    claim: DeepSeek
+    status: supported
+    source_kind: public_http
+    source_url: https://api-docs.deepseek.com/
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: unknown
+  family:
+    claim: DeepSeek V4.1 Flash
+    status: supported
+    source_kind: public_http
+    source_url: https://api-docs.deepseek.com/
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: unknown
+  exact_model_id:
+    claim: deepseek-flash
+    status: supported
+    source_kind: public_http
+    source_url: https://api-docs.deepseek.com/
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: Publisher API identifier. It is not response-observed deployment identity.
+  snapshot_or_alias_note:
+    claim: Publisher currently maps this alias to DeepSeek-V4.1-Flash-1017; legacy aliases are redirected
+      to the same version. Do not count aliases as extra versions.
+    status: partial
+    source_kind: public_http
+    source_url: https://api-docs.deepseek.com/
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: unknown
+  release_date: *id001
+  serving_route:
+    claim: Publisher OpenAI-format base https://api.deepseek.com; Anthropic-format base https://api.deepseek.com/anthropic.
+    status: supported
+    source_kind: public_http
+    source_url: https://api-docs.deepseek.com/
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: Documented routes only, no calls; campus routes and access are separate unknowns.
+  version_guarantee: *id001
+  proposed_roles: []
+  modalities: *id001
+  context_limit:
+    claim: unknown
+    status: unknown
+    source_kind: public_http
+    source_url: https://api-docs.deepseek.com/quick_start/pricing/
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: Source reports 1M context; exact expansion and workload effectiveness are unknown in this pass.
+      No guessed integer is supplied.
+  pricing:
+    fact: *id001
+    pricing_date: unknown
+  access_status: *id001
+  license_and_material_terms: *id001
+  evidence:
+    frontier:
+    - *id001
+    popularity:
+    - *id001
+    generation_fit:
+    - claim: Publisher example uses thinking enabled with reasoning_effort high.
+      status: partial
+      source_kind: public_http
+      source_url: https://api-docs.deepseek.com/
+      private_artifact: unknown
+      retrieved_on: '2026-11-15'
+      source_type: vendor_claim
+      evaluation_setting: 'Documentation example: thinking.type=enabled, reasoning_effort=high, stream=false.
+        Not a reported benchmark setting.'
+      notes: Example configuration only; no execution or role assignment.
+    judge_fit:
+    - *id001
+- id: B-glm-5.3
+  record_type: candidate
+  publisher:
+    claim: Z.ai
+    status: supported
+    source_kind: public_http
+    source_url: https://docs.z.ai/guides/llm/glm-5.3
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: unknown
+  family:
+    claim: GLM
+    status: supported
+    source_kind: public_http
+    source_url: https://docs.z.ai/guides/llm/glm-5.3
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: unknown
+  exact_model_id:
+    claim: glm-5.3
+    status: supported
+    source_kind: public_http
+    source_url: https://docs.z.ai/guides/llm/glm-5.3
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: Publisher API identifier. It is not response-observed deployment identity.
+  snapshot_or_alias_note:
+    claim: Publisher identifies GLM-5.3 as latest flagship; same base as GLM-5.2 with post-training changes.
+      Served checkpoint is unknown.
+    status: partial
+    source_kind: public_http
+    source_url: https://docs.z.ai/guides/llm/glm-5.3
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: unknown
+  release_date: *id001
+  serving_route: *id001
+  version_guarantee: *id001
+  proposed_roles: []
+  modalities:
+    claim:
+    - text
+    status: supported
+    source_kind: public_http
+    source_url: https://docs.z.ai/guides/llm/glm-5.3
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: Publisher explicitly says text-only input.
+  context_limit:
+    claim: unknown
+    status: unknown
+    source_kind: public_http
+    source_url: https://docs.z.ai/guides/llm/glm-5.3
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: Source reports 1M context; exact expansion and workload effectiveness are unknown in this pass.
+      No guessed integer is supplied.
+  pricing:
+    fact: *id001
+    pricing_date: unknown
+  access_status: *id001
+  license_and_material_terms: *id001
+  evidence:
+    frontier:
+    - *id001
+    popularity:
+    - *id001
+    generation_fit:
+    - claim: Publisher supports reasoning only and low/high/max reasoning effort.
+      status: partial
+      source_kind: public_http
+      source_url: https://docs.z.ai/guides/llm/glm-5.3
+      private_artifact: unknown
+      retrieved_on: '2026-11-15'
+      source_type: vendor_claim
+      evaluation_setting: thinking.type=enabled; default reasoning_effort=max. This is supported/default
+        API behavior, not our experiment configuration.
+      notes: Capability documentation, not task-fit validation. Same version at multiple efforts is one
+        model.
+    judge_fit:
+    - *id001
+- id: B-mistral-large-4
+  record_type: candidate
+  publisher:
+    claim: Mistral AI
+    status: supported
+    source_kind: public_http
+    source_url: https://docs.mistral.ai/models/mistral-large-4-0
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: unknown
+  family:
+    claim: Mistral Large
+    status: supported
+    source_kind: public_http
+    source_url: https://docs.mistral.ai/models/mistral-large-4-0
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: unknown
+  exact_model_id:
+    claim: mistral-large-4
+    status: supported
+    source_kind: public_http
+    source_url: https://docs.mistral.ai/models/mistral-large-4-0
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: Publisher API identifier. It is not response-observed deployment identity.
+  snapshot_or_alias_note:
+    claim: Page shows v26.10, GA and the API ID mistral-large-4. Underlying checkpoint commit is unknown.
+    status: partial
+    source_kind: public_http
+    source_url: https://docs.mistral.ai/models/mistral-large-4-0
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: unknown
+  release_date:
+    claim: '2026-11-05'
+    status: supported
+    source_kind: public_http
+    source_url: https://docs.mistral.ai/models/mistral-large-4-0
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: Page release date; version label v26.10 is retained separately and not converted to a day.
+  serving_route: *id001
+  version_guarantee: *id001
+  proposed_roles: []
+  modalities: *id001
+  context_limit:
+    claim: unknown
+    status: unknown
+    source_kind: public_http
+    source_url: https://docs.mistral.ai/models/mistral-large-4-0
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: Source reports 1M context; exact expansion and workload effectiveness are unknown in this pass.
+      No guessed integer is supplied.
+  pricing:
+    fact:
+      claim: 'USD per 1M tokens: input 0.70; cached input 0.07; output 2.10.'
+      status: supported
+      source_kind: public_http
+      source_url: https://docs.mistral.ai/models/mistral-large-4-0
+      private_artifact: unknown
+      retrieved_on: '2026-11-15'
+      source_type: vendor_claim
+      evaluation_setting: unknown
+      notes: Displayed list rates as observed; route/tier eligibility and other rates unknown.
+    pricing_date: '2026-11-15'
+  access_status: *id001
+  license_and_material_terms:
+    claim: Mistral Ecosystem Open Weight License
+    status: partial
+    source_kind: public_http
+    source_url: https://docs.mistral.ai/models/mistral-large-4-0
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: License label only; full license and hosted-service material permission are not reviewed.
+  evidence:
+    frontier:
+    - *id001
+    popularity:
+    - *id001
+    generation_fit:
+    - *id001
+    judge_fit:
+    - *id001
+- id: B-qwen4-max-preview
+  record_type: candidate
+  publisher:
+    claim: Alibaba Cloud
+    status: supported
+    source_kind: public_http
+    source_url: https://www.alibabacloud.com/help/en/model-studio/text-generation-model
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: unknown
+  family:
+    claim: Qwen
+    status: supported
+    source_kind: public_http
+    source_url: https://www.alibabacloud.com/help/en/model-studio/text-generation-model
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: unknown
+  exact_model_id:
+    claim: qwen4-max-preview
+    status: supported
+    source_kind: public_http
+    source_url: https://www.alibabacloud.com/help/en/model-studio/text-generation-model
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: Publisher API identifier. It is not response-observed deployment identity.
+  snapshot_or_alias_note:
+    claim: Publisher catalog recommends this preview for quality; underlying checkpoint, snapshot date
+      and update guarantee are unknown.
+    status: partial
+    source_kind: public_http
+    source_url: https://www.alibabacloud.com/help/en/model-studio/text-generation-model
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: unknown
+  release_date: *id001
+  serving_route:
+    claim: Alibaba Cloud Model Studio; catalog marks qwen4-max-preview Token Plan only.
+    status: partial
+    source_kind: public_http
+    source_url: https://www.alibabacloud.com/help/en/model-studio/text-generation-model
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: Regions/methods vary. Account entitlement and exact available route unknown.
+  version_guarantee: *id001
+  proposed_roles: []
+  modalities:
+    claim:
+    - text
+    - image
+    - video
+    status: supported
+    source_kind: public_http
+    source_url: https://www.alibabacloud.com/help/en/model-studio/text-generation-model
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: Catalog supports these input types; text output.
+  context_limit:
+    claim: unknown
+    status: unknown
+    source_kind: public_http
+    source_url: https://www.alibabacloud.com/help/en/model-studio/text-generation-model
+    private_artifact: unknown
+    retrieved_on: '2026-11-15'
+    source_type: vendor_claim
+    evaluation_setting: unknown
+    notes: Source reports 1M context; exact expansion and workload effectiveness are unknown in this pass.
+      No guessed integer is supplied.
+  pricing:
+    fact: *id001
+    pricing_date: unknown
+  access_status: *id001
+  license_and_material_terms: *id001
+  evidence:
+    frontier:
+    - *id001
+    popularity:
+    - *id001
+    generation_fit:
+    - *id001
+    judge_fit:
+    - *id001
