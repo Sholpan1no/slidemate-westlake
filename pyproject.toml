@@ -14,7 +14,8 @@ dependencies = ["Pillow>=11.3.0,<13"]
 [project.optional-dependencies]
 app = ["argon2-cffi>=25.1.0,<26"]
 ingest = ["PyMuPDF>=1.26,<2"]
-test = ["pytest>=8"]
+test = ["pytest>=8", "PyYAML>=6,<7", "jsonschema>=4,<5"]
+models = ["PyYAML>=6,<7", "jsonschema>=4,<5"]
 
 [project.scripts]
 slidemate = "slidemate.cli:main"

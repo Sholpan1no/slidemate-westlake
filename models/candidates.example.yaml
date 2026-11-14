@@ -1,0 +1,54 @@
+# EXAMPLE fixtures only. No model identity, access, rate or capability is asserted.
+schema_version: 1
+candidates:
+  - id: EXAMPLE_A
+    record_type: EXAMPLE
+    publisher: &unknown
+      claim: unknown
+      status: unknown
+      source_url: unknown
+      retrieved_on: unknown
+      source_type: unknown
+      evaluation_setting: unknown
+      notes: 'EXAMPLE placeholder; no source retrieved and no model tested.'
+    family: *unknown
+    exact_model_id: *unknown
+    snapshot_or_alias_note: *unknown
+    release_date: *unknown
+    serving_route: *unknown
+    version_guarantee: *unknown
+    proposed_roles: [generator]
+    modalities: *unknown
+    context_limit: *unknown
+    pricing:
+      fact: *unknown
+      pricing_date: unknown
+    access_status: *unknown
+    license_and_material_terms: *unknown
+    evidence:
+      frontier: [*unknown]
+      popularity: [*unknown]
+      generation_fit: [*unknown]
+      judge_fit: [*unknown]
+  - id: EXAMPLE_B
+    record_type: EXAMPLE
+    publisher: *unknown
+    family: *unknown
+    exact_model_id: *unknown
+    snapshot_or_alias_note: *unknown
+    release_date: *unknown
+    serving_route: *unknown
+    version_guarantee: *unknown
+    proposed_roles: [primary_judge, second_judge]
+    modalities: *unknown
+    context_limit: *unknown
+    pricing:
+      fact: *unknown
+      pricing_date: unknown
+    access_status: *unknown
+    license_and_material_terms: *unknown
+    evidence:
+      frontier: [*unknown]
+      popularity: [*unknown]
+      generation_fit: [*unknown]
+      judge_fit: [*unknown]

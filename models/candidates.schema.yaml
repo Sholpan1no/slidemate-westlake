@@ -1,0 +1,153 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Evidence-backed candidate collection (no ranking or selection)
+type: object
+additionalProperties: false
+required: [schema_version, candidates]
+properties:
+  schema_version:
+    const: 1
+  candidates:
+    type: array
+    items:
+      $ref: '#/$defs/candidate'
+$defs:
+  evidence:
+    type: object
+    additionalProperties: false
+    required: [claim, status, source_url, retrieved_on, source_type, evaluation_setting, notes]
+    properties:
+      claim:
+        oneOf:
+          - {type: string, minLength: 1, pattern: '\S'}
+          - {type: integer, minimum: 1}
+          - type: array
+            minItems: 1
+            uniqueItems: true
+            items: {type: string, minLength: 1, pattern: '\S'}
+      status:
+        enum: [supported, partial, unknown, contradicted]
+      source_url:
+        type: string
+        anyOf:
+          - {const: unknown}
+          - {pattern: '^https?://[^\s]+$'}
+      retrieved_on:
+        anyOf:
+          - {const: unknown}
+          - {type: string, format: date}
+      source_type:
+        enum: [vendor_claim, external_evaluation, paper_reported, campus_catalog_claim, measured_locally, unknown]
+      evaluation_setting: {type: string, minLength: 1, pattern: '\S'}
+      notes: {type: string, minLength: 1, pattern: '\S'}
+    allOf:
+      - if:
+          properties:
+            claim: {const: unknown}
+        then:
+          properties:
+            status: {const: unknown}
+        else:
+          properties:
+            source_url: {type: string, pattern: '^https?://[^\s]+$'}
+            retrieved_on: {type: string, format: date, not: {const: unknown}}
+  string_fact:
+    allOf:
+      - {$ref: '#/$defs/evidence'}
+      - properties:
+          claim: {type: string}
+  list_fact:
+    allOf:
+      - {$ref: '#/$defs/evidence'}
+      - properties:
+          claim:
+            anyOf:
+              - {const: unknown}
+              - {type: array}
+  date_fact:
+    allOf:
+      - {$ref: '#/$defs/string_fact'}
+      - properties:
+          claim:
+            anyOf:
+              - {const: unknown}
+              - {type: string, format: date}
+  context_fact:
+    allOf:
+      - {$ref: '#/$defs/evidence'}
+      - properties:
+          claim:
+            anyOf:
+              - {const: unknown}
+              - {type: integer, minimum: 1}
+  pricing:
+    # Keep this envelope separate because it also records the rate's effective date.
+    type: object
+    additionalProperties: false
+    required: [fact, pricing_date]
+    properties:
+      fact: {$ref: '#/$defs/string_fact'}
+      pricing_date:
+        anyOf:
+          - {const: unknown}
+          - {type: string, format: date}
+    allOf:
+      - if:
+          properties:
+            fact:
+              properties:
+                claim: {not: {const: unknown}}
+        then:
+          properties:
+            pricing_date: {type: string, format: date, not: {const: unknown}}
+  candidate:
+    type: object
+    additionalProperties: false
+    required:
+      - id
+      - record_type
+      - publisher
+      - family
+      - exact_model_id
+      - snapshot_or_alias_note
+      - release_date
+      - serving_route
+      - version_guarantee
+      - proposed_roles
+      - modalities
+      - context_limit
+      - pricing
+      - access_status
+      - license_and_material_terms
+      - evidence
+    properties:
+      id: {type: string, minLength: 1, pattern: '\S'}
+      record_type: {enum: [EXAMPLE, candidate]}
+      publisher: {$ref: '#/$defs/string_fact'}
+      family: {$ref: '#/$defs/string_fact'}
+      exact_model_id: {$ref: '#/$defs/string_fact'}
+      snapshot_or_alias_note: {$ref: '#/$defs/string_fact'}
+      release_date: {$ref: '#/$defs/date_fact'}
+      serving_route: {$ref: '#/$defs/string_fact'}
+      version_guarantee: {$ref: '#/$defs/string_fact'}
+      proposed_roles:
+        type: array
+        uniqueItems: true
+        items: {enum: [generator, primary_judge, second_judge]}
+      modalities: {$ref: '#/$defs/list_fact'}
+      context_limit: {$ref: '#/$defs/context_fact'}
+      pricing: {$ref: '#/$defs/pricing'}
+      access_status: {$ref: '#/$defs/string_fact'}
+      license_and_material_terms: {$ref: '#/$defs/string_fact'}
+      evidence:
+        type: object
+        additionalProperties: false
+        required: [frontier, popularity, generation_fit, judge_fit]
+        properties:
+          frontier: {$ref: '#/$defs/evidence_block'}
+          popularity: {$ref: '#/$defs/evidence_block'}
+          generation_fit: {$ref: '#/$defs/evidence_block'}
+          judge_fit: {$ref: '#/$defs/evidence_block'}
+  evidence_block:
+    type: array
+    minItems: 1
+    items: {$ref: '#/$defs/evidence'}
