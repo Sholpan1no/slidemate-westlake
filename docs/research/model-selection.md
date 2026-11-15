@@ -1,20 +1,20 @@
 # Model selection: criteria and search plan
 
-Status: criteria revised on 2026-11-15 after Sholpan rejected the expensive PR #9 proposals and set a total USD 50 cap for five lectures. See the [budget revision](model-selection-table.md). No model has been selected, no endpoint has been tested for this document, and no paid or scored run is authorized here. Numerical search targets and expansion designs below are proposals, not an approved experimental allocation.
+Status: candidate selection for issue #4, revised 2026-11-15. The [model comparison](model-selection-table.md) records exact identities, proposed roles and supporting evidence. No configuration is execution-ready; experimental allocations remain proposals pending review.
 
-Owner: Sholpan prepares evidence and recommendations. Wenjia selects model versions and approves allocations within Sholpan's current USD 50 ceiling under [#1](https://github.com/Sholpan1no/slidemate-westlake/issues/1). The delivery belongs to [#4](https://github.com/Sholpan1no/slidemate-westlake/issues/4), depends on the [#3 protocol](https://github.com/Sholpan1no/slidemate-westlake/blob/dea1c44fa300d16bf4d84d58129ab412479b14bd/docs/protocol/contract-v1.md), and supplies fixed judge outputs for later [#5 human validation](https://github.com/Sholpan1no/slidemate-westlake/issues/5).
+Owner: Sholpan prepares evidence and recommendations. Wenjia selects model versions and approves experimental allocations under [#1](https://github.com/Sholpan1no/slidemate-westlake/issues/1). The delivery belongs to [#4](https://github.com/Sholpan1no/slidemate-westlake/issues/4), depends on the [#3 protocol](https://github.com/Sholpan1no/slidemate-westlake/blob/dea1c44fa300d16bf4d84d58129ab412479b14bd/docs/protocol/contract-v1.md), and supplies fixed judge outputs for later [#5 human validation](https://github.com/Sholpan1no/slidemate-westlake/issues/5).
 
 ## Objective and supervisor priorities
 
 Choose a reproducible, accessible configuration that tests SlideMate with strong, recognizable contemporary models and fits an agreed budget. Sholpan reports the professor's priorities as popular models, frontier capability, and broader model coverage to strengthen the paper's interest and evidence.
 
-Keep these evidence dimensions separate, with the current resource cap taking priority:
+Evaluate these evidence dimensions alongside access, task requirements and available resources:
 
 - **Recognition and adoption:** document why readers will recognize the model or family, using dated research usage and adoption evidence.
 - **Capability, with frontier standing optional:** establish the standing of the exact version and inference configuration in relevant evaluations. A famous family, recent release, large parameter count, or vendor's “frontier” label alone is insufficient.
 - **Breadth with a purpose:** each additional tested model must answer an identified research question. More generator backbones can test portability; a second judge tests evaluation sensitivity. Neither more aliases nor more models automatically establishes validity or independent replication.
 
-The current selection starts with the USD 50 total resource constraint, verified access, and task suitability. Recognizable efficient models used by related educational projects belong in the core search. Frontier-only generator/judge selection is no longer a requirement: it produced unaffordable proposals without establishing task-specific judge validity. A premium reference can be considered only if it has a defined purpose and fits the same total cap. Do not call an efficient candidate frontier without evidence. The earlier ten-repeat design remains explicit; a one-repeat feasibility proposal does not amend the experiment protocol.
+Select exact model versions by task suitability, reproducible identity, verified access and operational feasibility. Include efficient models used in related educational systems. Frontier standing is supplementary evidence rather than an admission rule or a substitute for educational judge validation. Each additional model must serve a defined experimental purpose. Workload changes require an explicit experimental decision.
 
 ## Roles and controls
 
@@ -39,9 +39,9 @@ Desk-research candidates may have unknown access or identity, but they cannot be
 
 If the endpoint cannot pin a revision, mark the version guarantee as limited and request operator clarification. A moving alias alone is unresolved. Any accepted residual limitation must be documented in the recommendation and reviewed by Wenjia; do not silently claim an immutable model.
 
-### 2. Capability evidence within the budget
+### 2. Capability evidence
 
-Use a dated selection cutoff and evaluate exact versions, not brands. Prioritize evidence from lecture-grounded generation, criticism and educational evaluation, plus role-relevant external evaluations. The earlier top-ten/frontier screen is withdrawn as a core admission rule. Record limits of evidence, price, lifecycle and the complete deployment identity; neither a high rank nor a low price validates a judge.
+Use a dated selection cutoff and evaluate exact versions, not brands. Prioritize evidence from lecture-grounded generation, criticism and educational evaluation, plus role-relevant external evaluations. Record limits of evidence, price, lifecycle and the complete deployment identity; neither a high rank nor a low price validates a judge.
 
 Do not count multiple reasoning-effort settings of one version as distinct models. Keep the actual evaluated setting, tools, prompts, inference budget and uncertainty where available. Two sites repeating the same vendor result are not two independent evaluations. A new flagship without external evidence can enter the longlist as provisional, not as a verified frontier selection.
 
@@ -126,7 +126,9 @@ Propose a separately budgeted extension with **two or three generator families**
 
 Choose the expanded model roster and analysis before its scored outcomes. Use the operational pilot to estimate feasibility, including null/unfavorable results; do not expand only the configurations that favor SlideMate. Additional models are not additional independent lecture clusters or human participants, and five lectures do not establish broad generalization.
 
-## Workload and budget accounting
+## Workload and resource accounting
+
+The current resource ceiling is USD 50 total for five lectures. The [supporting workload analysis](model-selection-feasibility.md) distinguishes the ten-repeat design from a one-repeat feasibility proposal; either requires complete component accounting before execution.
 
 For `P` frozen pairs and `J` judges, two fresh presentation orders require `2 * J * P` base judge requests. With two judges this is `4P`, before retries and other metrics. Across generator blocks use `4 * sum(P_g)`; pair yield may differ between blocks. Keep planned pair counts as scenarios until actual matching.
 
