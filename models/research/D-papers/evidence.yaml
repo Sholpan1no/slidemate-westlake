@@ -242,6 +242,20 @@ author_config_observations:
   notes: These defaults differ from the paper’s homogeneous backbone description/top-p 0.9. Solver comment
     also names a different model from its configuration field. Preserve the discrepancy; do not overwrite
     paper observations. Endpoint, credential and machine-local fields are intentionally not copied.
+  pinned_verification:
+    source_url: https://raw.githubusercontent.com/ECNU-RAIL/EduAgentQG-IPM2026/365a6aa496c7d69cf44f424027c1a5a1eb3a6b59/config.py
+    commit: 365a6aa496c7d69cf44f424027c1a5a1eb3a6b59
+    sha256: 441cb545af412990c63ef06c7c50e4fa4483a7cd1765423e85261b25719056b2
+    retrieved_on: '2026-11-15'
+    claim_check: confirmed
+    paper_run_linkage: unknown
+    earlier_bytes_match: unknown
+    verification_notes: Lines 30–108, 135–180, 248–261 confirm static role/model fields and Writer 1.0/0.95
+      versus Planner 1.0/0.9. Solver comment at 145 differs from its model field at 98. Model-switch helpers
+      at 291–405 can mutate defaults; actual invocation is unknown. Original moving-URL retrieval is preserved.
+      Earlier retrieved bytes were not archived; this pin identifies newly inspected bytes, not a reconstruction
+      of that observation.
+
 - id: D07-config-unified
   paper_ref: D07
   source_url: https://raw.githubusercontent.com/ECNU-RAIL/EduAgentQG-IPM2026/main/config_unified.py
@@ -256,6 +270,19 @@ author_config_observations:
   evaluation_setting: Presets differ in batch sizes and retrieval placement; no unique historical experiment
     preset established.
   notes: Machine-local file locations were not copied. No code was executed.
+  pinned_verification:
+    source_url: https://raw.githubusercontent.com/ECNU-RAIL/EduAgentQG-IPM2026/365a6aa496c7d69cf44f424027c1a5a1eb3a6b59/config_unified.py
+    commit: 365a6aa496c7d69cf44f424027c1a5a1eb3a6b59
+    sha256: bd679d56661665f3cec9bde890d30be5e5c127566e146e4004117f2bf3233411
+    retrieved_on: '2026-11-15'
+    claim_check: confirmed
+    paper_run_linkage: unknown
+    earlier_bytes_match: unknown
+    verification_notes: 'Lines 10, 35–74 and 78–121 confirm default method and fast/standard/thorough presets:
+      batch 1/5/3, no RAG/planner RAG/writer RAG, binary/binary/score evaluation. No unique experiment preset
+      is established. Original moving-URL retrieval is preserved. Earlier retrieved bytes were not archived;
+      this pin identifies newly inspected bytes, not a reconstruction of that observation.'
+
 - id: D06-code
   paper_ref: D06
   source_url: https://raw.githubusercontent.com/aminsmd/QA_GEN/main/agents.py
@@ -274,6 +301,20 @@ author_config_observations:
     parameters but the shown create call does not forward temperature or seed.
   notes: Do not infer paper generator identities from this moving code. Paper final evaluation says GPT-4;
     code concerns generation/agent client, a different role. No execution or endpoint call performed.
+  pinned_verification:
+    source_url: https://raw.githubusercontent.com/aminsmd/QA_GEN/0f86a8cc5cd20bc2f7545dc6cabc4751104d12ea/agents.py
+    commit: 0f86a8cc5cd20bc2f7545dc6cabc4751104d12ea
+    sha256: c4c11799c3ff2e1a89465096bb94c8b1c665223c7cf9a7b791208404a0723213
+    retrieved_on: '2026-11-15'
+    claim_check: confirmed
+    paper_run_linkage: unknown
+    earlier_bytes_match: unknown
+    verification_notes: Lines 284–294 hardcode gpt-4o-mini and forward messages and response_model, without
+      temperature or seed. Lines 352–410 bind teacher/critic/CEO/versatile clients and accept wrapper model/temperature/seed.
+      Static request code is confirmed, not a historical execution. Original moving-URL retrieval is preserved.
+      Earlier retrieved bytes were not archived; this pin identifies newly inspected bytes, not a reconstruction
+      of that observation.
+
 - id: D06-utils
   paper_ref: D06
   source_url: https://raw.githubusercontent.com/aminsmd/QA_GEN/main/utils.py
@@ -288,3 +329,15 @@ author_config_observations:
   evaluation_setting: Structured-response extraction through an OpenAI-compatible client; historical sampling
     overrides unknown.
   notes: No credential values or endpoint settings copied; the helper was inspected as text only.
+  pinned_verification:
+    source_url: https://raw.githubusercontent.com/aminsmd/QA_GEN/0f86a8cc5cd20bc2f7545dc6cabc4751104d12ea/utils.py
+    commit: 0f86a8cc5cd20bc2f7545dc6cabc4751104d12ea
+    sha256: eadbdce6e58200358092c02f0ad342f98f3d8e7cf11b807a049173008d7b8dc8
+    retrieved_on: '2026-11-15'
+    claim_check: confirmed
+    paper_run_linkage: unknown
+    earlier_bytes_match: unknown
+    verification_notes: Lines 61–71 confirm gpt-4o-mini in structured-response client. Additional evaluation
+      helper calls at 279, 305, 332, 360, 386 and 412 also name gpt-4o-mini; no paper-run linkage or historical
+      sampling override is established. Original moving-URL retrieval is preserved. Earlier retrieved bytes
+      were not archived; this pin identifies newly inspected bytes, not a reconstruction of that observation.

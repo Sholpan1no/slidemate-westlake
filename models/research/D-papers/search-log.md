@@ -70,3 +70,28 @@ reconstructed in this pass; code URLs on main are moving references, inspected
 on the recorded date. Exact API snapshots and immutable checkpoint revisions
 remain unknown unless an explicitly reported identifier is preserved. Requests
 for resolving those identities require further desk inspection, not model calls.
+
+## Commit-pin verification — 2026-11-15 (Asia/Shanghai)
+
+Resolved the two author repositories' `main` references via GitHub's commits
+API, then retrieved each file through the contents API with that explicit SHA.
+Read the returned bytes as text; no author code was imported or executed.
+`pinned_verification` in each observation records the immutable raw URL, commit,
+SHA-256, date, line locators and result. Original moving URLs, retrieval dates,
+claims and discrepancies remain unchanged. No earlier file-byte archive exists
+in these research artifacts, so equivalence to the earlier retrieval is unknown.
+A current commit is not a reconstructed paper-run commit.
+
+- `ECNU-RAIL/EduAgentQG-IPM2026` commit
+  `365a6aa496c7d69cf44f424027c1a5a1eb3a6b59`: inspected `config.py`
+  and `config_unified.py`. Static defaults, model/comment discrepancy, sampling
+  differences and presets are confirmed at this revision. Additional model-switch
+  helpers can mutate the defaults; no actual invoked configuration is established.
+- `aminsmd/QA_GEN` commit `0f86a8cc5cd20bc2f7545dc6cabc4751104d12ea`:
+  inspected `agents.py` and `utils.py`. Both custom request clients specify
+  `gpt-4o-mini`; the shown requests omit temperature/seed forwarding. Additional
+  evaluation helpers in utils also name that alias. This does not resolve D06's
+  historical generator identity or replace its paper-reported GPT-4 evaluator.
+
+Only public revision metadata, hashes and safe claim locators enter Git. Full
+source copies and any endpoint/credential/machine fields are excluded.

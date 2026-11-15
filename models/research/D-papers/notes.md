@@ -32,3 +32,11 @@ Next desk steps: pin author repository revisions, resolve D02 identifier
 contradictions without guessing, inspect D08 methods through an accessible
 original source, and trace evaluator bindings and inference budgets for D05/D06.
 No model execution is needed for those steps.
+
+Commit-pin follow-up (2026-11-15): all four author observations now retain a
+separate `pinned_verification`; see the search log for retrieval method and
+`evidence.yaml` for URLs, hashes and inspected line locations. Their static
+claims are confirmed in the newly pinned files. Earlier-byte equivalence and
+paper-run linkage remain unknown. Model-switch helpers in D07 further limit
+inference from static defaults. The original next-step instruction to pin
+revisions is completed; the other identity/access follow-ups remain open.
