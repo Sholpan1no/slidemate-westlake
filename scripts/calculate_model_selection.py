@@ -166,9 +166,28 @@ def main(argv=None):
     parser.add_argument("--input", type=Path, default=DEFAULT_INPUT)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--details", action="store_true", help="include every component's calls and cost")
+    parser.add_argument("--repeats", type=int, help="sensitivity only; does not change the experiment protocol")
+    parser.add_argument("--judge-output-tokens", type=int, help="billable output per judge call, including reasoning")
     args = parser.parse_args(argv)
+    if args.repeats is not None and args.repeats < 1:
+        parser.error("--repeats must be positive")
+    if args.judge_output_tokens is not None and args.judge_output_tokens < 1:
+        parser.error("--judge-output-tokens must be positive")
     data = json.loads(args.input.read_text())
+    overrides = {}
+    if args.repeats is not None:
+        cell = {"value": args.repeats, "classification": "assumption",
+                "evidence_ref": "CLI sensitivity override; not a protocol decision"}
+        data["workload"]["repeats"] = cell
+        overrides["repeats"] = cell
+    if args.judge_output_tokens is not None:
+        cell = {"value": args.judge_output_tokens, "classification": "assumption",
+                "evidence_ref": "CLI output-budget sensitivity; includes all billable reasoning"}
+        for name in ("primary_pairwise", "second_pairwise"):
+            data["token_budgets"][name]["output"] = cell
+        overrides["judge_output_tokens"] = cell
     output = calculate(data)
+    output["scenario_overrides"] = overrides
     output["requested_caps"] = data["requested_caps"]
     if not args.details:
         output["results"] = [{key: val for key, val in row.items() if key not in {"stages", "caps"}}

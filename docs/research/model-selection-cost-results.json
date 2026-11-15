@@ -1,5 +1,5 @@
 {
-  "calculator_sha256": "8b39184fd83d6b3665b637011084f5d0d301bf9d411e819d146d6916593e21e0",
+  "calculator_sha256": "7fef68e9890fa5811d71d6fdad88f1c0f57556d2fe90ce758152e06fe809dd9e",
   "classification_legend": [
     "assumption",
     "calculated",
@@ -7,7 +7,22 @@
     "unknown"
   ],
   "family_checks": {
-    "backup": {
+    "budget_backup": {
+      "evaluated_system_families": {
+        "Auto-Slides question stage": "GLM",
+        "Auto-Slides upstream stage": "unknown",
+        "Bloom-CoT": "GLM",
+        "NotebookLM": "unknown",
+        "Plain LLM": "GLM",
+        "SlideMate": "GLM"
+      },
+      "overall": "unknown",
+      "primary_different_from_all_evaluated_systems": "unknown",
+      "reason": "NotebookLM and upstream Auto-Slides families are unresolved; family groups are conservative planning groups, not deployment identities.",
+      "simulated_student_family": "Qwen",
+      "third_family_among_generator_and_judges": "yes"
+    },
+    "budget_primary": {
       "evaluated_system_families": {
         "Auto-Slides question stage": "DeepSeek",
         "Auto-Slides upstream stage": "unknown",
@@ -19,26 +34,11 @@
       "overall": "unknown",
       "primary_different_from_all_evaluated_systems": "unknown",
       "reason": "NotebookLM and upstream Auto-Slides families are unresolved; family groups are conservative planning groups, not deployment identities.",
-      "simulated_student_family": "Mistral",
-      "third_family_among_generator_and_judges": "yes"
-    },
-    "primary": {
-      "evaluated_system_families": {
-        "Auto-Slides question stage": "GPT",
-        "Auto-Slides upstream stage": "unknown",
-        "Bloom-CoT": "GPT",
-        "NotebookLM": "unknown",
-        "Plain LLM": "GPT",
-        "SlideMate": "GPT"
-      },
-      "overall": "unknown",
-      "primary_different_from_all_evaluated_systems": "unknown",
-      "reason": "NotebookLM and upstream Auto-Slides families are unresolved; family groups are conservative planning groups, not deployment identities.",
-      "simulated_student_family": "Mistral",
+      "simulated_student_family": "Qwen",
       "third_family_among_generator_and_judges": "yes"
     }
   },
-  "input_sha256": "d0f5901b210ab9b9cd1c577f4cc6b2cf337af9a2be2eb6509eb9165f0ef301de",
+  "input_sha256": "0ebb413c387107cd4cbce52fdc38eb679df502a01130fd505813257304415536",
   "limits": [
     "Decision scenarios, not approved experiment configs or measured costs.",
     "Core subtotals are not full-pipeline estimates or recommended spending caps.",
@@ -64,9 +64,9 @@
       "value": "unknown"
     },
     "spending_usd": {
-      "classification": "unknown",
-      "evidence_ref": "Wenjia decision required for both one and five lectures",
-      "value": "unknown"
+      "classification": "sourced",
+      "evidence_ref": "Explicit user instruction: total five-lecture generation and evaluation budget <= USD 50 on 2026-11-15.",
+      "value": 50
     }
   },
   "results": [
@@ -83,7 +83,7 @@
         "reason": "at least one required input is unknown",
         "value": "unknown"
       },
-      "configuration": "primary",
+      "configuration": "budget_primary",
       "lectures": {
         "classification": "assumption",
         "evidence_ref": "User requested one-lecture estimate",
@@ -92,17 +92,17 @@
       "pairwise_calls": {
         "classification": "calculated",
         "formula": "2*J*P=4P",
-        "value": "9600"
+        "value": "960"
       },
       "priced_core_calls": {
         "classification": "calculated",
         "formula": "sum(core stage calls), excluding unresolved components",
-        "value": "10360"
+        "value": "1036"
       },
       "priced_core_subtotal_usd": {
         "classification": "calculated",
         "formula": "sum(authoring and pairwise token costs); excludes unresolved stages",
-        "value": "947.18"
+        "value": "4.715688"
       },
       "runtime_seconds": {
         "classification": "unknown",
@@ -114,7 +114,7 @@
       "scenario_pairs": {
         "classification": "calculated",
         "formula": "L*R*language_variants*opponents*retained_questions; assumes complete matching",
-        "value": "2400"
+        "value": "240"
       }
     },
     {
@@ -130,7 +130,7 @@
         "reason": "at least one required input is unknown",
         "value": "unknown"
       },
-      "configuration": "primary",
+      "configuration": "budget_primary",
       "lectures": {
         "classification": "assumption",
         "evidence_ref": "User requested one-lecture estimate",
@@ -139,17 +139,17 @@
       "pairwise_calls": {
         "classification": "calculated",
         "formula": "2*J*P=4P",
-        "value": "9600"
+        "value": "960"
       },
       "priced_core_calls": {
         "classification": "calculated",
         "formula": "sum(core stage calls), excluding unresolved components",
-        "value": "11560"
+        "value": "1156"
       },
       "priced_core_subtotal_usd": {
         "classification": "calculated",
         "formula": "sum(authoring and pairwise token costs); excludes unresolved stages",
-        "value": "966.98"
+        "value": "4.976688"
       },
       "runtime_seconds": {
         "classification": "unknown",
@@ -161,7 +161,7 @@
       "scenario_pairs": {
         "classification": "calculated",
         "formula": "L*R*language_variants*opponents*retained_questions; assumes complete matching",
-        "value": "2400"
+        "value": "240"
       }
     },
     {
@@ -177,7 +177,7 @@
         "reason": "at least one required input is unknown",
         "value": "unknown"
       },
-      "configuration": "primary",
+      "configuration": "budget_primary",
       "lectures": {
         "classification": "assumption",
         "evidence_ref": "User requested one-lecture estimate",
@@ -186,17 +186,17 @@
       "pairwise_calls": {
         "classification": "calculated",
         "formula": "2*J*P=4P",
-        "value": "9600"
+        "value": "960"
       },
       "priced_core_calls": {
         "classification": "calculated",
         "formula": "sum(core stage calls), excluding unresolved components",
-        "value": "13960"
+        "value": "1396"
       },
       "priced_core_subtotal_usd": {
         "classification": "calculated",
         "formula": "sum(authoring and pairwise token costs); excludes unresolved stages",
-        "value": "1006.58"
+        "value": "5.498688"
       },
       "runtime_seconds": {
         "classification": "unknown",
@@ -208,7 +208,7 @@
       "scenario_pairs": {
         "classification": "calculated",
         "formula": "L*R*language_variants*opponents*retained_questions; assumes complete matching",
-        "value": "2400"
+        "value": "240"
       }
     },
     {
@@ -224,7 +224,7 @@
         "reason": "at least one required input is unknown",
         "value": "unknown"
       },
-      "configuration": "primary",
+      "configuration": "budget_primary",
       "lectures": {
         "classification": "assumption",
         "evidence_ref": "User requested five-lecture estimate",
@@ -233,17 +233,17 @@
       "pairwise_calls": {
         "classification": "calculated",
         "formula": "2*J*P=4P",
-        "value": "48000"
+        "value": "4800"
       },
       "priced_core_calls": {
         "classification": "calculated",
         "formula": "sum(core stage calls), excluding unresolved components",
-        "value": "51800"
+        "value": "5180"
       },
       "priced_core_subtotal_usd": {
         "classification": "calculated",
         "formula": "sum(authoring and pairwise token costs); excludes unresolved stages",
-        "value": "4735.90"
+        "value": "23.57844"
       },
       "runtime_seconds": {
         "classification": "unknown",
@@ -255,7 +255,7 @@
       "scenario_pairs": {
         "classification": "calculated",
         "formula": "L*R*language_variants*opponents*retained_questions; assumes complete matching",
-        "value": "12000"
+        "value": "1200"
       }
     },
     {
@@ -271,7 +271,7 @@
         "reason": "at least one required input is unknown",
         "value": "unknown"
       },
-      "configuration": "primary",
+      "configuration": "budget_primary",
       "lectures": {
         "classification": "assumption",
         "evidence_ref": "User requested five-lecture estimate",
@@ -280,17 +280,17 @@
       "pairwise_calls": {
         "classification": "calculated",
         "formula": "2*J*P=4P",
-        "value": "48000"
+        "value": "4800"
       },
       "priced_core_calls": {
         "classification": "calculated",
         "formula": "sum(core stage calls), excluding unresolved components",
-        "value": "57800"
+        "value": "5780"
       },
       "priced_core_subtotal_usd": {
         "classification": "calculated",
         "formula": "sum(authoring and pairwise token costs); excludes unresolved stages",
-        "value": "4834.90"
+        "value": "24.88344"
       },
       "runtime_seconds": {
         "classification": "unknown",
@@ -302,7 +302,7 @@
       "scenario_pairs": {
         "classification": "calculated",
         "formula": "L*R*language_variants*opponents*retained_questions; assumes complete matching",
-        "value": "12000"
+        "value": "1200"
       }
     },
     {
@@ -318,7 +318,7 @@
         "reason": "at least one required input is unknown",
         "value": "unknown"
       },
-      "configuration": "primary",
+      "configuration": "budget_primary",
       "lectures": {
         "classification": "assumption",
         "evidence_ref": "User requested five-lecture estimate",
@@ -327,17 +327,17 @@
       "pairwise_calls": {
         "classification": "calculated",
         "formula": "2*J*P=4P",
-        "value": "48000"
+        "value": "4800"
       },
       "priced_core_calls": {
         "classification": "calculated",
         "formula": "sum(core stage calls), excluding unresolved components",
-        "value": "69800"
+        "value": "6980"
       },
       "priced_core_subtotal_usd": {
         "classification": "calculated",
         "formula": "sum(authoring and pairwise token costs); excludes unresolved stages",
-        "value": "5032.90"
+        "value": "27.49344"
       },
       "runtime_seconds": {
         "classification": "unknown",
@@ -349,7 +349,7 @@
       "scenario_pairs": {
         "classification": "calculated",
         "formula": "L*R*language_variants*opponents*retained_questions; assumes complete matching",
-        "value": "12000"
+        "value": "1200"
       }
     },
     {
@@ -365,7 +365,7 @@
         "reason": "at least one required input is unknown",
         "value": "unknown"
       },
-      "configuration": "backup",
+      "configuration": "budget_backup",
       "lectures": {
         "classification": "assumption",
         "evidence_ref": "User requested one-lecture estimate",
@@ -374,17 +374,17 @@
       "pairwise_calls": {
         "classification": "calculated",
         "formula": "2*J*P=4P",
-        "value": "9600"
+        "value": "960"
       },
       "priced_core_calls": {
         "classification": "calculated",
         "formula": "sum(core stage calls), excluding unresolved components",
-        "value": "10360"
+        "value": "1036"
       },
       "priced_core_subtotal_usd": {
         "classification": "calculated",
         "formula": "sum(authoring and pairwise token costs); excludes unresolved stages",
-        "value": "678.534"
+        "value": "7.105444"
       },
       "runtime_seconds": {
         "classification": "unknown",
@@ -396,7 +396,7 @@
       "scenario_pairs": {
         "classification": "calculated",
         "formula": "L*R*language_variants*opponents*retained_questions; assumes complete matching",
-        "value": "2400"
+        "value": "240"
       }
     },
     {
@@ -412,7 +412,7 @@
         "reason": "at least one required input is unknown",
         "value": "unknown"
       },
-      "configuration": "backup",
+      "configuration": "budget_backup",
       "lectures": {
         "classification": "assumption",
         "evidence_ref": "User requested one-lecture estimate",
@@ -421,17 +421,17 @@
       "pairwise_calls": {
         "classification": "calculated",
         "formula": "2*J*P=4P",
-        "value": "9600"
+        "value": "960"
       },
       "priced_core_calls": {
         "classification": "calculated",
         "formula": "sum(core stage calls), excluding unresolved components",
-        "value": "11560"
+        "value": "1156"
       },
       "priced_core_subtotal_usd": {
         "classification": "calculated",
         "formula": "sum(authoring and pairwise token costs); excludes unresolved stages",
-        "value": "681.144"
+        "value": "7.223944"
       },
       "runtime_seconds": {
         "classification": "unknown",
@@ -443,7 +443,7 @@
       "scenario_pairs": {
         "classification": "calculated",
         "formula": "L*R*language_variants*opponents*retained_questions; assumes complete matching",
-        "value": "2400"
+        "value": "240"
       }
     },
     {
@@ -459,7 +459,7 @@
         "reason": "at least one required input is unknown",
         "value": "unknown"
       },
-      "configuration": "backup",
+      "configuration": "budget_backup",
       "lectures": {
         "classification": "assumption",
         "evidence_ref": "User requested one-lecture estimate",
@@ -468,17 +468,17 @@
       "pairwise_calls": {
         "classification": "calculated",
         "formula": "2*J*P=4P",
-        "value": "9600"
+        "value": "960"
       },
       "priced_core_calls": {
         "classification": "calculated",
         "formula": "sum(core stage calls), excluding unresolved components",
-        "value": "13960"
+        "value": "1396"
       },
       "priced_core_subtotal_usd": {
         "classification": "calculated",
         "formula": "sum(authoring and pairwise token costs); excludes unresolved stages",
-        "value": "686.364"
+        "value": "7.460944"
       },
       "runtime_seconds": {
         "classification": "unknown",
@@ -490,7 +490,7 @@
       "scenario_pairs": {
         "classification": "calculated",
         "formula": "L*R*language_variants*opponents*retained_questions; assumes complete matching",
-        "value": "2400"
+        "value": "240"
       }
     },
     {
@@ -506,7 +506,7 @@
         "reason": "at least one required input is unknown",
         "value": "unknown"
       },
-      "configuration": "backup",
+      "configuration": "budget_backup",
       "lectures": {
         "classification": "assumption",
         "evidence_ref": "User requested five-lecture estimate",
@@ -515,17 +515,17 @@
       "pairwise_calls": {
         "classification": "calculated",
         "formula": "2*J*P=4P",
-        "value": "48000"
+        "value": "4800"
       },
       "priced_core_calls": {
         "classification": "calculated",
         "formula": "sum(core stage calls), excluding unresolved components",
-        "value": "51800"
+        "value": "5180"
       },
       "priced_core_subtotal_usd": {
         "classification": "calculated",
         "formula": "sum(authoring and pairwise token costs); excludes unresolved stages",
-        "value": "3392.67"
+        "value": "35.52722"
       },
       "runtime_seconds": {
         "classification": "unknown",
@@ -537,7 +537,7 @@
       "scenario_pairs": {
         "classification": "calculated",
         "formula": "L*R*language_variants*opponents*retained_questions; assumes complete matching",
-        "value": "12000"
+        "value": "1200"
       }
     },
     {
@@ -553,7 +553,7 @@
         "reason": "at least one required input is unknown",
         "value": "unknown"
       },
-      "configuration": "backup",
+      "configuration": "budget_backup",
       "lectures": {
         "classification": "assumption",
         "evidence_ref": "User requested five-lecture estimate",
@@ -562,17 +562,17 @@
       "pairwise_calls": {
         "classification": "calculated",
         "formula": "2*J*P=4P",
-        "value": "48000"
+        "value": "4800"
       },
       "priced_core_calls": {
         "classification": "calculated",
         "formula": "sum(core stage calls), excluding unresolved components",
-        "value": "57800"
+        "value": "5780"
       },
       "priced_core_subtotal_usd": {
         "classification": "calculated",
         "formula": "sum(authoring and pairwise token costs); excludes unresolved stages",
-        "value": "3405.72"
+        "value": "36.11972"
       },
       "runtime_seconds": {
         "classification": "unknown",
@@ -584,7 +584,7 @@
       "scenario_pairs": {
         "classification": "calculated",
         "formula": "L*R*language_variants*opponents*retained_questions; assumes complete matching",
-        "value": "12000"
+        "value": "1200"
       }
     },
     {
@@ -600,7 +600,7 @@
         "reason": "at least one required input is unknown",
         "value": "unknown"
       },
-      "configuration": "backup",
+      "configuration": "budget_backup",
       "lectures": {
         "classification": "assumption",
         "evidence_ref": "User requested five-lecture estimate",
@@ -609,17 +609,17 @@
       "pairwise_calls": {
         "classification": "calculated",
         "formula": "2*J*P=4P",
-        "value": "48000"
+        "value": "4800"
       },
       "priced_core_calls": {
         "classification": "calculated",
         "formula": "sum(core stage calls), excluding unresolved components",
-        "value": "69800"
+        "value": "6980"
       },
       "priced_core_subtotal_usd": {
         "classification": "calculated",
         "formula": "sum(authoring and pairwise token costs); excludes unresolved stages",
-        "value": "3431.82"
+        "value": "37.30472"
       },
       "runtime_seconds": {
         "classification": "unknown",
@@ -631,9 +631,10 @@
       "scenario_pairs": {
         "classification": "calculated",
         "formula": "L*R*language_variants*opponents*retained_questions; assumes complete matching",
-        "value": "12000"
+        "value": "1200"
       }
     }
   ],
-  "scope": "Conditional four-role, ten-repeat decision proposal requested by user; not an execution configuration or claim about current PDF protocol."
+  "scenario_overrides": {},
+  "scope": "Budget-first desk research under user cap USD 50 for five lectures. One-repeat feasibility proposal only; the earlier ten-repeat experiment is not silently changed. No inference authorized."
 }

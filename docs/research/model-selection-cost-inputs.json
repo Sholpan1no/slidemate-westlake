@@ -1,5 +1,5 @@
 {
-  "scope": "Conditional four-role, ten-repeat decision proposal requested by user; not an execution configuration or claim about current PDF protocol.",
+  "scope": "Budget-first desk research under user cap USD 50 for five lectures. One-repeat feasibility proposal only; the earlier ten-repeat experiment is not silently changed. No inference authorized.",
   "provenance": {
     "repository_sha": "a2dec2ff145fc176a80d5c4c2d809dc87380cb8b",
     "observed_on": "2026-11-15",
@@ -26,7 +26,10 @@
       "src/slidemate/core/pipelines/authoring.py": "cc9053eb48d3da0184b6f746536caf0f14a3449bbdc68da80266200f25d3e323",
       "experiments/configs/baselines_authoring.json": "027f0582f7584174047bc94a5433d0256ec7a924fe83dc96ce0f4d32812a9646",
       "src/slidemate/core/policy.py": "9c28270fb227e1b4110fa4003dea017594589723a95cbec6b49aaeedc0d020f9"
-    }
+    },
+    "supersedes_pr_head": "c87263cdc5af2c4ae1a3e7587651d15c06db7b36",
+    "budget_instruction": "User specified at most USD 50 total for five lectures, including generation and evaluation, on 2026-11-15.",
+    "earlier_observations": "Original observations retained as historical evidence; the flagship configurations are withdrawn."
   },
   "observations": {
     "sol": {
@@ -231,6 +234,57 @@
         "actual_account_route_execution": "unknown",
         "scope": "Read as text only. No author code imported/executed; no credentials or endpoints copied."
       }
+    },
+    "mistral_small_4": {
+      "source_url": "https://docs.mistral.ai/models/mistral-small-4-0-26-03",
+      "pricing_source_url": "https://docs.mistral.ai/inference/pricing",
+      "retrieved_on": "2026-11-15",
+      "source_type": "vendor_claim",
+      "model_id": "mistral-small-2603",
+      "lifecycle": "GA v26.03; dated API label is not an immutable weight hash",
+      "context": "256k (publisher notation)",
+      "structured_outputs": "documented; repository adapter and task reliability untested",
+      "input_usd_per_million": "0.15",
+      "output_usd_per_million": "0.60",
+      "conditions": "Standard USD uncached text; no batch/cache discounts assumed."
+    },
+    "glm_flash_mistral": {
+      "source_url": "https://docs.mistral.ai/models/zai-glm-5-3-flash",
+      "publisher_source_url": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+      "pricing_source_url": "https://docs.mistral.ai/inference/pricing",
+      "retrieved_on": "2026-11-15",
+      "source_type": "vendor_claim",
+      "model_id": "zai-glm-5-3-flash",
+      "publisher_model_id": "glm-5.3-flash",
+      "family": "GLM, served by Mistral; not a Mistral-family model",
+      "lifecycle": "GA v5.3-flash; immutable deployment revision unknown",
+      "context": "1M (publisher notation)",
+      "structured_outputs": "host documents support; repository adapter untested",
+      "input_usd_per_million": "0.15",
+      "output_usd_per_million": "0.50",
+      "conditions": "Mistral-hosted standard USD uncached rates, not a quote for Z.ai or campus. Publisher documents mandatory thinking; include reasoning in output budget and verify host behavior."
+    },
+    "legacy_mini_lifecycle": {
+      "source_url": "https://developers.openai.com/api/docs/models/gpt-4o-mini",
+      "retrieved_on": "2026-11-15",
+      "source_type": "vendor_claim",
+      "model_id": "gpt-4o-mini-2024-07-18",
+      "lifecycle": "Deprecated on retrieved page",
+      "input_usd_per_million": "0.15",
+      "output_usd_per_million": "0.60",
+      "selection_effect": "Historical research precedent only; do not presume current account availability or substitute a moving alias."
+    },
+    "qwen3_8b": {
+      "source_url": "https://huggingface.co/Qwen/Qwen3-8B",
+      "retrieved_on": "2026-11-15",
+      "source_type": "vendor_claim",
+      "repository_id": "Qwen/Qwen3-8B",
+      "license": "Apache-2.0",
+      "parameters": "8.2B",
+      "context": "32768 native; up to 131072 with YaRN, not a verified deployment limit",
+      "languages": "Publisher reports multilingual support; task-specific zh/en unknown",
+      "deployment_cost": "unknown; hardware, runtime and throughput not verified",
+      "selection_effect": "Local/campus fallback for generator exploration or conditional student; not assumed to match the fine-tuned KT4EQG checkpoints."
     }
   },
   "models": {
@@ -574,27 +628,92 @@
       },
       "rate_limits": "unknown; account holder to inspect dashboard/docs",
       "terms": "weight license Apache 2.0 is not hosted-service terms; retention/training/Westlake permission unknown"
+    },
+    "budget-mistral-small-2603": {
+      "exact_model_id": "mistral-small-2603",
+      "publisher": "Mistral",
+      "serving_provider": "Mistral API",
+      "family_group": "Mistral",
+      "access_status": "unknown; no endpoint tested",
+      "zh_evidence": "unknown for this task",
+      "en_evidence": "unknown for this task",
+      "price_per_million_usd": {
+        "input": {
+          "value": "0.15",
+          "classification": "sourced",
+          "evidence_ref": "observations.mistral_small_4"
+        },
+        "output": {
+          "value": "0.60",
+          "classification": "sourced",
+          "evidence_ref": "observations.mistral_small_4"
+        }
+      },
+      "new_observation_ref": "observations.mistral_small_4",
+      "terms": "Hosted retention/training and Westlake processing permission unknown; weight license is not service clearance."
+    },
+    "budget-glm-flash-mistral": {
+      "exact_model_id": "zai-glm-5-3-flash",
+      "publisher": "GLM",
+      "serving_provider": "Mistral API, third-party GLM weights",
+      "family_group": "GLM",
+      "access_status": "unknown; no endpoint tested",
+      "zh_evidence": "unknown for this task",
+      "en_evidence": "unknown for this task",
+      "price_per_million_usd": {
+        "input": {
+          "value": "0.15",
+          "classification": "sourced",
+          "evidence_ref": "observations.glm_flash_mistral"
+        },
+        "output": {
+          "value": "0.50",
+          "classification": "sourced",
+          "evidence_ref": "observations.glm_flash_mistral"
+        }
+      },
+      "new_observation_ref": "observations.glm_flash_mistral",
+      "terms": "Hosted retention/training and Westlake processing permission unknown; weight license is not service clearance."
+    },
+    "budget-qwen3-8b": {
+      "exact_model_id": "Qwen/Qwen3-8B",
+      "family_group": "Qwen",
+      "access_status": "unknown; no deployment reserved",
+      "price_per_million_usd": {
+        "input": {
+          "value": "unknown",
+          "classification": "unknown",
+          "evidence_ref": "Self-hosting resources not verified"
+        },
+        "output": {
+          "value": "unknown",
+          "classification": "unknown",
+          "evidence_ref": "Self-hosting resources not verified"
+        }
+      },
+      "new_observation_ref": "observations.qwen3_8b",
+      "terms": "Apache-2.0 weights; local/campus compute and hosting terms unknown."
     }
   },
   "configurations": {
-    "primary": {
-      "generator": "B-gpt-6.1-sol",
-      "primary_judge": "B-claude-fable-5-2",
-      "second_judge": "B-deepseek-flash",
-      "simulated_student": "supplement-ministral-3b-2512"
-    },
-    "backup": {
+    "budget_primary": {
       "generator": "B-deepseek-flash",
-      "primary_judge": "B-claude-opus-5-5",
-      "second_judge": "B-gpt-6.1-sol",
-      "simulated_student": "supplement-ministral-3b-2512"
+      "primary_judge": "budget-mistral-small-2603",
+      "second_judge": "budget-glm-flash-mistral",
+      "simulated_student": "budget-qwen3-8b"
+    },
+    "budget_backup": {
+      "generator": "budget-glm-flash-mistral",
+      "primary_judge": "B-deepseek-flash",
+      "second_judge": "budget-mistral-small-2603",
+      "simulated_student": "budget-qwen3-8b"
     }
   },
   "workload": {
     "repeats": {
-      "value": 10,
+      "value": 1,
       "classification": "assumption",
-      "evidence_ref": "User confirmed four-role/10-repeat proposal; also experiments/configs/baselines_authoring.json#/repeats. Not mandated by attached PDF."
+      "evidence_ref": "Budget feasibility proposal after user cap; earlier R=10 remains the full-design sensitivity, not replaced in experiment configs."
     },
     "language_variants_per_lecture": {
       "value": 1,
@@ -604,7 +723,7 @@
     "retained_questions_per_system": {
       "value": 60,
       "classification": "assumption",
-      "evidence_ref": "Illustrative equal retained budget; 12*5 mirrors AuthoringPolicy defaults, not an approved quota or guaranteed yield."
+      "evidence_ref": "Illustrative equal retained budget; 12*5 mirrors AuthoringPolicy defaults, not an approved quota or guaranteed yield. Retained unchanged to isolate pricing and repetition effects; actual valid yield remains unknown."
     },
     "curator_units": {
       "value": 12,
@@ -692,9 +811,9 @@
         "evidence_ref": "User-requested illustrative scenario; not an approved run allocation"
       },
       "output": {
-        "value": 3000,
+        "value": 6000,
         "classification": "assumption",
-        "evidence_ref": "All billable output including reasoning; provider compatibility and actual usage unknown"
+        "evidence_ref": "Larger planning allowance for five structured drafts including reasoning; measure actual completion length before execution."
       }
     },
     "critic": {
@@ -728,9 +847,9 @@
         "evidence_ref": "User-requested illustrative scenario; not an approved run allocation"
       },
       "output": {
-        "value": 3000,
+        "value": 12000,
         "classification": "assumption",
-        "evidence_ref": "All billable output including reasoning; provider compatibility and actual usage unknown"
+        "evidence_ref": "Planning correction: prior 3000/60 was only 50 tokens per complete question and answer. 12000 is still an unmeasured allowance, not evidence of sufficient yield."
       }
     },
     "bloom_cot": {
@@ -740,9 +859,9 @@
         "evidence_ref": "User-requested illustrative scenario; not an approved run allocation"
       },
       "output": {
-        "value": 3000,
+        "value": 12000,
         "classification": "assumption",
-        "evidence_ref": "All billable output including reasoning; provider compatibility and actual usage unknown"
+        "evidence_ref": "Planning correction: prior 3000/60 was only 50 tokens per complete question and answer. 12000 is still an unmeasured allowance, not evidence of sufficient yield."
       }
     },
     "autoslides_question_stage": {
@@ -752,9 +871,9 @@
         "evidence_ref": "User-requested illustrative scenario; not an approved run allocation"
       },
       "output": {
-        "value": 3000,
+        "value": 12000,
         "classification": "assumption",
-        "evidence_ref": "All billable output including reasoning; provider compatibility and actual usage unknown"
+        "evidence_ref": "Planning correction: prior 3000/60 was only 50 tokens per complete question and answer. 12000 is still an unmeasured allowance, not evidence of sufficient yield."
       }
     },
     "primary_pairwise": {
@@ -764,9 +883,9 @@
         "evidence_ref": "User-requested illustrative scenario; not an approved run allocation"
       },
       "output": {
-        "value": 1500,
+        "value": 4096,
         "classification": "assumption",
-        "evidence_ref": "All billable output including reasoning; provider compatibility and actual usage unknown"
+        "evidence_ref": "Planning allowance includes visible output and reasoning; unmeasured and not an instruction to truncate a verdict. Stress with 8192 before claiming feasibility."
       }
     },
     "second_pairwise": {
@@ -776,9 +895,9 @@
         "evidence_ref": "User-requested illustrative scenario; not an approved run allocation"
       },
       "output": {
-        "value": 1500,
+        "value": 4096,
         "classification": "assumption",
-        "evidence_ref": "All billable output including reasoning; provider compatibility and actual usage unknown"
+        "evidence_ref": "Planning allowance includes visible output and reasoning; unmeasured and not an instruction to truncate a verdict. Stress with 8192 before claiming feasibility."
       }
     },
     "matching": {
@@ -935,9 +1054,9 @@
   ],
   "requested_caps": {
     "spending_usd": {
-      "value": "unknown",
-      "classification": "unknown",
-      "evidence_ref": "Wenjia decision required for both one and five lectures"
+      "value": 50,
+      "classification": "sourced",
+      "evidence_ref": "Explicit user instruction: total five-lecture generation and evaluation budget <= USD 50 on 2026-11-15."
     },
     "calls": {
       "value": "unknown",
@@ -954,5 +1073,30 @@
       "classification": "unknown",
       "evidence_ref": "Wenjia decision required for both one and five lectures"
     }
+  },
+  "budget_plan": {
+    "scope": "Five-lecture, one-repeat feasibility proposal. Allocation ceilings are assumptions, not measured component costs or runtime enforcement.",
+    "core_generation_and_pairwise_usd": {
+      "value": 30,
+      "classification": "assumption",
+      "evidence_ref": "Proposed suballocation; includes all four opponents, two judges and both orders."
+    },
+    "calibration_matching_and_auxiliary_usd": {
+      "value": 10,
+      "classification": "assumption",
+      "evidence_ref": "Proposed reservation only; unresolved counts must fit before launch."
+    },
+    "external_acquisition_usd": {
+      "value": 5,
+      "classification": "assumption",
+      "evidence_ref": "Proposed reservation only; existing access must be verified, no subscription assumed free."
+    },
+    "retry_contingency_usd": {
+      "value": 5,
+      "classification": "assumption",
+      "evidence_ref": "Proposed reservation, not permission for unbounded retries."
+    },
+    "overrun_policy": "Stop and rescope when any bounded component fails to fit; no flagship fallback, no dropping full stimuli, no one-order judging, no changing judge on only difficult pairs.",
+    "status": "Not launch-ready: complete costs, account access, family rule and judge quality remain unresolved."
   }
 }

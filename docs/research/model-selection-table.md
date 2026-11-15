@@ -1,190 +1,120 @@
-# Model-selection decision package for Wenjia
+# Model selection under the USD 50 cap
 
-Status: conditional proposals for account verification and a resource decision; no configuration is execution-ready. Evidence date: 2026-11-15, Asia/Shanghai. Existing A–D evidence is unchanged.
+Revised 2026-11-15, Asia/Shanghai, after Sholpan rejected PR #9's expensive configurations and specified **USD 50 total for five lectures, including generation and evaluation**. This replaces the primary/backup recommendations at PR head `c87263cdc5af2c4ae1a3e7587651d15c06db7b36`. No paid inference or endpoint probe was performed.
 
-## CONTEXT_BLOCK
+**Recommendation:** withdraw the flagship-first proposals. Start with affordable DeepSeek / Mistral Small / GLM candidates and verify the university routes. The full ten-repeat paid experiment still exceeds the cap. A one-repeat feasibility pass has a calculated generation-and-pairwise subtotal of **$24.88 in the one-revision scenario, $27.49 in the three-revision scenario**. Its complete cost remains unknown; it is not a replacement for the ten-repeat experiment or an execution-ready selection.
 
-```text
-Goal: issue #4 model selection only: primary/backup configurations, conditional costs and one Gate R question.
-Audited repository: a2dec2ff145fc176a80d5c4c2d809dc87380cb8b; PR #8 is evidence groundwork, not a model decision.
-Current source: user-supplied SlideMate_Sholpan_NAACL_Demo_Track-4.pdf, SHA-256 57014c2a18abbe526db3baebed4f62e863e1304c05e190fcb0dae270b937a396.
-The attached PDF has a human study in section 4.3, no section 4.5, and no simulated-student evaluation.
-Four roles and ten repeats are the user-confirmed costing proposal; no candidate is the paper’s selected model.
-Roles: shared generator, primary judge, second judge, and conditional small/cheap simulated student.
-Shared generator must reach all controllable systems; upstream Auto-Slides API compatibility is unknown.
-Primary judge must differ from all evaluated-system families under the requested stricter rule; NotebookLM/upstream families are unknown.
-Second judge uses a third planning family; version changes do not establish family independence.
-Google candidates are flagged: LearnLM is Gemini-related, but is related work in this PDF; NotebookLM family remains unknown.
-Each generator/judge needs separate zh/en evidence; current task-specific bilingual evidence is unknown.
-Provider retention/training and permission to process Westlake materials can disqualify a candidate; permission is unknown.
-Cost both orders and two judges as 4P, plus generation, matching, student/support and held-out/auxiliary scoring; unknowns do not become zero.
-No inference, endpoint probes, existing-evidence edits or experiment execution; S01/S02 cleanup is separate, and pilot/#5/#6 work is deferred.
-Only Gate R remains: Wenjia chooses configuration and spending/call/retry/runtime caps for one and five lectures.
-```
+## What was wrong with the earlier proposal
 
-## Source check and decision boundaries
+- The primary and backup both made a premium Claude judge the default for every pair. At the old primary's own rates, its primary-judge stage alone cost $4,512 for five lectures; the complete priced core was $4,834.90 in the one-revision scenario. Moving to the backup still left $3,405.72 before unresolved costs. This was not a useful affordable backup.
+- The frontier-only admission rule excluded efficient models already used in relevant projects. Frontier standing does not establish educational judge validity. The [selection criteria](model-selection.md) now prioritize the user's budget, access and role suitability.
+- Ten repeats, four opponents, 60 retained questions, two judges and two orders produce 48,000 judge calls. Ten repeats is an earlier design/configuration, not a requirement established by the supplied manuscript. It must remain visible in every comparison, not be silently replaced to make a cheaper total.
+- The earlier 16,000-token judge input was unmeasured; it is retained here. The earlier 1,500-token judge output was also unmeasured. This revision allows 4,096 **billable** output tokens including reasoning and tests 8,192. GLM's publisher documents mandatory thinking, so visible JSON length is not its billed output length.
+- A baseline output allowance of 3,000 tokens for 60 complete questions and answers was only 50 tokens per question. This revision uses an illustrative 12,000-token baseline output allowance and 6,000 tokens for an initial five-question drafting unit. These larger allowances are still assumptions, not validated yields.
 
-The supplied PDF supersedes the older section references as evidence of the current manuscript. On PDF page 6, sections 4.1–4.2 specify a shared generator, four authoring opponents, goal-matched frozen pairs, two presentation orders and two fixed judges. The primary-judge wording there is different family from the generator; the stricter all-evaluated-systems rule below comes from the user’s request. Section 4.3 on page 7 is a human user study. LearnLM appears as related work on page 3 and a Gemini-related reference on page 9, not as an evaluated authoring baseline. Section G on page 15 calls for language-specific real-answer assessment reporting. The attached PDF names no selected model.
+## What comparable projects actually use
 
-**Unresolved held-out scope:** section 4.1 describes instructor held-out retention/transfer items broadly; section 4.3 and Appendix F concern the user study, while audited issue #4 limits required held-out tests to its two user-study lectures. This package neither adds tests to every computational lecture nor deletes their possible cost. Applicability, scoring occasions and counts remain `unknown` in the calculator. No #5/#6 implementation is proposed.
+These are targeted precedents, not a popularity survey or proof that one model is best for SlideMate. Paper roles, current repository defaults, and publisher deployment claims are distinct evidence.
 
-Numbers marked `sourced` are observations or repository defaults; using a default as a workload allocation is still an `assumption`. `calculated` numbers follow those inputs. `unknown` means no verified value, never free/zero. All prices below are `sourced`, in USD per 1M text tokens, standard direct-provider list observations, not account quotations. Cache discounts are not assumed.
+| Project and primary source | Models and roles actually observed | Consequence for SlideMate |
+| --- | --- | --- |
+| [Instructional Agents, EACL 2026](https://aclanthology.org/2026.eacl-long.191.pdf), §§4.1–4.2 and Appendix D | Compares GPT-4o, GPT-4o-mini and o1-preview for instructional generation; chooses GPT-4o-mini as its later default after finding comparable quality in its setting. Also studies these models as automated reviewers. | Strong direct precedent for an efficient backend in multi-agent course/assessment generation. Its reviewer results also show limited discrimination versus humans; they do not validate cheap automated judges for us. |
+| [EduAgentQG, arXiv v2](https://arxiv.org/html/2511.11635v2), §§4.2 and 4.7 | Generation conditions: Gemini-2.5-Flash, GPT-4o-mini, Qwen2.5-72B-Instruct. Automated judges: DeepSeek-V3 and GPT-4o, averaged. Counts all agent calls in its generation cost analysis. | Cheap generation is normal in closely matched educational-agent research. This paper does **not** establish that GPT-4o-mini or a small Mistral is a valid judge; do not mix up generation and judge roles. Its per-sample costs do not equal our full evaluation cost. |
+| [QA_GEN author code, pinned agents.py](https://github.com/aminsmd/QA_GEN/blob/0f86a8cc5cd20bc2f7545dc6cabc4751104d12ea/agents.py), lines 284–294 and client bindings | The custom request specifies `gpt-4o-mini`. Rechecked through GitHub API; SHA-256 `c4c11799c3ff2e1a89465096bb94c8b1c665223c7cf9a7b791208404a0723213`. | A concrete efficient multi-agent question-generation implementation. Static source is not evidence of the model used in every published experiment. Existing [D06 observations](../../models/research/D-papers/evidence.yaml) keep that distinction. |
+| [KT4EQG author repository](https://github.com/UCSB-NLP-Chang/KT4EQG), Training / Released Checkpoints | The documented training example uses `Qwen/Qwen3-8B`, with SFT and RL stages; evaluation uses released task-trained checkpoints. | An 8B open-model route deserves consideration when campus hardware is available. It is a trained exercise-generation system, not evidence that the unmodified base checkpoint works equally well. README observed on this date; historical paper-run commit is unknown. |
+| [Auto-Slides author repository](https://github.com/Westlake-AGI-Lab/Auto-Slides), CLI instructions | Documents `--model`, with `gpt-4o` as default. | The default is configurable; a frontier flagship is not required by that CLI. Compatibility of every internal stage with a cheap replacement still needs verification. Slide generation and our question-generation stage remain separate. |
 
-**Separate quick cleanup:** S01/G5 structural-validation repair and S02/G6 protocol-link repair remain a separate small task; neither was executed here and neither is on this selection path. **Optional S03/G7:** not run; EducationQ evidence does not change these conditional role choices because they depend on present identities, access, bilingual suitability, terms and list rates, not historical teaching-model rankings. Revisit D08 only if a concrete claim would change a candidate priority or role.
+The original [D-paper evidence](../../models/research/D-papers/evidence.yaml) remains intact. No claim of market-wide adoption is made. Sources were checked on 2026-11-15. GitHub HTML/raw access to the pinned QA_GEN file failed; GitHub API retrieval verified its existing hash. No author code was executed.
 
-**Deferred dependency:** lecture inventory/preparation, prereleases, PR #7 integration, and pilot execution (S04, S08–S12) remain deferred; readiness for those activities is not implied.
+## Affordable candidates and deployment identities
 
-## Candidate tables
+All prices below are uncached standard USD per one million **text** tokens, observed on 2026-11-15. No cache, batch, off-peak, free-tier or campus discount is assumed. Account access, quotas, material-processing permission and task-specific zh/en behavior are unverified for every hosted candidate.
 
-All ten existing B candidates are retained in the generator pool. The judge tables focus on the two proposals and flagged Google alternatives; omission from a judge table is not an exclusion. One sourced supplement is added only for the student role. `family` preserves the B wording and gives a conservative planning group: all GPT versions use group GPT, all Claude versions group Claude, and so on. Groups prevent treating versions as independent families; they do not prove independent errors or immutable checkpoints.
+| Candidate / route | Family; exact identifier for this route | Input / output | Evidence and role limits |
+| --- | --- | ---: | --- |
+| DeepSeek direct API | DeepSeek; `deepseek-flash`, currently publisher-mapped to V4.1-Flash-1017; alias is not an immutable deployment pin | $0.30 / $1.20, peak cache miss | [Official pricing](https://api-docs.deepseek.com/quick_start/pricing/). Affordable generator or judge candidate; historical DeepSeek-V3 judge usage does not validate this newer version. Campus alias equivalence unknown. |
+| Mistral Small 4, Mistral API | Mistral; `mistral-small-2603`, GA v26.03 | $0.15 / $0.60 | [Model card](https://docs.mistral.ai/models/mistral-small-4-0-26-03), [pricing](https://docs.mistral.ai/inference/pricing). Publisher documents structured output and 256k context. Judge suitability unknown; keep as a calibration candidate, not a certified evaluator. |
+| GLM 5.3 Flash, **Mistral-hosted** | GLM; `zai-glm-5-3-flash` | $0.15 / $0.50 | [Host model card](https://docs.mistral.ai/models/zai-glm-5-3-flash), [pricing](https://docs.mistral.ai/inference/pricing), [publisher behavior](https://docs.z.ai/guides/vlm/glm-5.3-flash). Host reports unmodified third-party model and structured output. This is a GLM family despite the Mistral bill. Mandatory thinking at the publisher requires host parameter/billing checks. |
+| Qwen3-8B, local/campus | Qwen; `Qwen/Qwen3-8B`; serving checkpoint hash/precision not yet pinned | unknown compute cost | [Publisher model card](https://huggingface.co/Qwen/Qwen3-8B): 8.2B, Apache-2.0, 32,768 native context; extended context requires configuration. Candidate for a local generator exploration or conditional small student; no hardware reservation, throughput or learner validity established. |
+| GPT-4o-mini, historical research route | GPT; `gpt-4o-mini-2024-07-18` | $0.15 / $0.60 list observation | [Current model page](https://developers.openai.com/api/docs/models/gpt-4o-mini) marks it **Deprecated**. Useful research precedent; not a current default without lifecycle/account confirmation. GPT-4.1-mini and GPT-5-mini pages are also marked Deprecated on this retrieval. |
 
-Access owner in every unknown cell is Sholpan as coordinator plus the authorized account holder, whose name is unknown. Method: inspect project/account entitlement, regional/service and quota documentation; do not probe endpoints. For zh/en, generic English documentation or a text modality claim does not establish lecture-grounded generation/judging in either language.
+GLM's Mistral-hosted rates must not be attributed to Z.ai's own API or to the university. An institution's `glm-flash` / `Qwen` labels still require deployment/operator resolution. Open weights do not imply free hosted inference, and an Apache/MIT license does not establish a hosted service's retention or lecture-processing terms. OpenAI geographic/account access also remains unresolved; no credentials or bypass are proposed.
 
-Cell references use `B:<id>.<field>` for `models/research/B-publishers/candidates.yaml` and `I:<JSON Pointer>` for [model-selection-cost-inputs.json](model-selection-cost-inputs.json). Those records include original URLs and observation dates. Prices/context newly observed here are supplements in I, not edits to B.
+The [labelled inputs](model-selection-cost-inputs.json) retain earlier publisher observations as historical evidence and add separate observations for these budget candidates. Exact-version educational judge evidence remains unknown; these choices are priorities for verification, not a claim of quality equivalence with the old judges.
 
-### Generator
+## Conditional role configurations
 
-| candidate (publisher/API label) | family | family constraint (yes/no/unknown + reason) | access (verified/unknown + owner + method) | zh/en evidence | context window and structured output | price per 1M tokens in/out | rate limits | retention/training terms | evidence ref (file + field) |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| OpenAI / `gpt-6-astra` | GPT-6; group GPT | unknown — complete system families unresolved; see A/B checks | unknown; Sholpan + account holder (name unknown); dashboard/entitlement docs | zh: unknown; en: unknown | 1050000; unknown | 10 / 50; long-input/tier conditions in B | unknown; account holder to inspect dashboard/docs | API training opt-in only; abuse logs normally up to 30 days; endpoint state differs; Westlake permission unknown (observations.openai_terms) | I:/models/B-gpt-6-astra; B:B-gpt-6-astra.family/exact_model_id/context_limit/pricing/access_status/license_and_material_terms/evidence |
-| OpenAI / `gpt-6.1-sol` | GPT-6.1; group GPT | unknown — complete system families unresolved; see A/B checks | unknown; Sholpan + account holder (name unknown); dashboard/entitlement docs | zh: unknown; en: unknown | 1050000 (publisher count); publisher documents structured outputs; untested | 2 / 10; long-input/tier conditions in I | unknown; account holder to inspect dashboard/docs | API training opt-in only; abuse logs normally up to 30 days; endpoint state differs; Westlake permission unknown (observations.openai_terms) | I:/models/B-gpt-6.1-sol; B:B-gpt-6.1-sol.family/exact_model_id/context_limit/pricing/access_status/license_and_material_terms/evidence; I:/observations/sol/fields |
-| Anthropic / `claude-fable-5-2` | Claude; group Claude | unknown — complete system families unresolved; see A/B checks | unknown; Sholpan + account holder (name unknown); dashboard/entitlement docs | zh: unknown; en: unknown | 1M (source notation; exact expansion unknown); unknown | 8 / 40 | unknown; account holder to inspect dashboard/docs | 30-day retention required; ZDR by express authorization; training unknown; Westlake permission unknown | I:/models/B-claude-fable-5-2; B:B-claude-fable-5-2.family/exact_model_id/context_limit/pricing/access_status/license_and_material_terms/evidence; I:/observations/fable/fields |
-| Anthropic / `claude-opus-5-5` | Claude; group Claude | unknown — complete system families unresolved; see A/B checks | unknown; Sholpan + account holder (name unknown); dashboard/entitlement docs | zh: unknown; en: unknown | 1M (source notation; exact expansion unknown); unknown | 4 / 20 | unknown; account holder to inspect dashboard/docs | retention unknown; training unknown; Westlake processing permission unknown | I:/models/B-claude-opus-5-5; B:B-claude-opus-5-5.family/exact_model_id/context_limit/pricing/access_status/license_and_material_terms/evidence; I:/observations/opus/fields |
-| Google / `gemini-4-carbon` | Gemini 4; group Gemini | unknown — FLAGGED: possible Google overlap; LearnLM conditional risk and opaque NotebookLM; Gate R | unknown; Sholpan + account holder (name unknown); dashboard/entitlement docs | zh: unknown; en: unknown | 1048576; publisher feature claim in B.evidence.generation_fit; untested | unknown / unknown | unknown; account holder to inspect dashboard/docs | retention unknown; training unknown; Westlake processing permission unknown | I:/models/B-gemini-4-carbon; B:B-gemini-4-carbon.family/exact_model_id/context_limit/pricing/access_status/license_and_material_terms/evidence |
-| Google / `gemini-4-argon` | Gemini 4; group Gemini | unknown — FLAGGED: possible Google overlap; LearnLM conditional risk and opaque NotebookLM; Gate R | unknown; Sholpan + account holder (name unknown); dashboard/entitlement docs | zh: unknown; en: unknown | 1048576; publisher feature claim in B.evidence.generation_fit; untested | unknown / unknown | unknown; account holder to inspect dashboard/docs | retention unknown; training unknown; Westlake processing permission unknown | I:/models/B-gemini-4-argon; B:B-gemini-4-argon.family/exact_model_id/context_limit/pricing/access_status/license_and_material_terms/evidence |
-| DeepSeek / `deepseek-flash` | DeepSeek V4.1 Flash; group DeepSeek | unknown — complete system families unresolved; see A/B checks | unknown; Sholpan + account holder (name unknown); dashboard/entitlement docs | zh: unknown; en: unknown | 1M (source notation; exact expansion unknown); publisher JSON output documented; untested | 0.30 / 1.20 (peak cache miss); off-peak 0.15 / 0.60 | publisher concurrency 2500; effective account RPM/TPM/concurrency unknown | retention unknown; training unknown; Westlake processing permission unknown | I:/models/B-deepseek-flash; B:B-deepseek-flash.family/exact_model_id/context_limit/pricing/access_status/license_and_material_terms/evidence; I:/observations/deepseek/fields |
-| Z.ai / `glm-5.3` | GLM; group GLM | unknown — complete system families unresolved; see A/B checks | unknown; Sholpan + account holder (name unknown); dashboard/entitlement docs | zh: unknown; en: unknown | Source reports 1M context; exact expansion and workload effectiveness are unknown in this pass. No guessed integer is supplied.; unknown | unknown / unknown | unknown; account holder to inspect dashboard/docs | retention unknown; training unknown; Westlake processing permission unknown | I:/models/B-glm-5.3; B:B-glm-5.3.family/exact_model_id/context_limit/pricing/access_status/license_and_material_terms/evidence |
-| Mistral AI / `mistral-large-4` | Mistral Large; group Mistral | unknown — complete system families unresolved; see A/B checks | unknown; Sholpan + account holder (name unknown); dashboard/entitlement docs | zh: unknown; en: unknown | 1M (source notation; exact expansion unknown); publisher documents structured outputs; untested | 0.70 / 2.10 | unknown; account holder to inspect dashboard/docs | retention unknown; training unknown; Westlake processing permission unknown | I:/models/B-mistral-large-4; B:B-mistral-large-4.family/exact_model_id/context_limit/pricing/access_status/license_and_material_terms/evidence; I:/observations/mistral/fields |
-| Alibaba Cloud / `qwen4-max-preview` | Qwen; group Qwen | unknown — complete system families unresolved; see A/B checks | unknown; Sholpan + account holder (name unknown); dashboard/entitlement docs | zh: unknown; en: unknown | Source reports 1M context; exact expansion and workload effectiveness are unknown in this pass. No guessed integer is supplied.; unknown | unknown / unknown | unknown; account holder to inspect dashboard/docs | retention unknown; training unknown; Westlake processing permission unknown | I:/models/B-qwen4-max-preview; B:B-qwen4-max-preview.family/exact_model_id/context_limit/pricing/access_status/license_and_material_terms/evidence |
+| Role | A: first candidate for affordable feasibility | B: more expensive alternative to verify |
+| --- | --- | --- |
+| Shared generator at controllable stages | DeepSeek `deepseek-flash` | Mistral-hosted `zai-glm-5-3-flash` |
+| Primary judge, fixed across all matched pairs | Mistral `mistral-small-2603` | DeepSeek `deepseek-flash` |
+| Second judge, same pairs and both orders | Mistral-hosted `zai-glm-5-3-flash` | Mistral `mistral-small-2603` |
+| Optional simulated student, outside current feasibility allocation | Qwen3-8B local/campus candidate; cost/behavior unknown | Same conditional candidate |
 
-### Primary judge
+Both known configurations use three model families. Hosting GLM and Mistral on one service does not collapse their model families, but it does create a common service dependency and does not prove independent errors. The stricter primary-judge/different-from-all-evaluated-systems condition remains **unknown** because NotebookLM and upstream Auto-Slides families remain unresolved. Qwen is not a selected or validated simulated student. The supplied manuscript has no simulated-student evaluation; its proposed session/scoring costs are not silently included as zero.
 
-| candidate (publisher/API label) | family | family constraint (yes/no/unknown + reason) | access (verified/unknown + owner + method) | zh/en evidence | context window and structured output | price per 1M tokens in/out | rate limits | retention/training terms | evidence ref (file + field) |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Anthropic / `claude-fable-5-2` | Claude; group Claude | unknown — A/B known authoring families differ; NotebookLM/upstream unresolved | unknown; Sholpan + account holder (name unknown); dashboard/entitlement docs | zh: unknown; en: unknown | 1M (source notation; exact expansion unknown); unknown | 8 / 40 | unknown; account holder to inspect dashboard/docs | 30-day retention required; ZDR by express authorization; training unknown; Westlake permission unknown | I:/models/B-claude-fable-5-2; B:B-claude-fable-5-2.family/exact_model_id/context_limit/pricing/access_status/license_and_material_terms/evidence; I:/observations/fable/fields |
-| Anthropic / `claude-opus-5-5` | Claude; group Claude | unknown — A/B known authoring families differ; NotebookLM/upstream unresolved | unknown; Sholpan + account holder (name unknown); dashboard/entitlement docs | zh: unknown; en: unknown | 1M (source notation; exact expansion unknown); unknown | 4 / 20 | unknown; account holder to inspect dashboard/docs | retention unknown; training unknown; Westlake processing permission unknown | I:/models/B-claude-opus-5-5; B:B-claude-opus-5-5.family/exact_model_id/context_limit/pricing/access_status/license_and_material_terms/evidence; I:/observations/opus/fields |
-| Google / `gemini-4-carbon` | Gemini 4; group Gemini | unknown — FLAGGED: possible Google overlap; LearnLM conditional risk and opaque NotebookLM; Gate R | unknown; Sholpan + account holder (name unknown); dashboard/entitlement docs | zh: unknown; en: unknown | 1048576; publisher feature claim in B.evidence.generation_fit; untested | unknown / unknown | unknown; account holder to inspect dashboard/docs | retention unknown; training unknown; Westlake processing permission unknown | I:/models/B-gemini-4-carbon; B:B-gemini-4-carbon.family/exact_model_id/context_limit/pricing/access_status/license_and_material_terms/evidence |
+If a low-cost judge fails bilingual correctness/calibration checks, it cannot become the main evaluator just because it fits a price target. First consider a verified university route or a revised, predeclared design; do not apply an expensive replacement only to difficult/disagreeing pairs and pool the results. Human agreement validation remains the separate #5 activity; a small selection check is not completion of #5.
 
-### Second judge
+## Cost comparison: separate model savings from design changes
 
-| candidate (publisher/API label) | family | family constraint (yes/no/unknown + reason) | access (verified/unknown + owner + method) | zh/en evidence | context window and structured output | price per 1M tokens in/out | rate limits | retention/training terms | evidence ref (file + field) |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| OpenAI / `gpt-6.1-sol` | GPT-6.1; group GPT | unknown overall — third family in its proposed configuration; opaque systems unresolved | unknown; Sholpan + account holder (name unknown); dashboard/entitlement docs | zh: unknown; en: unknown | 1050000 (publisher count); publisher documents structured outputs; untested | 2 / 10; long-input/tier conditions in I | unknown; account holder to inspect dashboard/docs | API training opt-in only; abuse logs normally up to 30 days; endpoint state differs; Westlake permission unknown (observations.openai_terms) | I:/models/B-gpt-6.1-sol; B:B-gpt-6.1-sol.family/exact_model_id/context_limit/pricing/access_status/license_and_material_terms/evidence; I:/observations/sol/fields |
-| Google / `gemini-4-argon` | Gemini 4; group Gemini | unknown — FLAGGED: possible Google overlap; LearnLM conditional risk and opaque NotebookLM; Gate R | unknown; Sholpan + account holder (name unknown); dashboard/entitlement docs | zh: unknown; en: unknown | 1048576; publisher feature claim in B.evidence.generation_fit; untested | unknown / unknown | unknown; account holder to inspect dashboard/docs | retention unknown; training unknown; Westlake processing permission unknown | I:/models/B-gemini-4-argon; B:B-gemini-4-argon.family/exact_model_id/context_limit/pricing/access_status/license_and_material_terms/evidence |
-| DeepSeek / `deepseek-flash` | DeepSeek V4.1 Flash; group DeepSeek | unknown overall — third family in its proposed configuration; opaque systems unresolved | unknown; Sholpan + account holder (name unknown); dashboard/entitlement docs | zh: unknown; en: unknown | 1M (source notation; exact expansion unknown); publisher JSON output documented; untested | 0.30 / 1.20 (peak cache miss); off-peak 0.15 / 0.60 | publisher concurrency 2500; effective account RPM/TPM/concurrency unknown | retention unknown; training unknown; Westlake processing permission unknown | I:/models/B-deepseek-flash; B:B-deepseek-flash.family/exact_model_id/context_limit/pricing/access_status/license_and_material_terms/evidence; I:/observations/deepseek/fields |
+Unchanged assumptions: four authoring opponents, 60 retained questions per system, complete matching, one language version per lecture, two judges and **both presentation orders**. Pairwise payload input allowance stays 16,000 tokens per call. All values are planning arithmetic, not measured bills.
 
-### Simulated student
+| Five lectures | Repeats | Revision rounds/question | Judge billable output/call | Priced generation + pairwise subtotal |
+| --- | ---: | ---: | ---: | ---: |
+| Old PR #9 A, its original models and token budgets | 10 | 1 | 1,500 | $4,834.90 |
+| Old PR #9 B, its original models and token budgets | 10 | 1 | 1,500 | $3,405.72 |
+| New A, **old token budgets** for a model-only comparison | 10 | 1 | 1,500 | $176.52 |
+| New A, larger draft/baseline allowances | 10 | 1 | 4,096 | $248.83 |
+| New A, one-repeat feasibility proposal | 1 | 0 / 1 / 3 | 4,096 | $23.58 / $24.88 / $27.49 |
+| New B, one-repeat feasibility proposal | 1 | 0 / 1 / 3 | 4,096 | $35.53 / $36.12 / $37.30 |
+| New A, output-budget stress | 1 | 3 | 8,192 | $38.31 |
+| New B, output-budget stress | 1 | 3 | 8,192 | $55.00 — exceeds the entire cap before other costs |
 
-| candidate (publisher/API label) | family | family constraint (yes/no/unknown + reason) | access (verified/unknown + owner + method) | zh/en evidence | context window and structured output | price per 1M tokens in/out | rate limits | retention/training terms | evidence ref (file + field) |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Mistral AI / `ministral-3b-2512` | Ministral 3; group Mistral | unknown overall — Mistral differs from proposed Claude primary judges; learner behavior unverified | unknown; Sholpan + account holder (name unknown); dashboard/entitlement docs | zh: unknown; en: unknown | 256k (source notation; exact expansion unknown); publisher documents structured outputs; untested | 0.10 / 0.10 | unknown; account holder to inspect dashboard/docs | weight license Apache 2.0 is not hosted-service terms; retention/training/Westlake permission unknown | I:/models/supplement-ministral-3b-2512; I:/observations/student/fields (new sourced supplement) |
-| DeepSeek / `deepseek-flash` | DeepSeek V4.1 Flash; group DeepSeek | unknown overall — Mistral differs from proposed Claude primary judges; learner behavior unverified | unknown; Sholpan + account holder (name unknown); dashboard/entitlement docs | zh: unknown; en: unknown | 1M (source notation; exact expansion unknown); publisher JSON output documented; untested | 0.30 / 1.20 (peak cache miss); off-peak 0.15 / 0.60 | publisher concurrency 2500; effective account RPM/TPM/concurrency unknown | retention unknown; training unknown; Westlake processing permission unknown | I:/models/B-deepseek-flash; B:B-deepseek-flash.family/exact_model_id/context_limit/pricing/access_status/license_and_material_terms/evidence; I:/observations/deepseek/fields |
+At matched old workloads, changing models alone cuts the old A subtotal by about 27 times. After increasing output allowances, ten repeats still cost about $249; **the full paid ten-repeat design does not fit $50**. One repeat reduces the number of judge calls from 48,000 to 4,800 and changes replication. It is proposed only for feasibility; experimental configs and the manuscript are not modified by this package. It cannot establish ten-run variance or the final study's statistical claims. If ten repeats must remain, prioritize verified campus compute/credits rather than promise a $50 paid run.
 
-The one new student candidate is [Ministral 3 3B](https://docs.mistral.ai/models/ministral-3-3b-25-12), publisher API label `ministral-3b-2512`. Its [official standard USD pricing](https://docs.mistral.ai/inference/pricing) is 0.10 input / 0.10 output per 1M tokens. The publisher identifies a compact 3B model and documents structured outputs. Its ability to behave as the required in-context learner, zh/en task behavior and account access remain unknown. DeepSeek Flash is an existing-B alternative whose size and learner suitability are unknown; it is not certified as a small student.
+For A with one repeat, the one-revision subtotal per lecture is $4.98; all five total $24.88. Increasing revisions to three gives $27.49 for all five. These costs cover authoring and all planned pairwise calls only. Matching, calibration, extra scoring, external acquisition, retries and any optional student work still need explicit scopes/costs. Failed yields and schema repairs may consume budget without adding retained pairs.
 
-## Primary and backup proposals
+## A spending envelope, not a full-cost claim
 
-Both are **conditional priorities for human verification**, not ready configurations or established frontier/judge-quality selections. No current candidate has verified account access or task-specific zh/en evidence. Retention/training incompatibility or lack of Westlake processing permission can remove either proposal.
+Proposed reservations for **the entire five-lecture feasibility pass**, summing to the user's $50 ceiling:
 
-### A — primary proposal
+- Up to $30: shared generation and two-judge/two-order pairwise evaluation.
+- Up to $10: model-selection checks, matching and any included auxiliary scoring, with counts specified before execution.
+- Up to $5: required external artifact acquisition; verify actual entitlements and amortization, rather than assuming a new subscription costs $5.
+- Up to $5: bounded retry contingency.
 
-- generator: `gpt-6.1-sol` (GPT planning family).
-- primary_judge: `claude-fable-5-2` (Claude planning family).
-- second_judge: `deepseek-flash` (DeepSeek planning family).
-- simulated_student: `ministral-3b-2512` (Mistral planning family).
+These are allocation ceilings, not estimates of unresolved costs or implemented runtime guards. A's $27.49 core scenario fits its proposed $30 suballocation; B does not. A's $38.31 reasoning stress also breaks that suballocation. If a complete verdict needs longer output, re-estimate and revise scope before executing; never truncate the evidence/verdict or skip an order to stay inside a spreadsheet allowance. With 16,000-input/8,192-output high-revision allowances, A plus 10% illustrative retry cost is $42.14, leaving only $7.86 for every other component; feasibility is therefore still conditional.
 
-Family check, system by system:
+**Complete pipeline cost stays `unknown` in the calculator.** Neither the remaining headroom nor an empty cost field is proof that everything fits. A budget dispatcher and account-level limits would be needed to enforce an approved cap during actual execution; this desk-research change implements neither. No automatic flagship fallback or paid execution is authorized.
 
-- Auto-Slides question stage: GPT; primary-judge separation: yes, differs from Claude.
-- Auto-Slides upstream stage: unknown; primary-judge separation: unknown.
-- Bloom-CoT: GPT; primary-judge separation: yes, differs from Claude.
-- NotebookLM: unknown; primary-judge separation: unknown.
-- Plain LLM: GPT; primary-judge separation: yes, differs from Claude.
-- SlideMate: GPT; primary-judge separation: yes, differs from Claude.
-- Simulated student (proposed auxiliary role, not an authoring opponent): Mistral; no student-learning validity is asserted.
-- Third-family check among generator / primary / second: **yes** at named planning-family level.
-- Strict overall family check: **unknown**. Neither configuration can certify primary independence from every evaluated system while NotebookLM and upstream Auto-Slides are unresolved.
+Before any full experiment, resolve exact routes and quotas, language-specific structured output and full payload lengths, adequate billable reasoning budgets, lecture-processing terms, external acquisition fees, family constraints, all supplemental call counts and the repeat design. If a required component cannot fit, stop and propose a smaller declared experiment or use verified institution resources. Do not describe a one-repeat subset as the completed ten-repeat study.
 
-### B — backup proposal
-
-- generator: `deepseek-flash` (DeepSeek planning family).
-- primary_judge: `claude-opus-5-5` (Claude planning family).
-- second_judge: `gpt-6.1-sol` (GPT planning family).
-- simulated_student: `ministral-3b-2512` (Mistral planning family).
-
-Family check, system by system:
-
-- Auto-Slides question stage: DeepSeek; primary-judge separation: yes, differs from Claude.
-- Auto-Slides upstream stage: unknown; primary-judge separation: unknown.
-- Bloom-CoT: DeepSeek; primary-judge separation: yes, differs from Claude.
-- NotebookLM: unknown; primary-judge separation: unknown.
-- Plain LLM: DeepSeek; primary-judge separation: yes, differs from Claude.
-- SlideMate: DeepSeek; primary-judge separation: yes, differs from Claude.
-- Simulated student (proposed auxiliary role, not an authoring opponent): Mistral; no student-learning validity is asserted.
-- Third-family check among generator / primary / second: **yes** at named planning-family level.
-- Strict overall family check: **unknown**. Neither configuration can certify primary independence from every evaluated system while NotebookLM and upstream Auto-Slides are unresolved.
-
-A prioritizes a lower-list-rate GPT generator over Astra and keeps Fable as the broad-capability primary-judge candidate. C records AA display scores for these versions, but those aggregate scores do not validate educational judging or bilingual task fit. B changes the generator to DeepSeek and uses Opus plus Sol as judges to lower the priced scenario subtotal while preserving three named families. The AA version matches remain partial; neither proposal establishes frontier standing or exact evaluated deployment equivalence. These are explicit feasibility tradeoffs, not a composite quality ranking.
-
-**Shared-generator route check:** `src/slidemate/experiments/baselines.py:31–59` passes a common provider to Plain LLM, Bloom-CoT and the question stage after archived Auto-Slides output. `src/slidemate/llm/factory.py:26–52` provides `openai_compat`, `responses` and `mock` only. The external Auto-Slides pipeline is not implemented in that local path. A separate static check of [the official implementation at d07d547](https://github.com/Westlake-AGI-Lab/Auto-Slides/tree/d07d547553d91322215f9ee2de24e8346aef2345) found configurable `model_name` and `OPENAI_API_BASE` in the inspected `ChatOpenAI` construction, and `args.model` propagation in main calls. Static route configuration is therefore present, but compatibility of each candidate’s parameters, initialization order and every enabled LLM stage remains **unknown**. Its global `get_llm_interface` retains the first initialized model, so later arguments alone do not prove replacement. File hashes and locators are in I `/observations/auto_slides_static`. The operator must resolve the exact configuration and all-stage mapping; no endpoint was contacted and no author code was executed.
-
-**Judge integration:** native Anthropic routing is not established by this repository provider factory. A configured compatible gateway, accepted parameters and its actual serving/terms/pricing are unknown. Fable requires omission of sampling parameters that the general adapter can send. Keep direct publisher list-rate arithmetic conditional; it is not evidence that a gateway has the same rate or identity.
-
-**Google flag:** Gemini candidates remain in the tables. Under the requested strict rule, a Gemini primary judge would conflict if a Gemini/LearnLM system were evaluated; the current PDF does not evaluate LearnLM. Opaque NotebookLM and unknown upstream Auto-Slides also prevent certification. A Google generator would require non-Google primary and third-family judges under that rule. No Google candidate is labelled usable or unusable; the same unknown-family limitation also affects non-Google judges.
-
-**Terms filter:** Fable’s required retention is a concrete constraint, not lecture permission. OpenAI API opt-in training and retention documentation is route/account dependent. Other hosted training/retention policies remain unknown here. Obtain both the applicable service terms and permission from the material rights holder; model weight licenses do not grant permission to submit Westlake slides.
-
-## Reproducible calculation
+## Reproduce offline
 
 ```sh
 python3 scripts/calculate_model_selection.py --output docs/research/model-selection-cost-results.json
-python3 -m unittest discover -s tests/models -p test_calculate_model_selection.py -v
+python3 scripts/calculate_model_selection.py --repeats 10
+python3 scripts/calculate_model_selection.py --judge-output-tokens 8192
+python3 -m unittest discover -s tests/models -p 'test_calculate_model_selection.py'
 ```
 
-Inputs and all quantitative classifications: [model-selection-cost-inputs.json](model-selection-cost-inputs.json). Generated summary output: [model-selection-cost-results.json](model-selection-cost-results.json). Use `--details` to emit all component-level calls and costs. Calculator uses only the Python standard library, opens no source URLs and never invokes providers.
+CLI overrides are labelled assumptions in output and do not change files or experiment configs. The original models/budgets can be reproduced from PR head `c87263c` in Git. The model-only comparison above changes only its role assignments to A's three cheaper models, leaving the original repetitions, input/output budgets and other assumptions unchanged. Reproduce that comparison without modifying files:
 
-Illustrative workload assumptions: 10 repeats; one language version per lecture (not automatic zh/en duplication); 12 concept units and 60 retained questions per system; complete matching to all four opponents; low/expected/high uniformly use 0/1/3 revision rounds. The 60-question allocation mirrors 12×5 authoring defaults but is not an approved or measured budget. All systems are assigned the same retained count for this scenario; actual candidate/match yield remains unknown. Token budgets are assumptions, including all billable reasoning output, and are not verified provider limits.
+```sh
+python3 - <<'PY_COMPARE'
+import json, subprocess
+from scripts.calculate_model_selection import calculate
+old = json.loads(subprocess.check_output([
+    'git', 'show', 'c87263cdc5af2c4ae1a3e7587651d15c06db7b36:docs/research/model-selection-cost-inputs.json']))
+current = json.load(open('docs/research/model-selection-cost-inputs.json'))
+old['models'].update(current['models'])
+old['configurations'] = {'model_only': current['configurations']['budget_primary']}
+for row in calculate(old)['results']:
+    if row['lectures']['value'] == 5 and row['scenario'] == 'expected':
+        print(row['priced_core_subtotal_usd']['value'])  # 176.52
+PY_COMPARE
+```
 
-For L lectures, R repeats, V language variants, B opponents and Q matched retained items: scenario P=L×R×V×B×Q; base judging requests = 2×J×P=4P. Here P is 2400 for one lecture and 12000 for five; judging calls are 9600 and 48000. These are scenario counts, not observed match counts. Do not apply the repeat multiplier again if P already includes all repeats.
+ [Saved results](model-selection-cost-results.json) cover both current configurations, one/five lectures, and 0/1/3 revision scenarios; hashes identify the input and calculator bytes.
 
-Generation calls per lecture/repeat: 1 Curator + 12 initial drafts + Q×(1+r) Critic calls + Q×r revisions, plus one request each for Plain LLM, Bloom-CoT and the Auto-Slides question stage. External slide generation and NotebookLM acquisitions are separate unknown components. Calls/retries are not made by this calculator.
-
-Priced authoring + pairwise subtotals, USD, conditional on those assumptions and direct-provider list rates:
-
-- primary, 1 lecture(s): low 947.18; expected 966.98; high 1006.58 — **calculated partial subtotal; full cost unknown**.
-- primary, 5 lecture(s): low 4735.90; expected 4834.90; high 5032.90 — **calculated partial subtotal; full cost unknown**.
-- backup, 1 lecture(s): low 678.534; expected 681.144; high 686.364 — **calculated partial subtotal; full cost unknown**.
-- backup, 5 lecture(s): low 3392.67; expected 3405.72; high 3431.82 — **calculated partial subtotal; full cost unknown**.
-
-Unknown components are present, not omitted: matching/model mapping and human effort; student sessions and supporting agent calls; student held-out answers and independent scoring; zh/en auxiliary/Assessor scoring; external acquisitions/subscriptions; retry allowance; effective quota/concurrency/runtime. Supplemental call counts include all repeats and language variants for one applicable lecture and must not be multiplied a second time. Held-out applicability is independently unknown for both one- and five-lecture cases. The complete total stays `unknown` until each included component is specified or explicitly disabled as a labelled assumption. Human collection/scoring work under #5/#6 is not scheduled or priced as if its workload were known.
-
-No blanket zero for caching, retries, instructor review, account entitlements, image/tool billing, long-prompt premiums or taxes is inferred from missing evidence. The priced core is text-only with short-prompt, standard-tier and no cache-discount assumptions; actual usage outside those assumptions invalidates that subtotal. Five-lecture arithmetic scales only this identical synthetic workload; actual five-lecture costs need not equal five times the first.
-
-## One Gate R request — draft only
-
-> Wenjia, would you choose conditional configuration A (Sol generator, Fable primary judge, DeepSeek Flash second judge, Ministral 3B student) or B (DeepSeek Flash generator, Opus primary judge, Sol second judge, Ministral 3B student), or specify a replacement? For both one and five lectures, please set caps on spending, calls, retries and runtime. The four-role/10-repeat scenario is a proposal; the supplied current paper has no simulated-student evaluation, and held-out applicability remains unknown. The quoted subtotals cover authoring and pairwise judging only; full costs are unknown pending the listed account, matching, student/scoring and acquisition inputs. Under the requested all-systems family rule, both proposals remain unknown because NotebookLM and upstream Auto-Slides families are unresolved: should Google-family options remain flagged alternatives, and what treatment of that unresolved family overlap do you accept? Selection and caps would not authorize inference while access, API compatibility or material-processing permission remains unresolved.
-
-## Open items for account and pipeline holders
-
-- **O1 — account holder, name unknown; Sholpan coordinates:** inspect account/project dashboard and written provider entitlement for each proposed API label, region, serving route and version guarantee. Record a dated, redacted confirmation; do not send a model or `/models` request.
-- **O2 — account holder/operator, name unknown:** inspect effective RPM/TPM/concurrency, billing tier, cache/reasoning/long-input charges and invoices/official rate schedules. Published DeepSeek concurrency is not account verification. Keep unsupported values unknown.
-- **O3 — Auto-Slides operator, name unknown:** use the recorded public revision as a starting point; inspect initialization order, model propagation through every enabled LLM stage, and candidate parameter compatibility against each intended route. Preserve any incompatible stage or missing provider support as unknown.
-- **O4 — material custodian/rights holder, identity unknown; Sholpan coordinates:** determine permission to process Westlake lecture material through each proposed route and reconcile retention/training terms. A prohibition rules out that route for those materials; this task does not collect or prepare lectures.
-- **O5 — provider account/data owner, name unknown:** obtain applicable retention/training and account opt-in/ZDR documentation. Fable requires express authorization for ZDR; do not substitute a weight license or public feature page for hosted terms.
-- **O6 — Sholpan prepares evidence for Wenjia:** locate version-specific zh/en generation/judging evidence and clarify the student construct plus held-out/matching/scoring call counts. Evidence is unknown now; no inference-based validation is authorized here.
-
-## Evidence references
-
-- B: [publisher collection](../../models/research/B-publishers/candidates.yaml), per-record field paths in each table.
-- C: [external observations](../../models/research/C-evaluations/evidence.yaml), `observations[].reported_model_label`, `result`, `match_status`; display correspondence is not deployment equivalence.
-- I: [new supplemental observations and calculation inputs](model-selection-cost-inputs.json), `observations`, `models`, `workload`, `token_budgets`, `supplemental_components`; original evidence files are untouched.
-- Source PDF: user-supplied `SlideMate_Sholpan_NAACL_Demo_Track-4.pdf`, 17 pages, digest above; do not copy it into Git.
-
-- I `/observations/sol`: [sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol), inspected 2026-11-15; publisher claims only.
-- I `/observations/fable`: [fable](https://platform.claude.com/docs/en/models/fable-5-2/overview), inspected 2026-11-15; publisher claims only.
-- I `/observations/opus`: [opus](https://platform.claude.com/docs/en/models/opus-5-5/overview), inspected 2026-11-15; publisher claims only.
-- I `/observations/deepseek`: [deepseek](https://api-docs.deepseek.com/quick_start/pricing/), inspected 2026-11-15; publisher claims only.
-- I `/observations/mistral`: [mistral](https://docs.mistral.ai/models/mistral-large-4-0), inspected 2026-11-15; publisher claims only.
-- I `/observations/student`: [student](https://docs.mistral.ai/models/ministral-3-3b-25-12), inspected 2026-11-15; publisher claims only.
-- I `/observations/openai_terms`: [openai_terms](https://developers.openai.com/api/docs/guides/your-data), inspected 2026-11-15; publisher claims only.
-- I `/observations/auto_slides_static`: [pinned public Auto-Slides files](https://github.com/Westlake-AGI-Lab/Auto-Slides/tree/d07d547553d91322215f9ee2de24e8346aef2345), inspected 2026-11-15; configuration support is not execution verification.
+Sholpan's current $50 cap is fixed for this recommendation. Remaining policy choices belong with Wenjia, especially whether to accept a one-repeat feasibility subset or retain ten repeats using verified campus resources. No message to Wenjia or PR comment was sent by this revision.

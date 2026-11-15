@@ -1,20 +1,20 @@
 # Model selection: criteria and search plan
 
-Status: working criteria for issue #4, recorded at Sholpan's request on 2026-11-14 (China time, UTC+8). No model has been selected, no endpoint has been tested for this document, and no paid or scored run is authorized here. Numerical search targets and expansion designs below are proposals, not an approved experimental allocation.
+Status: criteria revised on 2026-11-15 after Sholpan rejected the expensive PR #9 proposals and set a total USD 50 cap for five lectures. See the [budget revision](model-selection-table.md). No model has been selected, no endpoint has been tested for this document, and no paid or scored run is authorized here. Numerical search targets and expansion designs below are proposals, not an approved experimental allocation.
 
-Owner: Sholpan prepares evidence and recommendations. Wenjia selects model versions and the spending/compute cap under [#1](https://github.com/Sholpan1no/slidemate-westlake/issues/1). The delivery belongs to [#4](https://github.com/Sholpan1no/slidemate-westlake/issues/4), depends on the [#3 protocol](../protocol/contract-v1.md), and supplies fixed judge outputs for later [#5 human validation](https://github.com/Sholpan1no/slidemate-westlake/issues/5).
+Owner: Sholpan prepares evidence and recommendations. Wenjia selects model versions and approves allocations within Sholpan's current USD 50 ceiling under [#1](https://github.com/Sholpan1no/slidemate-westlake/issues/1). The delivery belongs to [#4](https://github.com/Sholpan1no/slidemate-westlake/issues/4), depends on the [#3 protocol](https://github.com/Sholpan1no/slidemate-westlake/blob/dea1c44fa300d16bf4d84d58129ab412479b14bd/docs/protocol/contract-v1.md), and supplies fixed judge outputs for later [#5 human validation](https://github.com/Sholpan1no/slidemate-westlake/issues/5).
 
 ## Objective and supervisor priorities
 
 Choose a reproducible, accessible configuration that tests SlideMate with strong, recognizable contemporary models and fits an agreed budget. Sholpan reports the professor's priorities as popular models, frontier capability, and broader model coverage to strengthen the paper's interest and evidence.
 
-Treat these as three separate requirements:
+Keep these evidence dimensions separate, with the current resource cap taking priority:
 
 - **Recognition and adoption:** document why readers will recognize the model or family, using dated research usage and adoption evidence.
-- **Frontier capability:** establish the standing of the exact version and inference configuration in relevant contemporary evaluations. A famous family, recent release, large parameter count, or vendor's “frontier” label alone is insufficient.
+- **Capability, with frontier standing optional:** establish the standing of the exact version and inference configuration in relevant evaluations. A famous family, recent release, large parameter count, or vendor's “frontier” label alone is insufficient.
 - **Breadth with a purpose:** each additional tested model must answer an identified research question. More generator backbones can test portability; a second judge tests evaluation sensitivity. Neither more aliases nor more models automatically establishes validity or independent replication.
 
-The intended core configuration uses frontier candidates for the generator and both judges. A cheaper or older comparison may be useful as a separately labeled extension; it must not silently replace this objective. If no feasible frontier configuration survives the constraints, report that conflict to Wenjia rather than relabel a convenient model.
+The current selection starts with the USD 50 total resource constraint, verified access, and task suitability. Recognizable efficient models used by related educational projects belong in the core search. Frontier-only generator/judge selection is no longer a requirement: it produced unaffordable proposals without establishing task-specific judge validity. A premium reference can be considered only if it has a defined purpose and fits the same total cap. Do not call an efficient candidate frontier without evidence. The earlier ten-repeat design remains explicit; a one-repeat feasibility proposal does not amend the experiment protocol.
 
 ## Roles and controls
 
@@ -33,15 +33,15 @@ Desk-research candidates may have unknown access or identity, but they cannot be
 - **Identity and lifecycle:** publisher, family, exact model/API ID, checkpoint or snapshot when available, release/version date, update/deprecation policy and serving provider. Resolve a campus alias to the actual deployment. For open weights record repository commit, tokenizer/chat template, precision/quantization and serving stack. For closed APIs record the strongest available version guarantee and response metadata; do not promise bitwise reproducibility from a seed or snapshot.
 - **Access:** account entitlement, endpoint, campus-network/VPN requirements, geographic/service restrictions, quota, rate/concurrency limits and expected availability throughout the run. A public catalog is evidence of an offering, not evidence of our access.
 - **Input and output:** usable context/output limits for the actual lecture workload, supported languages, images when required, complete stimuli and valid structured outputs. A headline context size does not establish useful long-context reasoning. Vision capability in a model does not make the current text-based frozen payload image-compatible.
-- **Integration:** compatibility with the repository's [providers](../provider.md), exact parameter support, timeouts and failure handling. The [frozen judging path](../protocol/reproduction.md) requires an explicit real adapter; a working Chat Completions example alone does not certify that integration. Document any new adapter work.
+- **Integration:** compatibility with the repository's [providers](../provider.md), exact parameter support, timeouts and failure handling. The [frozen judging path](https://github.com/Sholpan1no/slidemate-westlake/blob/dea1c44fa300d16bf4d84d58129ab412479b14bd/docs/protocol/reproduction.md) requires an explicit real adapter; a working Chat Completions example alone does not certify that integration. Document any new adapter work.
 - **Material handling:** permission to submit each lecture to that service, applicable retention/training terms and license/use restrictions. Keep restricted lecture files and credentials outside Git and release assets.
 - **Resources:** a full-pipeline estimate for one and five lectures fits a proposed spending/compute and runtime cap. A “free” campus endpoint still has quotas, queueing and resource costs; unknown limits remain unknown.
 
 If the endpoint cannot pin a revision, mark the version guarantee as limited and request operator clarification. A moving alias alone is unresolved. Any accepted residual limitation must be documented in the recommendation and reviewed by Wenjia; do not silently claim an immutable model.
 
-### 2. Frontier evidence
+### 2. Capability evidence within the budget
 
-Use a dated selection cutoff and evaluate exact versions, not brands. Proposed initial screen: a candidate belongs to the top ten distinct model versions, or an explicitly reported statistical top group, in at least one relevant external evaluation, with corroborating capability evidence from a second independently produced evaluation. Record the comparison population and justify any exception before scored SlideMate results.
+Use a dated selection cutoff and evaluate exact versions, not brands. Prioritize evidence from lecture-grounded generation, criticism and educational evaluation, plus role-relevant external evaluations. The earlier top-ten/frontier screen is withdrawn as a core admission rule. Record limits of evidence, price, lifecycle and the complete deployment identity; neither a high rank nor a low price validates a judge.
 
 Do not count multiple reasoning-effort settings of one version as distinct models. Keep the actual evaluated setting, tools, prompts, inference budget and uncertainty where available. Two sites repeating the same vendor result are not two independent evaluations. A new flagship without external evidence can enter the longlist as provisional, not as a verified frontier selection.
 
@@ -111,12 +111,12 @@ These are starting points identified from abstracts, not a completed review of t
 
 1. **Set the search date and inputs.** Record lecture formats/languages, diagram dependence, permitted services and known resource constraints. Keep unknowns visible; do not wait for every endpoint to be available before desk research.
 2. **Build a bounded longlist.** Proposed first pass: about 8–12 exact model candidates across at least five distinct families, drawing from campus, global catalogs, external evaluations and about 6–10 closely related papers. These are effort bounds, not model quotas for the experiment or a claim of systematic-review completeness.
-3. **Apply identity, access and frontier screens.** Give each candidate a reasoned status: investigate, provisional, shortlist, blocked, excluded or selected after Wenjia's decision. Keep rejected alternatives and reasons. A campus convenience model must meet the same frontier criteria as an external candidate.
+3. **Apply identity, access, suitability and cost screens.** Give each candidate a reasoned status: investigate, provisional, shortlist, blocked, excluded or selected after Wenjia's decision. Keep rejected alternatives and reasons. Campus and external candidates need the same task/contract checks; verify resource quotas instead of treating campus access as free.
 4. **Prepare role-specific shortlists.** Aim for 2–3 credible options per role, with overlap allowed and disclosed. Attach evidence and a main/backup configuration. Do not multiply every possible generator–judge combination.
 5. **Verify readiness under the agreed limits.** Start with documentation/account checks. If authorized, use a small predeclared development set for adapter, JSON, context, latency and failure checks. Paid calls require the agreed cap. Keep development diagnostics separate from formal outcomes and human-validation labels; do not select judges on favorable SlideMate wins or favorable human agreement.
 6. **Cost and submit the recommendation.** Separate desk assumptions from access checks and measured diagnostics. Wenjia resolves model/resource choices; the #3 scientific protocol decisions remain separately pending until reviewed.
 
-Expand the search when a role lacks viable frontier options, identity/access checks fail, task-relevant evidence is missing or an important alternative emerges. Stop the initial pass when each role has credible alternatives, the principal publisher/evaluation/literature routes have been covered, and two successive search batches add no option that changes the feasible shortlist or tradeoffs. Log the stopping decision and revisit lifecycle/access facts immediately before execution.
+Expand the search when a role lacks viable affordable options, identity/access checks fail, task-relevant evidence is missing or an important alternative emerges. Stop the initial pass when each role has credible alternatives, the principal publisher/evaluation/literature routes have been covered, and two successive search batches add no option that changes the feasible shortlist or tradeoffs. Log the stopping decision and revisit lifecycle/access facts immediately before execution.
 
 ## How broader model coverage enters the study
 
@@ -140,7 +140,7 @@ For each shortlisted candidate retain:
 
 - Identity, publisher/lineage, release and access dates, exact serving route and version guarantee.
 - Proposed roles/stages and links to official model/API/lifecycle/pricing/terms sources.
-- Dated popularity evidence and exact-version frontier evidence, with evaluation settings and limitations.
+- Dated adoption and exact-version capability evidence, with evaluation settings and limitations; frontier standing only when claimed.
 - Task-fit evidence from papers and any authorized development diagnostics, clearly distinguished.
 - Parameters, context/modalities, adapter work, rate limits and retry/cache behavior.
 - Full-pipeline budget assumptions, access status, unresolved questions and selection/exclusion rationale.
