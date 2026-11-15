@@ -36,6 +36,7 @@ methods:
     notes: Preference evidence is not educational correctness or judge validation.
 observations:
 - id: C-AA-claude-fable-5-2
+  method_ref: AA-METHOD
   reported_model_label: Claude Fable 5.2
   scope: evaluator_version_label
   b_candidate_ref: B-claude-fable-5-2
@@ -70,6 +71,7 @@ observations:
     medium_default_fallback: 56
     low_default_fallback: 54
 - id: C-AA-claude-opus-5-5
+  method_ref: AA-METHOD
   reported_model_label: Claude Opus 5.5
   scope: evaluator_version_label
   b_candidate_ref: B-claude-opus-5-5
@@ -98,6 +100,7 @@ observations:
       for general settings; exact model-specific parameter overrides/tools/budget unknown.
     notes: No frontier/suitability decision; deployment equivalence is unverified.
 - id: C-AA-gemini-4-carbon
+  method_ref: AA-METHOD
   reported_model_label: Gemini 4 Carbon
   scope: evaluator_version_label
   b_candidate_ref: B-gemini-4-carbon
@@ -126,6 +129,7 @@ observations:
       exact model-specific parameter overrides/tools/budget unknown.
     notes: No frontier/suitability decision; deployment equivalence is unverified.
 - id: C-AA-gemini-4-argon
+  method_ref: AA-METHOD
   reported_model_label: Gemini 4 Argon
   scope: evaluator_version_label
   b_candidate_ref: B-gemini-4-argon
@@ -154,6 +158,7 @@ observations:
       exact model-specific parameter overrides/tools/budget unknown.
     notes: No frontier/suitability decision; deployment equivalence is unverified.
 - id: C-AA-gpt-6-astra
+  method_ref: AA-METHOD
   reported_model_label: GPT-6 Astra
   scope: evaluator_version_label
   b_candidate_ref: B-gpt-6-astra
@@ -182,6 +187,7 @@ observations:
       exact model-specific parameter overrides/tools/budget unknown.
     notes: No frontier/suitability decision; deployment equivalence is unverified.
 - id: C-AA-gpt-6-1-sol
+  method_ref: AA-METHOD
   reported_model_label: GPT-6.1 Sol
   scope: evaluator_version_label
   b_candidate_ref: B-gpt-6.1-sol
@@ -210,6 +216,7 @@ observations:
       exact model-specific parameter overrides/tools/budget unknown.
     notes: No frontier/suitability decision; deployment equivalence is unverified.
 - id: C-AA-deepseek-v4-1-flash-1017
+  method_ref: AA-METHOD
   reported_model_label: DeepSeek V4.1 Flash 1017
   scope: evaluator_version_label
   b_candidate_ref: B-deepseek-flash
@@ -239,6 +246,7 @@ observations:
     notes: Evaluator explicitly labels 1017. This does not verify the campus deployment or prove the current
       publisher alias was the evaluated endpoint.
 - id: C-AA-glm-5-3
+  method_ref: AA-METHOD
   reported_model_label: GLM-5.3
   scope: evaluator_version_label
   b_candidate_ref: B-glm-5.3
@@ -267,6 +275,7 @@ observations:
       exact model-specific parameter overrides/tools/budget unknown.
     notes: No frontier/suitability decision; deployment equivalence is unverified.
 - id: C-AA-mistral-large-4
+  method_ref: AA-METHOD
   reported_model_label: Mistral Large 4
   scope: evaluator_version_label
   b_candidate_ref: B-mistral-large-4
@@ -295,6 +304,7 @@ observations:
       exact model-specific parameter overrides/tools/budget unknown.
     notes: No frontier/suitability decision; deployment equivalence is unverified.
 - id: C-AA-qwen3-8-max
+  method_ref: AA-METHOD
   reported_model_label: Qwen3.8 Max (0902)
   scope: evaluator_version_label
   b_candidate_ref: unknown
@@ -324,6 +334,7 @@ observations:
     notes: 'Adjacent historical evaluator version only: do not transfer this result to stream B qwen4-max-preview.
       No exact-version Qwen4 result was established.'
 - id: C-ARENA-01
+  method_ref: ARENA-METHOD
   reported_model_label: Gemini 4 Carbon (High)
   scope: evaluator_version_label
   b_candidate_ref: B-gemini-4-carbon
@@ -357,6 +368,7 @@ observations:
       AA.
     notes: Displayed uncertainty retained without inventing its confidence level. No rank extracted.
 - id: C-ARENA-02
+  method_ref: ARENA-METHOD
   reported_model_label: Gemini 4 Argon (High)
   scope: evaluator_version_label
   b_candidate_ref: B-gemini-4-argon
@@ -390,6 +402,7 @@ observations:
       AA.
     notes: Displayed uncertainty retained without inventing its confidence level. No rank extracted.
 - id: C-ARENA-03
+  method_ref: ARENA-METHOD
   reported_model_label: Claude Opus 5.5 (High)
   scope: evaluator_version_label
   b_candidate_ref: B-claude-opus-5-5
@@ -423,6 +436,7 @@ observations:
       AA.
     notes: Displayed uncertainty retained without inventing its confidence level. No rank extracted.
 - id: C-ARENA-04
+  method_ref: ARENA-METHOD
   reported_model_label: GPT-6 Astra (Max)
   scope: evaluator_version_label
   b_candidate_ref: B-gpt-6-astra
@@ -456,6 +470,7 @@ observations:
       AA.
     notes: Displayed uncertainty retained without inventing its confidence level. No rank extracted.
 - id: C-ARENA-05
+  method_ref: ARENA-METHOD
   reported_model_label: GPT-6.1 Sol (Max)
   scope: evaluator_version_label
   b_candidate_ref: B-gpt-6.1-sol
@@ -489,6 +504,7 @@ observations:
       AA.
     notes: Displayed uncertainty retained without inventing its confidence level. No rank extracted.
 - id: C-ARENA-06
+  method_ref: ARENA-METHOD
   reported_model_label: GLM-5.3 (Max)
   scope: evaluator_version_label
   b_candidate_ref: B-glm-5.3
@@ -522,6 +538,7 @@ observations:
       AA.
     notes: Displayed uncertainty retained without inventing its confidence level. No rank extracted.
 - id: C-ARENA-07
+  method_ref: ARENA-METHOD
   reported_model_label: Mistral Large 4
   scope: evaluator_version_label
   b_candidate_ref: B-mistral-large-4
@@ -555,6 +572,7 @@ observations:
       AA.
     notes: Displayed uncertainty retained without inventing its confidence level. No rank extracted.
 - id: C-ARENA-08
+  method_ref: ARENA-METHOD
   reported_model_label: Qwen3.8-Max
   scope: evaluator_version_label
   b_candidate_ref: unknown
@@ -588,6 +606,7 @@ observations:
       AA.
     notes: No exact dated snapshot in this label. Do not assume equivalence to AA 0902 or B Qwen4 preview.
 - id: C-ARENA-09
+  method_ref: ARENA-METHOD
   reported_model_label: DeepSeek-V4.1-Flash-20260910 (Max)
   scope: evaluator_version_label
   b_candidate_ref: unknown

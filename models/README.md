@@ -160,3 +160,16 @@ python scripts/validate_candidates.py models/candidates.pilot.yaml --as-of 2026-
 
 No validator command opens source URLs or invokes a model API. Keep credentials,
 private endpoints, lecture materials, and campus screenshots outside Git.
+
+## Research observation checks
+
+The separate C/D records and cross-stream correspondence map have an offline
+checker; it reuses the v2 evidence definitions, strict YAML loader and provenance
+checks without treating observations as candidate configurations:
+
+```sh
+python scripts/validate_research.py --as-of 2026-11-15
+python -m pytest tests/models -q
+```
+
+See [research validation](research/validation.md) for coverage and limits.

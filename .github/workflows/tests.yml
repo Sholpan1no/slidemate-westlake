@@ -21,6 +21,7 @@ jobs:
       - run: python -m pip check
       - run: python -m compileall -q src tests
       - run: python -m pytest tests/models -q
+      - run: python scripts/validate_research.py --as-of 2026-11-15
       - run: python scripts/validate_candidates.py models/candidates.example.yaml --allow-examples --strict --format json
       - run: python scripts/validate_candidates.py models/candidates.pilot.yaml --strict --format json
       - run: npm ci

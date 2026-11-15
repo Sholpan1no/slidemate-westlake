@@ -1,4 +1,4 @@
-# First bounded research pass
+# Bounded research and evidence reconciliation
 
 Inspection date: 2026-11-15, Asia/Shanghai. Historical evidence dates remain
 attached to their original records. This pass collects evidence for review;
@@ -81,3 +81,41 @@ terms; exact evaluated deployment/request settings; independent evidence for
 unmatched releases; complete terms/budgets; paper/code version discrepancies;
 and EducationQ's methods PDF size limit. The criteria remain working and no
 shortlist, cross-stream score, combined roster, model call or release is produced.
+
+
+## Verification and reconciliation follow-up — 2026-11-15
+
+The initial validation narrative above is historical. Maintained offline checks
+now live in `scripts/validate_research.py`, with focused mutation tests and CI
+coverage; [reproduction and limits](validation.md) describe the contract. A/B
+source records and all historical source dates are preserved. C gains explicit
+method references; D gains separately dated commit-pinned observations without
+replacing moving-URL retrieval history. No candidate schema redesign occurred.
+
+All four D static author-config claims are confirmed in the newly pinned files.
+Original retrieved-byte equivalence and paper-run commits are unknown. D07's
+model-switch helpers can change static defaults. Paper/code role and sampling
+discrepancies remain visible; no historical experiment is reconstructed.
+
+The [correspondence map](correspondence.yaml) connects A–D by source ID, scoped
+relationship, supporting evidence and unresolved differences, retaining unmatched
+records and prose-only discovery leads. B/C matches remain tentative labels;
+A's campus alias is unresolved; DeepSeek 1017 versus 20260910 and Qwen4 versus
+Qwen3.8 remain different-version observations. Historical papers supply at most
+family context for current B models. There are no confirmed exact-version
+cross-stream deployment links and no ranking or shortlist.
+
+Remaining blockers: current campus identity/access/material terms; evaluator
+API snapshots, request overrides, execution versions and comparison populations;
+external evidence for unmatched releases; D02/D05 identity discrepancies,
+D06/D07 paper-run linkage, and D08 methods access. No budget calculation or model
+call was made. Scientific protocol review remains separately pending in
+[PR #7](https://github.com/Sholpan1no/slidemate-westlake/pull/7); this evidence
+work does not resolve or approve that protocol. Stop for review before screening.
+
+Local verification for this follow-up: Python 3.13, `tests/models` **183 passed**;
+research CLI and strict A/B validation with cutoff 2026-11-15 returned no
+diagnostics; dependency consistency, release boundaries and whitespace passed.
+A semantic comparison to d98e6ca confirmed that every original C/D field remains
+unchanged after removing only new method/pin metadata; A/B, criteria and candidate
+schema are byte-identical. Remote CI is a separate check on the pushed head.

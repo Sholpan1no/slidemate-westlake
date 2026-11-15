@@ -98,37 +98,9 @@ def _diagnostic_key(item):
             item["record_id"] or "", item["message"])
 
 
-def validate_candidates(document, *, schema_path=SCHEMA_PATH, as_of=None, allow_examples=False):
-    """Return (errors, warnings), each a list of diagnostic dictionaries.
-
-    Dates receive syntax validation only unless an explicit date cutoff is
-    supplied. No system clock is consulted. Unknown IDs do not assert identity.
-    Private evidence metadata is checked; private artifacts are never opened.
-    """
-    schema = load_yaml(Path(schema_path))
-    Draft202012Validator.check_schema(schema)
-    validator = Draft202012Validator(schema, format_checker=FormatChecker())
-    if isinstance(document, dict) and "schema_version" in document and document["schema_version"] != 2:
-        return [_diagnostic(
-            "version.unsupported",
-            "expected schema_version 2; migrate source_kind and private_artifact explicitly; "
-            "private claims require the inspected file's digest and locator description",
-            path=("schema_version",), document=document,
-        )], []
-    errors = [_diagnostic(f"schema.{error.validator}", error.message,
-                          path=tuple(error.absolute_path), document=document)
-              for error in validator.iter_errors(document)]
-    candidates = document.get("candidates") if isinstance(document, dict) else None
-    if not allow_examples and isinstance(candidates, list):
-        for index, candidate in enumerate(candidates):
-            if isinstance(candidate, dict) and candidate.get("record_type") == "EXAMPLE":
-                errors.append(_diagnostic(
-                    "example.not_allowed", "EXAMPLE records require --allow-examples",
-                    path=("candidates", index, "record_type"), document=document,
-                ))
-    if errors:
-        return sorted(errors, key=_diagnostic_key), []
-
+def validate_evidence_sources(document, *, as_of=None):
+    """Check schema-valid provenance envelopes without opening their sources."""
+    errors = []
     private_refs = {}
     for path, item in _evidence_items(document):
         url = item["source_url"]
@@ -180,6 +152,42 @@ def validate_candidates(document, *, schema_path=SCHEMA_PATH, as_of=None, allow_
                     "source.private_path", "private locator descriptions must not contain filesystem paths; use a custodian and evidence reference",
                     path=(*artifact_path, "description"), document=document,
                 ))
+
+    return errors
+
+
+def validate_candidates(document, *, schema_path=SCHEMA_PATH, as_of=None, allow_examples=False):
+    """Return (errors, warnings), each a list of diagnostic dictionaries.
+
+    Dates receive syntax validation only unless an explicit date cutoff is
+    supplied. No system clock is consulted. Unknown IDs do not assert identity.
+    Private evidence metadata is checked; private artifacts are never opened.
+    """
+    schema = load_yaml(Path(schema_path))
+    Draft202012Validator.check_schema(schema)
+    validator = Draft202012Validator(schema, format_checker=FormatChecker())
+    if isinstance(document, dict) and "schema_version" in document and document["schema_version"] != 2:
+        return [_diagnostic(
+            "version.unsupported",
+            "expected schema_version 2; migrate source_kind and private_artifact explicitly; "
+            "private claims require the inspected file's digest and locator description",
+            path=("schema_version",), document=document,
+        )], []
+    errors = [_diagnostic(f"schema.{error.validator}", error.message,
+                          path=tuple(error.absolute_path), document=document)
+              for error in validator.iter_errors(document)]
+    candidates = document.get("candidates") if isinstance(document, dict) else None
+    if not allow_examples and isinstance(candidates, list):
+        for index, candidate in enumerate(candidates):
+            if isinstance(candidate, dict) and candidate.get("record_type") == "EXAMPLE":
+                errors.append(_diagnostic(
+                    "example.not_allowed", "EXAMPLE records require --allow-examples",
+                    path=("candidates", index, "record_type"), document=document,
+                ))
+    if errors:
+        return sorted(errors, key=_diagnostic_key), []
+
+    errors.extend(validate_evidence_sources(document, as_of=as_of))
 
     ids, exact_ids, bases = set(), {}, {}
     warnings = []

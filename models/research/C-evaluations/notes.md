@@ -13,3 +13,8 @@ The source-reported AA v5.0.1 methodology is a mix of task-specific harnesses, i
 Source-check priorities: Fable5.2 score65 with Max/Default Fallback and alternative effort scores; DeepSeek AA1017 versus Arena20260910 mismatch; Arena Carbon1526±10 with4273 votes and preliminary label; current Qwen4 no established exact-version result. See search-log.md for opened URLs and extraction locations. The corpus intentionally preserves unsupported identity/settings information as `unknown`.
 
 Cross-check clarification: AA `result.version: 5.0.1` records the index version displayed on the inspected current pages. It does not establish the methodology version used for any historical execution/run. Execution dates remain `unknown`; general temperature rules remain general, not verified per-model overrides.
+
+Reconciliation metadata (2026-11-15): each observation now has an explicit
+`method_ref` to its existing evaluator method record. This makes the contextual
+reference reproducible offline; it does not bind general methodology to an
+actual historical request. Original result and provenance fields are unchanged.

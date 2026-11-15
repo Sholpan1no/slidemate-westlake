@@ -1,0 +1,407 @@
+artifact_type: evidence_correspondence
+reviewed_on: '2026-11-15'
+interpretation: 'Navigation and scoped relationships only; not a candidate roster or identity union. exact-version
+  requires explicit common version/snapshot evidence and is deliberately unused: no such cross-stream
+  deployment binding is confirmed. tentative-label is nominal wording; different-version preserves explicit
+  generation/date differences; family-only includes paper/code associations with no stronger identity
+  evidence. Unmatched exact versions may occur in links documenting differences. Grouped links never imply
+  all-to-all equivalence.'
+contextual_unmatched_notes:
+- 'A-U1 (A-university/findings.md): institution/site discovery only; no model identity.'
+- 'A-U2 (A-university/findings.md): historical GLM/MiniMax/Gemma family report only; no current version
+  binding.'
+- D02 Meta labels, D03 retrieval encoder, D04 Vicuna/Alpaca/LLaMA and D05 Gemma/OLMo/OpenChat/Llama/Phi
+  retain no current B counterpart. See reported_roles; no source or role is removed.
+links:
+- id: L01
+  source_ids:
+  - B-claude-fable-5-2
+  - C-AA-claude-fable-5-2
+  relationship: tentative-label
+  identity_scope: Publisher version label versus evaluator display label; no API or serving equivalence.
+  supporting_evidence: B exact_model_id/snapshot notes and C-AA-claude-fable-5-2 reported_model_label,
+    evidence.source_url and result settings document nominal correspondence.
+  unresolved_differences: Exact evaluated API ID, snapshot guarantee, request parameters and deployment
+    identity remain unknown; matching names do not resolve these.
+- id: L02
+  source_ids:
+  - B-claude-opus-5-5
+  - C-AA-claude-opus-5-5
+  relationship: tentative-label
+  identity_scope: Publisher version label versus evaluator display label; no API or serving equivalence.
+  supporting_evidence: B exact_model_id/snapshot notes and C-AA-claude-opus-5-5 reported_model_label,
+    evidence.source_url and result settings document nominal correspondence.
+  unresolved_differences: Exact evaluated API ID, snapshot guarantee, request parameters and deployment
+    identity remain unknown; matching names do not resolve these.
+- id: L03
+  source_ids:
+  - B-gemini-4-carbon
+  - C-AA-gemini-4-carbon
+  relationship: tentative-label
+  identity_scope: Publisher version label versus evaluator display label; no API or serving equivalence.
+  supporting_evidence: B exact_model_id/snapshot notes and C-AA-gemini-4-carbon reported_model_label,
+    evidence.source_url and result settings document nominal correspondence.
+  unresolved_differences: Exact evaluated API ID, snapshot guarantee, request parameters and deployment
+    identity remain unknown; matching names do not resolve these.
+- id: L04
+  source_ids:
+  - B-gemini-4-argon
+  - C-AA-gemini-4-argon
+  relationship: tentative-label
+  identity_scope: Publisher version label versus evaluator display label; no API or serving equivalence.
+  supporting_evidence: B exact_model_id/snapshot notes and C-AA-gemini-4-argon reported_model_label, evidence.source_url
+    and result settings document nominal correspondence.
+  unresolved_differences: Exact evaluated API ID, snapshot guarantee, request parameters and deployment
+    identity remain unknown; matching names do not resolve these.
+- id: L05
+  source_ids:
+  - B-gpt-6-astra
+  - C-AA-gpt-6-astra
+  relationship: tentative-label
+  identity_scope: Publisher version label versus evaluator display label; no API or serving equivalence.
+  supporting_evidence: B exact_model_id/snapshot notes and C-AA-gpt-6-astra reported_model_label, evidence.source_url
+    and result settings document nominal correspondence.
+  unresolved_differences: Exact evaluated API ID, snapshot guarantee, request parameters and deployment
+    identity remain unknown; matching names do not resolve these.
+- id: L06
+  source_ids:
+  - B-gpt-6.1-sol
+  - C-AA-gpt-6-1-sol
+  relationship: tentative-label
+  identity_scope: Publisher version label versus evaluator display label; no API or serving equivalence.
+  supporting_evidence: B exact_model_id/snapshot notes and C-AA-gpt-6-1-sol reported_model_label, evidence.source_url
+    and result settings document nominal correspondence.
+  unresolved_differences: Exact evaluated API ID, snapshot guarantee, request parameters and deployment
+    identity remain unknown; matching names do not resolve these.
+- id: L07
+  source_ids:
+  - B-deepseek-flash
+  - C-AA-deepseek-v4-1-flash-1017
+  relationship: tentative-label
+  identity_scope: Publisher version label versus evaluator display label; no API or serving equivalence.
+  supporting_evidence: B exact_model_id/snapshot notes and C-AA-deepseek-v4-1-flash-1017 reported_model_label,
+    evidence.source_url and result settings document nominal correspondence.
+  unresolved_differences: Exact evaluated API ID, snapshot guarantee, request parameters and deployment
+    identity remain unknown; matching names do not resolve these.
+- id: L08
+  source_ids:
+  - B-glm-5.3
+  - C-AA-glm-5-3
+  relationship: tentative-label
+  identity_scope: Publisher version label versus evaluator display label; no API or serving equivalence.
+  supporting_evidence: B exact_model_id/snapshot notes and C-AA-glm-5-3 reported_model_label, evidence.source_url
+    and result settings document nominal correspondence.
+  unresolved_differences: Exact evaluated API ID, snapshot guarantee, request parameters and deployment
+    identity remain unknown; matching names do not resolve these.
+- id: L09
+  source_ids:
+  - B-mistral-large-4
+  - C-AA-mistral-large-4
+  relationship: tentative-label
+  identity_scope: Publisher version label versus evaluator display label; no API or serving equivalence.
+  supporting_evidence: B exact_model_id/snapshot notes and C-AA-mistral-large-4 reported_model_label,
+    evidence.source_url and result settings document nominal correspondence.
+  unresolved_differences: Exact evaluated API ID, snapshot guarantee, request parameters and deployment
+    identity remain unknown; matching names do not resolve these.
+- id: L10
+  source_ids:
+  - B-gemini-4-carbon
+  - C-ARENA-01
+  relationship: tentative-label
+  identity_scope: Publisher version label versus evaluator display label; no API or serving equivalence.
+  supporting_evidence: B exact_model_id/snapshot notes and C-ARENA-01 reported_model_label, evidence.source_url
+    and result settings document nominal correspondence.
+  unresolved_differences: Exact evaluated API ID, snapshot guarantee, request parameters and deployment
+    identity remain unknown; matching names do not resolve these.
+- id: L11
+  source_ids:
+  - B-gemini-4-argon
+  - C-ARENA-02
+  relationship: tentative-label
+  identity_scope: Publisher version label versus evaluator display label; no API or serving equivalence.
+  supporting_evidence: B exact_model_id/snapshot notes and C-ARENA-02 reported_model_label, evidence.source_url
+    and result settings document nominal correspondence.
+  unresolved_differences: Exact evaluated API ID, snapshot guarantee, request parameters and deployment
+    identity remain unknown; matching names do not resolve these.
+- id: L12
+  source_ids:
+  - B-claude-opus-5-5
+  - C-ARENA-03
+  relationship: tentative-label
+  identity_scope: Publisher version label versus evaluator display label; no API or serving equivalence.
+  supporting_evidence: B exact_model_id/snapshot notes and C-ARENA-03 reported_model_label, evidence.source_url
+    and result settings document nominal correspondence.
+  unresolved_differences: Exact evaluated API ID, snapshot guarantee, request parameters and deployment
+    identity remain unknown; matching names do not resolve these.
+- id: L13
+  source_ids:
+  - B-gpt-6-astra
+  - C-ARENA-04
+  relationship: tentative-label
+  identity_scope: Publisher version label versus evaluator display label; no API or serving equivalence.
+  supporting_evidence: B exact_model_id/snapshot notes and C-ARENA-04 reported_model_label, evidence.source_url
+    and result settings document nominal correspondence.
+  unresolved_differences: Exact evaluated API ID, snapshot guarantee, request parameters and deployment
+    identity remain unknown; matching names do not resolve these.
+- id: L14
+  source_ids:
+  - B-gpt-6.1-sol
+  - C-ARENA-05
+  relationship: tentative-label
+  identity_scope: Publisher version label versus evaluator display label; no API or serving equivalence.
+  supporting_evidence: B exact_model_id/snapshot notes and C-ARENA-05 reported_model_label, evidence.source_url
+    and result settings document nominal correspondence.
+  unresolved_differences: Exact evaluated API ID, snapshot guarantee, request parameters and deployment
+    identity remain unknown; matching names do not resolve these.
+- id: L15
+  source_ids:
+  - B-glm-5.3
+  - C-ARENA-06
+  relationship: tentative-label
+  identity_scope: Publisher version label versus evaluator display label; no API or serving equivalence.
+  supporting_evidence: B exact_model_id/snapshot notes and C-ARENA-06 reported_model_label, evidence.source_url
+    and result settings document nominal correspondence.
+  unresolved_differences: Exact evaluated API ID, snapshot guarantee, request parameters and deployment
+    identity remain unknown; matching names do not resolve these.
+- id: L16
+  source_ids:
+  - B-mistral-large-4
+  - C-ARENA-07
+  relationship: tentative-label
+  identity_scope: Publisher version label versus evaluator display label; no API or serving equivalence.
+  supporting_evidence: B exact_model_id/snapshot notes and C-ARENA-07 reported_model_label, evidence.source_url
+    and result settings document nominal correspondence.
+  unresolved_differences: Exact evaluated API ID, snapshot guarantee, request parameters and deployment
+    identity remain unknown; matching names do not resolve these.
+- id: L17
+  source_ids:
+  - campus-deepseek-flash
+  - B-deepseek-flash
+  - C-AA-deepseek-v4-1-flash-1017
+  relationship: tentative-label
+  identity_scope: Campus catalog version note versus publisher mapping and AA dated label.
+  supporting_evidence: A catalog evidence C1-campus-catalog-crop names Flash/1017; B snapshot note maps
+    publisher alias; C AA label says 1017.
+  unresolved_differences: Campus exact_model_id, catalog capture date, live mapping, access and serving
+    revision unknown. No gateway equivalence inferred.
+- id: L18
+  source_ids:
+  - C-AA-deepseek-v4-1-flash-1017
+  - C-ARENA-09
+  relationship: different-version
+  identity_scope: Source-reported dated labels only.
+  supporting_evidence: AA label is 1017; Arena label is 20260910.
+  unresolved_differences: No common checkpoint established. Arena result cannot corroborate 1017; neither
+    identifies campus serving.
+- id: L19
+  source_ids:
+  - B-qwen4-max-preview
+  - C-AA-qwen3-8-max
+  - C-ARENA-08
+  relationship: different-version
+  identity_scope: Different named generations; no current Qwen4 exact-version evaluation.
+  supporting_evidence: B API ID qwen4-max-preview differs from AA Qwen3.8-Max 0902 and undated Arena Qwen3.8-Max.
+  unresolved_differences: AA dated and Arena undated 3.8 labels are also not proven identical. Both remain
+    unmatched to B exact version.
+- id: L20
+  source_ids:
+  - C-AA-gemini-4-carbon
+  - C-ARENA-01
+  relationship: tentative-label
+  identity_scope: Two evaluator display labels, not shared inference configuration.
+  supporting_evidence: Both labels nominally correspond to the same B version; each retains its own evidence
+    URL and result fields.
+  unresolved_differences: Effort names, fallback, tools, workloads and dates differ or are unknown. Scores
+    are not comparable or averaged.
+- id: L21
+  source_ids:
+  - C-AA-gemini-4-argon
+  - C-ARENA-02
+  relationship: tentative-label
+  identity_scope: Two evaluator display labels, not shared inference configuration.
+  supporting_evidence: Both labels nominally correspond to the same B version; each retains its own evidence
+    URL and result fields.
+  unresolved_differences: Effort names, fallback, tools, workloads and dates differ or are unknown. Scores
+    are not comparable or averaged.
+- id: L22
+  source_ids:
+  - C-AA-claude-opus-5-5
+  - C-ARENA-03
+  relationship: tentative-label
+  identity_scope: Two evaluator display labels, not shared inference configuration.
+  supporting_evidence: Both labels nominally correspond to the same B version; each retains its own evidence
+    URL and result fields.
+  unresolved_differences: Effort names, fallback, tools, workloads and dates differ or are unknown. Scores
+    are not comparable or averaged.
+- id: L23
+  source_ids:
+  - C-AA-gpt-6-astra
+  - C-ARENA-04
+  relationship: tentative-label
+  identity_scope: Two evaluator display labels, not shared inference configuration.
+  supporting_evidence: Both labels nominally correspond to the same B version; each retains its own evidence
+    URL and result fields.
+  unresolved_differences: Effort names, fallback, tools, workloads and dates differ or are unknown. Scores
+    are not comparable or averaged.
+- id: L24
+  source_ids:
+  - C-AA-gpt-6-1-sol
+  - C-ARENA-05
+  relationship: tentative-label
+  identity_scope: Two evaluator display labels, not shared inference configuration.
+  supporting_evidence: Both labels nominally correspond to the same B version; each retains its own evidence
+    URL and result fields.
+  unresolved_differences: Effort names, fallback, tools, workloads and dates differ or are unknown. Scores
+    are not comparable or averaged.
+- id: L25
+  source_ids:
+  - C-AA-glm-5-3
+  - C-ARENA-06
+  relationship: tentative-label
+  identity_scope: Two evaluator display labels, not shared inference configuration.
+  supporting_evidence: Both labels nominally correspond to the same B version; each retains its own evidence
+    URL and result fields.
+  unresolved_differences: Effort names, fallback, tools, workloads and dates differ or are unknown. Scores
+    are not comparable or averaged.
+- id: L26
+  source_ids:
+  - C-AA-mistral-large-4
+  - C-ARENA-07
+  relationship: tentative-label
+  identity_scope: Two evaluator display labels, not shared inference configuration.
+  supporting_evidence: Both labels nominally correspond to the same B version; each retains its own evidence
+    URL and result fields.
+  unresolved_differences: Effort names, fallback, tools, workloads and dates differ or are unknown. Scores
+    are not comparable or averaged.
+- id: L27
+  source_ids:
+  - D01
+  - B-gpt-6-astra
+  - B-gpt-6.1-sol
+  - B-qwen4-max-preview
+  relationship: family-only
+  identity_scope: Historical paper model labels share only named lineages with modern B records.
+  supporting_evidence: D reported_roles/source_location versus B family/exact_model_id. The grouped endpoints
+    indicate lineage context only; they are not pairwise model equivalences.
+  unresolved_differences: Historical generations, alias snapshots and role bindings differ or are unresolved.
+    D02 has contradictory Llama/Mistral wording; D05 GPT-4 citation discrepancy persists. No modern version
+    adoption inferred.
+- id: L28
+  source_ids:
+  - D02
+  - B-mistral-large-4
+  relationship: family-only
+  identity_scope: Historical paper model labels share only named lineages with modern B records.
+  supporting_evidence: D reported_roles/source_location versus B family/exact_model_id. The grouped endpoints
+    indicate lineage context only; they are not pairwise model equivalences.
+  unresolved_differences: Historical generations, alias snapshots and role bindings differ or are unresolved.
+    D02 has contradictory Llama/Mistral wording; D05 GPT-4 citation discrepancy persists. No modern version
+    adoption inferred.
+- id: L29
+  source_ids:
+  - D03
+  - B-qwen4-max-preview
+  - B-gpt-6-astra
+  relationship: family-only
+  identity_scope: Historical paper model labels share only named lineages with modern B records.
+  supporting_evidence: D reported_roles/source_location versus B family/exact_model_id. The grouped endpoints
+    indicate lineage context only; they are not pairwise model equivalences.
+  unresolved_differences: Historical generations, alias snapshots and role bindings differ or are unresolved.
+    D02 has contradictory Llama/Mistral wording; D05 GPT-4 citation discrepancy persists. No modern version
+    adoption inferred.
+- id: L30
+  source_ids:
+  - D04
+  - B-gpt-6-astra
+  - B-claude-fable-5-2
+  relationship: family-only
+  identity_scope: Historical paper model labels share only named lineages with modern B records.
+  supporting_evidence: D reported_roles/source_location versus B family/exact_model_id. The grouped endpoints
+    indicate lineage context only; they are not pairwise model equivalences.
+  unresolved_differences: Historical generations, alias snapshots and role bindings differ or are unresolved.
+    D02 has contradictory Llama/Mistral wording; D05 GPT-4 citation discrepancy persists. No modern version
+    adoption inferred.
+- id: L31
+  source_ids:
+  - D05
+  - B-deepseek-flash
+  - B-qwen4-max-preview
+  - B-gpt-6-astra
+  relationship: family-only
+  identity_scope: Historical paper model labels share only named lineages with modern B records.
+  supporting_evidence: D reported_roles/source_location versus B family/exact_model_id. The grouped endpoints
+    indicate lineage context only; they are not pairwise model equivalences.
+  unresolved_differences: Historical generations, alias snapshots and role bindings differ or are unresolved.
+    D02 has contradictory Llama/Mistral wording; D05 GPT-4 citation discrepancy persists. No modern version
+    adoption inferred.
+- id: L32
+  source_ids:
+  - D07
+  - B-gemini-4-carbon
+  - B-qwen4-max-preview
+  - B-deepseek-flash
+  - B-gpt-6-astra
+  relationship: family-only
+  identity_scope: Historical paper model labels share only named lineages with modern B records.
+  supporting_evidence: D reported_roles/source_location versus B family/exact_model_id. The grouped endpoints
+    indicate lineage context only; they are not pairwise model equivalences.
+  unresolved_differences: Historical generations, alias snapshots and role bindings differ or are unresolved.
+    D02 has contradictory Llama/Mistral wording; D05 GPT-4 citation discrepancy persists. No modern version
+    adoption inferred.
+- id: L33
+  source_ids:
+  - D07
+  - D07-config
+  relationship: family-only
+  identity_scope: Author-code association to paper; identity overlap at most family-level, never run equivalence.
+  supporting_evidence: paper_ref plus pinned_verification records the author repository source association.
+    D07 paper and config name Gemini-family models; D06 paper evaluator GPT-4 and code client gpt-4o-mini
+    concern different roles. D07 unified presets do not identify a model.
+  unresolved_differences: Paper-run revision unknown; original moving-URL bytes unavailable. D07 heterogeneous
+    defaults/top-p differ from paper conditions; D06 generator identities remain unknown. For unified
+    presets this is an association only, not model identity evidence.
+- id: L35
+  source_ids:
+  - D06
+  - D06-code
+  relationship: family-only
+  identity_scope: Author-code association to paper; identity overlap at most family-level, never run equivalence.
+  supporting_evidence: paper_ref plus pinned_verification records the author repository source association.
+    D07 paper and config name Gemini-family models; D06 paper evaluator GPT-4 and code client gpt-4o-mini
+    concern different roles. D07 unified presets do not identify a model.
+  unresolved_differences: Paper-run revision unknown; original moving-URL bytes unavailable. D07 heterogeneous
+    defaults/top-p differ from paper conditions; D06 generator identities remain unknown. For unified
+    presets this is an association only, not model identity evidence.
+- id: L36
+  source_ids:
+  - D06
+  - D06-utils
+  relationship: family-only
+  identity_scope: Author-code association to paper; identity overlap at most family-level, never run equivalence.
+  supporting_evidence: paper_ref plus pinned_verification records the author repository source association.
+    D07 paper and config name Gemini-family models; D06 paper evaluator GPT-4 and code client gpt-4o-mini
+    concern different roles. D07 unified presets do not identify a model.
+  unresolved_differences: Paper-run revision unknown; original moving-URL bytes unavailable. D07 heterogeneous
+    defaults/top-p differ from paper conditions; D06 generator identities remain unknown. For unified
+    presets this is an association only, not model identity evidence.
+- id: L37
+  source_ids:
+  - D01
+  - D07
+  - D06-code
+  - D06-utils
+  relationship: tentative-label
+  identity_scope: Repeated gpt-4o-mini alias wording across reported roles and static requests only.
+  supporting_evidence: D01 later default, D07 generation condition and D06 pinned clients name gpt-4o-mini.
+  unresolved_differences: No dated snapshot or serving equivalence. Paper roles and code request roles
+    differ; no independent replication inferred.
+unmatched:
+- source_id: AA-METHOD
+  reason: Methodology context only, not a model identity.
+- source_id: ARENA-METHOD
+  reason: Methodology context only, not a model identity.
+- source_id: D08
+  reason: Metadata-only D08; methods and model identities unavailable.
+- source_id: D07-config-unified
+  reason: Author preset association with D07 is recorded in paper_ref, but presets identify no model,
+    checkpoint or historical run; no model identity link asserted.
