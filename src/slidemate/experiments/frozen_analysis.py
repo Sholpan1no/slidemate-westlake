@@ -3,7 +3,7 @@ import random
 import copy
 from collections import Counter, defaultdict
 from .pairing import digest, validate_bundle
-from .frozen_judging import reduce_orders, validate_record
+from .frozen_judging import reduce_orders, validate_record, validate_execution_settings
 from .stats import percentile, cohen_kappa
 
 
@@ -50,6 +50,7 @@ def reconstruct(bundle, records, judges=None):
         raise ValueError('analysis must include all declared judges')
     judges = sorted(declared)
     records = copy.deepcopy(list(records))
+    validate_execution_settings(records)
     pairs = {p['pair_id']: p for p in bundle['pairs']}
     grouped = defaultdict(list)
     for record in records:

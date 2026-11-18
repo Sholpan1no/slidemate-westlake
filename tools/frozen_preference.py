@@ -18,18 +18,40 @@ def main():
     parser.add_argument('--records', type=Path)
     parser.add_argument('--assignments', type=Path)
     parser.add_argument('--labels', type=Path)
-    parser.add_argument('--adapter', help='Explicit module:function provider adapter; never loaded for analysis')
+    execution = parser.add_mutually_exclusive_group()
+    execution.add_argument('--adapter', help='Explicit module:function provider adapter; never loaded for analysis')
+    execution.add_argument('--config', type=Path, help='Existing experiment JSON with explicit judge provider specs; judge makes real API calls')
     parser.add_argument('--judges', help='JSON mapping judge identities to model identities')
+    parser.add_argument('--judge', choices=['primary', 'secondary'], action='append',
+                        help='Run only this frozen judge role (repeatable); default: all frozen roles')
     args = parser.parse_args()
     data = json.loads(args.input.read_text())
     if args.action == 'freeze':
         result = freeze(data['inventory'], data['candidates'], data['mappings'], data['protocol'])
     elif args.action == 'judge':
         validate_bundle(data)
-        if not args.adapter or not args.judges:
-            parser.error('judge requires --adapter and --judges; formal runs require reviewed protocol/resource cap')
-        module, function = args.adapter.split(':')
-        execute(data, json.loads(args.judges), args.output, getattr(importlib.import_module(module), function))
+        if args.config:
+            from slidemate.experiments.frozen_provider import ProductionJudgeAdapter
+            judges = data['protocol']['judges']
+            if args.judges and json.loads(args.judges) != judges:
+                parser.error('--judges differs from the frozen model mapping')
+            selected = args.judge or list(judges)
+            if len(set(selected)) != len(selected) or set(selected) - set(judges):
+                parser.error('--judge must select distinct roles present in the frozen bundle')
+            try:
+                adapter = ProductionJudgeAdapter.from_file(
+                    args.config, {role: judges[role] for role in selected},
+                    Path(str(args.output) + '.calls.jsonl'),
+                )
+                execute(data, judges, args.output, adapter, selected_judges=selected)
+            except (ValueError, OSError) as exc:
+                parser.error(str(exc))
+        else:
+            if not args.adapter or not args.judges:
+                parser.error('judge requires --config or --adapter with --judges')
+            module, function = args.adapter.split(':')
+            execute(data, json.loads(args.judges), args.output,
+                    getattr(importlib.import_module(module), function), selected_judges=args.judge)
         return
     else:
         from slidemate.experiments.frozen_analysis import analyze
