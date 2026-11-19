@@ -85,10 +85,13 @@
       "verified_backend_identity": null
     },
     "secondary": {
-      "requested_model_alias": null,
+      "requested_model_alias": "gpt-5.5",
       "verified_backend_identity": null,
       "required_family": "third_model_family",
-      "status": "must_be_selected_before_freeze"
+      "status": "selected_pending_live_identity_and_compatibility_probe",
+      "transport": "responses",
+      "api_base": "https://sub2api.westlakeagi.workers.dev/v1",
+      "credential_env": "SLIDEMATE_JUDGE2_API_KEY"
     },
     "orders": [
       "AB",
@@ -118,8 +121,8 @@
   "go_no_go": [
     "qualified review of 30 goal cells",
     "exact model identity and provenance for every primary system",
-    "third-family secondary judge selected",
     "full frozen judging protocol and registered prompt hash verified",
-    "no restricted PDFs or extracted slide payloads committed to public GitHub"
+    "no restricted PDFs or extracted slide payloads committed to public GitHub",
+    "gpt-5.5 secondary judge compatibility and returned model identity recorded"
   ]
 }
