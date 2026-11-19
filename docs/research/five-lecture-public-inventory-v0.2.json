@@ -1,7 +1,7 @@
 {
   "schema_version": "slidemate.public-research-inventory.v2",
   "inventory_id": "five_lecture_concept_goal_v0_2",
-  "status": "draft_pending_review",
+  "status": "approved_design_pending_execution",
   "public_safe": true,
   "scope": "Metadata and researcher-authored concept-goal cells only; no lecture files, extracted slide text, page images, private paths, or restricted source payloads.",
   "lecture_count": 5,
@@ -522,5 +522,9 @@
       ],
       "goal_index": 6
     }
-  ]
+  ],
+  "approval": {
+    "approved_by": "Wenjia-directed design confirmed by user",
+    "approved_at": "2026-11-20"
+  }
 }

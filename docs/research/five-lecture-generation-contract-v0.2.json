@@ -1,6 +1,6 @@
 {
   "schema_version": "slidemate.five_lecture_generation_contract.v0.2",
-  "status": "draft_pending_model_and_protocol_review",
+  "status": "approved_design_pending_execution",
   "inventory_id": "five_lecture_concept_goal_v0_2",
   "design_owner_note": "Wenjia direction: keep deepseek-flash generation, glm-flash primary judge, add a second judge from a third model family; close #8/#10; defer ablations and #5.",
   "unit": {
@@ -124,5 +124,9 @@
     "full frozen judging protocol and registered prompt hash verified",
     "no restricted PDFs or extracted slide payloads committed to public GitHub",
     "gpt-5.5 secondary judge compatibility and returned model identity recorded"
-  ]
+  ],
+  "approval": {
+    "approved_by": "Wenjia-directed design confirmed by user",
+    "approved_at": "2026-11-20"
+  }
 }
