@@ -1,0 +1,101 @@
+{
+  "schema_version": "slidemate.five_lecture_generation_contract.v0.1",
+  "status": "draft_pending_model_and_protocol_review",
+  "inventory_id": "five_lecture_concept_goal_v0_1",
+  "unit": {
+    "lecture_count": 5,
+    "cells_per_lecture": 15,
+    "planned_cells": 75,
+    "replicate": "rep1",
+    "language": "en"
+  },
+  "systems": {
+    "slidemate": {
+      "role": "full_authoring_pipeline",
+      "requested_model_alias": "deepseek-flash",
+      "verified_backend_identity": null,
+      "goal_treatment": "generation",
+      "requested_slots": 75,
+      "repair_attempts": "declare_before_run"
+    },
+    "plain_llm": {
+      "role": "plain_question_generation_baseline",
+      "requested_model_alias": "deepseek-flash",
+      "verified_backend_identity": null,
+      "goal_treatment": "generation",
+      "requested_slots": 75,
+      "repair_attempts": "declare_before_run"
+    },
+    "bloom_cot": {
+      "role": "bloom_cot_question_generation_baseline",
+      "requested_model_alias": "deepseek-flash",
+      "verified_backend_identity": null,
+      "goal_treatment": "generation",
+      "requested_slots": 75,
+      "repair_attempts": "declare_before_run"
+    },
+    "autoslides_prompt": {
+      "role": "external_or_archived_baseline",
+      "requested_model_alias": null,
+      "verified_backend_identity": null,
+      "goal_treatment": "mapping_only",
+      "requested_slots": null,
+      "repair_attempts": null,
+      "status": "identity_and_generation_provenance_required_before_primary_use"
+    },
+    "notebooklm": {
+      "role": "external_or_archived_baseline",
+      "requested_model_alias": null,
+      "verified_backend_identity": null,
+      "goal_treatment": "mapping_only",
+      "requested_slots": null,
+      "repair_attempts": null,
+      "status": "archive_identity_and_generation_provenance_required_before_primary_use"
+    }
+  },
+  "common_input_contract": {
+    "lecture_revision": "frozen per inventory cell",
+    "concept_id": "from frozen inventory",
+    "goal_id": "from frozen inventory",
+    "goal_text": "from frozen inventory",
+    "evidence_pages": "from frozen inventory",
+    "shared_context": "same lecture evidence context for controlled systems",
+    "visual_context": "declare whether page images are supplied; keep identical across controlled systems"
+  },
+  "retention": {
+    "cap_per_cell_and_system": 1,
+    "selection_seed": 20261119,
+    "selection": "deterministic identity/hash ordering; never judge-quality selection",
+    "preserve": ["unmatched", "invalid", "failed", "surplus", "retry", "cap_excluded"]
+  },
+  "judging": {
+    "prompt": "judge-pairwise.v3.txt",
+    "requested_model_alias": "glm-flash",
+    "verified_backend_identity": null,
+    "orders": ["AB", "BA"],
+    "retry_attempts": "declare_before_run",
+    "blind": true
+  },
+  "planned_pairs": {
+    "pairs_per_baseline": 75,
+    "baselines": 4,
+    "unique_pairs": 300,
+    "display_order_requests": 600
+  },
+  "required_artifacts": [
+    "inventory.json",
+    "candidates.jsonl",
+    "mappings.jsonl",
+    "pairs.jsonl",
+    "coverage.json",
+    "generation-manifest.json",
+    "raw-judge-records.jsonl",
+    "analysis.json"
+  ],
+  "go_no_go": [
+    "qualified review of all 75 concept-goal cells",
+    "exact model identity and provenance for every primary system",
+    "full frozen judging protocol available locally and registered prompt hash verified",
+    "no restricted PDFs or extracted slide payloads committed to public GitHub"
+  ]
+}

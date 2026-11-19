@@ -1,0 +1,67 @@
+{
+  "inventory_id": "five_lecture_concept_goal_v0_1",
+  "status": "reviewable_draft",
+  "checks": {
+    "lecture_count": 5,
+    "cell_count": 75,
+    "cells_per_lecture": {
+      "mit18_05_s22_lec02": 15,
+      "chapter_7_3_eigenvectors": 15,
+      "chemistry_molecular_orbitals": 15,
+      "cs433_neural_networks_sgd_backprop": 15,
+      "mit_21h009_atlantic_revolutions": 15
+    },
+    "goal_ids_unique": true,
+    "evidence_pages_in_range": true,
+    "all_evidence_pages_nonempty": true
+  },
+  "lecture_stats": [
+    {
+      "lecture_id": "chapter_7_3_eigenvectors",
+      "cells": 15,
+      "unique_concepts": 5,
+      "page_issues": [],
+      "revision": "5f80684e5b40a7bac40c84795e0789e30aab706fc4d9e4abb3b2457994130bfd",
+      "pages": 15
+    },
+    {
+      "lecture_id": "chemistry_molecular_orbitals",
+      "cells": 15,
+      "unique_concepts": 5,
+      "page_issues": [],
+      "revision": "d985e21d4159934a6ec64c92c166398da72e34bd1bed76d79381d68facf44b6e",
+      "pages": 58
+    },
+    {
+      "lecture_id": "cs433_neural_networks_sgd_backprop",
+      "cells": 15,
+      "unique_concepts": 5,
+      "page_issues": [],
+      "revision": "71bb1d78c29c12fac2e9627091a6ab7e2126798ca34d0687805e2e78b9e7d652",
+      "pages": 31
+    },
+    {
+      "lecture_id": "mit18_05_s22_lec02",
+      "cells": 15,
+      "unique_concepts": 5,
+      "page_issues": [],
+      "revision": "5f8e4b037c34e7157d49420d52a23063c6f58152cb8b8ee125154b7e622cc638",
+      "pages": 22
+    },
+    {
+      "lecture_id": "mit_21h009_atlantic_revolutions",
+      "cells": 15,
+      "unique_concepts": 5,
+      "page_issues": [],
+      "revision": "55f088c1267173cb0256e5e8e545438025af9cfb1ab039f7429f318463599832",
+      "pages": 38
+    }
+  ],
+  "issues": [],
+  "review_notes": [
+    "All 75 cells have unique IDs and evidence page numbers that exist in the ingested decks.",
+    "Formula-heavy anchors should be checked visually because PDF text extraction normalizes symbols inconsistently.",
+    "This report does not certify subject-matter correctness or instructor approval.",
+    "The inventory remains draft_pending_review until a qualified reviewer approves concepts, goals, and evidence."
+  ]
+}
