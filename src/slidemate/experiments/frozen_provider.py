@@ -9,7 +9,6 @@ import copy
 import hashlib
 import json
 import math
-import os
 import re
 import time
 from dataclasses import replace
@@ -287,7 +286,7 @@ class ProductionJudgeAdapter:
             raise ValueError('At least one explicit judge role is required')
         if config.prompts:
             raise ValueError('Frozen judging uses the frozen registered prompt, not config prompt overrides')
-        env = dict(os.environ if env is None else env)
+        env = dict(env or {})
         self.params = config.generation_params()
         if type(self.params.json_mode) is not bool:
             raise ValueError('params.json_mode must be true or false')
@@ -354,7 +353,7 @@ class ProductionJudgeAdapter:
 
     @classmethod
     def from_file(cls, path, judges, record_path, *, env=None):
-        env = dict(os.environ if env is None else env)
+        env = dict(env or {})
         return cls(ExperimentConfig.from_file(path, env=env), judges, record_path, env=env)
 
     def execution_settings(self, judge):

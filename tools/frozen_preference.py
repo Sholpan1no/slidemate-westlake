@@ -3,6 +3,7 @@
 import argparse
 import importlib
 import json
+import os
 from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
@@ -42,6 +43,7 @@ def main():
                 adapter = ProductionJudgeAdapter.from_file(
                     args.config, {role: judges[role] for role in selected},
                     Path(str(args.output) + '.calls.jsonl'),
+                    env=os.environ,
                 )
                 execute(data, judges, args.output, adapter, selected_judges=selected)
             except (ValueError, OSError) as exc:
