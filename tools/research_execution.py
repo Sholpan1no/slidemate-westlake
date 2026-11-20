@@ -21,8 +21,8 @@ def private_environment():
     # macOS supplies host:port without a scheme; urllib otherwise treats the
     # HTTPS proxy as a TLS endpoint, although Clash expects HTTP CONNECT.
     for scheme, proxy in urllib.request.getproxies().items():
-        if scheme in ('http', 'https') and '://' not in proxy:
-            env.setdefault(scheme + '_proxy', 'http://' + proxy)
+        if scheme in ('http', 'https'):
+            env.setdefault(scheme + '_proxy', proxy if '://' in proxy else 'http://' + proxy)
     for name in ('no_proxy', 'NO_PROXY'):
         env[name] = ','.join(filter(None, (env.get(name, ''), 'hpc-api.westlake.edu.cn')))
     root = Path(__file__).resolve().parents[1]

@@ -1,0 +1,26 @@
+--- a/sections/04_evaluation.tex
++++ b/sections/04_evaluation.tex
+@@ -1,7 +1,7 @@
+ \section{Evaluation}
+ \label{sec:evaluation}
+ 
+-This section defines the system comparison, pairwise question evaluation, and user-study protocol. Verified run records are not yet available, so the text distinguishes prespecified analyses from findings and makes no claim of learning gain or pairwise superiority. Supplementary generation metrics, authoring ablations, and per-kind analyses appear in Appendix~\ref{sec:ablations}.
++This section defines the system comparison, pairwise question evaluation, and user-study protocol. Controlled generation records are available, but live judging remains incomplete; the text distinguishes implementation evidence from comparative findings and makes no claim of learning gain or pairwise superiority. Supplementary generation metrics, authoring ablations, and per-kind analyses appear in Appendix~\ref{sec:ablations}.
+ 
+ \subsection{System and Evaluation Materials}
+ \label{sec:data}
+@@ -16,7 +16,7 @@
+ 
+ 
+ 
+-The planned five-lecture design contains 15 target concept/goal strata per lecture. If each stratum yields one retained eligible pair against each baseline, the target is 75 opponent-specific matched pair records per baseline and 300 opponent-specific matched pair records across the four baselines. These are pair records rather than independent replications: a SlideMate item may appear against multiple opponents. Coverage, unmatched items, and actual valid $N$ are reported separately after freezing.
++The five-lecture design contains six frozen concept/goal strata per lecture and retains at most two eligible questions per stratum and system. The resulting target is 60 questions per system and up to 60 matched pairs per baseline, or 240 pairs across four baselines. Each judge evaluates both AB and BA display orders, giving up to 480 assignments per judge. These are pair records rather than independent replications: a SlideMate item may appear against multiple opponents. Coverage, unmatched items, and actual valid $N$ are reported separately after freezing.
+ 
+ \subsection{Preliminary One-Lecture Pilot}
+ \label{sec:pilot}
+@@ -63,4 +63,4 @@
+ \subsection{Results Status}
+ \label{sec:results}
+ 
+-Pairwise counts, primary and second-judge scores, human validation, and user-study outcomes remain \ph{pending verified data and run manifests}. No direction of superiority, transfer gain, or delayed persistence is reported. Pairwise results distinguish score, win/loss/tie proportions, both tie sources, failures, and inter-judge and judge--human agreement; user-study results report enrollment, exclusions, paired effects and uncertainty, delayed-test attrition, usability, and workload. Supplementary generation and per-kind reporting appear in Appendix~\ref{app:ci}; qualitative examples appear in Appendix~\ref{sec:qualitative}.
++The controlled five-lecture generation run returned 173 of 180 requested candidates: 53 for \sysname{}, 60 for Plain LLM, and 60 for Bloom-CoT. Bounded recovery added seven \sysname{} candidates, including five obtained with a supplemental evidence-format instruction after verbatim-quotation validation failures. The combined 180-candidate population therefore does not represent complete yield under the original generation budget; original attempts and the extra recovery are preserved separately. Deterministic preparation yields 120 controlled-system pairs. Auto-Slides acquisition and the five-lecture NotebookLM population remain incomplete. Live judging is incomplete, so primary and second-judge preference estimates, human validation, and user-study outcomes remain \ph{pending verified comparative data}. No direction of superiority, transfer gain, or delayed persistence is reported. Pairwise results distinguish score, win/loss/tie proportions, both tie sources, failures, and inter-judge and judge--human agreement; user-study results report enrollment, exclusions, paired effects and uncertainty, delayed-test attrition, usability, and workload. Supplementary generation and per-kind reporting appear in Appendix~\ref{app:ci}; qualitative examples appear in Appendix~\ref{sec:qualitative}.

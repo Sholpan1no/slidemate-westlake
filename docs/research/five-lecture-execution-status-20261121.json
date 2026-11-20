@@ -43,11 +43,18 @@
     "formal_assignments_attempted": 0
   },
   "external_baselines": {
-    "autoslides_prompt": "environment_provisioning_in_progress",
+    "autoslides_prompt": "environment_installed_and_checkpoints_verified; upstream_extraction_in_progress; no_final_slides_or_questions",
     "notebooklm": "researcher_handling_acquisition"
   },
   "qualified_human_goal_mapping_review": false,
   "comparative_superiority_claim_supported": false,
   "generation_cost_usd": null,
-  "publication_content": "metadata_only_no_source_lecture_payloads"
+  "publication_content": "metadata_only_no_source_lecture_payloads",
+  "source_code_provenance": {
+    "original_generation_source_commit_verified": null,
+    "primary_ledger_recorded_commit": "ab217256aab9f654ac3b843c7fde3f6e1c4eb5f5",
+    "primary_ledger_source_tree_dirty": true,
+    "limitation": "Code fixes are packaged after execution; the new commit is not claimed as the original generation commit."
+  },
+  "verified_backend_identity": null
 }

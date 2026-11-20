@@ -1,0 +1,17 @@
+{
+  "status": "prepared_not_synced",
+  "source_commit": "4c9cb99183697712a8c77d7a8ba3501e3187db56",
+  "source_file_sha256": "affd5fc323df4f19f5a3011d4024109556e5d856ba6c76f31341bc5ca22a5ab4",
+  "changed_file": "sections/04_evaluation.tex",
+  "scope": "design counts and factual execution status only",
+  "comparative_claims_added": false,
+  "overleaf_push": false,
+  "compilation": {
+    "status": "success",
+    "compiler": "Codex desktop built-in LaTeX compiler",
+    "main_file": "main.tex",
+    "checked_at_utc": "2026-11-20T17:11:09.214501+00:00",
+    "edited_file_sha256": "df4a12c736307763b1d5e24f9b7c88433f7801fad2871e4fd333e2ac8d57b63e",
+    "overleaf_sync": false
+  }
+}
