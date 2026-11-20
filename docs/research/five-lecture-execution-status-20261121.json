@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "status": "incomplete_live_judging_and_external_baselines_pending",
+  "observed_at_utc": "2026-11-20T17:04:41.948400+00:00",
+  "lectures": 5,
+  "goals": 30,
+  "controlled_system_candidate_counts": {
+    "bloom_cot": 60,
+    "plain_llm": 60,
+    "slidemate": 60
+  },
+  "source_generation": {
+    "returned": 173,
+    "requested": 180
+  },
+  "recovery": {
+    "first_round_returned": 2,
+    "supplemental_evidence_schema_repair_returned": 5,
+    "all_prior_attempts_retained": true,
+    "original_budget_complete": false
+  },
+  "frozen_pairs": 120,
+  "planned_judge_order_assignments": 480,
+  "bundle_manifest_hash": "84e6e0e26bb9cb6410d85bd09ef8cc8c35b74b352d29e1461bdfefc1e0ee14cf",
+  "bundle_file_sha256": "1ea6b9aaf39b68f13a379156bf1df76484a8cc70c51222e5946deda85db7f053",
+  "independent_rebuild_identical": true,
+  "primary_full_execution": {
+    "requested_model": "glm-flash",
+    "attempted": 240,
+    "status_counts": {
+      "ok": 3,
+      "failed": 237
+    },
+    "usable_as_complete_comparison": false
+  },
+  "secondary": {
+    "requested_model": "gpt-5.5",
+    "status": "blocked_preflight",
+    "observed_errors": [
+      "HTTP 403",
+      "transport failure"
+    ],
+    "formal_assignments_attempted": 0
+  },
+  "external_baselines": {
+    "autoslides_prompt": "environment_provisioning_in_progress",
+    "notebooklm": "researcher_handling_acquisition"
+  },
+  "qualified_human_goal_mapping_review": false,
+  "comparative_superiority_claim_supported": false,
+  "generation_cost_usd": null,
+  "publication_content": "metadata_only_no_source_lecture_payloads"
+}
