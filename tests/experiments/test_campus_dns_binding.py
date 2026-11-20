@@ -21,13 +21,13 @@ def load_module():
 def test_binding_changes_only_hpc_socket_resolution():
     module = load_module()
     original = Mock(return_value=['synthetic socket addresses'])
-    resolver = module.bound_resolver(original, '10.28.0.22')
+    resolver = module.bound_resolver(original, '192.0.2.10')
     assert resolver(module.HOST, 443) == ['synthetic socket addresses']
-    original.assert_called_with('10.28.0.22', 443)
+    original.assert_called_with('192.0.2.10', 443)
     resolver('sub2api.westlakeagi.workers.dev', 443)
     original.assert_called_with('sub2api.westlakeagi.workers.dev', 443)
     resolver(module.HOST.encode(), 443)
-    original.assert_called_with('10.28.0.22', 443)
+    original.assert_called_with('192.0.2.10', 443)
 
 
 def test_dns_binding_rejects_nonliteral_addresses():

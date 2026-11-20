@@ -90,3 +90,15 @@ Publish only authorized metadata, hashes, code and verified summaries. Do not
 publish credentials, source lecture payloads, raw private prompts/responses, or
 restricted PDFs. Update the manuscript after the evidence and publication checks;
 successful local compilation is not proof of Overleaf synchronization.
+
+## Prospective secondary-model amendment
+
+The configured gateway's authenticated model list excludes `gpt-5.5`; official
+SDK requests returned `model_not_found`. After researcher approval, a new frozen
+bundle declares `gpt-5.4` before its first judge calls. Inventory, candidates,
+mappings and pair IDs remain identical; the original primary bundle and records
+are unchanged. `tools/analyze_judge_amendment.py` validates each role against its
+own source bundle, rejects population changes, and joins only identical pair IDs.
+It preserves both manifest hashes and never rewrites raw execution fingerprints.
+Explicit HTTP client identification avoids this gateway's rejection of urllib's
+default User-Agent. Server-side rate limits remain actual failed calls, not votes.

@@ -1,0 +1,15 @@
+{
+  "utc": "2026-11-20T17:50:39.547930+00:00",
+  "change": "secondary requested model gpt-5.5 -> gpt-5.4",
+  "reason": "gpt-5.5 is unavailable at the configured upstream; official SDK model list and model_not_found response saved",
+  "old_manifest_hash": "84e6e0e26bb9cb6410d85bd09ef8cc8c35b74b352d29e1461bdfefc1e0ee14cf",
+  "new_manifest_hash": "e336f1d748609062740da73b46521fc35b6015044aac2aff48bc558e243853c6",
+  "same_inventory_candidates_mappings_pairs": true,
+  "primary_payloads_byte_equivalent": true,
+  "primary_old_bundle_kept_immutable": true,
+  "prospective_secondary_orders": 240,
+  "retry_attempts": 1,
+  "analysis_plan": "validate primary and secondary records against their own source bundles; join only identical frozen pair IDs; preserve both bundle hashes rather than rewriting original records",
+  "researcher_approval": "Researcher approved gpt-5.4 before its first judge request.",
+  "secondary_compatibility_status": "User-Agent gateway rejection corrected; upstream rate limits currently block successful secondary execution."
+}
