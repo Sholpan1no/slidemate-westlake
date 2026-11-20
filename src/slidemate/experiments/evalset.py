@@ -15,7 +15,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from slidemate.core.ingest import read_deck, read_jsonl
-from slidemate.core.types import Bank, Concept, Misconception, from_dict
+from slidemate.core.types import Bank, Concept, Evidence, Misconception, from_dict
 
 HELD_OUT_KINDS = ('retention', 'transfer')
 
@@ -75,7 +75,8 @@ def parse_instructor(data):
             raise ValueError(f'Duplicate instructor concept id {cid}')
         seen.add(cid)
         concepts.append(Concept(id=cid, title=str(item.get('title', '')).strip(), definition=str(item.get('definition', '')).strip(),
-                                page=int(item.get('page', 0) or 0)))
+                                page=int(item.get('page', 0) or 0), objective=str(item.get('objective', '')),
+                                evidence=tuple(from_dict(Evidence, e) for e in item.get('evidence', []))))
         keywords[cid] = tuple(str(k) for k in item.get('keywords', []))
         if not concepts[-1].title:
             raise ValueError(f'Instructor concept {cid} needs a title')

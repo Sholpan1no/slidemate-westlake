@@ -81,7 +81,7 @@ def summarize_calls(calls, pricing):
 
 def apply_judgments(rows, judgment_rows):
     """Join judgment rows back onto the authoring rows they judged (returns new dicts)."""
-    by_target = {j['target_item_id']: j['judgments'] for j in judgment_rows if j.get('kind') == 'judgment'}
+    by_target = {j['target_item_id']: j['judgments'] for j in judgment_rows if j.get('kind') == 'judgment' and j.get('target_item_id') and isinstance(j.get('judgments'), dict)}
     out = []
     for row in rows:
         if row.get('item_id') in by_target:

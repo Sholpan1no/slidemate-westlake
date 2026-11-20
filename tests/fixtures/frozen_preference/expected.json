@@ -1,0 +1,18 @@
+{
+  "primary": {
+    "frozen": 7,
+    "valid": 6,
+    "wins": 3,
+    "losses": 1,
+    "ties": 2,
+    "explicit_ties": 1,
+    "disagreement_ties": 1,
+    "score": 0.6666666666666666,
+    "decisive_only": 0.75
+  },
+  "shared": {
+    "n": 5,
+    "agreement": 0.6,
+    "kappa": 0.4117647058823529
+  }
+}
