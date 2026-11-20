@@ -1,8 +1,6 @@
 # Experiment configurations
 
-Paper preference uses [the frozen v3 workflow](../../docs/protocol/reproduction.md); `judge_authoring.json` and preference in `judge_calibration.json` are legacy compatibility configurations, not paper preference evidence. Generation utilities do not certify comparable inputs/budgets.
-
-Each JSON config describes an acquisition, smoke or compatibility pipeline; `_provider_defaults.json.template` is a non-runnable provider-block template. Paths are relative to this directory; `${VAR:-default}` reads the environment. Run with `slidemate run --config experiments/configs/<name>.json` (or `slidemate eval <name>`); results land in `$SLIDEMATE_RESULTS/<name>/<run-id>/` (default `results/`).
+Each JSON config is one experiment of the paper; `_provider_defaults.json.template` is a non-runnable provider-block template. Paths are relative to this directory; `${VAR:-default}` reads the environment. Run with `slidemate run --config experiments/configs/<name>.json` (or `slidemate eval <name>`); results land in `$SLIDEMATE_RESULTS/<name>/<run-id>/` (default `results/`).
 
 | Config | Pipeline | What it measures |
 |---|---|---|

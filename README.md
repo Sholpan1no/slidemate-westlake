@@ -128,12 +128,3 @@ Prompt files are versioned (`*.vN.txt`) and never edited in place; `core/prompts
 ## Citation and license
 
 See [CITATION.bib](CITATION.bib). No license has been assigned yet; the manuscript's license is to be decided by the authors. Brand assets and the derived classroom UI are described in [NOTICE.md](NOTICE.md). Contributions: [CONTRIBUTING.md](CONTRIBUTING.md).
-
-### Frozen paper preference protocol (issue #3 draft)
-
-The paper path is the self-contained frozen bundle runner in
-`tools/frozen_preference.py`, not legacy lecture-level `judge` pairing.
-See [protocol](docs/protocol/contract-v1.md),
-[reproduction](docs/protocol/reproduction.md), and
-[manuscript synchronization blocker](docs/protocol/manuscript-sync.md).
-Research policies await Wenjia review; synthetic artifacts are engineering evidence only.
