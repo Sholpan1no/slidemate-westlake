@@ -61,6 +61,8 @@ def main():
     out = args.output.resolve()
     if out.exists():
         raise SystemExit('Output already exists; do not overwrite an acquisition')
+    from research_provenance import published_source
+    provenance = published_source(ROOT)
     if not args.run_id.replace('-','').replace('_','').isalnum():
         raise SystemExit('Use a simple run ID')
     lecture = json.loads((args.lecture_package/'source-manifest.json').read_text())
@@ -97,7 +99,7 @@ def main():
     declaration = {'status':'declared_before_execution','utc':datetime.now(timezone.utc).isoformat(),
                    'lecture_id':args.lecture_package.name,'input_pdf_sha256':lecture['sha256'],
                    'native_source_commit':cfg['upstream_commit'],'native_source_patch':None,
-                   'operational_helper_sha256':sha(Path(__file__)),
+                   'operational_helper_sha256':sha(Path(__file__)), 'code_provenance':provenance,
                    'extraction_manifest_sha256':sha(extraction/'extraction-manifest.json'),
                    'cache_policy':'reuse unchanged official extraction and byte-identical image files for the same PDF; all native model stages remain',
                    'effective_generation_params':shared,'provider_call_cap':20,'provider_transport_attempts':1,

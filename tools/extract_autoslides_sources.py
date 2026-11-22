@@ -30,12 +30,17 @@ def main():
     ap.add_argument('--model-verification', type=Path, required=True)
     ap.add_argument('--auxiliary-verification', type=Path)
     ap.add_argument('--output', type=Path, required=True)
+    ap.add_argument('--recognition-batch-size', type=int, default=8, help='Memory-bounded native OCR batch; no model or token-limit change')
     args = ap.parse_args()
+    if args.recognition_batch_size < 1:
+        raise SystemExit('recognition batch size must be positive')
     package = args.upstream_package.resolve()
     lecture = args.lecture_package.resolve()
     out = args.output.resolve()
     if out.exists():
         raise SystemExit('Output exists; preserve it and use a new directory')
+    from research_provenance import published_source
+    provenance = published_source(Path(__file__).resolve().parents[1])
     sys.path.insert(0, str(package))
     sys.dont_write_bytecode = True
     from plan_run import verify_source
@@ -65,12 +70,15 @@ def main():
                 'model_verification_sha256':sha(args.model_verification),
                 'started_at_utc':datetime.now(timezone.utc).isoformat(),
                 'upstream_source_modified':False,'provider_calls':0,
-                'final_slides_generated':False,'baseline_questions_generated':False}
+                'final_slides_generated':False,'baseline_questions_generated':False,
+                'code_provenance':provenance, 'torch_device':os.environ.get('TORCH_DEVICE', 'auto')}
     if args.auxiliary_verification:
         manifest['auxiliary_assets_sha256'] = sha(args.auxiliary_verification)
     def save():
         (out/'extraction-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+    manifest['recognition_batch_size'] = args.recognition_batch_size
     save()
+    os.environ['RECOGNITION_BATCH_SIZE'] = str(args.recognition_batch_size)
     os.environ['HF_HUB_OFFLINE'] = '1'
     os.environ['TRANSFORMERS_OFFLINE'] = '1'
     os.chdir(work)

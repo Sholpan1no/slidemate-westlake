@@ -43,6 +43,8 @@ def main():
     out = args.output.resolve()
     if out.exists():
         raise SystemExit('Output exists; preserve it and use a new run ID')
+    from research_provenance import published_source
+    provenance = published_source(ROOT)
     native = json.loads((args.native_run/'run-manifest.json').read_text())
     lecture = json.loads((args.lecture_package/'source-manifest.json').read_text())
     expected_commit = json.loads((args.upstream_package/'config.json').read_text())['upstream_commit']
@@ -73,7 +75,8 @@ def main():
                 'source_commit':native['source_commit'],'final_tex_sha256':native['output_tex_sha256'],
                 'archive_sha256':file_sha(archive),'helper_sha256':file_sha(Path(__file__)),
                 'visual_context':'text and image references from final generated frames; no image bytes',
-                'started_at_utc':datetime.now(timezone.utc).isoformat(),'cost_usd':None}
+                'started_at_utc':datetime.now(timezone.utc).isoformat(),'cost_usd':None,
+                'code_provenance':provenance}
     def save():
         (out/'authoring-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     save()
