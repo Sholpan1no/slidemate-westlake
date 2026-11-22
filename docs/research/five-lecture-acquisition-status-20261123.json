@@ -1,0 +1,52 @@
+{
+  "observed_date_local": "2026-11-23",
+  "status": "partial_campus_access_blocked",
+  "controlled_candidates": {
+    "slidemate": 60,
+    "plain_llm": 60,
+    "bloom_cot": 60
+  },
+  "controlled_original_yield": 173,
+  "controlled_additional_recovery": 7,
+  "historical_full_tree_source_commit_verified": false,
+  "historical_policy": "Preserve original questions with explicit provenance limitation; no reexecution",
+  "notebooklm": {
+    "captured": 75,
+    "imported": 75,
+    "lectures": 5,
+    "visual_transcription_review": "Codex agent, not independent human subject-matter approval",
+    "product_reference_available": 67,
+    "product_reference_missing": 8,
+    "external_generator_commit": null,
+    "uploaded_pdf_bytes_verified": null
+  },
+  "autoslides_prompt": {
+    "questions_generated": 24,
+    "question_sets_complete": 2,
+    "remaining_question_sets": 3,
+    "remaining_questions": 36,
+    "remaining_lecture_extractions_complete": 3,
+    "generation_blocker": "campus API connection unavailable; researcher cannot restore access now",
+    "failed_native_attempts_this_completion": 1
+  },
+  "external_mapping": {
+    "reviewed": 99,
+    "matched": 37,
+    "ambiguous_goal": 30,
+    "unmapped_goal": 32,
+    "matched_with_complete_reference": 36,
+    "maximum_retained_under_cap_2": 35,
+    "qualified_human_review": false,
+    "policy": "Preserve all records; no quality-based exclusion; null identities for unmatched goals"
+  },
+  "new_run_provenance": "Published branch HEAD and clean source checked before new executions; tracked file hashes saved. Import provenance does not certify external NotebookLM generation.",
+  "validation": {
+    "stdlib_targeted_tests_passed": 11,
+    "extracted_output_file_hashes_checked": 123,
+    "notebooklm_candidate_hashes_checked": 75,
+    "original_frozen_bundle_unchanged_verified": true,
+    "pytest_suite_run": false
+  },
+  "private_outputs": "Source checkout: results/completion-20261122; lecture payloads and screenshots are not published.",
+  "completion_claim": false
+}
