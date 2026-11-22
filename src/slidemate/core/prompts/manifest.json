@@ -40,6 +40,8 @@
     "student.v1.txt": "6c5b2ba06950505ab13e87c1059fe88806fd87bbd70d78bd5fc0038e8c1e9ac6",
     "tutor-explanation.v1.txt": "86ad8536b16e80892196d032d920285747b667f1b2c2969e04b08b5e33ca423c",
     "tutor-hint.v1.txt": "47ab4a521c992896c357ff345bb00eafb5e16e43c3564bd09a50a505e1c3df14",
-    "judge-pairwise.v3.txt": "a5b265df17b68973d1acc8a7b56eabdf1758f688e376a61e13888614be4e61a5"
+    "judge-pairwise.v3.txt": "a5b265df17b68973d1acc8a7b56eabdf1758f688e376a61e13888614be4e61a5",
+    "baseline-plain-goal.v1.txt": "0957d64e7d9924ed4878ee0f793238c47904b6af17a683a31f61ca8bff8372ae",
+    "baseline-bloom-goal.v1.txt": "696013e191e09ff38d241c8348f76addf3ebc141796bd170103967b7b5fee117"
   }
 }

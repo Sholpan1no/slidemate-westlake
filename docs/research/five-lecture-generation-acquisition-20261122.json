@@ -1,0 +1,155 @@
+{
+  "status": "in_progress_not_complete",
+  "scope": "five lectures with concepts/goals; SlideMate and four baselines generated",
+  "observed_at_utc": "2026-11-22T11:05:46.688696+00:00",
+  "ingestion": {
+    "status": "structural_and_local_source_integrity_passed",
+    "lectures": [
+      {
+        "lecture_id": "chapter_7_3_eigenvectors",
+        "source_sha256": "5f80684e5b40a7bac40c84795e0789e30aab706fc4d9e4abb3b2457994130bfd",
+        "page_count": 15,
+        "goal_count": 6,
+        "unique_goal_ids": [
+          "eigenspaces__explain__01",
+          "rref_eigenvectors__apply__05",
+          "rref_eigenvectors__diagnose__06",
+          "multiplicity__explain__07",
+          "diagonalization__apply__11",
+          "diagonalization__diagnose__12"
+        ],
+        "evidence_pages_present": true,
+        "local_source_hash_matches": true,
+        "subject_matter_approval": null
+      },
+      {
+        "lecture_id": "chemistry_molecular_orbitals",
+        "source_sha256": "d985e21d4159934a6ec64c92c166398da72e34bd1bed76d79381d68facf44b6e",
+        "page_count": 58,
+        "goal_count": 6,
+        "unique_goal_ids": [
+          "localized_delocalized__explain__01",
+          "localized_delocalized__diagnose__03",
+          "lcao__apply__05",
+          "bonding_antibonding__apply__08",
+          "bond_order_magnetism__apply__11",
+          "bond_order_magnetism__diagnose__12"
+        ],
+        "evidence_pages_present": true,
+        "local_source_hash_matches": true,
+        "subject_matter_approval": null
+      },
+      {
+        "lecture_id": "cs433_neural_networks_sgd_backprop",
+        "source_sha256": "71bb1d78c29c12fac2e9627091a6ab7e2126798ca34d0687805e2e78b9e7d652",
+        "page_count": 31,
+        "goal_count": 6,
+        "unique_goal_ids": [
+          "nn_representation__explain__01",
+          "nn_representation__diagnose__03",
+          "forward_model__apply__05",
+          "loss_training__apply__08",
+          "sgd__apply__11",
+          "backprop_init__diagnose__15"
+        ],
+        "evidence_pages_present": true,
+        "local_source_hash_matches": true,
+        "subject_matter_approval": null
+      },
+      {
+        "lecture_id": "mit18_05_s22_lec02",
+        "source_sha256": "5f8e4b037c34e7157d49420d52a23063c6f58152cb8b8ee125154b7e622cc638",
+        "page_count": 22,
+        "goal_count": 6,
+        "unique_goal_ids": [
+          "sample_spaces__explain__01",
+          "events_sets__apply__05",
+          "probability_function__apply__08",
+          "event_operations__diagnose__12",
+          "product_experiments__apply__14",
+          "product_experiments__diagnose__15"
+        ],
+        "evidence_pages_present": true,
+        "local_source_hash_matches": true,
+        "subject_matter_approval": null
+      },
+      {
+        "lecture_id": "mit_21h009_atlantic_revolutions",
+        "source_sha256": "55f088c1267173cb0256e5e8e545438025af9cfb1ab039f7429f318463599832",
+        "page_count": 38,
+        "goal_count": 6,
+        "unique_goal_ids": [
+          "revolution_chronology__explain__01",
+          "revolution_chronology__diagnose__03",
+          "old_regime__apply__05",
+          "rights_citizenship__explain__07",
+          "saint_domingue__apply__11",
+          "imperial_constitutions__compare__14"
+        ],
+        "evidence_pages_present": true,
+        "local_source_hash_matches": true,
+        "subject_matter_approval": null
+      }
+    ],
+    "provider_calls": 0
+  },
+  "controlled_systems": {
+    "slidemate": {
+      "questions": 60,
+      "supplemental_recovery_disclosed": true
+    },
+    "plain_llm": {
+      "questions": 60
+    },
+    "bloom_cot": {
+      "questions": 60
+    }
+  },
+  "autoslides_prompt": {
+    "completed_question_sets": {
+      "mit18_05_s22_lec02": {
+        "returned": 12,
+        "requested": 12,
+        "final_tex_sha256": "6a919556df1ea04aae889a13fc66b6d162720da1d2570f8cfafc0736b215f9d9",
+        "archive_sha256": "7f236399ed81c063a5622a2c4d1ae8d93ed568e96dd2eafe03f3601ff89714b7",
+        "source_commit": "d07d547553d91322215f9ee2de24e8346aef2345",
+        "goal_mapping_status": "pending_qualified_review"
+      },
+      "chapter_7_3_eigenvectors": {
+        "returned": 12,
+        "requested": 12,
+        "final_tex_sha256": "18aa7132f9b835a8ada4a6b88cd3758221e28ecac96a52fdd1e443238c0a8165",
+        "archive_sha256": "d055d5bc40ba7c847cfdd1a2fdf450816f9598d352584b7ede6bcc3cec0b26ad",
+        "source_commit": "d07d547553d91322215f9ee2de24e8346aef2345",
+        "goal_mapping_status": "pending_qualified_review"
+      }
+    },
+    "pending_lecture_ids": [
+      "chemistry_molecular_orbitals",
+      "cs433_neural_networks_sgd_backprop",
+      "mit_21h009_atlantic_revolutions"
+    ]
+  },
+  "notebooklm": {
+    "capture_sets": 5,
+    "capture_images": 94,
+    "unique_captured_question_positions": 75,
+    "nominal_questions": 75,
+    "missing": [],
+    "transcription_status": "OCR drafts saved; full visual verification and canonical conversion pending",
+    "source_note": "Overview captures display filenames matching five local lecture packages; screenshot filenames do not authenticate uploaded PDF bytes",
+    "all_questions_in_five_lectures_verified": false,
+    "all_questions_in_five_lectures_captured": true,
+    "corrected_capture_review": {
+      "lecture_id": "cs433_neural_networks_sgd_backprop",
+      "source_question_ordinal": 1,
+      "filename": "q01-corrected_ml.png",
+      "question_topic": "roles of hidden and output layers",
+      "marked_correct_option": "D",
+      "visual_review": "question and all four options and correct-answer marking visible; no source content rewritten"
+    },
+    "inventory_sha256": "0bd7f92e17609fae4900329a56ef32f48e92465e5fab4b8f36642dc24d6d098e"
+  },
+  "comparative_claim_supported": false,
+  "source_payloads_public": false
+}

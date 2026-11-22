@@ -89,7 +89,7 @@ def json_request(url, body, headers, method='POST'):
 
 def auth_headers(api_key, *, json_body=True):
     """Standard headers; the bearer token is attached only when a key is configured."""
-    headers = {'Accept': 'application/json'}
+    headers = {'Accept': 'application/json', 'User-Agent': 'SlideMateResearch/1.0'}
     if json_body:
         headers['Content-Type'] = 'application/json'
     if api_key:
