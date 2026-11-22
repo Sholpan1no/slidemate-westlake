@@ -17,7 +17,15 @@ def main():
     p.add_argument('--hpc-address', required=True)
     p.add_argument('--lecture', action='append', required=True)
     p.add_argument('--existing-extraction', type=Path)
+    p.add_argument('--extraction', action='append', default=[], metavar='LECTURE=PATH',
+                   help='Reuse completed exact-source extraction for a named lecture')
     args = p.parse_args()
+    reused = {}
+    for value in args.extraction:
+        lecture, separator, path = value.partition('=')
+        if not separator or lecture not in args.lecture or lecture in reused or not path:
+            p.error('Each --extraction must name a unique selected lecture and path')
+        reused[lecture] = Path(path).resolve()
     from research_provenance import published_source
     code = published_source(ROOT)
     if args.output.exists():
@@ -43,7 +51,7 @@ def main():
         package = source/'data/lectures'/lecture
         directory = args.output/lecture; directory.mkdir()
         state = {'lecture_id':lecture,'status':'extracting'}; states.append(state);save()
-        extraction = args.existing_extraction.resolve() if index==0 and args.existing_extraction else directory/'extraction'
+        extraction = reused.get(lecture) or (args.existing_extraction.resolve() if index==0 and args.existing_extraction else directory/'extraction')
         if not extraction.exists():
             result = run('extract_autoslides_sources.py', ['--upstream-package',upstream,'--lecture-package',package,
                 '--model-verification',weights,'--auxiliary-verification',assets,'--output',extraction,
