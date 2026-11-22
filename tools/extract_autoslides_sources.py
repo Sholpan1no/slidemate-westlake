@@ -30,7 +30,7 @@ def main():
     ap.add_argument('--model-verification', type=Path, required=True)
     ap.add_argument('--auxiliary-verification', type=Path)
     ap.add_argument('--output', type=Path, required=True)
-    ap.add_argument('--recognition-batch-size', type=int, default=8, help='Memory-bounded native OCR batch; no model or token-limit change')
+    ap.add_argument('--recognition-batch-size', type=int, default=1, help='Memory-bounded Marker OCR batch; no model or token-limit change')
     args = ap.parse_args()
     if args.recognition_batch_size < 1:
         raise SystemExit('recognition batch size must be positive')
@@ -86,11 +86,21 @@ def main():
     try:
         with (out/'extraction.log').open('w') as log, contextlib.redirect_stdout(log), contextlib.redirect_stderr(log):
             print('Importing verified upstream extractor', flush=True)
-            from modules.lightweight_extractor import extract_lightweight_content
+            from modules import lightweight_extractor
+            # Marker passes an explicit batch size to Surya, overriding its
+            # environment setting. Configure Marker itself before construction.
+            from functools import partial
+            lightweight_extractor.PdfConverter = partial(lightweight_extractor.PdfConverter,
+                config={'recognition_batch_size': args.recognition_batch_size,
+                        'layout_batch_size': 1, 'detection_batch_size': 1,
+                        'ocr_error_batch_size': 1, 'equation_batch_size': 1})
+            manifest['marker_config'] = {'recognition_batch_size':args.recognition_batch_size,
+                'layout_batch_size':1,'detection_batch_size':1,'ocr_error_batch_size':1,'equation_batch_size':1}
+            save()
             from recording_transport import install_network_guard
             install_network_guard()
             print('Starting local extraction with network disabled', flush=True)
-            content, raw_path, image_dir = extract_lightweight_content(str(pdf), output_dir=str(work/'output'))
+            content, raw_path, image_dir = lightweight_extractor.extract_lightweight_content(str(pdf), output_dir=str(work/'output'))
             if not isinstance(content, dict) or not content.get('full_text', '').strip():
                 raise RuntimeError('Upstream extraction returned no content; inspect extraction.log')
             result = {'content':content,'raw_content_path':raw_path,'image_directory':image_dir}
