@@ -1,6 +1,6 @@
 {
   "observed_date_local": "2026-11-23",
-  "status": "partial_campus_access_blocked",
+  "status": "all_five_system_question_acquisitions_complete_mapping_review_recorded",
   "controlled_candidates": {
     "slidemate": 60,
     "plain_llm": 60,
@@ -21,21 +21,23 @@
     "uploaded_pdf_bytes_verified": null
   },
   "autoslides_prompt": {
-    "questions_generated": 24,
-    "question_sets_complete": 2,
-    "remaining_question_sets": 3,
-    "remaining_questions": 36,
+    "questions_generated": 60,
+    "question_sets_complete": 5,
+    "remaining_question_sets": 0,
+    "remaining_questions": 0,
     "remaining_lecture_extractions_complete": 3,
-    "generation_blocker": "campus API connection unavailable; researcher cannot restore access now",
-    "failed_native_attempts_this_completion": 1
+    "generation_blocker": null,
+    "failed_native_attempts_this_completion": 1,
+    "new_question_source_commit": "67d7ce9b3e48ae45aa4de731ea21b37364612222",
+    "new_questions_validated": 36
   },
   "external_mapping": {
-    "reviewed": 99,
-    "matched": 37,
-    "ambiguous_goal": 30,
-    "unmapped_goal": 32,
-    "matched_with_complete_reference": 36,
-    "maximum_retained_under_cap_2": 35,
+    "reviewed": 135,
+    "matched": 48,
+    "ambiguous_goal": 43,
+    "unmapped_goal": 44,
+    "matched_with_complete_reference": 47,
+    "maximum_retained_under_cap_2": 46,
     "qualified_human_review": false,
     "policy": "Preserve all records; no quality-based exclusion; null identities for unmatched goals"
   },
@@ -45,8 +47,20 @@
     "extracted_output_file_hashes_checked": 123,
     "notebooklm_candidate_hashes_checked": 75,
     "original_frozen_bundle_unchanged_verified": true,
-    "pytest_suite_run": false
+    "pytest_suite_run": false,
+    "all_system_candidate_hashes_checked": 315,
+    "new_autoslides_native_runs_completed": 3,
+    "new_autoslides_question_archive_hashes_checked": 3,
+    "new_autoslides_tex_hashes_checked": 3
   },
   "private_outputs": "Source checkout: results/completion-20261122; lecture payloads and screenshots are not published.",
-  "completion_claim": false
+  "completion_claim": true,
+  "completion_scope": "Question acquisition and agent mapping review only; not complete evaluation or qualified human review",
+  "candidate_pool_total": 315,
+  "remaining_limits": [
+    "Eight NotebookLM references absent in supplied captures",
+    "Independent qualified human mapping review not established",
+    "Historical controlled-run full source provenance unverified, retained as agreed",
+    "Matched coverage is incomplete; acquisition completion is not a completed comparison"
+  ]
 }
