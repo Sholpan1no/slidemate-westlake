@@ -59,6 +59,19 @@ class Classroom:
             CREATE TABLE IF NOT EXISTS learning_research_events(id TEXT PRIMARY KEY, room TEXT, member TEXT,
                 participant TEXT, protocol TEXT, revision TEXT, concept TEXT, task TEXT, event TEXT,
                 state TEXT, hints INTEGER, attempts INTEGER, at REAL);
+            CREATE TABLE IF NOT EXISTS study_sessions(session_id TEXT PRIMARY KEY, room TEXT, member TEXT,
+                course_id TEXT, lecture_id TEXT, source_revision TEXT, raw_consent INTEGER,
+                report_consent INTEGER, metadata TEXT, outcomes TEXT, created REAL, updated REAL);
+            CREATE TABLE IF NOT EXISTS question_signals(question_id TEXT PRIMARY KEY, session_id TEXT,
+                room TEXT, member TEXT, lecture_id TEXT, source_revision TEXT, raw_question TEXT,
+                private_ref TEXT NOT NULL, concept_id TEXT, evidence TEXT NOT NULL, confidence REAL,
+                unresolved INTEGER NOT NULL, pattern TEXT NOT NULL, created REAL);
+            CREATE INDEX IF NOT EXISTS question_signals_session ON question_signals(session_id, created, question_id);
+            CREATE TABLE IF NOT EXISTS quiz_requests(request_id TEXT PRIMARY KEY, session_id TEXT,
+                requested_count INTEGER NOT NULL, status TEXT NOT NULL, created REAL);
+            CREATE TABLE IF NOT EXISTS quiz_selections(request_id TEXT, ordinal INTEGER, signal_ids TEXT NOT NULL,
+                concept_id TEXT NOT NULL, item_id TEXT NOT NULL, item_kind TEXT NOT NULL,
+                status TEXT NOT NULL, outcome TEXT, PRIMARY KEY(request_id, ordinal));
             ''')
             # Study condition per event (added after the first release; older databases gain the column here).
             if 'condition' not in [r[1] for r in db.execute('PRAGMA table_info(learning_research_events)')]:
@@ -88,8 +101,15 @@ class Classroom:
     def delete(self, db, code):
         for table in ('feedback','posts','likes','requests','members','quizzes','quiz_entries',
                       'improvement_questions','improvement_reports','improvement_drafts',
-                      'learning_shares','learning_research_consents','learning_research_events'):
+                      'learning_shares','learning_research_consents','learning_research_events',
+                      'question_signals'):
             db.execute(f'DELETE FROM {table} WHERE room=?', (code,))
+        db.execute('DELETE FROM quiz_selections WHERE request_id IN '
+                   '(SELECT request_id FROM quiz_requests WHERE session_id IN '
+                   '(SELECT session_id FROM study_sessions WHERE room=?))', (code,))
+        db.execute('DELETE FROM quiz_requests WHERE session_id IN '
+                   '(SELECT session_id FROM study_sessions WHERE room=?)', (code,))
+        db.execute('DELETE FROM study_sessions WHERE room=?', (code,))
         db.execute('DELETE FROM rooms WHERE code=?', (code,))
         self.events.pop(code, None)
 

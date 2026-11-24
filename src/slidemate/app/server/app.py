@@ -11,6 +11,7 @@ from html.parser import HTMLParser
 from slidemate.app.classroom.state import Classroom, ClassroomError
 from slidemate.app.classroom.improvements import Improvements, parse_json, validate_slides
 from slidemate.app.classroom.learning import Learning
+from slidemate.app.classroom.study_loop import StudyLoop
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlsplit, parse_qsl
@@ -76,6 +77,8 @@ QUIZ = None
 CLASSROOM_LOCK = threading.Lock()
 LEARNING = None
 LEARNING_LOCK = threading.Lock()
+STUDY_LOOP = None
+STUDY_LOOP_LOCK = threading.Lock()
 SOCRATIC = None
 SOCRATIC_LOCK = threading.Lock()
 
@@ -144,6 +147,14 @@ def learning():
                     return provider_for_current_request().complete(request).text
             LEARNING = Learning(classroom(), improvements().deck, generate)
         return LEARNING
+
+def study_loop():
+    global STUDY_LOOP
+    with STUDY_LOOP_LOCK:
+        if STUDY_LOOP is None:
+            STUDY_LOOP = StudyLoop(classroom(), learning(), improvements().deck)
+        return STUDY_LOOP
+
 def classroom():
     global CLASSROOM
     with CLASSROOM_LOCK:
@@ -680,6 +691,26 @@ class PresentationHandler(SimpleHTTPRequestHandler):
                     self.json_response(200, improvements().action(action.removeprefix('improvement-'), data, teacher))
                     return
                 self.classroom_response(classroom().post(urlsplit(self.path).path.rsplit('/',1)[-1],data,teacher,member,self.client_address[0]))
+                return
+            if urlsplit(self.path).path == '/api/study-loop':
+                if origin != expected_origin:
+                    raise ClassroomError(403, 'Same-origin request required')
+                length = int(self.headers.get('Content-Length', '0'))
+                if not 0 < length <= 131072:
+                    raise ClassroomError(413, 'Study-loop request too large')
+                self.connection.settimeout(30)
+                data = json.loads(self.rfile.read(length))
+                if not isinstance(data, dict):
+                    raise ValueError('Invalid object')
+                room, token = self.headers.get('X-Classroom-Room', ''), self.headers.get('X-Classroom-Token', '')
+                teacher, member = self.credentials()
+                action = data.get('action')
+                identity = self.student_sid() or member or self.client_address[0]
+                if action in ('request_quiz', 'quiz'):
+                    limited = REQUEST_LIMITS.acquire('study-loop:'+identity)
+                    if limited:
+                        raise ClassroomError(429, limited)
+                self.json_response(200, study_loop().action(action, data, identity, room, token, teacher))
                 return
             if urlsplit(self.path).path == '/api/socratic':
                 if origin != expected_origin:
