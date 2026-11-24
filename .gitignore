@@ -57,3 +57,7 @@ lecture-files/
 # Experiment outputs and job logs.
 /cache/
 /logs/
+/output/
+
+# Local manuscript checkout/worktree; do not commit private drafts.
+/.paper-draft/
