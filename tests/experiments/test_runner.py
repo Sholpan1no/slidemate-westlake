@@ -173,16 +173,56 @@ class OtherPipelineTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             source = make_run(config(repeats=1, conditions={'full': {}}), tmp, provider=ScriptedProvider(authoring_script()), run_id='a1')
             source.execute()
-            cfg = config(pipeline='judge', repeats=1, conditions={'full': {}}, input=str(source.run_dir), judging={'pairwise_opponent': 'notebooklm'})
-            run = make_run(cfg, tmp, provider=ScriptedProvider(full_script()), run_id='j1')
+            opponents = ['plain_llm', 'bloom_cot', 'autoslides_prompt', 'notebooklm']
+            source_rows = list(read_jsonl(source.run_dir / 'items.jsonl'))
+            baseline_file = Path(tmp) / 'baselines.jsonl'
+            baseline_file.write_text(''.join(json.dumps({**source_rows[0], 'baseline': name, 'item_id': name}) + '\n' for name in opponents))
+            cfg = config(pipeline='judge', repeats=1, conditions={'full': {}}, input=str(source.run_dir),
+                         judging={'pairwise_opponent': opponents, 'pairwise_input': str(baseline_file)})
+            run = make_run(cfg, tmp, provider=ScriptedProvider(full_script()),
+                           second_judge_provider=ScriptedProvider(full_script()), run_id='j1')
             run.execute()
             judged = list(read_jsonl(run.run_dir / 'items.judged.jsonl'))
             self.assertEqual(len(judged), 10)
             self.assertEqual(judged[0]['judgments']['bloom'], 'analyze')
             self.assertEqual(judged[0]['judgments']['concepts'], ['proj'])
-            self.assertEqual(judged[0]['judgments']['pairwise']['opponent'], 'notebooklm')
+            self.assertEqual([p['opponent'] for p in judged[0]['judgments']['pairwise']], opponents)
+            self.assertEqual([p['opponent_item_id'] for p in judged[0]['judgments']['pairwise']], opponents)
+            self.assertEqual(sum(1 for c in read_jsonl(run.run_dir / 'calls.jsonl') if c['tag'] == 'judge_pairwise'), 160)
             metrics = json.loads((run.run_dir / 'metrics.json').read_text())
             self.assertIsNotNone(metrics['authoring'])
+            self.assertEqual(set(metrics['judge_agreement']['pairwise_by_opponent']), set(opponents))
+            self.assertTrue(all(v['n'] == 10 for v in metrics['judge_agreement']['pairwise_by_opponent'].values()))
+            per_opponent = metrics['authoring']['overall']['pairwise']['by_opponent']
+            self.assertEqual(set(per_opponent), set(opponents))
+            self.assertTrue(all(v['ties'] == 10 for v in per_opponent.values()))
+            baseline_file.write_text('')
+            missing = make_run(cfg, tmp, provider=ScriptedProvider(full_script()), run_id='missing')
+            missing.execute()
+            errors = list(read_jsonl(missing.run_dir / 'items.jsonl'))
+            self.assertEqual(len(errors), 10)
+            self.assertTrue(all(r['status'] == 'error' and 'No valid plain_llm' in r['error'] for r in errors))
+
+
+    def test_preference_calibration_pipeline_uses_canonical_labels(self):
+        from shutil import copytree
+        with tempfile.TemporaryDirectory() as tmp:
+            lecture = Path(tmp) / 'lecture'
+            copytree(FIXTURES / 'demo', lecture)
+            task = {'question': 'Why?', 'reference_answer': 'Because.'}
+            annotations = [{'id': str(i), 'metric': 'preference', 'task_a': task, 'task_b': task,
+                            'adjudicated': label} for i, label in enumerate(['a', 'b', 'tie', None])]
+            (lecture / 'annotations.jsonl').write_text(''.join(json.dumps(a) + '\n' for a in annotations))
+            script = full_script()
+            labels = iter(['a', 'b', 'b', 'a', 'tie', 'tie', 'a', 'b'])
+            script['judge_pairwise'] = lambda request: {'preferred': next(labels)}
+            run = make_run(config(pipeline='judge_calibration', decks=[str(lecture)], conditions={'full': {}}), tmp,
+                           provider=ScriptedProvider(script), run_id='cal')
+            run.execute()
+            result = json.loads((run.run_dir / 'metrics.json').read_text())
+            self.assertEqual([r['judge'] for r in result['calibration']], ['a', 'b', 'tie', 'a'])
+            self.assertEqual((result['preference']['n'], result['preference']['value']), (3, 1.0))
+            self.assertTrue(result['preference']['passes'])
 
     def test_second_judge_yields_inter_judge_agreement_and_sanity_pipeline_runs(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -276,5 +276,40 @@ class CalibrationTests(unittest.TestCase):
             calibration(['a'], ['a'], kind='fuzzy')
 
 
+class PairwisePromptTests(unittest.TestCase):
+    def test_default_instrument_supports_lecture_level_pairs(self):
+        from slidemate.core.prompts import DEFAULT_PROMPTS
+        self.assertEqual(DEFAULT_PROMPTS.file('judge_pairwise'), 'judge-pairwise.v2.txt')
+        prompt = DEFAULT_PROMPTS.text('judge_pairwise')
+        self.assertIn('questions drawn from the same lecture', prompt)
+        self.assertIn('may test different concepts', prompt)
+        self.assertIn('When concept is null', prompt)
+        self.assertNotIn('on the same concept', prompt)
+
+
+class PreferenceCalibrationTests(unittest.TestCase):
+    def test_hand_computed_kappa(self):
+        # Perfect: po=1, pe=1/3 => 1. Balanced independent 3x3: po=pe=1/3 => 0.
+        self.assertEqual(calibration(['a', 'b', 'tie'], ['a', 'b', 'tie'], kind='preference')['value'], 1.0)
+        chance = calibration(['a'] * 3 + ['b'] * 3 + ['tie'] * 3, ['a', 'b', 'tie'] * 3, kind='preference')
+        self.assertAlmostEqual(chance['value'], 0.0)
+        # po=2/3, pe=(2*1+1*2)/9=4/9 => kappa=2/5.
+        self.assertAlmostEqual(calibration(['a', 'a', 'b'], ['a', 'b', 'b'], kind='preference')['value'], 0.4)
+
+    def test_degenerate_all_tie_single_category_and_empty(self):
+        for values in (['tie'] * 4, ['a'] * 4, []):
+            result = calibration(values, values, kind='preference')
+            self.assertIsNone(result['value'])
+            self.assertFalse(result['passes'])
+            self.assertEqual(result['statistic'], 'kappa')
+
+    def test_missing_omitted_and_invalid_rejected(self):
+        result = calibration(['a', None, 'b', 'tie'], ['a', 'a', 'b', None], kind='preference')
+        self.assertEqual((result['n'], result['value']), (2, 1.0))
+        for invalid in ('A', '', 'baseline', 1):
+            with self.assertRaises(ValueError):
+                calibration([invalid], [None], kind='preference')
+
+
 if __name__ == '__main__':
     unittest.main()

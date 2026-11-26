@@ -18,7 +18,7 @@ from . import baselines as baselines_module
 from . import metrics as metrics_module
 from . import schemas
 from .dataset import record_to_task
-from .judge import Judge, keyword_matches
+from .judge import Judge, calibration, keyword_matches
 from .judge_sanity import run_sanity_checks
 from .simulate import DEFAULT_PERSONA, SimulatedStudent, load_persona, simulate_concept, slides_for, tutoring_condition
 
@@ -178,11 +178,25 @@ def _judge_task(run, judge, row, lecture):
     if lecture and lecture.instructor and judgments.get('concepts'):
         concept = lecture.instructor.concept(judgments['concepts'][0])
     judgments['rating'] = judge.rating(task, concept, slides)
-    opponent = run.config.judging.get('pairwise_opponent')
-    if opponent and lecture and concept is not None and row.get('baseline') != opponent:
-        rivals = [t for t in baselines_module.notebooklm(lecture) if t.concept_id == concept.id] if opponent == 'notebooklm' else []
-        if rivals:
-            judgments['pairwise'] = {'opponent': opponent, **judge.pairwise(task, rivals[0], concept, slides)}
+    opponents = run.config.judging.get('pairwise_opponent', [])
+    if opponents and not row.get('baseline'):
+        # Pair at lecture/repeat level: baseline generators do not assign concept ids.
+        peers = sorted((r for r in run.input_rows if not r.get('baseline')
+                        and (r['deck_id'], r['condition'], r['repeat']) ==
+                        (row['deck_id'], row['condition'], row['repeat'])), key=lambda r: r['item_id'])
+        index = next(i for i, r in enumerate(peers) if r['item_id'] == row['item_id'])
+        judgments['pairwise'] = []
+        for opponent in opponents:
+            rivals = sorted((r for r in run.pairwise_rows if r.get('baseline') == opponent
+                             and r.get('deck_id') == row['deck_id'] and r.get('repeat') == row['repeat']
+                             and r.get('revision') == row.get('revision') and r.get('language') == row.get('language')
+                             and r.get('status') == 'ok' and r.get('task')
+                             and r.get('item_status') == 'ok'), key=lambda r: r['item_id'])
+            if not rivals:
+                raise ValueError(f'No valid {opponent} questions for {row["deck_id"]} repeat {row["repeat"]}')
+            rival = rivals[index % len(rivals)]
+            judgments['pairwise'].append({'opponent': opponent, 'opponent_item_id': rival['item_id'],
+                                          **judge.pairwise(task, rival['task'], None, lecture.deck.slides if lecture else ())})
     return judgments
 
 
@@ -227,7 +241,12 @@ def judge_calibration_unit(run, unit):
         for annotation in read_jsonl(path):
             kind = annotation.get('metric')
             task = annotation.get('task') or {'question': annotation.get('question', ''), 'reference_answer': annotation.get('reference_answer', '')}
-            if kind == 'bloom':
+            if kind == 'preference':
+                if not annotation.get('task_a') or not annotation.get('task_b'):
+                    raise ValueError('preference annotations require task_a (SlideMate) and task_b (baseline)')
+                value = judge.pairwise(annotation['task_a'], annotation['task_b'], None, lecture.deck.slides)['preferred']
+                calibration([value], [annotation.get('adjudicated')], kind='preference')
+            elif kind == 'bloom':
                 value = judge.bloom_level(task)
             elif kind == 'concept':
                 value = judge.concept_matches(task, lecture.instructor.concepts) if lecture.instructor else []
@@ -238,8 +257,10 @@ def judge_calibration_unit(run, unit):
             else:
                 continue
             rows.append({'lecture': lecture.id, 'metric': kind, 'judge': value, 'human': annotation.get('adjudicated'), 'id': annotation.get('id')})
+    preference = [r for r in rows if r['metric'] == 'preference']
+    agreement = calibration([r['judge'] for r in preference], [r['human'] for r in preference], kind='preference')
     common = run.common_row(unit, deck_id='*', revision='', language='en')
-    return [{**common, 'kind': 'judge_calibration', 'rows': rows, 'stages': judge.stages}]
+    return [{**common, 'kind': 'judge_calibration', 'rows': rows, 'preference': agreement, 'stages': judge.stages}]
 
 
 def synthetic_agreement_records():

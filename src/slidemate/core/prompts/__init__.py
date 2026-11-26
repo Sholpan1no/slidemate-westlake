@@ -58,7 +58,7 @@ DEFAULT_FILES = {
     'assessor': 'assessor.v1.txt', 'tutor_hint': 'tutor-hint.v1.txt', 'tutor_explanation': 'tutor-explanation.v1.txt',
     'student': 'student.v1.txt',
     'judge_concept': 'judge-concept.v1.txt', 'judge_bloom': 'judge-bloom.v1.txt', 'judge_claims': 'judge-claims.v1.txt',
-    'judge_rating': 'judge-rating.v1.txt', 'judge_pairwise': 'judge-pairwise.v1.txt',
+    'judge_rating': 'judge-rating.v1.txt', 'judge_pairwise': 'judge-pairwise.v2.txt',
     'judge_misconception': 'judge-misconception.v1.txt', 'judge_answer': 'judge-answer.v1.txt',
     'judge_leakage': 'judge-leakage.v1.txt', 'judge_expresses': 'judge-expresses.v1.txt',
     'baseline_plain': 'baseline-plain.v1.txt', 'baseline_bloom_cot': 'baseline-bloom-cot.v1.txt',

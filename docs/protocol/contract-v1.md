@@ -1,6 +1,8 @@
 # Frozen preference protocol v1
 
-Scientific choices are **pending: Wenjia**. See [questions and current behavior](pending-wenjia.md). This draft implements mechanics; it does not authorize formal evaluation or certify real acquisition comparability.
+This document defines the mechanics for a reproducible demo-paper comparison.
+It does not authorize a formal evaluation or certify real acquisition
+comparability.
 
 `pairing.freeze(inventory, candidates, mappings, protocol)` produces a self-contained bundle. `validate_bundle` recomputes selection and hashes before execution or reconstruction. Canonical JSON SHA-256 uses sorted keys, compact separators and UTF-8. Changes create a new freeze; older draft artifacts without the required contract must be regenerated, never mixed with current records.
 
@@ -24,7 +26,7 @@ Optional `generation_controls` maps system names to `input_hash`, nonnegative pe
 
 ## Selection, records and analysis
 
-A common cap applies within each exact stratum. Seeded ordering is deterministic; pair each opponent one-to-one without replacement, reporting unmatched surplus. A SlideMate candidate may appear against different opponents but never repeat within an opponent comparison. No lecture-level fallback or all-opponent headline preference exists. These population/reuse choices remain pending research review.
+A common cap applies within each exact stratum. Seeded ordering is deterministic; pair each opponent one-to-one without replacement, reporting unmatched surplus. A SlideMate candidate may appear against different opponents but never repeat within an opponent comparison. No lecture-level fallback or all-opponent headline preference exists.
 
 The v3 payload contains shared concept and goal IDs/text, identical checked context, and both complete supplied content objects. There is no automatic full-lecture reconstruction or visual preservation. Each adapter call receives a fresh payload; the adapter must supply a fresh request context. Order records preserve raw responses/hashes, rationale, display mapping, canonical vote, model/prompt/request/context/content fingerprints, attempts and failure type (`provider_error` or `response_invalid`). Successful partial records persist independently of secondary failures and unrelated metrics. No successful/disagreeing/unfavorable outcome is selectively retried.
 
@@ -32,4 +34,4 @@ Two valid agreeing decisive votes produce win/loss; two valid ties produce expli
 
 `frozen_analysis.analyze` reconstructs all declared judges and opponents, including zero results. It reports per-opponent pooled-pair `(W+0.5T)/N`, W/L/T shares and tie sources, supplementary `W/(W+L)`, missingness and excluded lectures. Proposed bootstrap: seed 20261114, 10,000 replicates, 95% percentile interval, whole valid-contributing lectures with every repeat and repeated cluster draw retained; fewer than two contributing lectures gives an unavailable interval. Five-lecture intervals are exploratory and do not establish generalizability or correct selection bias. Per-opponent judge agreement uses exact shared valid IDs and separate denominators; the retained pooled agreement is explicitly diagnostic, not a headline preference score.
 
-`human_preference` verifies the complete fixed saved-record analysis before mapping one display order per preassigned primary/independent overlap rater. `human_agreement` reports per-opponent/per-judge frozen, sampled, unassigned, human-valid/missing, judge-valid/unresolved and shared denominators, raw agreement and unweighted kappa without a gate. Missing primary labels remain missing; overlap labels never substitute and disagreement is not adjudicated into ties. Instrument development, recruitment and additional #5 analyses remain planned.
+`human_preference` verifies the complete fixed saved-record analysis before mapping one display order per preassigned primary/independent overlap rater. `human_agreement` reports per-opponent/per-judge frozen, sampled, unassigned, human-valid/missing, judge-valid/unresolved and shared denominators, raw agreement and unweighted kappa without a gate. Missing primary labels remain missing; overlap labels never substitute and disagreement is not adjudicated into ties. Instrument development, recruitment, and additional analyses remain outside this implementation.

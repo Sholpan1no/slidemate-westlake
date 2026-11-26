@@ -1,4 +1,4 @@
-# Glossary: paper terms ↔ code names
+# Glossary: paper terms and retained utilities ↔ code names
 
 | Paper | Code | Notes |
 |---|---|---|
@@ -17,16 +17,16 @@
 | try-first | `PracticePolicy.try_first` | enforced by `core.policy.can_explain`; the browser only hides controls |
 | staged hints | `Hint`, `PracticePolicy.hints_total` (3) | the app's reviewed bank ships 2 pre-authored hints instead |
 | worked explanation | `Explanation`, `PracticeRunner.explain` | `explanation_source` tutor or reference |
-| seven ablations | `core.policy.ABLATIONS`: `no_critic`, `no_bloom`, `no_open`, `no_catalog`, `no_evidence`, `no_try_first`, `no_feedback` | plus `answer_first`, `uninformative`, `mismatched` |
+| five paper authoring ablations; two practice variants | `core.policy.ABLATIONS`: `no_critic`, `no_bloom`, `no_open`, `no_catalog`, `no_evidence`, `no_try_first`, `no_feedback` | first five evaluated in the paper; practice variants and simulator controls are retained outside the computational paper evaluation |
 | Answer-first control | `ANSWER_FIRST` = `PracticePolicy(try_first=False, feedback=False)` | |
-| simulator controls (uninformative / mismatched feedback) | `PracticePolicy.feedback_mode` | |
-| simulated student, seeded misconception | `experiments.simulate.SimulatedStudent(misconception=...)`, personas in `experiments/personas/` | |
-| held-out retention / transfer items | `instructor.json` → `evalset.HeldOutItem(kind)` | two-tier scoring is the instructor's format; the runner scores the written part with the judge |
-| normalized gain g | `stats.normalized_gain`, `simulate.gains` | |
+| simulator controls (uninformative / mismatched feedback) | `PracticePolicy.feedback_mode` | legacy utility, excluded from the paper evaluation |
+| simulated student, seeded misconception | `experiments.simulate.SimulatedStudent(misconception=...)`, personas in `experiments/personas/` | legacy utility, excluded from the paper evaluation |
+| held-out retention / transfer items | `instructor.json` → `evalset.HeldOutItem(kind)` | held-out human-study items remain available; automatic simulated-student scoring is excluded from the paper |
+| normalized gain g | `stats.normalized_gain`, `simulate.gains` | statistical helper remains available for human-study analysis; `simulate.gains` is excluded from the paper |
 | LLM judge | `experiments.judge.Judge` (`judge_*` prompt roles) | second judge: `second_judge_provider` |
 | judge gates | `judge_calibration` pipeline (κ/α vs humans) and `judge_sanity` pipeline (planted defects) | |
-| Plain LLM / Bloom-CoT / NotebookLM | `experiments.baselines` (`plain_llm`, `bloom_cot`, `notebooklm`) | NotebookLM reads archived quiz items; Auto-Slides + prompt is retired from baseline dispatch |
-| Restudy / Tutor prompt / LearnLM | `simulate.RestudyCondition`, `ChatTutorCondition` (`baseline_tutor_prompt`, `baseline_learnlm` prompts) | |
+| Plain LLM / Bloom-CoT / NotebookLM | `experiments.baselines` (`plain_llm`, `bloom_cot`, `notebooklm`) | NotebookLM reads `archive/*.jsonl`; Auto-Slides is excluded from current question-generation comparisons |
+| Restudy / Tutor prompt / LearnLM | `simulate.RestudyCondition`, `ChatTutorCondition` (`baseline_tutor_prompt`, `baseline_learnlm` prompts) | legacy utility, excluded from the paper evaluation |
 | run, unit, shard | `experiments.runner.Run`, a planned unit of work, `--shard i/n` | |
 | **App-only names** | | |
 | auxiliary slide generation from a student's question | `app.slides` lecture augmentation, architecturally inspired by Auto-Slides | one source-grounded explanatory slide; separate from question-generation evaluation |

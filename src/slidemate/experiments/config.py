@@ -60,7 +60,7 @@ class ExperimentConfig:
     bank: str = 'raw'                 # raw | reviewed | <path to a bank.json>
     dataset: str | None = None
     input: str | None = None          # judge pipeline: a finished run directory (or its items.jsonl) to judge
-    judging: dict = field(default_factory=dict)   # {'pairwise_opponent': 'notebooklm', 'claims_text': 'reference_answer'}
+    judging: dict = field(default_factory=dict)   # pairwise_opponent: baseline names; pairwise_input: finished baseline run
     prompts: dict = field(default_factory=dict)
     cache: dict = field(default_factory=lambda: {'enabled': True, 'dir': None})
     output: dict = field(default_factory=lambda: {'dir': None, 'run_id': None})
@@ -93,6 +93,16 @@ class ExperimentConfig:
         for key in ('provider', 'judge_provider', 'second_judge_provider', 'student_provider', 'params', 'conditions', 'simulate', 'judging', 'prompts', 'cache', 'output', 'limits', 'pricing'):
             if key in data and data[key] is not None and not isinstance(data[key], dict):
                 raise ValueError(f'"{key}" must be an object')
+        judging = data.get('judging') or {}
+        if 'pairwise_opponent' in judging:
+            from .baselines import QUESTION_BASELINES
+            opponents = judging['pairwise_opponent']
+            if not isinstance(opponents, list) or not opponents or not all(isinstance(x, str) for x in opponents):
+                raise ValueError('judging.pairwise_opponent must be a non-empty list of baseline names (legacy strings are rejected)')
+            if len(set(opponents)) != len(opponents) or set(opponents) - set(QUESTION_BASELINES):
+                raise ValueError('judging.pairwise_opponent contains duplicate or unknown baseline names')
+            if not isinstance(judging.get('pairwise_input'), str) or not judging['pairwise_input'].strip():
+                raise ValueError('judging.pairwise_input must name a finished baseline run or items.jsonl')
         if 'conditions' in data:
             for name, overrides in data['conditions'].items():
                 if not isinstance(overrides, (str, dict)):
