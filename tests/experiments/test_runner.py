@@ -106,7 +106,7 @@ class AuthoringRunTests(unittest.TestCase):
             self.assertEqual(manifest['status'], 'complete')
             self.assertEqual(manifest['slurm']['job_id'], '42')
             self.assertEqual(manifest['conditions']['no_critic']['authoring']['critic_enabled'], False)
-            self.assertEqual(manifest['prompts']['critic']['file'], 'critic.v1.txt')
+            self.assertEqual(manifest['prompts']['critic']['file'], 'critic.v2.txt')
             self.assertEqual(len(manifest['prompts']['critic']['sha256']), 64)
             metrics = json.loads((run.run_dir / 'metrics.json').read_text())
             self.assertEqual(metrics['rows'], 40)
@@ -173,7 +173,7 @@ class OtherPipelineTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             source = make_run(config(repeats=1, conditions={'full': {}}), tmp, provider=ScriptedProvider(authoring_script()), run_id='a1')
             source.execute()
-            opponents = ['plain_llm', 'bloom_cot', 'autoslides_prompt', 'notebooklm']
+            opponents = ['plain_llm', 'bloom_cot', 'notebooklm']
             source_rows = list(read_jsonl(source.run_dir / 'items.jsonl'))
             baseline_file = Path(tmp) / 'baselines.jsonl'
             baseline_file.write_text(''.join(json.dumps({**source_rows[0], 'baseline': name, 'item_id': name}) + '\n' for name in opponents))
@@ -188,7 +188,7 @@ class OtherPipelineTests(unittest.TestCase):
             self.assertEqual(judged[0]['judgments']['concepts'], ['proj'])
             self.assertEqual([p['opponent'] for p in judged[0]['judgments']['pairwise']], opponents)
             self.assertEqual([p['opponent_item_id'] for p in judged[0]['judgments']['pairwise']], opponents)
-            self.assertEqual(sum(1 for c in read_jsonl(run.run_dir / 'calls.jsonl') if c['tag'] == 'judge_pairwise'), 160)
+            self.assertEqual(sum(1 for c in read_jsonl(run.run_dir / 'calls.jsonl') if c['tag'] == 'judge_pairwise'), 120)
             metrics = json.loads((run.run_dir / 'metrics.json').read_text())
             self.assertIsNotNone(metrics['authoring'])
             self.assertEqual(set(metrics['judge_agreement']['pairwise_by_opponent']), set(opponents))

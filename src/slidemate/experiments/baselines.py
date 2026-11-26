@@ -1,5 +1,8 @@
-"""Question-generation baselines of the paper (Section 4.2): Plain LLM, Bloom-CoT, Auto-Slides + prompt,
-and NotebookLM (imported from archived outputs). Tutoring baselines live in simulate.tutoring_condition."""
+"""Question-generation baselines: Plain LLM, Bloom-CoT, and archived NotebookLM.
+
+The Auto-Slides helper is retained only for explicit historical reproduction; it is not
+dispatched as an active baseline. Tutoring baselines live in simulate.tutoring_condition.
+"""
 from dataclasses import replace
 
 from slidemate.core.agents.base import JSON_PARAMS, call_json_staged, json_request, slides_payload
@@ -9,7 +12,7 @@ from slidemate.core.prompts import DEFAULT_PROMPTS
 from slidemate.core.types import BLOOM_LEVELS, Option, Slide, Task, TaskKind
 from slidemate.core.validation import field
 
-QUESTION_BASELINES = ('plain_llm', 'bloom_cot', 'autoslides_prompt', 'notebooklm')
+QUESTION_BASELINES = ('plain_llm', 'bloom_cot', 'notebooklm')
 
 
 def _parse_tasks(data, *, count, prefix, with_bloom=False):
@@ -47,7 +50,9 @@ def bloom_cot(lecture, provider, *, count, levels=None, language=None, prompts=D
 
 
 def autoslides_prompt(lecture, provider, *, count, language=None, prompts=DEFAULT_PROMPTS, params=JSON_PARAMS, retries=1, stages=None):
-    """The Plain LLM prompt applied to a lecture restructured by the external Auto-Slides pipeline.
+    """Historical reproduction helper, excluded from current baseline dispatch.
+
+    Applies the Plain LLM prompt to a lecture restructured by the external Auto-Slides pipeline.
 
     Store Auto-Slides output as archive/autoslides.jsonl rows {"page", "title", "text"}.
     """
@@ -89,7 +94,8 @@ def generate_baseline(name, lecture, provider, *, count, **kw):
     if name == 'bloom_cot':
         return bloom_cot(lecture, provider, count=count, **kw)
     if name == 'autoslides_prompt':
-        return autoslides_prompt(lecture, provider, count=count, **kw)
+        raise ValueError('Auto-Slides + prompt is a retired question-generation baseline; '
+                         'Auto-Slides is scoped as an auxiliary student-question-driven slide tool.')
     if name == 'notebooklm':
         return notebooklm(lecture, count=count)
     raise ValueError(f'Unknown question-generation baseline: {name}')

@@ -90,3 +90,5 @@ python -m pytest \
   tests/experiments/test_frozen_judging.py \
   tests/experiments/test_frozen_analysis.py -q
 ```
+
+Detailed execution, retry, journal and resume semantics: [execution reference](frozen-execution-details.md). Current Table 1 acquisition preparation: [run readiness](table1-run-readiness.md).

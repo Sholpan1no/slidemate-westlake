@@ -1,0 +1,214 @@
+{
+  "schema_version": "slidemate.lecture-inventory.v1",
+  "deck_id": "mit_21h009_atlantic_revolutions",
+  "lecture_sha256": "6f56a78c44305907cb5e379d5def304c3ea5269abc2c6dfc1604169a3b71a173",
+  "basis": "Agent review of all extracted lecture text before new generation; section boundaries based on text/captions and explicitly marked adjacency. Not derived from question quality.",
+  "independently_reviewed": false,
+  "reviewer": null,
+  "modality": "text-only; images not inspected",
+  "sections": [
+    {
+      "id": "framing",
+      "title": "Lecture framing",
+      "pages": [
+        1,
+        2
+      ],
+      "substantive": true,
+      "anchors": [
+        {
+          "page": 2,
+          "quote": "Atlantic Revolutions Chronology, 1756-1831"
+        }
+      ],
+      "rationale": "Overview names five conflicts and dates; mentioning the American conflict here does not cover its dedicated section.",
+      "source_limitations": "Chronological adjacency does not prove causation."
+    },
+    {
+      "id": "imperial_context",
+      "title": "Imperial context",
+      "pages": [
+        3,
+        4
+      ],
+      "substantive": true,
+      "anchors": [
+        {
+          "page": 3,
+          "quote": "All European Empires ca. 1754"
+        }
+      ],
+      "rationale": "The page 3 caption identifies imperial context; page 4 is grouped by adjacency only.",
+      "source_limitations": "Map details and page 4 content are not available in extracted text."
+    },
+    {
+      "id": "american_revolution",
+      "title": "American Revolution",
+      "pages": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "substantive": true,
+      "anchors": [
+        {
+          "page": 5,
+          "quote": "Rebellion Against Britain"
+        }
+      ],
+      "rationale": "Dedicated rebellion section; page 8 caption names Cornwallis surrender at Yorktown and French officers. Pages 6-7 are grouped by position, not inferred image content.",
+      "source_limitations": "Mostly captions and untranscribed images. Text can support narrow caption-level observations, not historical causes or image interpretation."
+    },
+    {
+      "id": "old_regime",
+      "title": "French Old Regime",
+      "pages": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "substantive": true,
+      "anchors": [
+        {
+          "page": 10,
+          "quote": "The Importance of Privilege"
+        }
+      ],
+      "rationale": "Text identifies monarchy, privilege, Church and social hierarchy; adjacent Europe and Versailles captions provide section context.",
+      "source_limitations": "Labels do not establish tax practices or detailed social mechanisms; maps and artworks unseen."
+    },
+    {
+      "id": "french_opening",
+      "title": "Opening of the French Revolution",
+      "pages": [
+        15,
+        16,
+        17
+      ],
+      "substantive": true,
+      "anchors": [
+        {
+          "page": 15,
+          "quote": "The Opening of the Estates-General, May 5, 1789"
+        }
+      ],
+      "rationale": "Captions name Estates-General, Tennis Court Oath and Bastille.",
+      "source_limitations": "Sparse captions do not establish causal relations or visual interpretation."
+    },
+    {
+      "id": "rights_declarations",
+      "title": "Rights declarations and gender",
+      "pages": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "substantive": true,
+      "anchors": [
+        {
+          "page": 21,
+          "quote": "Woman is born free and remains equal to man in"
+        }
+      ],
+      "rationale": "Full textual articles on pages 20 and 21 support comparison; preamble on 19 and caption on 18.",
+      "source_limitations": "Comparative goals require both declarations; proclaimed rights are not evidence of implementation."
+    },
+    {
+      "id": "colonial_economy",
+      "title": "Saint Domingue economy and slavery",
+      "pages": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "substantive": true,
+      "anchors": [
+        {
+          "page": 24,
+          "quote": "2/5 of France’s total commerce, domestic and international"
+        }
+      ],
+      "rationale": "Page 24 supplies trade statistics; surrounding captions identify Caribbean, sugar, consumption and production.",
+      "source_limitations": "Captions do not establish unseen production processes or causal quantification of slavery contributions."
+    },
+    {
+      "id": "haitian_revolution",
+      "title": "Haitian Revolution and general liberty",
+      "pages": [
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "substantive": true,
+      "anchors": [
+        {
+          "page": 28,
+          "quote": "1789-1791:  Colonial Rebellion"
+        }
+      ],
+      "rationale": "Chronology, citizenship/equality captions, uprising caption and Sonthonax decree form the section.",
+      "source_limitations": "Chronology labels alone do not establish motivations; image-only page 29 remains unidentified."
+    },
+    {
+      "id": "imperial_monarchy",
+      "title": "Imperial monarchy transition",
+      "pages": [
+        33
+      ],
+      "substantive": true,
+      "anchors": [
+        {
+          "page": 33,
+          "quote": "Napoleon Enthroned, 1806"
+        }
+      ],
+      "rationale": "Named portrait captions identify Louis XIV and Napoleon.",
+      "source_limitations": "Their political meaning cannot be inferred from unseen portraits."
+    },
+    {
+      "id": "spanish_atlantic",
+      "title": "Spanish Atlantic and Constitution of Cádiz",
+      "pages": [
+        34,
+        35,
+        36,
+        37
+      ],
+      "substantive": true,
+      "anchors": [
+        {
+          "page": 37,
+          "quote": "Slave trade and slavery NOT abolished."
+        }
+      ],
+      "rationale": "Maps and royal-family captions lead to explicit constitutional provisions on page 37.",
+      "source_limitations": "Map details and historical causal links not present in text; Latin American wars receive limited substantive text."
+    },
+    {
+      "id": "credits",
+      "title": "Credits",
+      "pages": [
+        38
+      ],
+      "substantive": false,
+      "anchors": [
+        {
+          "page": 38,
+          "quote": "MIT OpenCourseWare"
+        }
+      ],
+      "rationale": "Source and licensing page; excluded from substantive section consideration.",
+      "source_limitations": "No assessed learning content."
+    }
+  ]
+}

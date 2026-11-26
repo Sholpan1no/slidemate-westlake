@@ -12,7 +12,10 @@
     "baseline-plain.v1.txt": "1b5243af866f10d40dfe02a657da2296b146362fd2a99c6aeac2ccea790f6d7c",
     "baseline-tutor-prompt.v1.txt": "d85d4c1a4b35d69afe5d0a7811dae2bf9289501544ca2a5c40ff086e8e36e292",
     "critic.v1.txt": "1902bbbf7f729980d7272c1a6cd49e51cce25626c9be93a6020a3403958e78b4",
+    "critic.v2.txt": "b5e35319378486dcb70d6a9893d8e8cb4d6b9f2fe56d5f94f800664edf40f2aa",
+    "critic.v3.txt": "2eca3758e416427830af02e11b7b4647e438b11fc7397eb356f7106a1c0ea30f",
     "curator.v1.txt": "bfb2eedc75229dd10e3d152b41117e7c160bf0175b867f054317ef4a1a1c1640",
+    "curator.v2.txt": "06da989abef9757a44f459f16f7f6212d55db1f05a35ad35a5ebdd0f48fe1eaf",
     "improvement-draft.v1.txt": "21b0351b6ab72357b1d0c2a2cf633a369b6570cc87754741c65323da12420f06",
     "improvement-system.v1.txt": "2c7acab910ec84e8b7d0544f78705e9c3c1f8fd6517223ae1f031134ef816c41",
     "improvement-topics.v1.txt": "a6fdc6d9aa7b1de1f646140fdfee8b35512bc25ff374843965f593b7da718522",
@@ -32,6 +35,7 @@
     "personal-slides.v1.txt": "ab880528c5f69c6a790d6c3e25e284c237efc91a972aae951b0f5a5b6c7823b4",
     "questioner.v1.txt": "ef565a66af0f7c9c04ed7fd31fcd72c4ca76f54d062c12e435913b3b1bc2538c",
     "questioner.v2.txt": "1af617368a5a1301f39f91cbf0f5f0376db14035e04682cee7f70d048ac0d7f5",
+    "questioner.v3.txt": "32e2d2719870aba9e86bf58be023694a8ce83ac82f7fbcef462fc26292dbe8ca",
     "socratic-assessor.v1.txt": "6ac6105aeef1df3abdef4a2b67339ac3d989f997e31a73f84c7ac83279f2c96b",
     "socratic-critic.v1.txt": "a32e50ec2cd8dc4571d2f04b263205af605832cee55bb1cabb98670f8fd296fa",
     "socratic-curator.v1.txt": "fbea6d3884564b1f3e748460bc655b9562ecb85e3383abb841c50ba06065917d",
@@ -40,6 +44,16 @@
     "student.v1.txt": "6c5b2ba06950505ab13e87c1059fe88806fd87bbd70d78bd5fc0038e8c1e9ac6",
     "tutor-explanation.v1.txt": "86ad8536b16e80892196d032d920285747b667f1b2c2969e04b08b5e33ca423c",
     "tutor-hint.v1.txt": "47ab4a521c992896c357ff345bb00eafb5e16e43c3564bd09a50a505e1c3df14",
-    "judge-pairwise.v3.txt": "a5b265df17b68973d1acc8a7b56eabdf1758f688e376a61e13888614be4e61a5"
+    "judge-pairwise.v3.txt": "a5b265df17b68973d1acc8a7b56eabdf1758f688e376a61e13888614be4e61a5",
+    "baseline-plain-goal.v1.txt": "0957d64e7d9924ed4878ee0f793238c47904b6af17a683a31f61ca8bff8372ae",
+    "baseline-bloom-goal.v1.txt": "696013e191e09ff38d241c8348f76addf3ebc141796bd170103967b7b5fee117",
+    "curator.v3.txt": "d9b5b41b464aabd96c169f08fd2811df1eb8e9502caa861f9de38c67d33a944a",
+    "questioner.v4.txt": "a1f1a3818c5f7f76c485c48abfd59823bec262a472eea82f0a6fab402e77e686",
+    "critic.v4.txt": "0013c4aae58530d08ad646672cec0e24f141f2e25b451a98b5e8be0ecd8e7e99",
+    "critic.v5.txt": "424385d038d069ebd0f8c96ebb25dc712850726c1f32c6faa002c973b612456d",
+    "questioner.v5.txt": "4e57314666c03bc091e92f91eb58c5deb8dedede8ca294a6cebbdcbe997e5a22",
+    "curator.v4.txt": "1da498f9839d9c6fa688c2d1be67e0cfdc98b11cf1d08aa018c28946da8944c0",
+    "questioner.v6.txt": "cece9fccda9f36a891d618ba71706b5a258154240966d63babd4bffcfeadf14e",
+    "critic.v6.txt": "4be1a1a2591d33c49a19b7392bb9ab976884f913f03a0a27a2d3bb3b9d93f033"
   }
 }

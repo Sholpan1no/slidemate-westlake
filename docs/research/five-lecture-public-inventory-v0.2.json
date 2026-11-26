@@ -1,0 +1,530 @@
+{
+  "schema_version": "slidemate.public-research-inventory.v2",
+  "inventory_id": "five_lecture_concept_goal_v0_2",
+  "status": "approved_design_pending_execution",
+  "public_safe": true,
+  "scope": "Metadata and researcher-authored concept-goal cells only; no lecture files, extracted slide text, page images, private paths, or restricted source payloads.",
+  "lecture_count": 5,
+  "goals_per_lecture": 6,
+  "question_cap_per_goal_system": 2,
+  "planned_goal_cells": 30,
+  "planned_question_slots_per_system": 60,
+  "lectures": [
+    {
+      "lecture_id": "mit18_05_s22_lec02",
+      "title": "Probability: Terminology and Examples",
+      "institution": "MIT",
+      "course": "18.05 Introduction to Probability and Statistics",
+      "term": "Spring 2022",
+      "instructor": "Jeremy Orloff; Jonathan Bloom; Jennifer French",
+      "selected_lecture": "Class 02 — Probability Basics",
+      "sha256": "5f8e4b037c34e7157d49420d52a23063c6f58152cb8b8ee125154b7e622cc638",
+      "pages": 22,
+      "language": "en"
+    },
+    {
+      "lecture_id": "chapter_7_3_eigenvectors",
+      "title": "Finding the Eigenvectors of a Matrix",
+      "institution": "Westlake University",
+      "course": "MATH 1024 — Linear Algebra II",
+      "term": "Spring 2026",
+      "instructor": "Lin Bai",
+      "selected_lecture": "Section 7.3 — Finding the Eigenvectors of a Matrix",
+      "sha256": "5f80684e5b40a7bac40c84795e0789e30aab706fc4d9e4abb3b2457994130bfd",
+      "pages": 15,
+      "language": "en"
+    },
+    {
+      "lecture_id": "chemistry_molecular_orbitals",
+      "title": "Molecular Orbital Approach to Bonding",
+      "institution": "Texas A&M University",
+      "course": "CHEM 362",
+      "term": "Spring 2020",
+      "instructor": "Marcetta Y. Darensbourg; Xuemei Yang; Kyle Burns",
+      "selected_lecture": "Molecular Orbital Approach to Bonding",
+      "sha256": "d985e21d4159934a6ec64c92c166398da72e34bd1bed76d79381d68facf44b6e",
+      "pages": 58,
+      "language": "en"
+    },
+    {
+      "lecture_id": "cs433_neural_networks_sgd_backprop",
+      "title": "Neural Networks: Training, SGD and Backpropagation",
+      "institution": "EPFL",
+      "course": "CS-433 Machine Learning",
+      "term": "2026",
+      "instructor": "Nicolas Flammarion",
+      "selected_lecture": "Neural Networks: Training, SGD and Backpropagation",
+      "sha256": "71bb1d78c29c12fac2e9627091a6ab7e2126798ca34d0687805e2e78b9e7d652",
+      "pages": 31,
+      "language": "en"
+    },
+    {
+      "lecture_id": "mit_21h009_atlantic_revolutions",
+      "title": "The Atlantic Revolutions in Global Context",
+      "institution": "MIT",
+      "course": "21H.009 The World: 1400–Present",
+      "term": "Spring 2014",
+      "instructor": "Anne McCants; Jeffrey S. Ravel",
+      "selected_lecture": "Lecture 12 — The Atlantic Revolutions in Global Context",
+      "sha256": "55f088c1267173cb0256e5e8e545438025af9cfb1ab039f7429f318463599832",
+      "pages": 38,
+      "language": "en"
+    }
+  ],
+  "strata": [
+    {
+      "lecture_id": "mit18_05_s22_lec02",
+      "revision": "5f8e4b037c34e7157d49420d52a23063c6f58152cb8b8ee125154b7e622cc638",
+      "language": "en",
+      "replicate": "rep1",
+      "concept_id": "sample_spaces",
+      "goal_id": "sample_spaces__explain__01",
+      "concept": "Sample spaces and outcomes",
+      "goal": "Define a sample space and distinguish an outcome from the sample space itself.",
+      "goal_type": "explain",
+      "evidence_pages": [
+        4
+      ],
+      "goal_index": 1
+    },
+    {
+      "lecture_id": "mit18_05_s22_lec02",
+      "revision": "5f8e4b037c34e7157d49420d52a23063c6f58152cb8b8ee125154b7e622cc638",
+      "language": "en",
+      "replicate": "rep1",
+      "concept_id": "events_sets",
+      "goal_id": "events_sets__apply__05",
+      "concept": "Events as sets of outcomes",
+      "goal": "Translate “exactly two heads” in three tosses into the correct set of outcomes.",
+      "goal_type": "apply",
+      "evidence_pages": [
+        9
+      ],
+      "goal_index": 2
+    },
+    {
+      "lecture_id": "mit18_05_s22_lec02",
+      "revision": "5f8e4b037c34e7157d49420d52a23063c6f58152cb8b8ee125154b7e622cc638",
+      "language": "en",
+      "replicate": "rep1",
+      "concept_id": "probability_function",
+      "goal_id": "probability_function__apply__08",
+      "concept": "Probability functions and axioms",
+      "goal": "Compute the probability of an event by summing the probabilities of its outcomes.",
+      "goal_type": "apply",
+      "evidence_pages": [
+        13
+      ],
+      "goal_index": 3
+    },
+    {
+      "lecture_id": "mit18_05_s22_lec02",
+      "revision": "5f8e4b037c34e7157d49420d52a23063c6f58152cb8b8ee125154b7e622cc638",
+      "language": "en",
+      "replicate": "rep1",
+      "concept_id": "event_operations",
+      "goal_id": "event_operations__diagnose__12",
+      "concept": "Complements, unions, intersections, and inclusion-exclusion",
+      "goal": "Diagnose why adding two event probabilities without subtracting the intersection double-counts outcomes.",
+      "goal_type": "diagnose",
+      "evidence_pages": [
+        14
+      ],
+      "goal_index": 4
+    },
+    {
+      "lecture_id": "mit18_05_s22_lec02",
+      "revision": "5f8e4b037c34e7157d49420d52a23063c6f58152cb8b8ee125154b7e622cc638",
+      "language": "en",
+      "replicate": "rep1",
+      "concept_id": "product_experiments",
+      "goal_id": "product_experiments__apply__14",
+      "concept": "Product sample spaces and empirical experiments",
+      "goal": "Use a product table to compare the probabilities of two outcomes in a repeated experiment.",
+      "goal_type": "apply",
+      "evidence_pages": [
+        18
+      ],
+      "goal_index": 5
+    },
+    {
+      "lecture_id": "mit18_05_s22_lec02",
+      "revision": "5f8e4b037c34e7157d49420d52a23063c6f58152cb8b8ee125154b7e622cc638",
+      "language": "en",
+      "replicate": "rep1",
+      "concept_id": "product_experiments",
+      "goal_id": "product_experiments__diagnose__15",
+      "concept": "Product sample spaces and empirical experiments",
+      "goal": "Explain why a small empirical experiment may differ from its theoretical probability.",
+      "goal_type": "diagnose",
+      "evidence_pages": [
+        16
+      ],
+      "goal_index": 6
+    },
+    {
+      "lecture_id": "chapter_7_3_eigenvectors",
+      "revision": "5f80684e5b40a7bac40c84795e0789e30aab706fc4d9e4abb3b2457994130bfd",
+      "language": "en",
+      "replicate": "rep1",
+      "concept_id": "eigenspaces",
+      "goal_id": "eigenspaces__explain__01",
+      "concept": "Eigenspaces as kernels",
+      "goal": "Explain why the eigenvectors for lambda are the nonzero vectors in ker(A-lambda I).",
+      "goal_type": "explain",
+      "evidence_pages": [
+        2
+      ],
+      "goal_index": 1
+    },
+    {
+      "lecture_id": "chapter_7_3_eigenvectors",
+      "revision": "5f80684e5b40a7bac40c84795e0789e30aab706fc4d9e4abb3b2457994130bfd",
+      "language": "en",
+      "replicate": "rep1",
+      "concept_id": "rref_eigenvectors",
+      "goal_id": "rref_eigenvectors__apply__05",
+      "concept": "Finding eigenvectors by row reduction",
+      "goal": "Find an eigenvector for a supplied eigenvalue using row reduction and verify Av=lambda v.",
+      "goal_type": "apply",
+      "evidence_pages": [
+        4
+      ],
+      "goal_index": 2
+    },
+    {
+      "lecture_id": "chapter_7_3_eigenvectors",
+      "revision": "5f80684e5b40a7bac40c84795e0789e30aab706fc4d9e4abb3b2457994130bfd",
+      "language": "en",
+      "replicate": "rep1",
+      "concept_id": "rref_eigenvectors",
+      "goal_id": "rref_eigenvectors__diagnose__06",
+      "concept": "Finding eigenvectors by row reduction",
+      "goal": "Locate an error in a proposed eigenvector calculation when Av does not equal lambda v.",
+      "goal_type": "diagnose",
+      "evidence_pages": [
+        4
+      ],
+      "goal_index": 3
+    },
+    {
+      "lecture_id": "chapter_7_3_eigenvectors",
+      "revision": "5f80684e5b40a7bac40c84795e0789e30aab706fc4d9e4abb3b2457994130bfd",
+      "language": "en",
+      "replicate": "rep1",
+      "concept_id": "multiplicity",
+      "goal_id": "multiplicity__explain__07",
+      "concept": "Algebraic and geometric multiplicity",
+      "goal": "Define algebraic and geometric multiplicity and state their relationship.",
+      "goal_type": "explain",
+      "evidence_pages": [
+        7
+      ],
+      "goal_index": 4
+    },
+    {
+      "lecture_id": "chapter_7_3_eigenvectors",
+      "revision": "5f80684e5b40a7bac40c84795e0789e30aab706fc4d9e4abb3b2457994130bfd",
+      "language": "en",
+      "replicate": "rep1",
+      "concept_id": "diagonalization",
+      "goal_id": "diagonalization__apply__11",
+      "concept": "Diagonalizability and eigenbases",
+      "goal": "Construct S and B from an eigenbasis and verify S^{-1}AS=B.",
+      "goal_type": "apply",
+      "evidence_pages": [
+        5
+      ],
+      "goal_index": 5
+    },
+    {
+      "lecture_id": "chapter_7_3_eigenvectors",
+      "revision": "5f80684e5b40a7bac40c84795e0789e30aab706fc4d9e4abb3b2457994130bfd",
+      "language": "en",
+      "replicate": "rep1",
+      "concept_id": "diagonalization",
+      "goal_id": "diagonalization__diagnose__12",
+      "concept": "Diagonalizability and eigenbases",
+      "goal": "Diagnose why a matrix with too few linearly independent eigenvectors cannot be diagonalized.",
+      "goal_type": "diagnose",
+      "evidence_pages": [
+        6
+      ],
+      "goal_index": 6
+    },
+    {
+      "lecture_id": "chemistry_molecular_orbitals",
+      "revision": "d985e21d4159934a6ec64c92c166398da72e34bd1bed76d79381d68facf44b6e",
+      "language": "en",
+      "replicate": "rep1",
+      "concept_id": "localized_delocalized",
+      "goal_id": "localized_delocalized__explain__01",
+      "concept": "Localized and delocalized bonding",
+      "goal": "Explain the difference between localized valence bonds and delocalized molecular orbitals.",
+      "goal_type": "explain",
+      "evidence_pages": [
+        7
+      ],
+      "goal_index": 1
+    },
+    {
+      "lecture_id": "chemistry_molecular_orbitals",
+      "revision": "d985e21d4159934a6ec64c92c166398da72e34bd1bed76d79381d68facf44b6e",
+      "language": "en",
+      "replicate": "rep1",
+      "concept_id": "localized_delocalized",
+      "goal_id": "localized_delocalized__diagnose__03",
+      "concept": "Localized and delocalized bonding",
+      "goal": "Diagnose why a localized-bond explanation cannot account for a magnetic property shown by an MO diagram.",
+      "goal_type": "diagnose",
+      "evidence_pages": [
+        15
+      ],
+      "goal_index": 2
+    },
+    {
+      "lecture_id": "chemistry_molecular_orbitals",
+      "revision": "d985e21d4159934a6ec64c92c166398da72e34bd1bed76d79381d68facf44b6e",
+      "language": "en",
+      "replicate": "rep1",
+      "concept_id": "lcao",
+      "goal_id": "lcao__apply__05",
+      "concept": "Linear combinations of atomic orbitals",
+      "goal": "Construct the bonding and antibonding combinations from two 1s atomic orbitals.",
+      "goal_type": "apply",
+      "evidence_pages": [
+        9
+      ],
+      "goal_index": 3
+    },
+    {
+      "lecture_id": "chemistry_molecular_orbitals",
+      "revision": "d985e21d4159934a6ec64c92c166398da72e34bd1bed76d79381d68facf44b6e",
+      "language": "en",
+      "replicate": "rep1",
+      "concept_id": "bonding_antibonding",
+      "goal_id": "bonding_antibonding__apply__08",
+      "concept": "Bonding and antibonding orbitals",
+      "goal": "Classify an orbital as bonding or antibonding from its phase pattern and internuclear density.",
+      "goal_type": "apply",
+      "evidence_pages": [
+        10
+      ],
+      "goal_index": 4
+    },
+    {
+      "lecture_id": "chemistry_molecular_orbitals",
+      "revision": "d985e21d4159934a6ec64c92c166398da72e34bd1bed76d79381d68facf44b6e",
+      "language": "en",
+      "replicate": "rep1",
+      "concept_id": "bond_order_magnetism",
+      "goal_id": "bond_order_magnetism__apply__11",
+      "concept": "Bond order and magnetic properties",
+      "goal": "Compute bond order and magnetic classification for a supplied configuration.",
+      "goal_type": "apply",
+      "evidence_pages": [
+        15
+      ],
+      "goal_index": 5
+    },
+    {
+      "lecture_id": "chemistry_molecular_orbitals",
+      "revision": "d985e21d4159934a6ec64c92c166398da72e34bd1bed76d79381d68facf44b6e",
+      "language": "en",
+      "replicate": "rep1",
+      "concept_id": "bond_order_magnetism",
+      "goal_id": "bond_order_magnetism__diagnose__12",
+      "concept": "Bond order and magnetic properties",
+      "goal": "Find the error in a bond-order calculation that treats antibonding electrons as bonding electrons.",
+      "goal_type": "diagnose",
+      "evidence_pages": [
+        15
+      ],
+      "goal_index": 6
+    },
+    {
+      "lecture_id": "cs433_neural_networks_sgd_backprop",
+      "revision": "71bb1d78c29c12fac2e9627091a6ab7e2126798ca34d0687805e2e78b9e7d652",
+      "language": "en",
+      "replicate": "rep1",
+      "concept_id": "nn_representation",
+      "goal_id": "nn_representation__explain__01",
+      "concept": "Neural-network representations",
+      "goal": "Explain why a nonlinear hidden layer is needed to represent nonlinear functions.",
+      "goal_type": "explain",
+      "evidence_pages": [
+        4
+      ],
+      "goal_index": 1
+    },
+    {
+      "lecture_id": "cs433_neural_networks_sgd_backprop",
+      "revision": "71bb1d78c29c12fac2e9627091a6ab7e2126798ca34d0687805e2e78b9e7d652",
+      "language": "en",
+      "replicate": "rep1",
+      "concept_id": "nn_representation",
+      "goal_id": "nn_representation__diagnose__03",
+      "concept": "Neural-network representations",
+      "goal": "Diagnose why a network with only linear layers collapses to a linear predictor.",
+      "goal_type": "diagnose",
+      "evidence_pages": [
+        4
+      ],
+      "goal_index": 2
+    },
+    {
+      "lecture_id": "cs433_neural_networks_sgd_backprop",
+      "revision": "71bb1d78c29c12fac2e9627091a6ab7e2126798ca34d0687805e2e78b9e7d652",
+      "language": "en",
+      "replicate": "rep1",
+      "concept_id": "forward_model",
+      "goal_id": "forward_model__apply__05",
+      "concept": "Layer composition and forward pass",
+      "goal": "Compute the forward pass variables z^(l) and x^(l) for a small network.",
+      "goal_type": "apply",
+      "evidence_pages": [
+        13
+      ],
+      "goal_index": 3
+    },
+    {
+      "lecture_id": "cs433_neural_networks_sgd_backprop",
+      "revision": "71bb1d78c29c12fac2e9627091a6ab7e2126798ca34d0687805e2e78b9e7d652",
+      "language": "en",
+      "replicate": "rep1",
+      "concept_id": "loss_training",
+      "goal_id": "loss_training__apply__08",
+      "concept": "Training objective and loss",
+      "goal": "Write the empirical squared loss and its individual-example loss.",
+      "goal_type": "apply",
+      "evidence_pages": [
+        7
+      ],
+      "goal_index": 4
+    },
+    {
+      "lecture_id": "cs433_neural_networks_sgd_backprop",
+      "revision": "71bb1d78c29c12fac2e9627091a6ab7e2126798ca34d0687805e2e78b9e7d652",
+      "language": "en",
+      "replicate": "rep1",
+      "concept_id": "sgd",
+      "goal_id": "sgd__apply__11",
+      "concept": "Stochastic gradient descent",
+      "goal": "Apply one SGD update to a scalar weight or bias given a gradient and step size.",
+      "goal_type": "apply",
+      "evidence_pages": [
+        8
+      ],
+      "goal_index": 5
+    },
+    {
+      "lecture_id": "cs433_neural_networks_sgd_backprop",
+      "revision": "71bb1d78c29c12fac2e9627091a6ab7e2126798ca34d0687805e2e78b9e7d652",
+      "language": "en",
+      "replicate": "rep1",
+      "concept_id": "backprop_init",
+      "goal_id": "backprop_init__diagnose__15",
+      "concept": "Backpropagation and gradient reuse",
+      "goal": "Identify whether a weight or bias derivative is missing its activation/input factor.",
+      "goal_type": "diagnose",
+      "evidence_pages": [
+        17
+      ],
+      "goal_index": 6
+    },
+    {
+      "lecture_id": "mit_21h009_atlantic_revolutions",
+      "revision": "55f088c1267173cb0256e5e8e545438025af9cfb1ab039f7429f318463599832",
+      "language": "en",
+      "replicate": "rep1",
+      "concept_id": "revolution_chronology",
+      "goal_id": "revolution_chronology__explain__01",
+      "concept": "Atlantic revolutionary chronology",
+      "goal": "Construct a chronology that distinguishes the major Atlantic revolutions and their overlaps.",
+      "goal_type": "explain",
+      "evidence_pages": [
+        2
+      ],
+      "goal_index": 1
+    },
+    {
+      "lecture_id": "mit_21h009_atlantic_revolutions",
+      "revision": "55f088c1267173cb0256e5e8e545438025af9cfb1ab039f7429f318463599832",
+      "language": "en",
+      "replicate": "rep1",
+      "concept_id": "revolution_chronology",
+      "goal_id": "revolution_chronology__diagnose__03",
+      "concept": "Atlantic revolutionary chronology",
+      "goal": "Diagnose why treating the Atlantic revolutions as one simultaneous event is historically misleading.",
+      "goal_type": "diagnose",
+      "evidence_pages": [
+        2
+      ],
+      "goal_index": 2
+    },
+    {
+      "lecture_id": "mit_21h009_atlantic_revolutions",
+      "revision": "55f088c1267173cb0256e5e8e545438025af9cfb1ab039f7429f318463599832",
+      "language": "en",
+      "replicate": "rep1",
+      "concept_id": "old_regime",
+      "goal_id": "old_regime__apply__05",
+      "concept": "Old Regime and French revolutionary institutions",
+      "goal": "Use the opening of the Estates-General or Tennis Court Oath to illustrate institutional change.",
+      "goal_type": "apply",
+      "evidence_pages": [
+        15
+      ],
+      "goal_index": 3
+    },
+    {
+      "lecture_id": "mit_21h009_atlantic_revolutions",
+      "revision": "55f088c1267173cb0256e5e8e545438025af9cfb1ab039f7429f318463599832",
+      "language": "en",
+      "replicate": "rep1",
+      "concept_id": "rights_citizenship",
+      "goal_id": "rights_citizenship__explain__07",
+      "concept": "Rights, citizenship, and equality",
+      "goal": "Summarize the relationship between popular sovereignty, equality, and citizenship in the 1789 Declaration.",
+      "goal_type": "explain",
+      "evidence_pages": [
+        19
+      ],
+      "goal_index": 4
+    },
+    {
+      "lecture_id": "mit_21h009_atlantic_revolutions",
+      "revision": "55f088c1267173cb0256e5e8e545438025af9cfb1ab039f7429f318463599832",
+      "language": "en",
+      "replicate": "rep1",
+      "concept_id": "saint_domingue",
+      "goal_id": "saint_domingue__apply__11",
+      "concept": "Saint-Domingue, slavery, and Haitian independence",
+      "goal": "Use the 1789–1804 chronology to relate colonial rebellion, slave uprising, and independence.",
+      "goal_type": "apply",
+      "evidence_pages": [
+        28
+      ],
+      "goal_index": 5
+    },
+    {
+      "lecture_id": "mit_21h009_atlantic_revolutions",
+      "revision": "55f088c1267173cb0256e5e8e545438025af9cfb1ab039f7429f318463599832",
+      "language": "en",
+      "replicate": "rep1",
+      "concept_id": "imperial_constitutions",
+      "goal_id": "imperial_constitutions__compare__14",
+      "concept": "Imperial crisis and constitutional reordering",
+      "goal": "Compare constitutional equality claims with the continued legal status of slavery.",
+      "goal_type": "compare",
+      "evidence_pages": [
+        37
+      ],
+      "goal_index": 6
+    }
+  ],
+  "approval": {
+    "approved_by": "Wenjia-directed design confirmed by user",
+    "approved_at": "2026-11-20"
+  }
+}

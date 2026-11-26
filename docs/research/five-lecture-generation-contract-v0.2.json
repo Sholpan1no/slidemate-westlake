@@ -1,0 +1,132 @@
+{
+  "schema_version": "slidemate.five_lecture_generation_contract.v0.2",
+  "status": "approved_design_pending_execution",
+  "inventory_id": "five_lecture_concept_goal_v0_2",
+  "design_owner_note": "Wenjia direction: keep deepseek-flash generation, glm-flash primary judge, add a second judge from a third model family; close #8/#10; defer ablations and #5.",
+  "unit": {
+    "lecture_count": 5,
+    "goals_per_lecture": 6,
+    "planned_goal_cells": 30,
+    "question_cap_per_goal_system": 2,
+    "planned_question_slots_per_system": 60,
+    "replicate": "rep1",
+    "language": "en"
+  },
+  "systems": {
+    "slidemate": {
+      "role": "full_authoring_pipeline",
+      "requested_model_alias": "deepseek-flash",
+      "verified_backend_identity": null,
+      "goal_treatment": "generation",
+      "requested_slots": 60,
+      "repair_attempts": "declare_before_run"
+    },
+    "plain_llm": {
+      "role": "plain_question_generation_baseline",
+      "requested_model_alias": "deepseek-flash",
+      "verified_backend_identity": null,
+      "goal_treatment": "generation",
+      "requested_slots": 60,
+      "repair_attempts": "declare_before_run"
+    },
+    "bloom_cot": {
+      "role": "bloom_cot_question_generation_baseline",
+      "requested_model_alias": "deepseek-flash",
+      "verified_backend_identity": null,
+      "goal_treatment": "generation",
+      "requested_slots": 60,
+      "repair_attempts": "declare_before_run"
+    },
+    "autoslides_prompt": {
+      "role": "external_or_archived_baseline",
+      "requested_model_alias": null,
+      "verified_backend_identity": null,
+      "goal_treatment": "mapping_only",
+      "requested_slots": null,
+      "repair_attempts": null,
+      "status": "identity_and_generation_provenance_required"
+    },
+    "notebooklm": {
+      "role": "external_or_archived_baseline",
+      "requested_model_alias": null,
+      "verified_backend_identity": null,
+      "goal_treatment": "mapping_only",
+      "requested_slots": null,
+      "repair_attempts": null,
+      "status": "archive_identity_and_generation_provenance_required"
+    }
+  },
+  "common_input_contract": {
+    "lecture_revision": "frozen per inventory goal",
+    "concept_id": "from frozen inventory",
+    "goal_id": "from frozen inventory",
+    "goal_text": "from frozen inventory",
+    "evidence_pages": "from frozen inventory",
+    "shared_context": "same lecture evidence context for controlled systems",
+    "visual_context": "declare and keep identical across controlled systems"
+  },
+  "retention": {
+    "cap_per_goal_and_system": 2,
+    "selection_seed": 20261119,
+    "selection": "deterministic identity/hash ordering; never judge-quality selection",
+    "preserve": [
+      "unmatched",
+      "invalid",
+      "failed",
+      "surplus",
+      "retry",
+      "cap_excluded"
+    ]
+  },
+  "judging": {
+    "prompt": "judge-pairwise.v3.txt",
+    "primary": {
+      "requested_model_alias": "glm-flash",
+      "verified_backend_identity": null
+    },
+    "secondary": {
+      "requested_model_alias": "gpt-5.5",
+      "verified_backend_identity": null,
+      "required_family": "third_model_family",
+      "status": "selected_pending_live_identity_and_compatibility_probe",
+      "transport": "responses",
+      "api_base": "https://sub2api.westlakeagi.workers.dev/v1",
+      "credential_env": "SLIDEMATE_JUDGE2_API_KEY"
+    },
+    "orders": [
+      "AB",
+      "BA"
+    ],
+    "retry_attempts": "declare_before_run",
+    "blind": true
+  },
+  "planned_pairs": {
+    "pairs_per_baseline": 60,
+    "baselines": 4,
+    "unique_pairs": 240,
+    "primary_display_order_requests": 480,
+    "secondary_display_order_requests": 480,
+    "total_if_both_judges_run_all_pairs": 960
+  },
+  "required_artifacts": [
+    "inventory.json",
+    "candidates.jsonl",
+    "mappings.jsonl",
+    "pairs.jsonl",
+    "coverage.json",
+    "generation-manifest.json",
+    "raw-judge-records.jsonl",
+    "analysis.json"
+  ],
+  "go_no_go": [
+    "qualified review of 30 goal cells",
+    "exact model identity and provenance for every primary system",
+    "full frozen judging protocol and registered prompt hash verified",
+    "no restricted PDFs or extracted slide payloads committed to public GitHub",
+    "gpt-5.5 secondary judge compatibility and returned model identity recorded"
+  ],
+  "approval": {
+    "approved_by": "Wenjia-directed design confirmed by user",
+    "approved_at": "2026-11-20"
+  }
+}

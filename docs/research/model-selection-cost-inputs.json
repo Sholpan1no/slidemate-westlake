@@ -1,0 +1,958 @@
+{
+  "scope": "Conditional four-role, ten-repeat decision proposal requested by user; not an execution configuration or claim about current PDF protocol.",
+  "provenance": {
+    "repository_sha": "a2dec2ff145fc176a80d5c4c2d809dc87380cb8b",
+    "observed_on": "2026-11-15",
+    "timezone": "Asia/Shanghai",
+    "paper": {
+      "filename": "SlideMate_Sholpan_NAACL_Demo_Track-4.pdf",
+      "sha256": "57014c2a18abbe526db3baebed4f62e863e1304c05e190fcb0dae270b937a396",
+      "pages": {
+        "value": 17,
+        "classification": "sourced",
+        "evidence_ref": "User-supplied PDF byte inspection"
+      },
+      "section_4_3": "Human user study; no simulated student evaluation",
+      "section_4_5": "absent",
+      "ten_repeats": "not established by this PDF",
+      "held_out": "4.1 broad wording; 4.3 and Appendix F user study"
+    },
+    "local_files": {
+      "models/research/B-publishers/candidates.yaml": "3111b9b38afed9b821f2d6bf9f2457a5970ab2351cb0af93a2b3ca9dc213e133",
+      "models/research/C-evaluations/evidence.yaml": "b71ea637105103394492176ae67b287db1da657837fedbfeb922f13d56ac0298",
+      "src/slidemate/experiments/baselines.py": "13820293ad7b464d4ac9377f1ab3838208ae1fcc15eef6dec988248d643b4448",
+      "src/slidemate/llm/factory.py": "778b24e2bec3f1a3a9f46e8e90eea4fe9953d702932f7c88fa431e0ea0992ea9",
+      "src/slidemate/llm/openai_compat.py": "4dd90e953b651de3eca12d5f1fc93a5f2be3f318f0db5656dca91ce96d67e138",
+      "src/slidemate/core/pipelines/authoring.py": "cc9053eb48d3da0184b6f746536caf0f14a3449bbdc68da80266200f25d3e323",
+      "experiments/configs/baselines_authoring.json": "027f0582f7584174047bc94a5433d0256ec7a924fe83dc96ce0f4d32812a9646",
+      "src/slidemate/core/policy.py": "9c28270fb227e1b4110fa4003dea017594589723a95cbec6b49aaeedc0d020f9"
+    }
+  },
+  "observations": {
+    "sol": {
+      "source_url": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+      "retrieved_on": "2026-11-15",
+      "source_type": "vendor_claim",
+      "fields": {
+        "label": "gpt-6.1-sol",
+        "context_tokens": {
+          "value": 1050000,
+          "classification": "sourced",
+          "evidence_ref": "Model specifications"
+        },
+        "structured_output": "supported (publisher documentation only)",
+        "input_usd_per_million": {
+          "value": "2",
+          "classification": "sourced",
+          "evidence_ref": "Standard text input pricing"
+        },
+        "output_usd_per_million": {
+          "value": "10",
+          "classification": "sourced",
+          "evidence_ref": "Standard text output pricing"
+        },
+        "conditions": "Standard tier. Above 272K input, full-request input/cache 2x and output 1.5x; other tiers and region can alter rates. Account tier unknown."
+      }
+    },
+    "fable": {
+      "source_url": "https://platform.claude.com/docs/en/models/fable-5-2/overview",
+      "retrieved_on": "2026-11-15",
+      "source_type": "vendor_claim",
+      "fields": {
+        "label": "claude-fable-5-2",
+        "input_usd_per_million": {
+          "value": "8",
+          "classification": "sourced",
+          "evidence_ref": "Model specifications"
+        },
+        "output_usd_per_million": {
+          "value": "40",
+          "classification": "sourced",
+          "evidence_ref": "Model specifications"
+        },
+        "context_notation": "1M",
+        "retention": "30-day retention required; ZDR requires express authorization",
+        "parameter_risk": "Adaptive thinking always on; omit temperature, top_p and top_k. Current real-adapter compatibility unknown."
+      }
+    },
+    "opus": {
+      "source_url": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
+      "retrieved_on": "2026-11-15",
+      "source_type": "vendor_claim",
+      "fields": {
+        "label": "claude-opus-5-5",
+        "input_usd_per_million": {
+          "value": "4",
+          "classification": "sourced",
+          "evidence_ref": "Model specifications"
+        },
+        "output_usd_per_million": {
+          "value": "20",
+          "classification": "sourced",
+          "evidence_ref": "Model specifications"
+        },
+        "context_notation": "1M",
+        "parameter_risk": "Adaptive thinking always on. Real-adapter compatibility unknown."
+      }
+    },
+    "deepseek": {
+      "source_url": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "retrieved_on": "2026-11-15",
+      "source_type": "vendor_claim",
+      "fields": {
+        "label": "deepseek-flash",
+        "documented_alias_mapping": "DeepSeek-V4.1-Flash-1017; not observed response identity",
+        "context_notation": "1M",
+        "structured_output": "JSON output documented; schema compliance untested",
+        "peak_input_usd_per_million": {
+          "value": "0.30",
+          "classification": "sourced",
+          "evidence_ref": "Peak, cache miss"
+        },
+        "peak_output_usd_per_million": {
+          "value": "1.20",
+          "classification": "sourced",
+          "evidence_ref": "Peak output"
+        },
+        "offpeak_input_usd_per_million": {
+          "value": "0.15",
+          "classification": "sourced",
+          "evidence_ref": "Off-peak, cache miss"
+        },
+        "offpeak_output_usd_per_million": {
+          "value": "0.60",
+          "classification": "sourced",
+          "evidence_ref": "Off-peak output"
+        },
+        "published_concurrency": {
+          "value": 2500,
+          "classification": "sourced",
+          "evidence_ref": "Publisher table; not our account verification"
+        },
+        "effective_account_limit": "unknown"
+      }
+    },
+    "mistral": {
+      "source_url": "https://docs.mistral.ai/models/mistral-large-4-0",
+      "retrieved_on": "2026-11-15",
+      "source_type": "vendor_claim",
+      "fields": {
+        "label": "mistral-large-4",
+        "structured_output": "documented feature; not executed",
+        "input_usd_per_million": {
+          "value": "0.70",
+          "classification": "sourced",
+          "evidence_ref": "Displayed USD input"
+        },
+        "output_usd_per_million": {
+          "value": "2.10",
+          "classification": "sourced",
+          "evidence_ref": "Displayed USD output"
+        }
+      }
+    },
+    "student": {
+      "source_url": "https://docs.mistral.ai/models/ministral-3-3b-25-12",
+      "retrieved_on": "2026-11-15",
+      "source_type": "vendor_claim",
+      "fields": {
+        "label": "ministral-3b-2512",
+        "context_notation": "256k",
+        "parameter_size_billions": {
+          "value": 3,
+          "classification": "sourced",
+          "evidence_ref": "Publisher model name/description: Ministral 3 3B"
+        },
+        "structured_output": "documented feature; not executed",
+        "input_usd_per_million": {
+          "value": "0.10",
+          "classification": "sourced",
+          "evidence_ref": "Official pricing table, Ministral 3 3B, USD Standard input"
+        },
+        "output_usd_per_million": {
+          "value": "0.10",
+          "classification": "sourced",
+          "evidence_ref": "Official pricing table, Ministral 3 3B, USD Standard output"
+        },
+        "in_context_student_behavior": "unknown; small size and list price do not validate learner behavior",
+        "hosted_retention_training_and_lecture_permission": "unknown"
+      },
+      "pricing_source_url": "https://docs.mistral.ai/inference/pricing"
+    },
+    "openai_terms": {
+      "source_url": "https://developers.openai.com/api/docs/guides/your-data",
+      "retrieved_on": "2026-11-15",
+      "source_type": "vendor_claim",
+      "fields": {
+        "training": "API data not used for training unless opted in",
+        "retention": "Abuse logs normally up to 30 days; endpoint application state and exceptions differ",
+        "westlake_permission": "unknown",
+        "account_retention_configuration": "unknown"
+      }
+    },
+    "auto_slides_static": {
+      "source_url": "https://github.com/Westlake-AGI-Lab/Auto-Slides/tree/d07d547553d91322215f9ee2de24e8346aef2345",
+      "commit": "d07d547553d91322215f9ee2de24e8346aef2345",
+      "retrieved_on": "2026-11-15",
+      "source_type": "author_code_static",
+      "files": {
+        "config/llm_params.py": {
+          "sha256": "428b9864bb8697f68f9a1fd2920b470468b551f3b15221e8f9ac0835cf39e782",
+          "source_url": "https://github.com/Westlake-AGI-Lab/Auto-Slides/blob/d07d547553d91322215f9ee2de24e8346aef2345/config/llm_params.py"
+        },
+        "modules/llm_interface.py": {
+          "sha256": "7ce64d0994e11fb2731d3d46c034eb6c5450498b7ea397b133b6ea7c6166504c",
+          "source_url": "https://github.com/Westlake-AGI-Lab/Auto-Slides/blob/d07d547553d91322215f9ee2de24e8346aef2345/modules/llm_interface.py"
+        },
+        "modules/direct_tex_generator.py": {
+          "sha256": "0439721b685183392c4767541763eca0cdbf9b8708b3db81c4e65b69ad010fee",
+          "source_url": "https://github.com/Westlake-AGI-Lab/Auto-Slides/blob/d07d547553d91322215f9ee2de24e8346aef2345/modules/direct_tex_generator.py"
+        },
+        "modules/pdf_parser.py": {
+          "sha256": "2ca823f68b2980d5b73560547bf00367f0ae5d469ebd8a31888b65f9faa4ac74",
+          "source_url": "https://github.com/Westlake-AGI-Lab/Auto-Slides/blob/d07d547553d91322215f9ee2de24e8346aef2345/modules/pdf_parser.py"
+        },
+        "main.py": {
+          "sha256": "89bcb91b5a1012d8c8439ad4432a4b44d19a4b57b1fe8302eaa0cb70d59fef68",
+          "source_url": "https://github.com/Westlake-AGI-Lab/Auto-Slides/blob/d07d547553d91322215f9ee2de24e8346aef2345/main.py"
+        },
+        "patch_openai.py": {
+          "sha256": "79a80823269ce52aa6b2afed5090957db4455b29f63dd9f51ae6de76cad7fad4",
+          "source_url": "https://github.com/Westlake-AGI-Lab/Auto-Slides/blob/d07d547553d91322215f9ee2de24e8346aef2345/patch_openai.py"
+        }
+      },
+      "fields": {
+        "route_configuration": "Static support present in inspected files: ChatOpenAI accepts model_name and OPENAI_API_BASE",
+        "source_locations": "modules/llm_interface.py:35-56,106-114,249-255; modules/direct_tex_generator.py:93-97; modules/pdf_parser.py:51-55; main.py:325,372,426,461,498",
+        "model_propagation": "Inspected main calls pass args.model; not a complete all-stage trace",
+        "initialization_risk": "get_llm_interface only creates its global instance once; later model arguments do not replace it",
+        "parameter_compatibility": "unknown for gpt-6.1-sol and deepseek-flash; inspected code supplies temperature/top_p/penalties/max_tokens",
+        "whole_pipeline_same_model": "unknown",
+        "actual_account_route_execution": "unknown",
+        "scope": "Read as text only. No author code imported/executed; no credentials or endpoints copied."
+      }
+    }
+  },
+  "models": {
+    "B-gpt-6-astra": {
+      "publisher": "OpenAI",
+      "api_label": "gpt-6-astra",
+      "family": "GPT-6",
+      "family_group": "GPT",
+      "b_record_ref": "models/research/B-publishers/candidates.yaml#candidates[id=B-gpt-6-astra]",
+      "access": {
+        "status": "unknown",
+        "owner": "Sholpan coordinates; authorized account holder name unknown",
+        "method": "Read account/project entitlement, region and quota documentation; no endpoint probe"
+      },
+      "zh_evidence": "unknown",
+      "en_evidence": "unknown",
+      "context": "1050000",
+      "structured_output": "unknown",
+      "price_per_million_usd": {
+        "input": {
+          "value": "10",
+          "classification": "sourced",
+          "evidence_ref": "models/research/B-publishers/candidates.yaml#B-gpt-6-astra.pricing.fact"
+        },
+        "output": {
+          "value": "50",
+          "classification": "sourced",
+          "evidence_ref": "models/research/B-publishers/candidates.yaml#B-gpt-6-astra.pricing.fact"
+        }
+      },
+      "rate_limits": "unknown; account holder to inspect dashboard/docs",
+      "terms": "API training opt-in only; abuse logs normally up to 30 days; endpoint state differs; Westlake permission unknown (observations.openai_terms)",
+      "new_observation_ref": null
+    },
+    "B-gpt-6.1-sol": {
+      "publisher": "OpenAI",
+      "api_label": "gpt-6.1-sol",
+      "family": "GPT-6.1",
+      "family_group": "GPT",
+      "b_record_ref": "models/research/B-publishers/candidates.yaml#candidates[id=B-gpt-6.1-sol]",
+      "access": {
+        "status": "unknown",
+        "owner": "Sholpan coordinates; authorized account holder name unknown",
+        "method": "Read account/project entitlement, region and quota documentation; no endpoint probe"
+      },
+      "zh_evidence": "unknown",
+      "en_evidence": "unknown",
+      "context": "1050000 (publisher count)",
+      "structured_output": "publisher documents structured outputs; untested",
+      "price_per_million_usd": {
+        "input": {
+          "value": "2",
+          "classification": "sourced",
+          "evidence_ref": "observations.sol.fields"
+        },
+        "output": {
+          "value": "10",
+          "classification": "sourced",
+          "evidence_ref": "observations.sol.fields"
+        }
+      },
+      "rate_limits": "unknown; account holder to inspect dashboard/docs",
+      "terms": "API training opt-in only; abuse logs normally up to 30 days; endpoint state differs; Westlake permission unknown (observations.openai_terms)",
+      "new_observation_ref": "observations.sol"
+    },
+    "B-claude-fable-5-2": {
+      "publisher": "Anthropic",
+      "api_label": "claude-fable-5-2",
+      "family": "Claude",
+      "family_group": "Claude",
+      "b_record_ref": "models/research/B-publishers/candidates.yaml#candidates[id=B-claude-fable-5-2]",
+      "access": {
+        "status": "unknown",
+        "owner": "Sholpan coordinates; authorized account holder name unknown",
+        "method": "Read account/project entitlement, region and quota documentation; no endpoint probe"
+      },
+      "zh_evidence": "unknown",
+      "en_evidence": "unknown",
+      "context": "1M (source notation; exact expansion unknown)",
+      "structured_output": "unknown",
+      "price_per_million_usd": {
+        "input": {
+          "value": "8",
+          "classification": "sourced",
+          "evidence_ref": "observations.fable.fields"
+        },
+        "output": {
+          "value": "40",
+          "classification": "sourced",
+          "evidence_ref": "observations.fable.fields"
+        }
+      },
+      "rate_limits": "unknown; account holder to inspect dashboard/docs",
+      "terms": "30-day retention required; ZDR by express authorization; training unknown; Westlake permission unknown",
+      "new_observation_ref": "observations.fable"
+    },
+    "B-claude-opus-5-5": {
+      "publisher": "Anthropic",
+      "api_label": "claude-opus-5-5",
+      "family": "Claude",
+      "family_group": "Claude",
+      "b_record_ref": "models/research/B-publishers/candidates.yaml#candidates[id=B-claude-opus-5-5]",
+      "access": {
+        "status": "unknown",
+        "owner": "Sholpan coordinates; authorized account holder name unknown",
+        "method": "Read account/project entitlement, region and quota documentation; no endpoint probe"
+      },
+      "zh_evidence": "unknown",
+      "en_evidence": "unknown",
+      "context": "1M (source notation; exact expansion unknown)",
+      "structured_output": "unknown",
+      "price_per_million_usd": {
+        "input": {
+          "value": "4",
+          "classification": "sourced",
+          "evidence_ref": "observations.opus.fields"
+        },
+        "output": {
+          "value": "20",
+          "classification": "sourced",
+          "evidence_ref": "observations.opus.fields"
+        }
+      },
+      "rate_limits": "unknown; account holder to inspect dashboard/docs",
+      "terms": "retention unknown; training unknown; Westlake processing permission unknown",
+      "new_observation_ref": "observations.opus"
+    },
+    "B-gemini-4-carbon": {
+      "publisher": "Google",
+      "api_label": "gemini-4-carbon",
+      "family": "Gemini 4",
+      "family_group": "Gemini",
+      "b_record_ref": "models/research/B-publishers/candidates.yaml#candidates[id=B-gemini-4-carbon]",
+      "access": {
+        "status": "unknown",
+        "owner": "Sholpan coordinates; authorized account holder name unknown",
+        "method": "Read account/project entitlement, region and quota documentation; no endpoint probe"
+      },
+      "zh_evidence": "unknown",
+      "en_evidence": "unknown",
+      "context": "1048576",
+      "structured_output": "publisher feature claim in B.evidence.generation_fit; untested",
+      "price_per_million_usd": {
+        "input": {
+          "value": "unknown",
+          "classification": "unknown",
+          "evidence_ref": "Not collected in B"
+        },
+        "output": {
+          "value": "unknown",
+          "classification": "unknown",
+          "evidence_ref": "Not collected in B"
+        }
+      },
+      "rate_limits": "unknown; account holder to inspect dashboard/docs",
+      "terms": "retention unknown; training unknown; Westlake processing permission unknown",
+      "new_observation_ref": null
+    },
+    "B-gemini-4-argon": {
+      "publisher": "Google",
+      "api_label": "gemini-4-argon",
+      "family": "Gemini 4",
+      "family_group": "Gemini",
+      "b_record_ref": "models/research/B-publishers/candidates.yaml#candidates[id=B-gemini-4-argon]",
+      "access": {
+        "status": "unknown",
+        "owner": "Sholpan coordinates; authorized account holder name unknown",
+        "method": "Read account/project entitlement, region and quota documentation; no endpoint probe"
+      },
+      "zh_evidence": "unknown",
+      "en_evidence": "unknown",
+      "context": "1048576",
+      "structured_output": "publisher feature claim in B.evidence.generation_fit; untested",
+      "price_per_million_usd": {
+        "input": {
+          "value": "unknown",
+          "classification": "unknown",
+          "evidence_ref": "Not collected in B"
+        },
+        "output": {
+          "value": "unknown",
+          "classification": "unknown",
+          "evidence_ref": "Not collected in B"
+        }
+      },
+      "rate_limits": "unknown; account holder to inspect dashboard/docs",
+      "terms": "retention unknown; training unknown; Westlake processing permission unknown",
+      "new_observation_ref": null
+    },
+    "B-deepseek-flash": {
+      "publisher": "DeepSeek",
+      "api_label": "deepseek-flash",
+      "family": "DeepSeek V4.1 Flash",
+      "family_group": "DeepSeek",
+      "b_record_ref": "models/research/B-publishers/candidates.yaml#candidates[id=B-deepseek-flash]",
+      "access": {
+        "status": "unknown",
+        "owner": "Sholpan coordinates; authorized account holder name unknown",
+        "method": "Read account/project entitlement, region and quota documentation; no endpoint probe"
+      },
+      "zh_evidence": "unknown",
+      "en_evidence": "unknown",
+      "context": "1M (source notation; exact expansion unknown)",
+      "structured_output": "publisher JSON output documented; untested",
+      "price_per_million_usd": {
+        "input": {
+          "value": "0.30",
+          "classification": "sourced",
+          "evidence_ref": "observations.deepseek.fields; peak cache-miss scenario"
+        },
+        "output": {
+          "value": "1.20",
+          "classification": "sourced",
+          "evidence_ref": "observations.deepseek.fields; peak cache-miss scenario"
+        }
+      },
+      "rate_limits": "publisher concurrency 2500; effective account RPM/TPM/concurrency unknown",
+      "terms": "retention unknown; training unknown; Westlake processing permission unknown",
+      "new_observation_ref": "observations.deepseek"
+    },
+    "B-glm-5.3": {
+      "publisher": "Z.ai",
+      "api_label": "glm-5.3",
+      "family": "GLM",
+      "family_group": "GLM",
+      "b_record_ref": "models/research/B-publishers/candidates.yaml#candidates[id=B-glm-5.3]",
+      "access": {
+        "status": "unknown",
+        "owner": "Sholpan coordinates; authorized account holder name unknown",
+        "method": "Read account/project entitlement, region and quota documentation; no endpoint probe"
+      },
+      "zh_evidence": "unknown",
+      "en_evidence": "unknown",
+      "context": "Source reports 1M context; exact expansion and workload effectiveness are unknown in this pass. No guessed integer is supplied.",
+      "structured_output": "unknown",
+      "price_per_million_usd": {
+        "input": {
+          "value": "unknown",
+          "classification": "unknown",
+          "evidence_ref": "Not collected in B"
+        },
+        "output": {
+          "value": "unknown",
+          "classification": "unknown",
+          "evidence_ref": "Not collected in B"
+        }
+      },
+      "rate_limits": "unknown; account holder to inspect dashboard/docs",
+      "terms": "retention unknown; training unknown; Westlake processing permission unknown",
+      "new_observation_ref": null
+    },
+    "B-mistral-large-4": {
+      "publisher": "Mistral AI",
+      "api_label": "mistral-large-4",
+      "family": "Mistral Large",
+      "family_group": "Mistral",
+      "b_record_ref": "models/research/B-publishers/candidates.yaml#candidates[id=B-mistral-large-4]",
+      "access": {
+        "status": "unknown",
+        "owner": "Sholpan coordinates; authorized account holder name unknown",
+        "method": "Read account/project entitlement, region and quota documentation; no endpoint probe"
+      },
+      "zh_evidence": "unknown",
+      "en_evidence": "unknown",
+      "context": "1M (source notation; exact expansion unknown)",
+      "structured_output": "publisher documents structured outputs; untested",
+      "price_per_million_usd": {
+        "input": {
+          "value": "0.70",
+          "classification": "sourced",
+          "evidence_ref": "observations.mistral.fields"
+        },
+        "output": {
+          "value": "2.10",
+          "classification": "sourced",
+          "evidence_ref": "observations.mistral.fields"
+        }
+      },
+      "rate_limits": "unknown; account holder to inspect dashboard/docs",
+      "terms": "retention unknown; training unknown; Westlake processing permission unknown",
+      "new_observation_ref": "observations.mistral"
+    },
+    "B-qwen4-max-preview": {
+      "publisher": "Alibaba Cloud",
+      "api_label": "qwen4-max-preview",
+      "family": "Qwen",
+      "family_group": "Qwen",
+      "b_record_ref": "models/research/B-publishers/candidates.yaml#candidates[id=B-qwen4-max-preview]",
+      "access": {
+        "status": "unknown",
+        "owner": "Sholpan coordinates; authorized account holder name unknown",
+        "method": "Read account/project entitlement, region and quota documentation; no endpoint probe"
+      },
+      "zh_evidence": "unknown",
+      "en_evidence": "unknown",
+      "context": "Source reports 1M context; exact expansion and workload effectiveness are unknown in this pass. No guessed integer is supplied.",
+      "structured_output": "unknown",
+      "price_per_million_usd": {
+        "input": {
+          "value": "unknown",
+          "classification": "unknown",
+          "evidence_ref": "Not collected in B"
+        },
+        "output": {
+          "value": "unknown",
+          "classification": "unknown",
+          "evidence_ref": "Not collected in B"
+        }
+      },
+      "rate_limits": "unknown; account holder to inspect dashboard/docs",
+      "terms": "retention unknown; training unknown; Westlake processing permission unknown",
+      "new_observation_ref": null
+    },
+    "supplement-ministral-3b-2512": {
+      "publisher": "Mistral AI",
+      "api_label": "ministral-3b-2512",
+      "family": "Ministral 3",
+      "family_group": "Mistral",
+      "b_record_ref": null,
+      "new_observation_ref": "observations.student",
+      "access": {
+        "status": "unknown",
+        "owner": "Sholpan coordinates; authorized account holder name unknown",
+        "method": "Read account/project entitlement and quota documentation; no endpoint probe"
+      },
+      "zh_evidence": "unknown",
+      "en_evidence": "unknown",
+      "context": "256k (source notation; exact expansion unknown)",
+      "structured_output": "publisher documents structured outputs; untested",
+      "price_per_million_usd": {
+        "input": {
+          "value": "0.10",
+          "classification": "sourced",
+          "evidence_ref": "observations.student.fields; pricing_source_url table"
+        },
+        "output": {
+          "value": "0.10",
+          "classification": "sourced",
+          "evidence_ref": "observations.student.fields; pricing_source_url table"
+        }
+      },
+      "rate_limits": "unknown; account holder to inspect dashboard/docs",
+      "terms": "weight license Apache 2.0 is not hosted-service terms; retention/training/Westlake permission unknown"
+    }
+  },
+  "configurations": {
+    "primary": {
+      "generator": "B-gpt-6.1-sol",
+      "primary_judge": "B-claude-fable-5-2",
+      "second_judge": "B-deepseek-flash",
+      "simulated_student": "supplement-ministral-3b-2512"
+    },
+    "backup": {
+      "generator": "B-deepseek-flash",
+      "primary_judge": "B-claude-opus-5-5",
+      "second_judge": "B-gpt-6.1-sol",
+      "simulated_student": "supplement-ministral-3b-2512"
+    }
+  },
+  "workload": {
+    "repeats": {
+      "value": 10,
+      "classification": "assumption",
+      "evidence_ref": "User confirmed four-role/10-repeat proposal; also experiments/configs/baselines_authoring.json#/repeats. Not mandated by attached PDF."
+    },
+    "language_variants_per_lecture": {
+      "value": 1,
+      "classification": "assumption",
+      "evidence_ref": "Each selected lecture costed once in its own language; actual zh/en lecture split unknown. Set 2 only if every lecture is explicitly duplicated."
+    },
+    "retained_questions_per_system": {
+      "value": 60,
+      "classification": "assumption",
+      "evidence_ref": "Illustrative equal retained budget; 12*5 mirrors AuthoringPolicy defaults, not an approved quota or guaranteed yield."
+    },
+    "curator_units": {
+      "value": 12,
+      "classification": "assumption",
+      "evidence_ref": "Scenario uses max_concepts default from src/slidemate/core/policy.py; actual concept count unknown."
+    },
+    "opponents": {
+      "value": 4,
+      "classification": "sourced",
+      "evidence_ref": "Attached PDF p6 section 4.2; src/slidemate/experiments/baselines.py QUESTION_BASELINES"
+    },
+    "judges": {
+      "value": 2,
+      "classification": "sourced",
+      "evidence_ref": "Attached PDF p6 section 4.2"
+    },
+    "orders": {
+      "value": 2,
+      "classification": "sourced",
+      "evidence_ref": "Attached PDF p6 section 4.2"
+    },
+    "held_out_lecture_count": {
+      "1": {
+        "value": "unknown",
+        "classification": "unknown",
+        "evidence_ref": "Issue #4 requires tests for two user-study lectures; PDF 4.1 wording is broader; selection/scoring scope not resolved"
+      },
+      "5": {
+        "value": "unknown",
+        "classification": "unknown",
+        "evidence_ref": "Issue #4 requires tests for two user-study lectures; PDF 4.1 wording is broader; selection/scoring scope not resolved"
+      }
+    },
+    "external_acquisition_usd_per_lecture": {
+      "value": "unknown",
+      "classification": "unknown",
+      "evidence_ref": "NotebookLM subscriptions/acquisition and upstream Auto-Slides billing need account/operator records"
+    },
+    "retry_allowance_fraction": {
+      "value": "unknown",
+      "classification": "unknown",
+      "evidence_ref": "Wenjia to set bounded allowance; transport and schema retries must not multiply silently"
+    }
+  },
+  "scenarios": {
+    "low": {
+      "revision_rounds_per_question": {
+        "value": 0,
+        "classification": "assumption",
+        "evidence_ref": "Uniform scenario for all drafted questions; 3 is policy maximum, not measured revisions"
+      }
+    },
+    "expected": {
+      "revision_rounds_per_question": {
+        "value": 1,
+        "classification": "assumption",
+        "evidence_ref": "Uniform scenario for all drafted questions; 3 is policy maximum, not measured revisions"
+      }
+    },
+    "high": {
+      "revision_rounds_per_question": {
+        "value": 3,
+        "classification": "assumption",
+        "evidence_ref": "Uniform scenario for all drafted questions; 3 is policy maximum, not measured revisions"
+      }
+    }
+  },
+  "token_budgets": {
+    "curator": {
+      "input": {
+        "value": 12000,
+        "classification": "assumption",
+        "evidence_ref": "User-requested illustrative scenario; not an approved run allocation"
+      },
+      "output": {
+        "value": 2000,
+        "classification": "assumption",
+        "evidence_ref": "All billable output including reasoning; provider compatibility and actual usage unknown"
+      }
+    },
+    "initial_draft": {
+      "input": {
+        "value": 6000,
+        "classification": "assumption",
+        "evidence_ref": "User-requested illustrative scenario; not an approved run allocation"
+      },
+      "output": {
+        "value": 3000,
+        "classification": "assumption",
+        "evidence_ref": "All billable output including reasoning; provider compatibility and actual usage unknown"
+      }
+    },
+    "critic": {
+      "input": {
+        "value": 2500,
+        "classification": "assumption",
+        "evidence_ref": "User-requested illustrative scenario; not an approved run allocation"
+      },
+      "output": {
+        "value": 500,
+        "classification": "assumption",
+        "evidence_ref": "All billable output including reasoning; provider compatibility and actual usage unknown"
+      }
+    },
+    "revision": {
+      "input": {
+        "value": 4000,
+        "classification": "assumption",
+        "evidence_ref": "User-requested illustrative scenario; not an approved run allocation"
+      },
+      "output": {
+        "value": 1500,
+        "classification": "assumption",
+        "evidence_ref": "All billable output including reasoning; provider compatibility and actual usage unknown"
+      }
+    },
+    "plain_llm": {
+      "input": {
+        "value": 12000,
+        "classification": "assumption",
+        "evidence_ref": "User-requested illustrative scenario; not an approved run allocation"
+      },
+      "output": {
+        "value": 3000,
+        "classification": "assumption",
+        "evidence_ref": "All billable output including reasoning; provider compatibility and actual usage unknown"
+      }
+    },
+    "bloom_cot": {
+      "input": {
+        "value": 12000,
+        "classification": "assumption",
+        "evidence_ref": "User-requested illustrative scenario; not an approved run allocation"
+      },
+      "output": {
+        "value": 3000,
+        "classification": "assumption",
+        "evidence_ref": "All billable output including reasoning; provider compatibility and actual usage unknown"
+      }
+    },
+    "autoslides_question_stage": {
+      "input": {
+        "value": 12000,
+        "classification": "assumption",
+        "evidence_ref": "User-requested illustrative scenario; not an approved run allocation"
+      },
+      "output": {
+        "value": 3000,
+        "classification": "assumption",
+        "evidence_ref": "All billable output including reasoning; provider compatibility and actual usage unknown"
+      }
+    },
+    "primary_pairwise": {
+      "input": {
+        "value": 16000,
+        "classification": "assumption",
+        "evidence_ref": "User-requested illustrative scenario; not an approved run allocation"
+      },
+      "output": {
+        "value": 1500,
+        "classification": "assumption",
+        "evidence_ref": "All billable output including reasoning; provider compatibility and actual usage unknown"
+      }
+    },
+    "second_pairwise": {
+      "input": {
+        "value": 16000,
+        "classification": "assumption",
+        "evidence_ref": "User-requested illustrative scenario; not an approved run allocation"
+      },
+      "output": {
+        "value": 1500,
+        "classification": "assumption",
+        "evidence_ref": "All billable output including reasoning; provider compatibility and actual usage unknown"
+      }
+    },
+    "matching": {
+      "input": {
+        "value": 6000,
+        "classification": "assumption",
+        "evidence_ref": "User-requested illustrative scenario; not an approved run allocation"
+      },
+      "output": {
+        "value": 300,
+        "classification": "assumption",
+        "evidence_ref": "All billable output including reasoning; provider compatibility and actual usage unknown"
+      }
+    },
+    "student": {
+      "input": {
+        "value": 6000,
+        "classification": "assumption",
+        "evidence_ref": "User-requested illustrative scenario; not an approved run allocation"
+      },
+      "output": {
+        "value": 500,
+        "classification": "assumption",
+        "evidence_ref": "All billable output including reasoning; provider compatibility and actual usage unknown"
+      }
+    },
+    "session_support": {
+      "input": {
+        "value": 6000,
+        "classification": "assumption",
+        "evidence_ref": "User-requested illustrative scenario; not an approved run allocation"
+      },
+      "output": {
+        "value": 500,
+        "classification": "assumption",
+        "evidence_ref": "All billable output including reasoning; provider compatibility and actual usage unknown"
+      }
+    },
+    "held_out": {
+      "input": {
+        "value": 8000,
+        "classification": "assumption",
+        "evidence_ref": "User-requested illustrative scenario; not an approved run allocation"
+      },
+      "output": {
+        "value": 300,
+        "classification": "assumption",
+        "evidence_ref": "All billable output including reasoning; provider compatibility and actual usage unknown"
+      }
+    },
+    "auxiliary": {
+      "input": {
+        "value": 8000,
+        "classification": "assumption",
+        "evidence_ref": "User-requested illustrative scenario; not an approved run allocation"
+      },
+      "output": {
+        "value": 500,
+        "classification": "assumption",
+        "evidence_ref": "All billable output including reasoning; provider compatibility and actual usage unknown"
+      }
+    }
+  },
+  "supplemental_components": {
+    "matching": {
+      "role": "generator",
+      "token_budget": "matching",
+      "held_out": false,
+      "calls_per_applicable_lecture": {
+        "value": "unknown",
+        "classification": "unknown",
+        "evidence_ref": "Mapping method and LLM call count unknown; human review cost not zero"
+      },
+      "allocation_classification": "assumption"
+    },
+    "student_session": {
+      "role": "simulated_student",
+      "token_budget": "student",
+      "held_out": false,
+      "calls_per_applicable_lecture": {
+        "value": "unknown",
+        "classification": "unknown",
+        "evidence_ref": "Proposed student/session/turn counts unknown; learner behavior unverified"
+      },
+      "allocation_classification": "assumption"
+    },
+    "session_support": {
+      "role": "generator",
+      "token_budget": "session_support",
+      "held_out": false,
+      "calls_per_applicable_lecture": {
+        "value": "unknown",
+        "classification": "unknown",
+        "evidence_ref": "Conditional tutoring/assessment support calls if the proposed simulation is accepted; no implementation planned"
+      },
+      "allocation_classification": "assumption"
+    },
+    "student_held_out_answers": {
+      "role": "simulated_student",
+      "token_budget": "student",
+      "held_out": true,
+      "calls_per_applicable_lecture": {
+        "value": "unknown",
+        "classification": "unknown",
+        "evidence_ref": "Number of held-out items, pre/post occasions, cohorts and applicability unknown"
+      },
+      "allocation_classification": "assumption"
+    },
+    "held_out_scoring": {
+      "role": "primary_judge",
+      "token_budget": "held_out",
+      "held_out": true,
+      "calls_per_applicable_lecture": {
+        "value": "unknown",
+        "classification": "unknown",
+        "evidence_ref": "Count and allocation unknown; primary judge assignment is a costing assumption only; objective selection scoring may be offline"
+      },
+      "allocation_classification": "assumption"
+    },
+    "auxiliary_scoring_zh": {
+      "role": "primary_judge",
+      "token_budget": "auxiliary",
+      "held_out": false,
+      "calls_per_applicable_lecture": {
+        "value": "unknown",
+        "classification": "unknown",
+        "evidence_ref": "Language-specific Assessor agreement/auxiliary model scoring count unknown; no human study work included"
+      },
+      "allocation_classification": "assumption"
+    },
+    "auxiliary_scoring_en": {
+      "role": "primary_judge",
+      "token_budget": "auxiliary",
+      "held_out": false,
+      "calls_per_applicable_lecture": {
+        "value": "unknown",
+        "classification": "unknown",
+        "evidence_ref": "Language-specific Assessor agreement/auxiliary model scoring count unknown; no human study work included"
+      },
+      "allocation_classification": "assumption"
+    }
+  },
+  "lecture_scenarios": [
+    {
+      "value": 1,
+      "classification": "assumption",
+      "evidence_ref": "User requested one-lecture estimate"
+    },
+    {
+      "value": 5,
+      "classification": "assumption",
+      "evidence_ref": "User requested five-lecture estimate"
+    }
+  ],
+  "requested_caps": {
+    "spending_usd": {
+      "value": "unknown",
+      "classification": "unknown",
+      "evidence_ref": "Wenjia decision required for both one and five lectures"
+    },
+    "calls": {
+      "value": "unknown",
+      "classification": "unknown",
+      "evidence_ref": "Wenjia decision required for both one and five lectures"
+    },
+    "retry_attempts": {
+      "value": "unknown",
+      "classification": "unknown",
+      "evidence_ref": "Wenjia decision required for both one and five lectures"
+    },
+    "runtime_seconds": {
+      "value": "unknown",
+      "classification": "unknown",
+      "evidence_ref": "Wenjia decision required for both one and five lectures"
+    }
+  }
+}

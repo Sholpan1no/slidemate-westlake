@@ -1,0 +1,639 @@
+{
+  "calculator_sha256": "8b39184fd83d6b3665b637011084f5d0d301bf9d411e819d146d6916593e21e0",
+  "classification_legend": [
+    "assumption",
+    "calculated",
+    "sourced",
+    "unknown"
+  ],
+  "family_checks": {
+    "backup": {
+      "evaluated_system_families": {
+        "Auto-Slides question stage": "DeepSeek",
+        "Auto-Slides upstream stage": "unknown",
+        "Bloom-CoT": "DeepSeek",
+        "NotebookLM": "unknown",
+        "Plain LLM": "DeepSeek",
+        "SlideMate": "DeepSeek"
+      },
+      "overall": "unknown",
+      "primary_different_from_all_evaluated_systems": "unknown",
+      "reason": "NotebookLM and upstream Auto-Slides families are unresolved; family groups are conservative planning groups, not deployment identities.",
+      "simulated_student_family": "Mistral",
+      "third_family_among_generator_and_judges": "yes"
+    },
+    "primary": {
+      "evaluated_system_families": {
+        "Auto-Slides question stage": "GPT",
+        "Auto-Slides upstream stage": "unknown",
+        "Bloom-CoT": "GPT",
+        "NotebookLM": "unknown",
+        "Plain LLM": "GPT",
+        "SlideMate": "GPT"
+      },
+      "overall": "unknown",
+      "primary_different_from_all_evaluated_systems": "unknown",
+      "reason": "NotebookLM and upstream Auto-Slides families are unresolved; family groups are conservative planning groups, not deployment identities.",
+      "simulated_student_family": "Mistral",
+      "third_family_among_generator_and_judges": "yes"
+    }
+  },
+  "input_sha256": "d0f5901b210ab9b9cd1c577f4cc6b2cf337af9a2be2eb6509eb9165f0ef301de",
+  "limits": [
+    "Decision scenarios, not approved experiment configs or measured costs.",
+    "Core subtotals are not full-pipeline estimates or recommended spending caps.",
+    "One language version per lecture is an explicit assumption; bilingual coverage does not automatically double every lecture.",
+    "Output-token budgets include assumed billable reasoning tokens; actual parameter compatibility is unknown.",
+    "Unknown supplemental calls, external fees or retry allowance keep the complete total unknown.",
+    "Scenario pair counts assume complete matching; actual P remains unknown until matching is frozen."
+  ],
+  "requested_caps": {
+    "calls": {
+      "classification": "unknown",
+      "evidence_ref": "Wenjia decision required for both one and five lectures",
+      "value": "unknown"
+    },
+    "retry_attempts": {
+      "classification": "unknown",
+      "evidence_ref": "Wenjia decision required for both one and five lectures",
+      "value": "unknown"
+    },
+    "runtime_seconds": {
+      "classification": "unknown",
+      "evidence_ref": "Wenjia decision required for both one and five lectures",
+      "value": "unknown"
+    },
+    "spending_usd": {
+      "classification": "unknown",
+      "evidence_ref": "Wenjia decision required for both one and five lectures",
+      "value": "unknown"
+    }
+  },
+  "results": [
+    {
+      "complete_calls_before_retries": {
+        "classification": "unknown",
+        "formula": "sum(all modeled stage calls)",
+        "reason": "at least one required input is unknown",
+        "value": "unknown"
+      },
+      "complete_cost_usd": {
+        "classification": "unknown",
+        "formula": "(all modeled token costs+external acquisition costs)*(1+retry allowance)",
+        "reason": "at least one required input is unknown",
+        "value": "unknown"
+      },
+      "configuration": "primary",
+      "lectures": {
+        "classification": "assumption",
+        "evidence_ref": "User requested one-lecture estimate",
+        "value": 1
+      },
+      "pairwise_calls": {
+        "classification": "calculated",
+        "formula": "2*J*P=4P",
+        "value": "9600"
+      },
+      "priced_core_calls": {
+        "classification": "calculated",
+        "formula": "sum(core stage calls), excluding unresolved components",
+        "value": "10360"
+      },
+      "priced_core_subtotal_usd": {
+        "classification": "calculated",
+        "formula": "sum(authoring and pairwise token costs); excludes unresolved stages",
+        "value": "947.18"
+      },
+      "runtime_seconds": {
+        "classification": "unknown",
+        "formula": "requires effective quota, concurrency and measured/task-relevant latency",
+        "reason": "account limits and execution latency are unknown",
+        "value": "unknown"
+      },
+      "scenario": "low",
+      "scenario_pairs": {
+        "classification": "calculated",
+        "formula": "L*R*language_variants*opponents*retained_questions; assumes complete matching",
+        "value": "2400"
+      }
+    },
+    {
+      "complete_calls_before_retries": {
+        "classification": "unknown",
+        "formula": "sum(all modeled stage calls)",
+        "reason": "at least one required input is unknown",
+        "value": "unknown"
+      },
+      "complete_cost_usd": {
+        "classification": "unknown",
+        "formula": "(all modeled token costs+external acquisition costs)*(1+retry allowance)",
+        "reason": "at least one required input is unknown",
+        "value": "unknown"
+      },
+      "configuration": "primary",
+      "lectures": {
+        "classification": "assumption",
+        "evidence_ref": "User requested one-lecture estimate",
+        "value": 1
+      },
+      "pairwise_calls": {
+        "classification": "calculated",
+        "formula": "2*J*P=4P",
+        "value": "9600"
+      },
+      "priced_core_calls": {
+        "classification": "calculated",
+        "formula": "sum(core stage calls), excluding unresolved components",
+        "value": "11560"
+      },
+      "priced_core_subtotal_usd": {
+        "classification": "calculated",
+        "formula": "sum(authoring and pairwise token costs); excludes unresolved stages",
+        "value": "966.98"
+      },
+      "runtime_seconds": {
+        "classification": "unknown",
+        "formula": "requires effective quota, concurrency and measured/task-relevant latency",
+        "reason": "account limits and execution latency are unknown",
+        "value": "unknown"
+      },
+      "scenario": "expected",
+      "scenario_pairs": {
+        "classification": "calculated",
+        "formula": "L*R*language_variants*opponents*retained_questions; assumes complete matching",
+        "value": "2400"
+      }
+    },
+    {
+      "complete_calls_before_retries": {
+        "classification": "unknown",
+        "formula": "sum(all modeled stage calls)",
+        "reason": "at least one required input is unknown",
+        "value": "unknown"
+      },
+      "complete_cost_usd": {
+        "classification": "unknown",
+        "formula": "(all modeled token costs+external acquisition costs)*(1+retry allowance)",
+        "reason": "at least one required input is unknown",
+        "value": "unknown"
+      },
+      "configuration": "primary",
+      "lectures": {
+        "classification": "assumption",
+        "evidence_ref": "User requested one-lecture estimate",
+        "value": 1
+      },
+      "pairwise_calls": {
+        "classification": "calculated",
+        "formula": "2*J*P=4P",
+        "value": "9600"
+      },
+      "priced_core_calls": {
+        "classification": "calculated",
+        "formula": "sum(core stage calls), excluding unresolved components",
+        "value": "13960"
+      },
+      "priced_core_subtotal_usd": {
+        "classification": "calculated",
+        "formula": "sum(authoring and pairwise token costs); excludes unresolved stages",
+        "value": "1006.58"
+      },
+      "runtime_seconds": {
+        "classification": "unknown",
+        "formula": "requires effective quota, concurrency and measured/task-relevant latency",
+        "reason": "account limits and execution latency are unknown",
+        "value": "unknown"
+      },
+      "scenario": "high",
+      "scenario_pairs": {
+        "classification": "calculated",
+        "formula": "L*R*language_variants*opponents*retained_questions; assumes complete matching",
+        "value": "2400"
+      }
+    },
+    {
+      "complete_calls_before_retries": {
+        "classification": "unknown",
+        "formula": "sum(all modeled stage calls)",
+        "reason": "at least one required input is unknown",
+        "value": "unknown"
+      },
+      "complete_cost_usd": {
+        "classification": "unknown",
+        "formula": "(all modeled token costs+external acquisition costs)*(1+retry allowance)",
+        "reason": "at least one required input is unknown",
+        "value": "unknown"
+      },
+      "configuration": "primary",
+      "lectures": {
+        "classification": "assumption",
+        "evidence_ref": "User requested five-lecture estimate",
+        "value": 5
+      },
+      "pairwise_calls": {
+        "classification": "calculated",
+        "formula": "2*J*P=4P",
+        "value": "48000"
+      },
+      "priced_core_calls": {
+        "classification": "calculated",
+        "formula": "sum(core stage calls), excluding unresolved components",
+        "value": "51800"
+      },
+      "priced_core_subtotal_usd": {
+        "classification": "calculated",
+        "formula": "sum(authoring and pairwise token costs); excludes unresolved stages",
+        "value": "4735.90"
+      },
+      "runtime_seconds": {
+        "classification": "unknown",
+        "formula": "requires effective quota, concurrency and measured/task-relevant latency",
+        "reason": "account limits and execution latency are unknown",
+        "value": "unknown"
+      },
+      "scenario": "low",
+      "scenario_pairs": {
+        "classification": "calculated",
+        "formula": "L*R*language_variants*opponents*retained_questions; assumes complete matching",
+        "value": "12000"
+      }
+    },
+    {
+      "complete_calls_before_retries": {
+        "classification": "unknown",
+        "formula": "sum(all modeled stage calls)",
+        "reason": "at least one required input is unknown",
+        "value": "unknown"
+      },
+      "complete_cost_usd": {
+        "classification": "unknown",
+        "formula": "(all modeled token costs+external acquisition costs)*(1+retry allowance)",
+        "reason": "at least one required input is unknown",
+        "value": "unknown"
+      },
+      "configuration": "primary",
+      "lectures": {
+        "classification": "assumption",
+        "evidence_ref": "User requested five-lecture estimate",
+        "value": 5
+      },
+      "pairwise_calls": {
+        "classification": "calculated",
+        "formula": "2*J*P=4P",
+        "value": "48000"
+      },
+      "priced_core_calls": {
+        "classification": "calculated",
+        "formula": "sum(core stage calls), excluding unresolved components",
+        "value": "57800"
+      },
+      "priced_core_subtotal_usd": {
+        "classification": "calculated",
+        "formula": "sum(authoring and pairwise token costs); excludes unresolved stages",
+        "value": "4834.90"
+      },
+      "runtime_seconds": {
+        "classification": "unknown",
+        "formula": "requires effective quota, concurrency and measured/task-relevant latency",
+        "reason": "account limits and execution latency are unknown",
+        "value": "unknown"
+      },
+      "scenario": "expected",
+      "scenario_pairs": {
+        "classification": "calculated",
+        "formula": "L*R*language_variants*opponents*retained_questions; assumes complete matching",
+        "value": "12000"
+      }
+    },
+    {
+      "complete_calls_before_retries": {
+        "classification": "unknown",
+        "formula": "sum(all modeled stage calls)",
+        "reason": "at least one required input is unknown",
+        "value": "unknown"
+      },
+      "complete_cost_usd": {
+        "classification": "unknown",
+        "formula": "(all modeled token costs+external acquisition costs)*(1+retry allowance)",
+        "reason": "at least one required input is unknown",
+        "value": "unknown"
+      },
+      "configuration": "primary",
+      "lectures": {
+        "classification": "assumption",
+        "evidence_ref": "User requested five-lecture estimate",
+        "value": 5
+      },
+      "pairwise_calls": {
+        "classification": "calculated",
+        "formula": "2*J*P=4P",
+        "value": "48000"
+      },
+      "priced_core_calls": {
+        "classification": "calculated",
+        "formula": "sum(core stage calls), excluding unresolved components",
+        "value": "69800"
+      },
+      "priced_core_subtotal_usd": {
+        "classification": "calculated",
+        "formula": "sum(authoring and pairwise token costs); excludes unresolved stages",
+        "value": "5032.90"
+      },
+      "runtime_seconds": {
+        "classification": "unknown",
+        "formula": "requires effective quota, concurrency and measured/task-relevant latency",
+        "reason": "account limits and execution latency are unknown",
+        "value": "unknown"
+      },
+      "scenario": "high",
+      "scenario_pairs": {
+        "classification": "calculated",
+        "formula": "L*R*language_variants*opponents*retained_questions; assumes complete matching",
+        "value": "12000"
+      }
+    },
+    {
+      "complete_calls_before_retries": {
+        "classification": "unknown",
+        "formula": "sum(all modeled stage calls)",
+        "reason": "at least one required input is unknown",
+        "value": "unknown"
+      },
+      "complete_cost_usd": {
+        "classification": "unknown",
+        "formula": "(all modeled token costs+external acquisition costs)*(1+retry allowance)",
+        "reason": "at least one required input is unknown",
+        "value": "unknown"
+      },
+      "configuration": "backup",
+      "lectures": {
+        "classification": "assumption",
+        "evidence_ref": "User requested one-lecture estimate",
+        "value": 1
+      },
+      "pairwise_calls": {
+        "classification": "calculated",
+        "formula": "2*J*P=4P",
+        "value": "9600"
+      },
+      "priced_core_calls": {
+        "classification": "calculated",
+        "formula": "sum(core stage calls), excluding unresolved components",
+        "value": "10360"
+      },
+      "priced_core_subtotal_usd": {
+        "classification": "calculated",
+        "formula": "sum(authoring and pairwise token costs); excludes unresolved stages",
+        "value": "678.534"
+      },
+      "runtime_seconds": {
+        "classification": "unknown",
+        "formula": "requires effective quota, concurrency and measured/task-relevant latency",
+        "reason": "account limits and execution latency are unknown",
+        "value": "unknown"
+      },
+      "scenario": "low",
+      "scenario_pairs": {
+        "classification": "calculated",
+        "formula": "L*R*language_variants*opponents*retained_questions; assumes complete matching",
+        "value": "2400"
+      }
+    },
+    {
+      "complete_calls_before_retries": {
+        "classification": "unknown",
+        "formula": "sum(all modeled stage calls)",
+        "reason": "at least one required input is unknown",
+        "value": "unknown"
+      },
+      "complete_cost_usd": {
+        "classification": "unknown",
+        "formula": "(all modeled token costs+external acquisition costs)*(1+retry allowance)",
+        "reason": "at least one required input is unknown",
+        "value": "unknown"
+      },
+      "configuration": "backup",
+      "lectures": {
+        "classification": "assumption",
+        "evidence_ref": "User requested one-lecture estimate",
+        "value": 1
+      },
+      "pairwise_calls": {
+        "classification": "calculated",
+        "formula": "2*J*P=4P",
+        "value": "9600"
+      },
+      "priced_core_calls": {
+        "classification": "calculated",
+        "formula": "sum(core stage calls), excluding unresolved components",
+        "value": "11560"
+      },
+      "priced_core_subtotal_usd": {
+        "classification": "calculated",
+        "formula": "sum(authoring and pairwise token costs); excludes unresolved stages",
+        "value": "681.144"
+      },
+      "runtime_seconds": {
+        "classification": "unknown",
+        "formula": "requires effective quota, concurrency and measured/task-relevant latency",
+        "reason": "account limits and execution latency are unknown",
+        "value": "unknown"
+      },
+      "scenario": "expected",
+      "scenario_pairs": {
+        "classification": "calculated",
+        "formula": "L*R*language_variants*opponents*retained_questions; assumes complete matching",
+        "value": "2400"
+      }
+    },
+    {
+      "complete_calls_before_retries": {
+        "classification": "unknown",
+        "formula": "sum(all modeled stage calls)",
+        "reason": "at least one required input is unknown",
+        "value": "unknown"
+      },
+      "complete_cost_usd": {
+        "classification": "unknown",
+        "formula": "(all modeled token costs+external acquisition costs)*(1+retry allowance)",
+        "reason": "at least one required input is unknown",
+        "value": "unknown"
+      },
+      "configuration": "backup",
+      "lectures": {
+        "classification": "assumption",
+        "evidence_ref": "User requested one-lecture estimate",
+        "value": 1
+      },
+      "pairwise_calls": {
+        "classification": "calculated",
+        "formula": "2*J*P=4P",
+        "value": "9600"
+      },
+      "priced_core_calls": {
+        "classification": "calculated",
+        "formula": "sum(core stage calls), excluding unresolved components",
+        "value": "13960"
+      },
+      "priced_core_subtotal_usd": {
+        "classification": "calculated",
+        "formula": "sum(authoring and pairwise token costs); excludes unresolved stages",
+        "value": "686.364"
+      },
+      "runtime_seconds": {
+        "classification": "unknown",
+        "formula": "requires effective quota, concurrency and measured/task-relevant latency",
+        "reason": "account limits and execution latency are unknown",
+        "value": "unknown"
+      },
+      "scenario": "high",
+      "scenario_pairs": {
+        "classification": "calculated",
+        "formula": "L*R*language_variants*opponents*retained_questions; assumes complete matching",
+        "value": "2400"
+      }
+    },
+    {
+      "complete_calls_before_retries": {
+        "classification": "unknown",
+        "formula": "sum(all modeled stage calls)",
+        "reason": "at least one required input is unknown",
+        "value": "unknown"
+      },
+      "complete_cost_usd": {
+        "classification": "unknown",
+        "formula": "(all modeled token costs+external acquisition costs)*(1+retry allowance)",
+        "reason": "at least one required input is unknown",
+        "value": "unknown"
+      },
+      "configuration": "backup",
+      "lectures": {
+        "classification": "assumption",
+        "evidence_ref": "User requested five-lecture estimate",
+        "value": 5
+      },
+      "pairwise_calls": {
+        "classification": "calculated",
+        "formula": "2*J*P=4P",
+        "value": "48000"
+      },
+      "priced_core_calls": {
+        "classification": "calculated",
+        "formula": "sum(core stage calls), excluding unresolved components",
+        "value": "51800"
+      },
+      "priced_core_subtotal_usd": {
+        "classification": "calculated",
+        "formula": "sum(authoring and pairwise token costs); excludes unresolved stages",
+        "value": "3392.67"
+      },
+      "runtime_seconds": {
+        "classification": "unknown",
+        "formula": "requires effective quota, concurrency and measured/task-relevant latency",
+        "reason": "account limits and execution latency are unknown",
+        "value": "unknown"
+      },
+      "scenario": "low",
+      "scenario_pairs": {
+        "classification": "calculated",
+        "formula": "L*R*language_variants*opponents*retained_questions; assumes complete matching",
+        "value": "12000"
+      }
+    },
+    {
+      "complete_calls_before_retries": {
+        "classification": "unknown",
+        "formula": "sum(all modeled stage calls)",
+        "reason": "at least one required input is unknown",
+        "value": "unknown"
+      },
+      "complete_cost_usd": {
+        "classification": "unknown",
+        "formula": "(all modeled token costs+external acquisition costs)*(1+retry allowance)",
+        "reason": "at least one required input is unknown",
+        "value": "unknown"
+      },
+      "configuration": "backup",
+      "lectures": {
+        "classification": "assumption",
+        "evidence_ref": "User requested five-lecture estimate",
+        "value": 5
+      },
+      "pairwise_calls": {
+        "classification": "calculated",
+        "formula": "2*J*P=4P",
+        "value": "48000"
+      },
+      "priced_core_calls": {
+        "classification": "calculated",
+        "formula": "sum(core stage calls), excluding unresolved components",
+        "value": "57800"
+      },
+      "priced_core_subtotal_usd": {
+        "classification": "calculated",
+        "formula": "sum(authoring and pairwise token costs); excludes unresolved stages",
+        "value": "3405.72"
+      },
+      "runtime_seconds": {
+        "classification": "unknown",
+        "formula": "requires effective quota, concurrency and measured/task-relevant latency",
+        "reason": "account limits and execution latency are unknown",
+        "value": "unknown"
+      },
+      "scenario": "expected",
+      "scenario_pairs": {
+        "classification": "calculated",
+        "formula": "L*R*language_variants*opponents*retained_questions; assumes complete matching",
+        "value": "12000"
+      }
+    },
+    {
+      "complete_calls_before_retries": {
+        "classification": "unknown",
+        "formula": "sum(all modeled stage calls)",
+        "reason": "at least one required input is unknown",
+        "value": "unknown"
+      },
+      "complete_cost_usd": {
+        "classification": "unknown",
+        "formula": "(all modeled token costs+external acquisition costs)*(1+retry allowance)",
+        "reason": "at least one required input is unknown",
+        "value": "unknown"
+      },
+      "configuration": "backup",
+      "lectures": {
+        "classification": "assumption",
+        "evidence_ref": "User requested five-lecture estimate",
+        "value": 5
+      },
+      "pairwise_calls": {
+        "classification": "calculated",
+        "formula": "2*J*P=4P",
+        "value": "48000"
+      },
+      "priced_core_calls": {
+        "classification": "calculated",
+        "formula": "sum(core stage calls), excluding unresolved components",
+        "value": "69800"
+      },
+      "priced_core_subtotal_usd": {
+        "classification": "calculated",
+        "formula": "sum(authoring and pairwise token costs); excludes unresolved stages",
+        "value": "3431.82"
+      },
+      "runtime_seconds": {
+        "classification": "unknown",
+        "formula": "requires effective quota, concurrency and measured/task-relevant latency",
+        "reason": "account limits and execution latency are unknown",
+        "value": "unknown"
+      },
+      "scenario": "high",
+      "scenario_pairs": {
+        "classification": "calculated",
+        "formula": "L*R*language_variants*opponents*retained_questions; assumes complete matching",
+        "value": "12000"
+      }
+    }
+  ],
+  "scope": "Conditional four-role, ten-repeat decision proposal requested by user; not an execution configuration or claim about current PDF protocol."
+}

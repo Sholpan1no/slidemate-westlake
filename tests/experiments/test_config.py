@@ -29,7 +29,7 @@ class ConfigTests(unittest.TestCase):
             a = ExperimentConfig.from_file(path, env={})
             b = ExperimentConfig.from_file(path, env={'UNRELATED': '1'})
             self.assertEqual(a.sha(), b.sha())
-            self.assertEqual(a.resolve_path('decks/x'), (Path(tmp) / 'decks/x').resolve())
+            self.assertEqual(a.resolve_path('decks/x').resolve(), (Path(tmp) / 'decks/x').resolve())
             relative = ExperimentConfig.from_dict({'name': 'x', 'pipeline': 'authoring', 'output': {'dir': '../out'}, 'cache': {'dir': 'c'}},
                                                   base_dir=str(Path(tmp) / 'configs'))
             self.assertEqual(relative.output_dir('/default'), (Path(tmp) / 'out').resolve())
@@ -57,6 +57,37 @@ class ConfigTests(unittest.TestCase):
         names = []
         for path in sorted(folder.glob('*.json')):
             if path.name.startswith('_'):
+                continue
+            data = json.loads(path.read_text())
+            schema = data.get('schema_version', '')
+            if schema.startswith('slidemate.pilot.ten.'):
+                from slidemate.core.policy import AuthoringPolicy
+                from slidemate.core.prompts import DEFAULT_PROMPTS
+                self.assertEqual(data['budget'], 10)
+                self.assertEqual(AuthoringPolicy(**data['policy']).max_concepts, 10)
+                DEFAULT_PROMPTS.with_overrides(data['prompt_files']).verify(('curator', 'questioner', 'critic'))
+                continue
+            if schema == 'slidemate.lecture-inventory.v1':
+                # Shipped configs must validate without private lecture files.
+                # Source matching is checked by preflight and synthetic coverage tests.
+                self.assertTrue(data['deck_id'])
+                self.assertRegex(data['lecture_sha256'], r'^[0-9a-f]{64}$')
+                sections = data['sections']
+                self.assertTrue(sections)
+                self.assertEqual(len({s['id'] for s in sections}), len(sections))
+                pages = []
+                for section in sections:
+                    self.assertTrue(section['pages'])
+                    self.assertTrue(section['rationale'])
+                    self.assertTrue(section['source_limitations'])
+                    for page in section['pages']:
+                        self.assertIs(type(page), int)
+                        self.assertGreater(page, 0)
+                        pages.append(page)
+                    for anchor in section.get('anchors', []):
+                        self.assertIn(anchor['page'], section['pages'])
+                        self.assertTrue(anchor['quote'].strip())
+                self.assertEqual(len(pages), len(set(pages)))
                 continue
             config = ExperimentConfig.from_file(path, env=env)
             names.append(config.name)

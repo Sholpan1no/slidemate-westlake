@@ -210,13 +210,17 @@ def _check_journal(path, rows, expected, settings):
             raise ValueError('attempt finish does not match terminal order record')
 
 
-def execute(bundle, judges, path, call, *, selected_judges=None):
+def execute(bundle, judges, path, call, *, selected_judges=None, max_new_orders=None, stop_after_failures=None):
     """call(model, prompt, payload) returns JSON text/dict in a fresh context.
 
     judges maps stable judge names to model identities. Production adapters additionally
     expose execution_settings(judge) and call_judge(judge, model, prompt, payload).
     Their starts are durable before inference; ambiguous attempts are never auto-replayed.
     """
+    if max_new_orders is not None and (type(max_new_orders) is not int or max_new_orders < 1):
+        raise ValueError('max_new_orders must be a positive integer')
+    if stop_after_failures is not None and (type(stop_after_failures) is not int or stop_after_failures < 1):
+        raise ValueError('stop_after_failures must be a positive integer')
     validate_bundle(bundle)
     prompt = PROMPT.read_text(encoding='utf-8')
     if judges != bundle['protocol']['judges']:
@@ -271,10 +275,12 @@ def execute(bundle, judges, path, call, *, selected_judges=None):
         if production:
             _check_journal(journal_path, rows, expected, settings)
         with path.open('a', encoding='utf-8') as stream, (journal_path.open('a', encoding='utf-8') if production else nullcontext()) as journal:
-            return _execute_orders(expected, groups, rows, selected, settings, production, attempts, call, prompt, stream, journal)
+            return _execute_orders(expected, groups, rows, selected, settings, production, attempts, call, prompt, stream, journal, max_new_orders, stop_after_failures)
 
 
-def _execute_orders(expected, groups, rows, selected, settings, production, attempts, call, prompt, stream, journal):
+def _execute_orders(expected, groups, rows, selected, settings, production, attempts, call, prompt, stream, journal, max_new_orders=None, stop_after_failures=None):
+    new_orders = 0
+    consecutive_failures = 0
     for key,(meta,payload) in expected.items():
         if key[1] not in selected:
             continue
@@ -287,6 +293,8 @@ def _execute_orders(expected, groups, rows, selected, settings, production, atte
         if production and prior and (prior[-1]['ambiguous'] or not prior[-1]['retryable']):
             continue
         for attempt in range(len(prior)+1,attempts+1):
+            if max_new_orders is not None and new_orders >= max_new_orders:
+                return rows
             row = dict(meta, attempt=attempt, status='failed', failure_type=None, raw_choice=None, canonical_vote=None, rationale=None, acquisition='fresh' if attempt==1 else 'retry', display_to_canonical={'a':key[2][0],'b':key[2][1]})
             if production:
                 setting_hash = digest(settings[key[1]])
@@ -329,10 +337,14 @@ def _execute_orders(expected, groups, rows, selected, settings, production, atte
             if production:
                 row['provider_metadata_hash'] = digest(row['provider_metadata'])
             _append(stream, row)
+            new_orders += 1
             rows.append(row)
             if production:
                 _append(journal, {**lifecycle, 'event': 'finished', 'record_hash': digest(row),
                                   'ts': datetime.now(timezone.utc).isoformat()})
+            consecutive_failures = consecutive_failures + 1 if row['status'] != 'ok' else 0
+            if stop_after_failures is not None and consecutive_failures >= stop_after_failures:
+                return rows
             if row['status']=='ok' or production and (row['ambiguous'] or not row['retryable']):
                 break
     return rows

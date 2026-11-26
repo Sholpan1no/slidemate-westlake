@@ -1,0 +1,23 @@
+{
+  "inventory_id": "five_lecture_concept_goal_v0_2",
+  "status": "reviewable_draft",
+  "checks": {
+    "goal_cells": 30,
+    "goals_per_lecture": {
+      "mit18_05_s22_lec02": 6,
+      "chapter_7_3_eigenvectors": 6,
+      "chemistry_molecular_orbitals": 6,
+      "cs433_neural_networks_sgd_backprop": 6,
+      "mit_21h009_atlantic_revolutions": 6
+    },
+    "unique_goal_ids": 30,
+    "evidence_pages_present_and_nonempty": true
+  },
+  "issues": [],
+  "notes": [
+    "Six-goal inventory follows Wenjia direction.",
+    "Two questions per goal/system is a retention cap, not a promise that every system will return two valid candidates.",
+    "Formula-heavy evidence anchors require visual/subject review.",
+    "This is not instructor approval."
+  ]
+}

@@ -37,7 +37,10 @@ def merge(run_dir, *, config=None, lectures=None):
     metrics['calls'] = summarize_calls(calls, config.pricing)
     (run_dir / 'metrics.json').write_text(json.dumps(metrics, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     combined = dict(manifests[0]) if manifests else {'experiment': config.name, 'run_id': run_dir.name}
-    combined.update({'status': 'complete' if all(m.get('status') == 'complete' for m in manifests) else 'partial',
+    # ``all([])`` is true: require at least one shard before calling a merged
+    # run complete.  This prevents an empty/misconfigured run from becoming a
+    # false successful experiment with zero candidates and zero calls.
+    combined.update({'status': 'complete' if manifests and all(m.get('status') == 'complete' for m in manifests) else 'partial',
                      'shards': [m.get('shard') for m in manifests], 'items_total': len(rows),
                      'items_failed': sum(1 for r in rows if r.get('status') == 'error'),
                      'counts': unit_counts(run_dir),

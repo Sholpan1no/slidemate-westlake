@@ -2,7 +2,7 @@
 from ..errors import InputError, ModelOutputError
 from ..types import Catalog, Concept, Evidence
 from ..validation import model_field, optional_model_field, quote_in
-from .base import JSON_PARAMS, json_request, slides_payload
+from .base import JSON_PARAMS, images_for, json_request, slides_payload
 
 TAG = 'curator'
 
@@ -12,8 +12,11 @@ def build_request(deck, policy, *, prompts, params=JSON_PARAMS):
         raise InputError(f'Deck text exceeds {policy.max_text_chars} characters; split the lecture')
     data = {'deck': {'id': deck.id, 'title': deck.title, 'language': deck.language},
             'slides': slides_payload(deck.slides), 'max_concepts': policy.max_concepts,
-            'evidence': policy.evidence_spans}
-    return json_request(prompts.text('curator'), data, tag=TAG, params=params)
+            'evidence': policy.evidence_spans,
+            'require_explicit_context': policy.require_explicit_context,
+            'require_task_plan': policy.require_task_plan, 'allowed_task_kinds': list(policy.kinds)}
+    return json_request(prompts.text('curator'), data, tag=TAG, params=params,
+                        images=images_for(deck.slides, enabled=policy.use_images, limit=policy.max_images))
 
 
 def parse_evidence(items, deck, *, required, what='evidence'):
@@ -29,7 +32,9 @@ def parse_evidence(items, deck, *, required, what='evidence'):
             raise ModelOutputError(f'{what} cites a page that does not exist')
         quote = model_field(item.get('quote'), 1200, what='quote')
         if not quote_in(quote, pages[item['page']].grounding_text()):
-            raise ModelOutputError(f'{what} quote must occur verbatim on the cited page')
+            raise ModelOutputError(f'{what} quote must occur verbatim in supplied text/notes/transcript '
+                                   f'on page {item["page"]}: {quote[:180]!r}. '
+                                   'Image-only text is not a valid textual evidence quotation.')
         out.append(Evidence(int(item['page']), quote))
     if required and not out:
         raise ModelOutputError(f'At least one {what} span is required')
@@ -52,8 +57,27 @@ def parse(data, deck, policy):
         if item.get('page') not in pages:
             raise ModelOutputError('Concept cites a page that does not exist')
         evidence = parse_evidence(item.get('evidence'), deck, required=policy.evidence_spans, what='concept evidence') if policy.evidence_spans else ()
+        context_pages = item.get('context_pages', [])
+        if not isinstance(context_pages, list) or any(type(p) is not int or p not in pages for p in context_pages):
+            raise ModelOutputError('Concept context_pages must list existing integer page numbers')
+        if len(context_pages) != len(set(context_pages)):
+            raise ModelOutputError('Concept context_pages must not contain duplicates')
+        rationale = optional_model_field(item.get('context_rationale'), 1200, what='context rationale')
+        objective = optional_model_field(item.get('objective'), 500, what='objective')
+        if policy.require_explicit_context and not objective:
+            raise ModelOutputError('Every explicit context plan requires a stated learning objective')
+        if policy.require_explicit_context and (not context_pages or not rationale):
+            raise ModelOutputError('Every objective requires explicit context_pages and context_rationale')
+        kinds = item.get('task_kinds', [])
+        if not isinstance(kinds, list) or any(not isinstance(k, str) or k not in policy.kinds for k in kinds) or len(set(kinds)) != len(kinds):
+            raise ModelOutputError('task_kinds must be unique allowed question kinds in preference order')
+        kind_rationale = optional_model_field(item.get('kind_rationale'), 1200, what='kind rationale')
+        if policy.require_task_plan and (not kinds or not kind_rationale):
+            raise ModelOutputError('Every concept requires source-supported task_kinds and kind_rationale')
         out.append(Concept(id=cid, title=model_field(item.get('title'), 150, what='title'),
                            definition=model_field(item.get('definition'), 800, what='definition'),
                            page=int(item['page']), evidence=evidence,
-                           objective=optional_model_field(item.get('objective'), 500, what='objective')))
+                           objective=objective,
+                           context_pages=tuple(context_pages), context_rationale=rationale,
+                           task_kinds=tuple(kinds), kind_rationale=kind_rationale))
     return Catalog(deck_id=deck.id, revision=deck.revision, concepts=tuple(out))

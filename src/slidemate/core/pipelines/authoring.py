@@ -7,10 +7,11 @@ target level; -Open asks for multiple choice; -Critic skips review and revision.
 from dataclasses import dataclass, replace
 
 from ..agents import critic, curator, questioner
-from ..agents.base import JSON_PARAMS, call_json_staged
-from ..errors import ModelOutputError
+from ..agents.base import JSON_PARAMS, call_json_staged, slide_payload
+from ..errors import CoreError, InputError, ModelOutputError
+from ...llm.base import ProviderError
 from ..prompts import DEFAULT_PROMPTS
-from ..types import AuthoredItem, Bank, Catalog
+from ..types import AuthoredItem, Bank, Catalog, to_dict
 
 
 @dataclass(frozen=True)
@@ -38,8 +39,11 @@ def slide_windows(deck, count):
 
 
 def concept_slides(deck, concept):
-    """The concept's page plus every page it cites, in order."""
-    return deck.slides_for_pages([concept.page, *(e.page for e in concept.evidence)])
+    """Explicit sources plus anchor/quotes, in original deck order; never guess pages."""
+    pages = [concept.page, *(e.page for e in concept.evidence), *concept.context_pages]
+    if set(pages) - {s.page for s in deck.slides}:
+        raise InputError('Concept source context cites an unavailable page')
+    return deck.slides_for_pages(pages)
 
 
 def build_catalog(deck, provider, policy, *, prompts=DEFAULT_PROMPTS, params=JSON_PARAMS, stages=None):
@@ -63,6 +67,9 @@ def _review(task, concept, slides, provider, policy, *, language, prompts, param
 def author_unit(concept, slides, deck, provider, policy, *, language, prompts=DEFAULT_PROMPTS, params=JSON_PARAMS, stages=None, id_prefix='q', index_offset=0):
     """Draft the policy's question kinds for one concept (or slide window), then critique and revise each."""
     stages = stages if stages is not None else []
+    # Citation checks use exactly the bounded text sent to both agents.
+    slides = tuple(replace(slide, **slide_payload(slide)) for slide in slides)
+    deck = replace(deck, slides=slides)
     page = concept.page if concept else slides[0].page
     try:
         drafts = _draft(concept, slides, deck, provider, policy, language=language, prompts=prompts, params=params,
@@ -72,9 +79,24 @@ def author_unit(concept, slides, deck, provider, policy, *, language, prompts=DE
     items = []
     for task in drafts:
         verdicts, rounds, current, status = [], 0, task, 'ok'
+        history = [{'event': 'draft', 'task': to_dict(task)}]
+        error = None
         if policy.critic_enabled:
             for round_index in range(policy.critic_max_rounds + 1):
-                verdict = _review(current, concept, slides, provider, policy, language=language, prompts=prompts, params=params, stages=stages)
+                try:
+                    verdict = _review(current, concept, slides, provider, policy, language=language, prompts=prompts, params=params, stages=stages)
+                except Exception as exc:
+                    error = exc.message if isinstance(exc, (CoreError, ProviderError)) else type(exc).__name__
+                    history.append({'event': 'critic_error', 'error': error, 'failure_type': type(exc).__name__})
+                    current = replace(current, flagged=True, critique=f'Critic review failed: {error}')
+                    status = 'error'
+                    break
+                explicit_failure = critic.explicit_failure(current)
+                if explicit_failure:
+                    history.append({'event': 'critic_raw_verdict', 'verdict': to_dict(verdict)})
+                    verdict = replace(verdict, passed=False, grounded_ok=False, diagnostic_ok=False,
+                                      feedback=explicit_failure + ' ' + verdict.feedback)
+                history.append({'event': 'verdict', 'verdict': to_dict(verdict)})
                 verdicts.append(verdict)
                 if verdict.passed:
                     break
@@ -86,13 +108,21 @@ def author_unit(concept, slides, deck, provider, policy, *, language, prompts=DE
                     revised = _draft(concept, slides, deck, provider, policy, language=language, prompts=prompts, params=params,
                                      stages=stages, kinds=(current.kind.value,), previous=current, critique=verdict.feedback,
                                      index_offset=index_offset + len(items), id_prefix=id_prefix)
-                except ModelOutputError as exc:
-                    current = replace(current, flagged=True, critique=f'{verdict.feedback} [revision failed: {exc.message}]')
+                except Exception as exc:
+                    error = exc.message if isinstance(exc, (CoreError, ProviderError)) else type(exc).__name__
+                    history.append({'event': 'revision_error', 'error': error, 'failure_type': type(exc).__name__})
+                    current = replace(current, flagged=True, critique=f'{verdict.feedback} [revision failed: {error}]')
                     status = 'flagged'
                     break
                 current = replace(revised[0], id=current.id)
+                history.append({'event': 'revision', 'task': to_dict(current)})
                 rounds += 1
-        items.append(AuthoredItem(concept.id if concept else None, current.page or page, current, tuple(verdicts), rounds, status))
+        if not policy.critic_enabled and critic.explicit_failure(current):
+            reason = critic.explicit_failure(current)
+            current = replace(current, flagged=True, critique=reason)
+            status = 'flagged'
+            history.append({'event': 'explicit_task_failure', 'reason': reason})
+        items.append(AuthoredItem(concept.id if concept else None, current.page or page, current, tuple(verdicts), rounds, status, error, tuple(history)))
     return items
 
 
@@ -108,7 +138,12 @@ def author_deck(deck, provider, policy, *, prompts=DEFAULT_PROMPTS, params=JSON_
         units = [(None, window) for window in slide_windows(deck, policy.max_concepts)]
     for unit_index, (concept, slides) in enumerate(units):
         prefix = f'{concept.id}-q' if concept else f'w{unit_index + 1}-q'
-        for item in author_unit(concept, slides, deck, provider, policy, language=language, prompts=prompts, params=params,
+        effective = policy
+        if policy.require_task_plan:
+            if concept is None or not concept.task_kinds or not concept.kind_rationale:
+                raise InputError('Source-planned authoring requires concept task_kinds and kind_rationale')
+            effective = replace(policy, kinds=concept.task_kinds)
+        for item in author_unit(concept, slides, deck, provider, effective, language=language, prompts=prompts, params=params,
                                 stages=stages, id_prefix=prefix, index_offset=unit_index * len(policy.kinds)):
             items.append(item)
             if on_item:

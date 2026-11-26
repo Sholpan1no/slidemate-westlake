@@ -41,7 +41,7 @@ This is a code inventory, including legacy simulation, tutoring baselines, stude
 | `runner` | `Run`: plan deterministic units, shard over Slurm arrays, resume from `units.*.jsonl`, write `manifest.*.json` with full provenance, log to `log.*.txt`. | `test_runner.py` |
 | `units` | One function per unit kind: authoring, baseline authoring, simulate, practice (Assessor on human answers), judge, judge_sanity, assessment agreement, judge calibration. | `test_runner.py` |
 | `merge` | Merge shard files, compute metrics, summarise calls and cost. | `test_runner.py` |
-| `baselines` | Plain LLM, Bloom-CoT, Auto-Slides + prompt (archived), NotebookLM (archived). | `test_baselines.py` |
+| `baselines` | Plain LLM, Bloom-CoT, NotebookLM (archived). Auto-Slides + prompt is retired; its helper remains for explicit historical reproduction. | `test_baselines.py` |
 | `simulate` | `SimulatedStudent`, the tutoring conditions (SlideMate and its practice variants, Restudy, Tutor prompt, LearnLM, archived quiz), pretest → session → posttest → normalized gain. | `test_simulate.py` |
 | `judge` | `Judge`: concept match, Bloom level, claims, ratings, pairwise (both orders), misconception identification, held-out scoring, leakage; `calibration` against human labels. | `test_judge.py` |
 | `judge_sanity` | Planted-defect checks of the judge (known answers without annotation) and their hit-rate metrics. | `test_judge_sanity.py` |
