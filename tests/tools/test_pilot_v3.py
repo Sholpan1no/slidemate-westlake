@@ -18,6 +18,35 @@ from tests.core.support import request_data
 
 
 class PilotV3Tests(unittest.TestCase):
+    def setUp(self):
+        # Exercise real source loading and inventory validation using fictional data.
+        from slidemate.core.types import to_dict
+        from slidemate.core.coverage import lecture_fingerprint
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        deck, _ = scenario(3)
+        source = root / 'data/lectures' / deck.id / 'deck.json'
+        source.parent.mkdir(parents=True)
+        source.write_text(json.dumps(to_dict(deck)))
+        config = json.loads((ROOT / 'experiments/configs/pilot_slidemate_ten_v3.json').read_text())
+        config['lecture'] = deck.id
+        config['inventory'] = 'inventory.json'
+        config['policy']['use_images'] = False
+        config_path = root / 'experiments/configs/pilot_slidemate_ten_v3.json'
+        config_path.parent.mkdir(parents=True)
+        config_path.write_text(json.dumps(config))
+        inventory = {'schema_version': 'slidemate.lecture-inventory.v1',
+                     'deck_id': deck.id, 'lecture_sha256': lecture_fingerprint(deck),
+                     'sections': [{'id': 'rules', 'pages': [1, 2, 3],
+                                   'rationale': 'Fictional rules', 'source_limitations': 'Synthetic text'}]}
+        (root / 'inventory.json').write_text(json.dumps(inventory))
+        hashes = pilot.code_hashes()
+        for mocked in (patch.object(pilot, 'ROOT', root),
+                       patch.object(pilot, 'code_hashes', return_value=hashes)):
+            mocked.start()
+            self.addCleanup(mocked.stop)
+
     def test_preflight_is_offline_without_credentials(self):
         with patch.dict(os.environ, {}, clear=True), patch.object(pilot, 'build_provider') as build, patch('sys.argv', ['pilot','--preflight']), contextlib.redirect_stdout(io.StringIO()) as out:
             pilot.main()

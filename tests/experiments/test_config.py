@@ -29,7 +29,7 @@ class ConfigTests(unittest.TestCase):
             a = ExperimentConfig.from_file(path, env={})
             b = ExperimentConfig.from_file(path, env={'UNRELATED': '1'})
             self.assertEqual(a.sha(), b.sha())
-            self.assertEqual(a.resolve_path('decks/x'), (Path(tmp) / 'decks/x').resolve())
+            self.assertEqual(a.resolve_path('decks/x').resolve(), (Path(tmp) / 'decks/x').resolve())
             relative = ExperimentConfig.from_dict({'name': 'x', 'pipeline': 'authoring', 'output': {'dir': '../out'}, 'cache': {'dir': 'c'}},
                                                   base_dir=str(Path(tmp) / 'configs'))
             self.assertEqual(relative.output_dir('/default'), (Path(tmp) / 'out').resolve())

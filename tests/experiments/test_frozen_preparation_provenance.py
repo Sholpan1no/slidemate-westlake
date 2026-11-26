@@ -21,7 +21,10 @@ def load_preparation_module():
 class FrozenPreparationProvenanceTests(unittest.TestCase):
     def setUp(self):
         self.module = load_preparation_module()
-        self.source = json.loads((ROOT / 'results/frozen-five-lectures-v0.2/bundle.json').read_text())
+        self.source = json.loads((ROOT / 'tests/fixtures/frozen_preference/bundle.json').read_text())
+        # Simulate the historical run-level acquisition IDs without private results.
+        for candidate in self.source['candidates']:
+            candidate['provenance']['acquisition_id'] = 'fictional-shared-run'
 
     @staticmethod
     def pair_membership(bundle):
@@ -31,15 +34,20 @@ class FrozenPreparationProvenanceTests(unittest.TestCase):
         candidates, changes = self.module.normalize_acquisition_provenance(self.source['candidates'])
         corrected = freeze(self.source['inventory'], candidates, self.source['mappings'], self.source['protocol'])
         self.assertTrue(validate_bundle(corrected))
-        self.assertEqual(len(changes), 174)
+        self.assertEqual(len(changes), len(self.source['candidates']))
         self.assertEqual(len(corrected['candidates']), len(self.source['candidates']))
         self.assertEqual(
             [(r['candidate_id'], r['content_hash'], r['content']) for r in corrected['candidates']],
             [(r['candidate_id'], r['content_hash'], r['content']) for r in self.source['candidates']],
         )
         self.assertEqual(self.pair_membership(corrected), self.pair_membership(self.source))
-        self.assertEqual(len(corrected['pairs']), 108)
-        old_assignments = [json.loads(line) for line in (ROOT / 'results/frozen-five-lectures-v0.2/assignments.jsonl').read_text().split('\n') if line.strip()]
+        self.assertEqual(len(corrected['pairs']), len(self.source['pairs']))
+        old_assignments = []
+        for pair in self.source['pairs']:
+            for judge in ('primary', 'secondary'):
+                for order in ('ab', 'ba'):
+                    meta, payload = _expected(self.source, pair, judge, order)
+                    old_assignments.append({**meta, 'payload': payload})
         new_assignments = []
         for pair in corrected['pairs']:
             for judge in ('primary', 'secondary'):
