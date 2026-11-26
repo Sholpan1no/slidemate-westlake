@@ -12,6 +12,7 @@
 | [provider.md](provider.md) | current | you add or configure a model endpoint |
 | [study.md](study.md) | current | you plan the user study deployment |
 | [research.md](research.md) | current status first, then the superseded first-release audit | you check what the code does and does not claim |
+| [research/rsi-proposal.md](research/rsi-proposal.md) | proposed design; implementation and measurements pending | you review Recursive Self-Improvement (RSI), the Memory Bank, Table 3, and the answer-quality experiment |
 | [architecture.md](architecture.md) | current overview, then legacy app notes | you touch the classroom product |
 | [testing.md](testing.md) | current | you add tests or wonder what CI runs |
 | [app/](app/) | legacy product docs, paths updated | you deploy or modify the classroom app |
