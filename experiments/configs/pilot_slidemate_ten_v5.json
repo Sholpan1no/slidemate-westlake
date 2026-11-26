@@ -1,0 +1,55 @@
+{
+  "schema_version": "slidemate.pilot.ten.v3",
+  "description": "Source-planned task kinds, attached page images, concise independent critic checks and complete audited context.",
+  "lecture": "mit_21h009_atlantic_revolutions",
+  "budget": 10,
+  "prompt_files": {
+    "curator": "curator.v4.txt",
+    "questioner": "questioner.v6.txt",
+    "critic": "critic.v6.txt"
+  },
+  "policy": {
+    "max_concepts": 10,
+    "critic_max_rounds": 3,
+    "retries": 1,
+    "use_images": true,
+    "require_explicit_context": true,
+    "require_task_plan": true,
+    "max_images": 100
+  },
+  "params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 12000,
+    "json_mode": false
+  },
+  "provider": {
+    "kind": "openai_compat",
+    "base_url": "https://hpc-api.westlake.edu.cn/v1",
+    "model": "deepseek-flash",
+    "api_key_env": "SLIDEMATE_API_KEY",
+    "timeout_s": 180,
+    "supports_json_mode": false,
+    "text_only": false,
+    "extra_body": {
+      "reasoning_effort": "none"
+    },
+    "retry": {
+      "max_attempts": 5,
+      "base_s": 1.0,
+      "cap_s": 60.0,
+      "jitter": true,
+      "retry_status": [
+        408,
+        409,
+        425,
+        429,
+        500,
+        502,
+        503,
+        504
+      ]
+    }
+  },
+  "inventory": "experiments/configs/atlantic_revolutions_inventory_v1.json"
+}

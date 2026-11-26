@@ -1,0 +1,1583 @@
+{
+  "version": 1,
+  "protocol": {
+    "version": 1,
+    "judges": {
+      "primary": "primary",
+      "secondary": "secondary"
+    },
+    "prompt_hash": "a5b265df17b68973d1acc8a7b56eabdf1758f688e376a61e13888614be4e61a5",
+    "retention_cap": 1,
+    "selection_seed": 7,
+    "systems": [
+      "slidemate",
+      "baseline"
+    ],
+    "retry_attempts": 2,
+    "bootstrap_seed": 20261114,
+    "bootstrap_replicates": 10000,
+    "generation_controls": {
+      "slidemate": {
+        "input_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5",
+        "requested_slots": 1,
+        "repair_attempts": 0,
+        "goal_treatment": "mapping_only"
+      },
+      "baseline": {
+        "input_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5",
+        "requested_slots": 1,
+        "repair_attempts": 0,
+        "goal_treatment": "mapping_only"
+      }
+    },
+    "generation_ledger": [
+      {
+        "lecture_id": "A",
+        "revision": "fiction-v1",
+        "language": "en",
+        "replicate": "1",
+        "concept_id": "c1",
+        "goal_id": "g1",
+        "system": "slidemate",
+        "requested_slots": 1,
+        "generation_calls": 0,
+        "generation_failures": 0
+      },
+      {
+        "lecture_id": "A",
+        "revision": "fiction-v1",
+        "language": "en",
+        "replicate": "1",
+        "concept_id": "c1",
+        "goal_id": "g1",
+        "system": "baseline",
+        "requested_slots": 1,
+        "generation_calls": 0,
+        "generation_failures": 0
+      },
+      {
+        "lecture_id": "A",
+        "revision": "fiction-v1",
+        "language": "en",
+        "replicate": "1",
+        "concept_id": "c2",
+        "goal_id": "g2",
+        "system": "slidemate",
+        "requested_slots": 1,
+        "generation_calls": 0,
+        "generation_failures": 0
+      },
+      {
+        "lecture_id": "A",
+        "revision": "fiction-v1",
+        "language": "en",
+        "replicate": "1",
+        "concept_id": "c2",
+        "goal_id": "g2",
+        "system": "baseline",
+        "requested_slots": 1,
+        "generation_calls": 0,
+        "generation_failures": 0
+      },
+      {
+        "lecture_id": "A",
+        "revision": "fiction-v1",
+        "language": "en",
+        "replicate": "1",
+        "concept_id": "c3",
+        "goal_id": "g3",
+        "system": "slidemate",
+        "requested_slots": 1,
+        "generation_calls": 0,
+        "generation_failures": 0
+      },
+      {
+        "lecture_id": "A",
+        "revision": "fiction-v1",
+        "language": "en",
+        "replicate": "1",
+        "concept_id": "c3",
+        "goal_id": "g3",
+        "system": "baseline",
+        "requested_slots": 1,
+        "generation_calls": 0,
+        "generation_failures": 0
+      },
+      {
+        "lecture_id": "A",
+        "revision": "fiction-v1",
+        "language": "en",
+        "replicate": "1",
+        "concept_id": "c4",
+        "goal_id": "g4",
+        "system": "slidemate",
+        "requested_slots": 1,
+        "generation_calls": 0,
+        "generation_failures": 0
+      },
+      {
+        "lecture_id": "A",
+        "revision": "fiction-v1",
+        "language": "en",
+        "replicate": "1",
+        "concept_id": "c4",
+        "goal_id": "g4",
+        "system": "baseline",
+        "requested_slots": 1,
+        "generation_calls": 0,
+        "generation_failures": 0
+      },
+      {
+        "lecture_id": "B",
+        "revision": "fiction-v1",
+        "language": "en",
+        "replicate": "1",
+        "concept_id": "c5",
+        "goal_id": "g5",
+        "system": "slidemate",
+        "requested_slots": 1,
+        "generation_calls": 0,
+        "generation_failures": 0
+      },
+      {
+        "lecture_id": "B",
+        "revision": "fiction-v1",
+        "language": "en",
+        "replicate": "1",
+        "concept_id": "c5",
+        "goal_id": "g5",
+        "system": "baseline",
+        "requested_slots": 1,
+        "generation_calls": 0,
+        "generation_failures": 0
+      },
+      {
+        "lecture_id": "B",
+        "revision": "fiction-v1",
+        "language": "en",
+        "replicate": "1",
+        "concept_id": "c6",
+        "goal_id": "g6",
+        "system": "slidemate",
+        "requested_slots": 1,
+        "generation_calls": 0,
+        "generation_failures": 0
+      },
+      {
+        "lecture_id": "B",
+        "revision": "fiction-v1",
+        "language": "en",
+        "replicate": "1",
+        "concept_id": "c6",
+        "goal_id": "g6",
+        "system": "baseline",
+        "requested_slots": 1,
+        "generation_calls": 0,
+        "generation_failures": 0
+      },
+      {
+        "lecture_id": "B",
+        "revision": "fiction-v1",
+        "language": "en",
+        "replicate": "1",
+        "concept_id": "c7",
+        "goal_id": "g7",
+        "system": "slidemate",
+        "requested_slots": 1,
+        "generation_calls": 0,
+        "generation_failures": 0
+      },
+      {
+        "lecture_id": "B",
+        "revision": "fiction-v1",
+        "language": "en",
+        "replicate": "1",
+        "concept_id": "c7",
+        "goal_id": "g7",
+        "system": "baseline",
+        "requested_slots": 1,
+        "generation_calls": 0,
+        "generation_failures": 0
+      }
+    ]
+  },
+  "inventory": {
+    "version": 1,
+    "strata": [
+      {
+        "lecture_id": "A",
+        "revision": "fiction-v1",
+        "language": "en",
+        "replicate": "1",
+        "concept_id": "c1",
+        "goal_id": "g1",
+        "concept": "Fictional concept 1",
+        "goal": "Identify the erroneous algebra step",
+        "context": "Checked fictional evidence: adding the same quantity preserves equality."
+      },
+      {
+        "lecture_id": "A",
+        "revision": "fiction-v1",
+        "language": "en",
+        "replicate": "1",
+        "concept_id": "c2",
+        "goal_id": "g2",
+        "concept": "Fictional concept 2",
+        "goal": "Identify the erroneous algebra step",
+        "context": "Checked fictional evidence: adding the same quantity preserves equality."
+      },
+      {
+        "lecture_id": "A",
+        "revision": "fiction-v1",
+        "language": "en",
+        "replicate": "1",
+        "concept_id": "c3",
+        "goal_id": "g3",
+        "concept": "Fictional concept 3",
+        "goal": "Identify the erroneous algebra step",
+        "context": "Checked fictional evidence: adding the same quantity preserves equality."
+      },
+      {
+        "lecture_id": "A",
+        "revision": "fiction-v1",
+        "language": "en",
+        "replicate": "1",
+        "concept_id": "c4",
+        "goal_id": "g4",
+        "concept": "Fictional concept 4",
+        "goal": "Identify the erroneous algebra step",
+        "context": "Checked fictional evidence: adding the same quantity preserves equality."
+      },
+      {
+        "lecture_id": "B",
+        "revision": "fiction-v1",
+        "language": "en",
+        "replicate": "1",
+        "concept_id": "c5",
+        "goal_id": "g5",
+        "concept": "Fictional concept 5",
+        "goal": "Identify the erroneous algebra step",
+        "context": "Checked fictional evidence: adding the same quantity preserves equality."
+      },
+      {
+        "lecture_id": "B",
+        "revision": "fiction-v1",
+        "language": "en",
+        "replicate": "1",
+        "concept_id": "c6",
+        "goal_id": "g6",
+        "concept": "Fictional concept 6",
+        "goal": "Identify the erroneous algebra step",
+        "context": "Checked fictional evidence: adding the same quantity preserves equality."
+      },
+      {
+        "lecture_id": "B",
+        "revision": "fiction-v1",
+        "language": "en",
+        "replicate": "1",
+        "concept_id": "c7",
+        "goal_id": "g7",
+        "concept": "Fictional concept 7",
+        "goal": "Identify the erroneous algebra step",
+        "context": "Checked fictional evidence: adding the same quantity preserves equality."
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "lecture_id": "A",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "candidate_id": "baseline-p1",
+      "system": "baseline",
+      "run_id": "baseline-fiction",
+      "item_id": "baseline-p1",
+      "generation_id": "baseline-A",
+      "content": {
+        "kind": "diagnose",
+        "question": "Which step is erroneous?",
+        "reference_answer": "Step two; subtract the same quantity on both sides.",
+        "stimulus": "x+1=3; x=3+1; x=4"
+      },
+      "content_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "provenance": {
+        "acquisition": "synthetic",
+        "acquisition_id": "baseline-A",
+        "input_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5"
+      }
+    },
+    {
+      "lecture_id": "A",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "candidate_id": "baseline-p2",
+      "system": "baseline",
+      "run_id": "baseline-fiction",
+      "item_id": "baseline-p2",
+      "generation_id": "baseline-A",
+      "content": {
+        "kind": "diagnose",
+        "question": "Which step is erroneous?",
+        "reference_answer": "Step two; subtract the same quantity on both sides.",
+        "stimulus": "x+1=3; x=3+1; x=4"
+      },
+      "content_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "provenance": {
+        "acquisition": "synthetic",
+        "acquisition_id": "baseline-A",
+        "input_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5"
+      }
+    },
+    {
+      "lecture_id": "A",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "candidate_id": "baseline-p3",
+      "system": "baseline",
+      "run_id": "baseline-fiction",
+      "item_id": "baseline-p3",
+      "generation_id": "baseline-A",
+      "content": {
+        "kind": "diagnose",
+        "question": "Which step is erroneous?",
+        "reference_answer": "Step two; subtract the same quantity on both sides.",
+        "stimulus": "x+1=3; x=3+1; x=4"
+      },
+      "content_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "provenance": {
+        "acquisition": "synthetic",
+        "acquisition_id": "baseline-A",
+        "input_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5"
+      }
+    },
+    {
+      "lecture_id": "A",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "candidate_id": "baseline-p4",
+      "system": "baseline",
+      "run_id": "baseline-fiction",
+      "item_id": "baseline-p4",
+      "generation_id": "baseline-A",
+      "content": {
+        "kind": "diagnose",
+        "question": "Which step is erroneous?",
+        "reference_answer": "Step two; subtract the same quantity on both sides.",
+        "stimulus": "x+1=3; x=3+1; x=4"
+      },
+      "content_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "provenance": {
+        "acquisition": "synthetic",
+        "acquisition_id": "baseline-A",
+        "input_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5"
+      }
+    },
+    {
+      "lecture_id": "B",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "candidate_id": "baseline-p5",
+      "system": "baseline",
+      "run_id": "baseline-fiction",
+      "item_id": "baseline-p5",
+      "generation_id": "baseline-B",
+      "content": {
+        "kind": "diagnose",
+        "question": "Which step is erroneous?",
+        "reference_answer": "Step two; subtract the same quantity on both sides.",
+        "stimulus": "x+1=3; x=3+1; x=4"
+      },
+      "content_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "provenance": {
+        "acquisition": "synthetic",
+        "acquisition_id": "baseline-B",
+        "input_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5"
+      }
+    },
+    {
+      "lecture_id": "B",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "candidate_id": "baseline-p6",
+      "system": "baseline",
+      "run_id": "baseline-fiction",
+      "item_id": "baseline-p6",
+      "generation_id": "baseline-B",
+      "content": {
+        "kind": "diagnose",
+        "question": "Which step is erroneous?",
+        "reference_answer": "Step two; subtract the same quantity on both sides.",
+        "stimulus": "x+1=3; x=3+1; x=4"
+      },
+      "content_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "provenance": {
+        "acquisition": "synthetic",
+        "acquisition_id": "baseline-B",
+        "input_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5"
+      }
+    },
+    {
+      "lecture_id": "B",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "candidate_id": "baseline-p7",
+      "system": "baseline",
+      "run_id": "baseline-fiction",
+      "item_id": "baseline-p7",
+      "generation_id": "baseline-B",
+      "content": {
+        "kind": "diagnose",
+        "question": "Which step is erroneous?",
+        "reference_answer": "Step two; subtract the same quantity on both sides.",
+        "stimulus": "x+1=3; x=3+1; x=4"
+      },
+      "content_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "provenance": {
+        "acquisition": "synthetic",
+        "acquisition_id": "baseline-B",
+        "input_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5"
+      }
+    },
+    {
+      "lecture_id": "A",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "candidate_id": "slidemate-p1",
+      "system": "slidemate",
+      "run_id": "slidemate-fiction",
+      "item_id": "slidemate-p1",
+      "generation_id": "slidemate-A",
+      "content": {
+        "kind": "diagnose",
+        "question": "Which step is erroneous?",
+        "reference_answer": "Step two; subtract the same quantity on both sides.",
+        "stimulus": "x+1=3; x=3+1; x=4"
+      },
+      "content_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "provenance": {
+        "acquisition": "synthetic",
+        "acquisition_id": "slidemate-A",
+        "input_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5"
+      }
+    },
+    {
+      "lecture_id": "A",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "candidate_id": "slidemate-p2",
+      "system": "slidemate",
+      "run_id": "slidemate-fiction",
+      "item_id": "slidemate-p2",
+      "generation_id": "slidemate-A",
+      "content": {
+        "kind": "diagnose",
+        "question": "Which step is erroneous?",
+        "reference_answer": "Step two; subtract the same quantity on both sides.",
+        "stimulus": "x+1=3; x=3+1; x=4"
+      },
+      "content_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "provenance": {
+        "acquisition": "synthetic",
+        "acquisition_id": "slidemate-A",
+        "input_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5"
+      }
+    },
+    {
+      "lecture_id": "A",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "candidate_id": "slidemate-p3",
+      "system": "slidemate",
+      "run_id": "slidemate-fiction",
+      "item_id": "slidemate-p3",
+      "generation_id": "slidemate-A",
+      "content": {
+        "kind": "diagnose",
+        "question": "Which step is erroneous?",
+        "reference_answer": "Step two; subtract the same quantity on both sides.",
+        "stimulus": "x+1=3; x=3+1; x=4"
+      },
+      "content_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "provenance": {
+        "acquisition": "synthetic",
+        "acquisition_id": "slidemate-A",
+        "input_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5"
+      }
+    },
+    {
+      "lecture_id": "A",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "candidate_id": "slidemate-p4",
+      "system": "slidemate",
+      "run_id": "slidemate-fiction",
+      "item_id": "slidemate-p4",
+      "generation_id": "slidemate-A",
+      "content": {
+        "kind": "diagnose",
+        "question": "Which step is erroneous?",
+        "reference_answer": "Step two; subtract the same quantity on both sides.",
+        "stimulus": "x+1=3; x=3+1; x=4"
+      },
+      "content_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "provenance": {
+        "acquisition": "synthetic",
+        "acquisition_id": "slidemate-A",
+        "input_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5"
+      }
+    },
+    {
+      "lecture_id": "B",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "candidate_id": "slidemate-p5",
+      "system": "slidemate",
+      "run_id": "slidemate-fiction",
+      "item_id": "slidemate-p5",
+      "generation_id": "slidemate-B",
+      "content": {
+        "kind": "diagnose",
+        "question": "Which step is erroneous?",
+        "reference_answer": "Step two; subtract the same quantity on both sides.",
+        "stimulus": "x+1=3; x=3+1; x=4"
+      },
+      "content_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "provenance": {
+        "acquisition": "synthetic",
+        "acquisition_id": "slidemate-B",
+        "input_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5"
+      }
+    },
+    {
+      "lecture_id": "B",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "candidate_id": "slidemate-p6",
+      "system": "slidemate",
+      "run_id": "slidemate-fiction",
+      "item_id": "slidemate-p6",
+      "generation_id": "slidemate-B",
+      "content": {
+        "kind": "diagnose",
+        "question": "Which step is erroneous?",
+        "reference_answer": "Step two; subtract the same quantity on both sides.",
+        "stimulus": "x+1=3; x=3+1; x=4"
+      },
+      "content_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "provenance": {
+        "acquisition": "synthetic",
+        "acquisition_id": "slidemate-B",
+        "input_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5"
+      }
+    },
+    {
+      "lecture_id": "B",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "candidate_id": "slidemate-p7",
+      "system": "slidemate",
+      "run_id": "slidemate-fiction",
+      "item_id": "slidemate-p7",
+      "generation_id": "slidemate-B",
+      "content": {
+        "kind": "diagnose",
+        "question": "Which step is erroneous?",
+        "reference_answer": "Step two; subtract the same quantity on both sides.",
+        "stimulus": "x+1=3; x=3+1; x=4"
+      },
+      "content_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+      "provenance": {
+        "acquisition": "synthetic",
+        "acquisition_id": "slidemate-B",
+        "input_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5"
+      }
+    }
+  ],
+  "mappings": [
+    {
+      "candidate_id": "baseline-p1",
+      "concept_id": "c1",
+      "goal_id": "g1",
+      "mapper": "synthetic-author",
+      "reviewer": "fixture-review",
+      "eligible": true,
+      "reasons": []
+    },
+    {
+      "candidate_id": "baseline-p2",
+      "concept_id": "c2",
+      "goal_id": "g2",
+      "mapper": "synthetic-author",
+      "reviewer": "fixture-review",
+      "eligible": true,
+      "reasons": []
+    },
+    {
+      "candidate_id": "baseline-p3",
+      "concept_id": "c3",
+      "goal_id": "g3",
+      "mapper": "synthetic-author",
+      "reviewer": "fixture-review",
+      "eligible": true,
+      "reasons": []
+    },
+    {
+      "candidate_id": "baseline-p4",
+      "concept_id": "c4",
+      "goal_id": "g4",
+      "mapper": "synthetic-author",
+      "reviewer": "fixture-review",
+      "eligible": true,
+      "reasons": []
+    },
+    {
+      "candidate_id": "baseline-p5",
+      "concept_id": "c5",
+      "goal_id": "g5",
+      "mapper": "synthetic-author",
+      "reviewer": "fixture-review",
+      "eligible": true,
+      "reasons": []
+    },
+    {
+      "candidate_id": "baseline-p6",
+      "concept_id": "c6",
+      "goal_id": "g6",
+      "mapper": "synthetic-author",
+      "reviewer": "fixture-review",
+      "eligible": true,
+      "reasons": []
+    },
+    {
+      "candidate_id": "baseline-p7",
+      "concept_id": "c7",
+      "goal_id": "g7",
+      "mapper": "synthetic-author",
+      "reviewer": "fixture-review",
+      "eligible": true,
+      "reasons": []
+    },
+    {
+      "candidate_id": "slidemate-p1",
+      "concept_id": "c1",
+      "goal_id": "g1",
+      "mapper": "synthetic-author",
+      "reviewer": "fixture-review",
+      "eligible": true,
+      "reasons": []
+    },
+    {
+      "candidate_id": "slidemate-p2",
+      "concept_id": "c2",
+      "goal_id": "g2",
+      "mapper": "synthetic-author",
+      "reviewer": "fixture-review",
+      "eligible": true,
+      "reasons": []
+    },
+    {
+      "candidate_id": "slidemate-p3",
+      "concept_id": "c3",
+      "goal_id": "g3",
+      "mapper": "synthetic-author",
+      "reviewer": "fixture-review",
+      "eligible": true,
+      "reasons": []
+    },
+    {
+      "candidate_id": "slidemate-p4",
+      "concept_id": "c4",
+      "goal_id": "g4",
+      "mapper": "synthetic-author",
+      "reviewer": "fixture-review",
+      "eligible": true,
+      "reasons": []
+    },
+    {
+      "candidate_id": "slidemate-p5",
+      "concept_id": "c5",
+      "goal_id": "g5",
+      "mapper": "synthetic-author",
+      "reviewer": "fixture-review",
+      "eligible": true,
+      "reasons": []
+    },
+    {
+      "candidate_id": "slidemate-p6",
+      "concept_id": "c6",
+      "goal_id": "g6",
+      "mapper": "synthetic-author",
+      "reviewer": "fixture-review",
+      "eligible": true,
+      "reasons": []
+    },
+    {
+      "candidate_id": "slidemate-p7",
+      "concept_id": "c7",
+      "goal_id": "g7",
+      "mapper": "synthetic-author",
+      "reviewer": "fixture-review",
+      "eligible": true,
+      "reasons": []
+    }
+  ],
+  "pairs": [
+    {
+      "lecture_id": "A",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "concept_id": "c1",
+      "goal_id": "g1",
+      "concept": "Fictional concept 1",
+      "goal": "Identify the erroneous algebra step",
+      "context": "Checked fictional evidence: adding the same quantity preserves equality.",
+      "a": {
+        "lecture_id": "A",
+        "revision": "fiction-v1",
+        "language": "en",
+        "replicate": "1",
+        "candidate_id": "slidemate-p1",
+        "system": "slidemate",
+        "run_id": "slidemate-fiction",
+        "item_id": "slidemate-p1",
+        "generation_id": "slidemate-A",
+        "content": {
+          "kind": "diagnose",
+          "question": "Which step is erroneous?",
+          "reference_answer": "Step two; subtract the same quantity on both sides.",
+          "stimulus": "x+1=3; x=3+1; x=4"
+        },
+        "content_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+        "provenance": {
+          "acquisition": "synthetic",
+          "acquisition_id": "slidemate-A",
+          "input_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5"
+        }
+      },
+      "b": {
+        "lecture_id": "A",
+        "revision": "fiction-v1",
+        "language": "en",
+        "replicate": "1",
+        "candidate_id": "baseline-p1",
+        "system": "baseline",
+        "run_id": "baseline-fiction",
+        "item_id": "baseline-p1",
+        "generation_id": "baseline-A",
+        "content": {
+          "kind": "diagnose",
+          "question": "Which step is erroneous?",
+          "reference_answer": "Step two; subtract the same quantity on both sides.",
+          "stimulus": "x+1=3; x=3+1; x=4"
+        },
+        "content_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+        "provenance": {
+          "acquisition": "synthetic",
+          "acquisition_id": "baseline-A",
+          "input_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5"
+        }
+      },
+      "opponent": "baseline",
+      "context_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5",
+      "selection_seed": 7,
+      "pair_id": "1df324ba504d84201488c67ee29d7afedeccd7d040fe98ae904b3ce049c0da2b"
+    },
+    {
+      "lecture_id": "A",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "concept_id": "c2",
+      "goal_id": "g2",
+      "concept": "Fictional concept 2",
+      "goal": "Identify the erroneous algebra step",
+      "context": "Checked fictional evidence: adding the same quantity preserves equality.",
+      "a": {
+        "lecture_id": "A",
+        "revision": "fiction-v1",
+        "language": "en",
+        "replicate": "1",
+        "candidate_id": "slidemate-p2",
+        "system": "slidemate",
+        "run_id": "slidemate-fiction",
+        "item_id": "slidemate-p2",
+        "generation_id": "slidemate-A",
+        "content": {
+          "kind": "diagnose",
+          "question": "Which step is erroneous?",
+          "reference_answer": "Step two; subtract the same quantity on both sides.",
+          "stimulus": "x+1=3; x=3+1; x=4"
+        },
+        "content_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+        "provenance": {
+          "acquisition": "synthetic",
+          "acquisition_id": "slidemate-A",
+          "input_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5"
+        }
+      },
+      "b": {
+        "lecture_id": "A",
+        "revision": "fiction-v1",
+        "language": "en",
+        "replicate": "1",
+        "candidate_id": "baseline-p2",
+        "system": "baseline",
+        "run_id": "baseline-fiction",
+        "item_id": "baseline-p2",
+        "generation_id": "baseline-A",
+        "content": {
+          "kind": "diagnose",
+          "question": "Which step is erroneous?",
+          "reference_answer": "Step two; subtract the same quantity on both sides.",
+          "stimulus": "x+1=3; x=3+1; x=4"
+        },
+        "content_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+        "provenance": {
+          "acquisition": "synthetic",
+          "acquisition_id": "baseline-A",
+          "input_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5"
+        }
+      },
+      "opponent": "baseline",
+      "context_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5",
+      "selection_seed": 7,
+      "pair_id": "bbf2d56afa88c3116ec641bacb17d5c2e74a054b5fb884fa5751d2f7221f7552"
+    },
+    {
+      "lecture_id": "A",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "concept_id": "c3",
+      "goal_id": "g3",
+      "concept": "Fictional concept 3",
+      "goal": "Identify the erroneous algebra step",
+      "context": "Checked fictional evidence: adding the same quantity preserves equality.",
+      "a": {
+        "lecture_id": "A",
+        "revision": "fiction-v1",
+        "language": "en",
+        "replicate": "1",
+        "candidate_id": "slidemate-p3",
+        "system": "slidemate",
+        "run_id": "slidemate-fiction",
+        "item_id": "slidemate-p3",
+        "generation_id": "slidemate-A",
+        "content": {
+          "kind": "diagnose",
+          "question": "Which step is erroneous?",
+          "reference_answer": "Step two; subtract the same quantity on both sides.",
+          "stimulus": "x+1=3; x=3+1; x=4"
+        },
+        "content_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+        "provenance": {
+          "acquisition": "synthetic",
+          "acquisition_id": "slidemate-A",
+          "input_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5"
+        }
+      },
+      "b": {
+        "lecture_id": "A",
+        "revision": "fiction-v1",
+        "language": "en",
+        "replicate": "1",
+        "candidate_id": "baseline-p3",
+        "system": "baseline",
+        "run_id": "baseline-fiction",
+        "item_id": "baseline-p3",
+        "generation_id": "baseline-A",
+        "content": {
+          "kind": "diagnose",
+          "question": "Which step is erroneous?",
+          "reference_answer": "Step two; subtract the same quantity on both sides.",
+          "stimulus": "x+1=3; x=3+1; x=4"
+        },
+        "content_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+        "provenance": {
+          "acquisition": "synthetic",
+          "acquisition_id": "baseline-A",
+          "input_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5"
+        }
+      },
+      "opponent": "baseline",
+      "context_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5",
+      "selection_seed": 7,
+      "pair_id": "09958284cd8db0bf381052facc27f828024993f8bfe21442ae9d662660f37106"
+    },
+    {
+      "lecture_id": "A",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "concept_id": "c4",
+      "goal_id": "g4",
+      "concept": "Fictional concept 4",
+      "goal": "Identify the erroneous algebra step",
+      "context": "Checked fictional evidence: adding the same quantity preserves equality.",
+      "a": {
+        "lecture_id": "A",
+        "revision": "fiction-v1",
+        "language": "en",
+        "replicate": "1",
+        "candidate_id": "slidemate-p4",
+        "system": "slidemate",
+        "run_id": "slidemate-fiction",
+        "item_id": "slidemate-p4",
+        "generation_id": "slidemate-A",
+        "content": {
+          "kind": "diagnose",
+          "question": "Which step is erroneous?",
+          "reference_answer": "Step two; subtract the same quantity on both sides.",
+          "stimulus": "x+1=3; x=3+1; x=4"
+        },
+        "content_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+        "provenance": {
+          "acquisition": "synthetic",
+          "acquisition_id": "slidemate-A",
+          "input_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5"
+        }
+      },
+      "b": {
+        "lecture_id": "A",
+        "revision": "fiction-v1",
+        "language": "en",
+        "replicate": "1",
+        "candidate_id": "baseline-p4",
+        "system": "baseline",
+        "run_id": "baseline-fiction",
+        "item_id": "baseline-p4",
+        "generation_id": "baseline-A",
+        "content": {
+          "kind": "diagnose",
+          "question": "Which step is erroneous?",
+          "reference_answer": "Step two; subtract the same quantity on both sides.",
+          "stimulus": "x+1=3; x=3+1; x=4"
+        },
+        "content_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+        "provenance": {
+          "acquisition": "synthetic",
+          "acquisition_id": "baseline-A",
+          "input_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5"
+        }
+      },
+      "opponent": "baseline",
+      "context_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5",
+      "selection_seed": 7,
+      "pair_id": "9e278747f286117b7ac3c003f00b400b7fddadce7748c0ea6348261a13630818"
+    },
+    {
+      "lecture_id": "B",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "concept_id": "c5",
+      "goal_id": "g5",
+      "concept": "Fictional concept 5",
+      "goal": "Identify the erroneous algebra step",
+      "context": "Checked fictional evidence: adding the same quantity preserves equality.",
+      "a": {
+        "lecture_id": "B",
+        "revision": "fiction-v1",
+        "language": "en",
+        "replicate": "1",
+        "candidate_id": "slidemate-p5",
+        "system": "slidemate",
+        "run_id": "slidemate-fiction",
+        "item_id": "slidemate-p5",
+        "generation_id": "slidemate-B",
+        "content": {
+          "kind": "diagnose",
+          "question": "Which step is erroneous?",
+          "reference_answer": "Step two; subtract the same quantity on both sides.",
+          "stimulus": "x+1=3; x=3+1; x=4"
+        },
+        "content_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+        "provenance": {
+          "acquisition": "synthetic",
+          "acquisition_id": "slidemate-B",
+          "input_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5"
+        }
+      },
+      "b": {
+        "lecture_id": "B",
+        "revision": "fiction-v1",
+        "language": "en",
+        "replicate": "1",
+        "candidate_id": "baseline-p5",
+        "system": "baseline",
+        "run_id": "baseline-fiction",
+        "item_id": "baseline-p5",
+        "generation_id": "baseline-B",
+        "content": {
+          "kind": "diagnose",
+          "question": "Which step is erroneous?",
+          "reference_answer": "Step two; subtract the same quantity on both sides.",
+          "stimulus": "x+1=3; x=3+1; x=4"
+        },
+        "content_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+        "provenance": {
+          "acquisition": "synthetic",
+          "acquisition_id": "baseline-B",
+          "input_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5"
+        }
+      },
+      "opponent": "baseline",
+      "context_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5",
+      "selection_seed": 7,
+      "pair_id": "062db2954177a6914deb75648edb1ffda73792da6ab0ced34e7fe79b5144b0c1"
+    },
+    {
+      "lecture_id": "B",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "concept_id": "c6",
+      "goal_id": "g6",
+      "concept": "Fictional concept 6",
+      "goal": "Identify the erroneous algebra step",
+      "context": "Checked fictional evidence: adding the same quantity preserves equality.",
+      "a": {
+        "lecture_id": "B",
+        "revision": "fiction-v1",
+        "language": "en",
+        "replicate": "1",
+        "candidate_id": "slidemate-p6",
+        "system": "slidemate",
+        "run_id": "slidemate-fiction",
+        "item_id": "slidemate-p6",
+        "generation_id": "slidemate-B",
+        "content": {
+          "kind": "diagnose",
+          "question": "Which step is erroneous?",
+          "reference_answer": "Step two; subtract the same quantity on both sides.",
+          "stimulus": "x+1=3; x=3+1; x=4"
+        },
+        "content_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+        "provenance": {
+          "acquisition": "synthetic",
+          "acquisition_id": "slidemate-B",
+          "input_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5"
+        }
+      },
+      "b": {
+        "lecture_id": "B",
+        "revision": "fiction-v1",
+        "language": "en",
+        "replicate": "1",
+        "candidate_id": "baseline-p6",
+        "system": "baseline",
+        "run_id": "baseline-fiction",
+        "item_id": "baseline-p6",
+        "generation_id": "baseline-B",
+        "content": {
+          "kind": "diagnose",
+          "question": "Which step is erroneous?",
+          "reference_answer": "Step two; subtract the same quantity on both sides.",
+          "stimulus": "x+1=3; x=3+1; x=4"
+        },
+        "content_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+        "provenance": {
+          "acquisition": "synthetic",
+          "acquisition_id": "baseline-B",
+          "input_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5"
+        }
+      },
+      "opponent": "baseline",
+      "context_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5",
+      "selection_seed": 7,
+      "pair_id": "5bcad462f875ab79a8bd04fad4ca19d71909e8ce72e19c392ab8a02c7f24e3e7"
+    },
+    {
+      "lecture_id": "B",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "concept_id": "c7",
+      "goal_id": "g7",
+      "concept": "Fictional concept 7",
+      "goal": "Identify the erroneous algebra step",
+      "context": "Checked fictional evidence: adding the same quantity preserves equality.",
+      "a": {
+        "lecture_id": "B",
+        "revision": "fiction-v1",
+        "language": "en",
+        "replicate": "1",
+        "candidate_id": "slidemate-p7",
+        "system": "slidemate",
+        "run_id": "slidemate-fiction",
+        "item_id": "slidemate-p7",
+        "generation_id": "slidemate-B",
+        "content": {
+          "kind": "diagnose",
+          "question": "Which step is erroneous?",
+          "reference_answer": "Step two; subtract the same quantity on both sides.",
+          "stimulus": "x+1=3; x=3+1; x=4"
+        },
+        "content_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+        "provenance": {
+          "acquisition": "synthetic",
+          "acquisition_id": "slidemate-B",
+          "input_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5"
+        }
+      },
+      "b": {
+        "lecture_id": "B",
+        "revision": "fiction-v1",
+        "language": "en",
+        "replicate": "1",
+        "candidate_id": "baseline-p7",
+        "system": "baseline",
+        "run_id": "baseline-fiction",
+        "item_id": "baseline-p7",
+        "generation_id": "baseline-B",
+        "content": {
+          "kind": "diagnose",
+          "question": "Which step is erroneous?",
+          "reference_answer": "Step two; subtract the same quantity on both sides.",
+          "stimulus": "x+1=3; x=3+1; x=4"
+        },
+        "content_hash": "a8b729ec926cd8cad81164ce1256408133500c767b3ef88a980b7d36134201a0",
+        "provenance": {
+          "acquisition": "synthetic",
+          "acquisition_id": "baseline-B",
+          "input_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5"
+        }
+      },
+      "opponent": "baseline",
+      "context_hash": "893503c23ee2d36048c19b4146dd9206e7e42458feac671e4d73b4b34504e7e5",
+      "selection_seed": 7,
+      "pair_id": "9abc6d8218ecbf593bbdd709dde33140f99638b74c035e1d881fe09b4c5aa37e"
+    }
+  ],
+  "coverage": [
+    {
+      "lecture_id": "A",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "concept_id": "c1",
+      "goal_id": "g1",
+      "system": "baseline",
+      "requested_slots": 1,
+      "generation_calls": 0,
+      "generation_failures": 0,
+      "returned": 1,
+      "eligible": 1,
+      "ineligible": 0,
+      "retained": 1,
+      "cap_exclusions": 0
+    },
+    {
+      "lecture_id": "A",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "concept_id": "c1",
+      "goal_id": "g1",
+      "system": "slidemate",
+      "requested_slots": 1,
+      "generation_calls": 0,
+      "generation_failures": 0,
+      "returned": 1,
+      "eligible": 1,
+      "ineligible": 0,
+      "retained": 1,
+      "cap_exclusions": 0
+    },
+    {
+      "lecture_id": "A",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "concept_id": "c2",
+      "goal_id": "g2",
+      "system": "baseline",
+      "requested_slots": 1,
+      "generation_calls": 0,
+      "generation_failures": 0,
+      "returned": 1,
+      "eligible": 1,
+      "ineligible": 0,
+      "retained": 1,
+      "cap_exclusions": 0
+    },
+    {
+      "lecture_id": "A",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "concept_id": "c2",
+      "goal_id": "g2",
+      "system": "slidemate",
+      "requested_slots": 1,
+      "generation_calls": 0,
+      "generation_failures": 0,
+      "returned": 1,
+      "eligible": 1,
+      "ineligible": 0,
+      "retained": 1,
+      "cap_exclusions": 0
+    },
+    {
+      "lecture_id": "A",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "concept_id": "c3",
+      "goal_id": "g3",
+      "system": "baseline",
+      "requested_slots": 1,
+      "generation_calls": 0,
+      "generation_failures": 0,
+      "returned": 1,
+      "eligible": 1,
+      "ineligible": 0,
+      "retained": 1,
+      "cap_exclusions": 0
+    },
+    {
+      "lecture_id": "A",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "concept_id": "c3",
+      "goal_id": "g3",
+      "system": "slidemate",
+      "requested_slots": 1,
+      "generation_calls": 0,
+      "generation_failures": 0,
+      "returned": 1,
+      "eligible": 1,
+      "ineligible": 0,
+      "retained": 1,
+      "cap_exclusions": 0
+    },
+    {
+      "lecture_id": "A",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "concept_id": "c4",
+      "goal_id": "g4",
+      "system": "baseline",
+      "requested_slots": 1,
+      "generation_calls": 0,
+      "generation_failures": 0,
+      "returned": 1,
+      "eligible": 1,
+      "ineligible": 0,
+      "retained": 1,
+      "cap_exclusions": 0
+    },
+    {
+      "lecture_id": "A",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "concept_id": "c4",
+      "goal_id": "g4",
+      "system": "slidemate",
+      "requested_slots": 1,
+      "generation_calls": 0,
+      "generation_failures": 0,
+      "returned": 1,
+      "eligible": 1,
+      "ineligible": 0,
+      "retained": 1,
+      "cap_exclusions": 0
+    },
+    {
+      "lecture_id": "B",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "concept_id": "c5",
+      "goal_id": "g5",
+      "system": "baseline",
+      "requested_slots": 1,
+      "generation_calls": 0,
+      "generation_failures": 0,
+      "returned": 1,
+      "eligible": 1,
+      "ineligible": 0,
+      "retained": 1,
+      "cap_exclusions": 0
+    },
+    {
+      "lecture_id": "B",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "concept_id": "c5",
+      "goal_id": "g5",
+      "system": "slidemate",
+      "requested_slots": 1,
+      "generation_calls": 0,
+      "generation_failures": 0,
+      "returned": 1,
+      "eligible": 1,
+      "ineligible": 0,
+      "retained": 1,
+      "cap_exclusions": 0
+    },
+    {
+      "lecture_id": "B",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "concept_id": "c6",
+      "goal_id": "g6",
+      "system": "baseline",
+      "requested_slots": 1,
+      "generation_calls": 0,
+      "generation_failures": 0,
+      "returned": 1,
+      "eligible": 1,
+      "ineligible": 0,
+      "retained": 1,
+      "cap_exclusions": 0
+    },
+    {
+      "lecture_id": "B",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "concept_id": "c6",
+      "goal_id": "g6",
+      "system": "slidemate",
+      "requested_slots": 1,
+      "generation_calls": 0,
+      "generation_failures": 0,
+      "returned": 1,
+      "eligible": 1,
+      "ineligible": 0,
+      "retained": 1,
+      "cap_exclusions": 0
+    },
+    {
+      "lecture_id": "B",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "concept_id": "c7",
+      "goal_id": "g7",
+      "system": "baseline",
+      "requested_slots": 1,
+      "generation_calls": 0,
+      "generation_failures": 0,
+      "returned": 1,
+      "eligible": 1,
+      "ineligible": 0,
+      "retained": 1,
+      "cap_exclusions": 0
+    },
+    {
+      "lecture_id": "B",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "concept_id": "c7",
+      "goal_id": "g7",
+      "system": "slidemate",
+      "requested_slots": 1,
+      "generation_calls": 0,
+      "generation_failures": 0,
+      "returned": 1,
+      "eligible": 1,
+      "ineligible": 0,
+      "retained": 1,
+      "cap_exclusions": 0
+    },
+    {
+      "lecture_id": "A",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "concept_id": "c1",
+      "goal_id": "g1",
+      "system": "slidemate",
+      "opponent": "baseline",
+      "matched": 1,
+      "unmatched": 0
+    },
+    {
+      "lecture_id": "A",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "concept_id": "c1",
+      "goal_id": "g1",
+      "system": "baseline",
+      "opponent": "baseline",
+      "matched": 1,
+      "unmatched": 0
+    },
+    {
+      "lecture_id": "A",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "concept_id": "c2",
+      "goal_id": "g2",
+      "system": "slidemate",
+      "opponent": "baseline",
+      "matched": 1,
+      "unmatched": 0
+    },
+    {
+      "lecture_id": "A",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "concept_id": "c2",
+      "goal_id": "g2",
+      "system": "baseline",
+      "opponent": "baseline",
+      "matched": 1,
+      "unmatched": 0
+    },
+    {
+      "lecture_id": "A",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "concept_id": "c3",
+      "goal_id": "g3",
+      "system": "slidemate",
+      "opponent": "baseline",
+      "matched": 1,
+      "unmatched": 0
+    },
+    {
+      "lecture_id": "A",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "concept_id": "c3",
+      "goal_id": "g3",
+      "system": "baseline",
+      "opponent": "baseline",
+      "matched": 1,
+      "unmatched": 0
+    },
+    {
+      "lecture_id": "A",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "concept_id": "c4",
+      "goal_id": "g4",
+      "system": "slidemate",
+      "opponent": "baseline",
+      "matched": 1,
+      "unmatched": 0
+    },
+    {
+      "lecture_id": "A",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "concept_id": "c4",
+      "goal_id": "g4",
+      "system": "baseline",
+      "opponent": "baseline",
+      "matched": 1,
+      "unmatched": 0
+    },
+    {
+      "lecture_id": "B",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "concept_id": "c5",
+      "goal_id": "g5",
+      "system": "slidemate",
+      "opponent": "baseline",
+      "matched": 1,
+      "unmatched": 0
+    },
+    {
+      "lecture_id": "B",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "concept_id": "c5",
+      "goal_id": "g5",
+      "system": "baseline",
+      "opponent": "baseline",
+      "matched": 1,
+      "unmatched": 0
+    },
+    {
+      "lecture_id": "B",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "concept_id": "c6",
+      "goal_id": "g6",
+      "system": "slidemate",
+      "opponent": "baseline",
+      "matched": 1,
+      "unmatched": 0
+    },
+    {
+      "lecture_id": "B",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "concept_id": "c6",
+      "goal_id": "g6",
+      "system": "baseline",
+      "opponent": "baseline",
+      "matched": 1,
+      "unmatched": 0
+    },
+    {
+      "lecture_id": "B",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "concept_id": "c7",
+      "goal_id": "g7",
+      "system": "slidemate",
+      "opponent": "baseline",
+      "matched": 1,
+      "unmatched": 0
+    },
+    {
+      "lecture_id": "B",
+      "revision": "fiction-v1",
+      "language": "en",
+      "replicate": "1",
+      "concept_id": "c7",
+      "goal_id": "g7",
+      "system": "baseline",
+      "opponent": "baseline",
+      "matched": 1,
+      "unmatched": 0
+    }
+  ],
+  "generation_comparability": {
+    "status": "declared_only",
+    "missing_controls": [],
+    "missing_requested_slot_strata": [],
+    "missing_candidate_input_hashes": [],
+    "reason": "Declarations do not certify generation execution or comparable opportunity; research review required."
+  },
+  "manifest_hash": "909e3ea0ce4c93477e44253b7fd082eb982fcf7f0a4f2b1c68b8b3c60ce0e6ab"
+}

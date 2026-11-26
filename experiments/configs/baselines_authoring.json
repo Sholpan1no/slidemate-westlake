@@ -1,6 +1,6 @@
 {
   "name": "baselines_authoring",
-  "description": "Question-generation baselines with the same model: Plain LLM, Bloom-CoT, Auto-Slides + prompt (archived), NotebookLM (archived).",
+  "description": "Question-generation baselines: Plain LLM and Bloom-CoT use the shared model; NotebookLM is imported from archived outputs. Auto-Slides is an auxiliary slide tool, not a question-generation baseline.",
   "pipeline": "baseline_authoring",
   "lectures": [
     "${SLIDEMATE_DATA:-../../data}/lectures/*"
@@ -36,7 +36,6 @@
   "baselines": [
     "plain_llm",
     "bloom_cot",
-    "autoslides_prompt",
     "notebooklm"
   ],
   "simulate": {

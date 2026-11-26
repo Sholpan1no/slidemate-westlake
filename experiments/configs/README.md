@@ -9,7 +9,7 @@ Each JSON file is one experiment of the paper. Paths are relative to this direct
 | `authoring_full.json` | SlideMate authoring | question bank for every lecture, 10 seeds |
 | `authoring_multimodal.json` | authoring with and without slide images | effect of multimodal input (vision provider) |
 | `authoring_ablation.json` | authoring under the five authoring ablations | −Critic, −Bloom, −Open, −Catalog, −Evidence |
-| `baselines_authoring.json` | Plain LLM, Bloom-CoT, Auto-Slides + prompt, NotebookLM import | question-generation baselines |
+| `baselines_authoring.json` | Plain LLM, Bloom-CoT, NotebookLM import | question-generation baselines; Auto-Slides is an auxiliary slide tool |
 | `judge_authoring.json` | LLM judge over a finished authoring run (`input`) | coverage, claims, Bloom, ratings, pairwise |
 | `judge_sanity.json` | planted-defect checks of the judge on a finished run (`input`) | the judge's hit rate per metric kind, no annotation needed |
 | `simulate_tutoring.json` | simulated students under SlideMate, practice ablations, controls and tutoring baselines | g_ret, g_tr, detection, leakage |

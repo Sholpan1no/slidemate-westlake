@@ -1,0 +1,87 @@
+{
+  "schema_version": "slidemate.release.freeze.v1",
+  "freeze_id": "slidemate-v5-2026-11-26",
+  "config": "experiments/configs/pilot_slidemate_ten_v5.json",
+  "files_sha256": {
+    "experiments/configs/pilot_slidemate_ten_v5.json": "996e9d40d300512b9318e6063e389f92797ad641d8e8732bef57cd2fb6efdc93",
+    "src/slidemate/core/prompts/curator.v4.txt": "1da498f9839d9c6fa688c2d1be67e0cfdc98b11cf1d08aa018c28946da8944c0",
+    "src/slidemate/core/prompts/questioner.v6.txt": "cece9fccda9f36a891d618ba71706b5a258154240966d63babd4bffcfeadf14e",
+    "src/slidemate/core/prompts/critic.v6.txt": "4be1a1a2591d33c49a19b7392bb9ab976884f913f03a0a27a2d3bb3b9d93f033",
+    "src/slidemate/core/__init__.py": "248fd8cc3fc8e08e1c3d571109b06998a3be83b88b035a2f694e2da1e639c5aa",
+    "src/slidemate/core/agents/__init__.py": "fa45c19fa03c2970e2a86d43110b6e4867aa4a01c114305573c83bd7029ac6ba",
+    "src/slidemate/core/agents/assessor.py": "8ba528ed1eea47665857e8afe6324a665feb07394553c1c1e450f860b609af03",
+    "src/slidemate/core/agents/base.py": "ab4efc4d57e9371495e9605c45e8cd7ae8c108444623a47a542471d7348c2a2e",
+    "src/slidemate/core/agents/critic.py": "b554ceb881e7cacb487c8398bd4d89511e5612a5cd7f73f37bdf562fea122116",
+    "src/slidemate/core/agents/curator.py": "9259c96f9f77fc77fe86f0222221b42ac77f485726bf172f1ae74479bcd177cc",
+    "src/slidemate/core/agents/extractor.py": "c48b78aa17de3716cba121142e76f78b5223017eb271fa097c5cc12a47d6de36",
+    "src/slidemate/core/agents/questioner.py": "1eaa481e7fab95b4d57cb7e66e1962755b5a765e2dda5b67a9825e28478e7191",
+    "src/slidemate/core/agents/tutor.py": "f22b39dd6ddb8ed6d054bed9eaffb4803e044c39951c678a2390d906ef2fb9af",
+    "src/slidemate/core/coverage.py": "7bb9a4f435bc2f9ba822be6af62be78f843a56286e33cec569ef074485f51ac0",
+    "src/slidemate/core/errors.py": "fc6b07b5e25e5073a50751368b79d53aa9196da76072f249fd1ea1f98355ebd9",
+    "src/slidemate/core/images.py": "ac6552a4d5e311f3e2497f88c8670ffb4dd3055df0e5b55e4f53d543634a1c2b",
+    "src/slidemate/core/ingest/__init__.py": "1f78c0d174c258143677f8e12966e7c00a17379c37a4828a7be2ecba857d3990",
+    "src/slidemate/core/ingest/html.py": "939a858b94864d007155120e24ab2ee784a811c7304fe11cdacfc685511e77a7",
+    "src/slidemate/core/ingest/jsonl.py": "7bd958cfcce199d6a3fa8ceb072f4dbb40cbc2da49ac10470203d28f420bf59c",
+    "src/slidemate/core/ingest/pdf.py": "f8542b6c0f7dbd4141af7d2beb38a3004574a98ca3710114065ace670310dec0",
+    "src/slidemate/core/ingest/transcript.py": "d76e0cf8fd68890494731bf92bb27083200fee6bd40927fcf7eccfe1653afad7",
+    "src/slidemate/core/labels.py": "da7bf87f4e650f3d316d4857a127a70e6fc91b04e5205ca81f97c513433bb4e3",
+    "src/slidemate/core/pipelines/__init__.py": "b61655436ab7d7412b578498ff623e04df0151a8d65750c796b5aff223c391c2",
+    "src/slidemate/core/pipelines/authoring.py": "7434fcc4310fb882ccc784865cc0e707f79ca85c95acdccf4d44d2c01eab2fb1",
+    "src/slidemate/core/pipelines/budgeted.py": "248cd49ea198ffde03e2471c8241deaee6b9ded7f388e797d682d5d3d7fd0ce4",
+    "src/slidemate/core/pipelines/practice.py": "f4b9eb50e3c28a5acb2089edc3390e6baf3329b99a4a8b66091152d8a037cace",
+    "src/slidemate/core/policy.py": "e4e8518fa39ae89aa30130eb57e605809347aaf205cfb30569ab9fc9519499f1",
+    "src/slidemate/core/prompts/__init__.py": "0af120ed3ce4396db51d987aba5909dfb8ac1b1608b78ef4f24a1ad740cbff25",
+    "src/slidemate/core/types.py": "077f4b0eff3f3ea6d5a92b820a327afaa89d9ce024b3328eac1d1ff5e4a88b66",
+    "src/slidemate/core/validation.py": "d9e278169c5c3be7f74b7919d9bdfadb1f9f16c5c4b0371e0bf788bea7f578db",
+    "src/slidemate/llm/__init__.py": "688bdb7dc409323b5dc449afdfcb433f97e59e537e1ab333e7bc63bcec1bb17b",
+    "src/slidemate/llm/_http.py": "62db99661ac970d9402aca03a7c8e6525eb51560c62843a55ad1569d5fd01127",
+    "src/slidemate/llm/audited.py": "0df0e00e6bb43ae5c89235afd8eafc3d23fd056c1e63a4c3421b7bdbeea24e93",
+    "src/slidemate/llm/base.py": "85d7e2f4890a7030c77a1a8f48f42757c55f95dff6f402e78dae52142e7d715c",
+    "src/slidemate/llm/cache.py": "f15f48226f7a364b92075e17975b8174394e4c633dd3a274a849790c999387a1",
+    "src/slidemate/llm/factory.py": "778b24e2bec3f1a3a9f46e8e90eea4fe9953d702932f7c88fa431e0ea0992ea9",
+    "src/slidemate/llm/mock.py": "f283aba59ad27c047a2f1839690dc86b72bf5c05de3458c128fc2a8f4152e369",
+    "src/slidemate/llm/openai_compat.py": "4dd90e953b651de3eca12d5f1fc93a5f2be3f318f0db5656dca91ce96d67e138",
+    "src/slidemate/llm/recorder.py": "6b376641c8ded1137d5f472b939b4d37f938b7f596bb796e47611e2cbe8d9c0d",
+    "src/slidemate/llm/responses.py": "b969cd276add09df35e0c17f871a4db3d3937732e1a3483c33603d1280b5c75c",
+    "src/slidemate/llm/retry.py": "f5657b73df4408a244a7e3aaf0067ce9e6e3d3c2248fc16d65b1bc1c22359832",
+    "tools/pilot_slidemate_ten_v3.py": "f2ed0e1036a53739d12d2042595ae105a821a85ad53ba68b7d391c18fd4d8c9e",
+    "experiments/configs/atlantic_revolutions_inventory_v1.json": "071fd1619b841129353ac3afbc351bc2453ebfe0ce6ae90670eef58447698514"
+  },
+  "pilot_evidence": {
+    "local_directory": "artifacts/pilot-slidemate-ten-v5-03",
+    "manifest_sha256": "676a9181e7255cce64768b47b5e1f95f17bde7f56b524de7afdd47504977a6ae",
+    "status": "complete",
+    "counts": {
+      "ok": 10,
+      "flagged": 0,
+      "invalid": 0,
+      "error": 0
+    },
+    "raw_evidence_in_git": false
+  },
+  "review": {
+    "decision": "Freeze for fixed-input repeats and cross-domain validation; not final Table 1 evidence.",
+    "remaining_limitations": [
+      "Minor map-answer incompleteness",
+      "One misconception is not tested by its rubric",
+      "One Analyze label is weakly justified",
+      "One question is largely extractive",
+      "Coverage remains provisional and incomplete"
+    ],
+    "repeat_stability": "not yet established",
+    "baseline_superiority": "not established"
+  },
+  "change_policy": "Preserve these versioned prompts and configuration; use new versions for future behavioral changes.",
+  "validation": {
+    "research_tests": {
+      "command": "PYTHONPATH=src python -m pytest tests/core tests/llm tests/experiments tests/tools tests/models -q",
+      "passed": 384,
+      "subtests_passed": 41
+    },
+    "prompt_manifest": "verified",
+    "pilot_preflight": "passed",
+    "table1_20_lecture_preflight": "passed",
+    "release_boundaries": "passed",
+    "full_app_suite": "not verified in this environment: conda lacks argon2; separate system-Python discovery interrupted"
+  }
+}

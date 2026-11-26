@@ -97,6 +97,14 @@ class CriticTests(unittest.TestCase):
         self.assertFalse(verdict.passed)
         with self.assertRaises(ModelOutputError):
             critic.parse({'bloom_ok': 'yes', 'own_words_ok': True, 'diagnostic_ok': True, 'grounded_ok': True})
+        with self.assertRaises(ModelOutputError):
+            critic.parse({'bloom_ok': True, 'own_words_ok': True, 'diagnostic_ok': False,
+                          'grounded_ok': True, 'feedback': ''})
+        long_feedback = 'Specific revision guidance. ' * 120
+        verdict = critic.parse({'bloom_ok': True, 'own_words_ok': True, 'diagnostic_ok': False,
+                                'grounded_ok': False, 'feedback': long_feedback})
+        self.assertFalse(verdict.passed)
+        self.assertEqual(verdict.feedback, long_feedback.strip())
 
 
 class AssessorTests(unittest.TestCase):

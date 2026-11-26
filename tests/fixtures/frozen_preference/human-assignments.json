@@ -1,0 +1,66 @@
+[
+  {
+    "assignment_id": "human-p1",
+    "pair_id": "1df324ba504d84201488c67ee29d7afedeccd7d040fe98ae904b3ce049c0da2b",
+    "manifest_hash": "909e3ea0ce4c93477e44253b7fd082eb982fcf7f0a4f2b1c68b8b3c60ce0e6ab",
+    "role": "primary",
+    "rater_id": "synthetic-primary",
+    "order": "ab"
+  },
+  {
+    "assignment_id": "human-p2",
+    "pair_id": "bbf2d56afa88c3116ec641bacb17d5c2e74a054b5fb884fa5751d2f7221f7552",
+    "manifest_hash": "909e3ea0ce4c93477e44253b7fd082eb982fcf7f0a4f2b1c68b8b3c60ce0e6ab",
+    "role": "primary",
+    "rater_id": "synthetic-primary",
+    "order": "ab"
+  },
+  {
+    "assignment_id": "human-p3",
+    "pair_id": "09958284cd8db0bf381052facc27f828024993f8bfe21442ae9d662660f37106",
+    "manifest_hash": "909e3ea0ce4c93477e44253b7fd082eb982fcf7f0a4f2b1c68b8b3c60ce0e6ab",
+    "role": "primary",
+    "rater_id": "synthetic-primary",
+    "order": "ba"
+  },
+  {
+    "assignment_id": "human-p4",
+    "pair_id": "9e278747f286117b7ac3c003f00b400b7fddadce7748c0ea6348261a13630818",
+    "manifest_hash": "909e3ea0ce4c93477e44253b7fd082eb982fcf7f0a4f2b1c68b8b3c60ce0e6ab",
+    "role": "primary",
+    "rater_id": "synthetic-primary",
+    "order": "ab"
+  },
+  {
+    "assignment_id": "human-p5",
+    "pair_id": "062db2954177a6914deb75648edb1ffda73792da6ab0ced34e7fe79b5144b0c1",
+    "manifest_hash": "909e3ea0ce4c93477e44253b7fd082eb982fcf7f0a4f2b1c68b8b3c60ce0e6ab",
+    "role": "primary",
+    "rater_id": "synthetic-primary",
+    "order": "ba"
+  },
+  {
+    "assignment_id": "human-p6",
+    "pair_id": "5bcad462f875ab79a8bd04fad4ca19d71909e8ce72e19c392ab8a02c7f24e3e7",
+    "manifest_hash": "909e3ea0ce4c93477e44253b7fd082eb982fcf7f0a4f2b1c68b8b3c60ce0e6ab",
+    "role": "primary",
+    "rater_id": "synthetic-primary",
+    "order": "ab"
+  },
+  {
+    "assignment_id": "human-p7",
+    "pair_id": "9abc6d8218ecbf593bbdd709dde33140f99638b74c035e1d881fe09b4c5aa37e",
+    "manifest_hash": "909e3ea0ce4c93477e44253b7fd082eb982fcf7f0a4f2b1c68b8b3c60ce0e6ab",
+    "role": "primary",
+    "rater_id": "synthetic-primary",
+    "order": "ba"
+  },
+  {
+    "assignment_id": "overlap-p2",
+    "pair_id": "bbf2d56afa88c3116ec641bacb17d5c2e74a054b5fb884fa5751d2f7221f7552",
+    "manifest_hash": "909e3ea0ce4c93477e44253b7fd082eb982fcf7f0a4f2b1c68b8b3c60ce0e6ab",
+    "role": "overlap",
+    "rater_id": "synthetic-overlap",
+    "order": "ab"
+  }
+]

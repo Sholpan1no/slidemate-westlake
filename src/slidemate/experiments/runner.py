@@ -227,7 +227,11 @@ class Run:
                 ITEM_CONTEXT.reset(token)
             if on_unit:
                 on_unit(unit, self.counts)
-        status = 'complete' if not self.counts['failed'] else 'partial'
+        # An empty plan means no experiment work was executed.  Reporting that
+        # shard as complete makes a misconfigured lecture/input path look like
+        # successful zero-evidence research, so preserve an explicit partial
+        # status until at least one unit has been planned.
+        status = 'complete' if units and not self.counts['failed'] else 'partial'
         self.write_manifest(status, units_planned=len(units))
         log.info('run %s shard %s %s: %s', self.run_id, self.shard_tag, status, self.counts)
         if self.shard == (0, 1):

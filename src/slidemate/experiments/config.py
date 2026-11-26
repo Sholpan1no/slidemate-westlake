@@ -106,7 +106,12 @@ class ExperimentConfig:
 
     @classmethod
     def from_file(cls, path, *, env=None):
-        path = Path(path).resolve()
+        # Keep the lexical absolute path as the config base.  ``Path.resolve``
+        # canonicalizes macOS ``/var`` through ``/private/var``, which makes
+        # relative paths compare differently from the path supplied by the
+        # caller and can change recorded provenance.  Symlink resolution is
+        # unnecessary for config-relative assets.
+        path = Path(path).expanduser().absolute()
         return cls.from_dict(json.loads(path.read_text(encoding='utf-8')), env=env, base_dir=str(path.parent), source_path=str(path))
 
     # ------------------------------------------------------------------ derived values

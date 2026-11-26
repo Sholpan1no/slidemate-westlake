@@ -1,5 +1,6 @@
 """Shared request construction, JSON calling with bounded retries, and slide payloads."""
 import json
+from dataclasses import replace
 
 from slidemate.llm.base import GenerationParams, Message, Request
 
@@ -39,7 +40,18 @@ def call_json(provider, request, *, parse=None, retries=1):
     """
     responses, last = [], None
     for attempt in range(retries + 1):
-        response = provider.complete(request if attempt == 0 else request.with_params(seed=_bump_seed(request, attempt)))
+        retry_request = request
+        if attempt:
+            retry_request = replace(request.with_params(seed=_bump_seed(request, attempt)),
+                                    messages=request.messages + (
+                Message('assistant', responses[-1].text),
+                Message('user', 'Your previous JSON failed validation: ' + last.message +
+                        '\nReturn the complete corrected JSON using the same source, goals and task requirements. '
+                        'Evidence quotations must be copied from the supplied textual text/notes/transcript, '
+                        'not transcribed from an image. Images may still support reasoning, but do not invent '
+                        'textual quotations or substitute irrelevant citations to pass validation. '
+                        'Use a relevant textual span on an appropriate supplied page.')))
+        response = provider.complete(retry_request)
         responses.append(response)
         try:
             data = parse_json(response.text)

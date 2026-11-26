@@ -61,3 +61,6 @@ lecture-files/
 
 # Local manuscript checkout/worktree; do not commit private drafts.
 /.paper-draft/
+
+# Private pilot evidence, rendered lecture pages and local corpus snapshots.
+/artifacts/

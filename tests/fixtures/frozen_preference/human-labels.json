@@ -1,0 +1,30 @@
+[
+  {
+    "assignment_id": "human-p1",
+    "raw_choice": "a"
+  },
+  {
+    "assignment_id": "human-p2",
+    "raw_choice": "a"
+  },
+  {
+    "assignment_id": "human-p3",
+    "raw_choice": "b"
+  },
+  {
+    "assignment_id": "human-p4",
+    "raw_choice": "tie"
+  },
+  {
+    "assignment_id": "human-p5",
+    "raw_choice": "a"
+  },
+  {
+    "assignment_id": "human-p6",
+    "raw_choice": "tie"
+  },
+  {
+    "assignment_id": "overlap-p2",
+    "raw_choice": "b"
+  }
+]

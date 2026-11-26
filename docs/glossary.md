@@ -25,10 +25,11 @@
 | normalized gain g | `stats.normalized_gain`, `simulate.gains` | |
 | LLM judge | `experiments.judge.Judge` (`judge_*` prompt roles) | second judge: `second_judge_provider` |
 | judge gates | `judge_calibration` pipeline (κ/α vs humans) and `judge_sanity` pipeline (planted defects) | |
-| Plain LLM / Bloom-CoT / Auto-Slides + prompt / NotebookLM | `experiments.baselines` (`plain_llm`, `bloom_cot`, `autoslides_prompt`, `notebooklm`) | the last two read `archive/*.jsonl` |
+| Plain LLM / Bloom-CoT / NotebookLM | `experiments.baselines` (`plain_llm`, `bloom_cot`, `notebooklm`) | NotebookLM reads archived quiz items; Auto-Slides + prompt is retired from baseline dispatch |
 | Restudy / Tutor prompt / LearnLM | `simulate.RestudyCondition`, `ChatTutorCondition` (`baseline_tutor_prompt`, `baseline_learnlm` prompts) | |
 | run, unit, shard | `experiments.runner.Run`, a planned unit of work, `--shard i/n` | |
 | **App-only names** | | |
+| auxiliary slide generation from a student's question | `app.slides` lecture augmentation, architecturally inspired by Auto-Slides | one source-grounded explanatory slide; separate from question-generation evaluation |
 | Xiaoxi / 小西 | the app's chat assistant (`web/assets/chat.js`) | not part of the paper |
 | visual practice | `socratic-*.v1.txt` prompts, `visual_*` roles, `/api/socratic`, `app/practice/socratic_sessions.py` | snapshot-grounded practice in the browser; not the paper's pipeline |
 | reviewed bank | `learning-*.v1.txt` prompts, `bank_*` roles, `/api/learning`, `app/classroom/learning.py` | what the practice panel and the study use today |

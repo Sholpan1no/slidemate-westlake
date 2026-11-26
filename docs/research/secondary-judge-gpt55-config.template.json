@@ -1,0 +1,29 @@
+{
+  "name": "frozen_preference_gpt55_secondary",
+  "pipeline": "judge",
+  "seed": 0,
+  "judge_provider": {
+    "kind": "openai_compat",
+    "base_url": "https://hpc-api.westlake.edu.cn/v1",
+    "model": "glm-flash",
+    "api_key_env": "SLIDEMATE_JUDGE_API_KEY",
+    "timeout_s": 180,
+    "supports_json_mode": true,
+    "text_only": true,
+    "retry": {"max_attempts": 1}
+  },
+  "second_judge_provider": {
+    "kind": "responses",
+    "api_base": "https://sub2api.westlakeagi.workers.dev/v1",
+    "model": "gpt-5.5",
+    "api_key_env": "SLIDEMATE_JUDGE2_API_KEY",
+    "timeout_s": 180,
+    "retry": {"max_attempts": 1}
+  },
+  "params": {
+    "temperature": 0.0,
+    "max_tokens": 4096,
+    "json_mode": true
+  },
+  "cache": {"enabled": false}
+}

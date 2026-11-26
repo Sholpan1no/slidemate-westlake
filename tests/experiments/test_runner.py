@@ -106,7 +106,7 @@ class AuthoringRunTests(unittest.TestCase):
             self.assertEqual(manifest['status'], 'complete')
             self.assertEqual(manifest['slurm']['job_id'], '42')
             self.assertEqual(manifest['conditions']['no_critic']['authoring']['critic_enabled'], False)
-            self.assertEqual(manifest['prompts']['critic']['file'], 'critic.v1.txt')
+            self.assertEqual(manifest['prompts']['critic']['file'], 'critic.v2.txt')
             self.assertEqual(len(manifest['prompts']['critic']['sha256']), 64)
             metrics = json.loads((run.run_dir / 'metrics.json').read_text())
             self.assertEqual(metrics['rows'], 40)

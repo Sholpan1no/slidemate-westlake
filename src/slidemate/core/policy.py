@@ -34,6 +34,8 @@ class AuthoringPolicy:
     use_catalog: bool = True                 # -Catalog: False drafts directly from slide windows
     evidence_spans: bool = True              # -Evidence: False drops evidence from catalog and drafts
     kinds: tuple = DEFAULT_KINDS             # question kinds per concept (the question budget)
+    require_explicit_context: bool = False  # require Curator source-page plan for each objective
+    require_task_plan: bool = False         # freeze source-supported kinds before drafting
     max_concepts: int = 12                   # Curator budget; also the number of slide windows for -Catalog
     max_text_chars: int = 60000              # deck text budget sent to the Curator
     use_images: bool = False                 # attach the concept's slide images (vision models); Curator stays text+notes+transcript

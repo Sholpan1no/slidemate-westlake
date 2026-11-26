@@ -11,7 +11,7 @@ Everything an experiment reads lives under `data/` (git-ignored) or in `tests/fi
 | `instructor.json` | the instructor | see below |
 | `bank.json` | an instructor-reviewed bank exported from an authoring run (`Bank` via `to_dict`) | used when a config sets `"bank": "reviewed"` |
 | `archive/notebooklm.jsonl` | manual export of NotebookLM's quiz, with access dates | `{"question", "reference_answer" or "explanation", "options":[{"id","text","correct"}]?, "concept_id"?, "accessed_at"}` per line |
-| `archive/autoslides.jsonl` | the Auto-Slides pipeline run on the lecture | `{"page", "title", "text"}` per line |
+| `archive/autoslides.jsonl` | historical Auto-Slides pipeline output, retained for provenance only | `{"page", "title", "text"}` per line; excluded from current question-generation baselines |
 | `annotations.jsonl` | human annotators | see below |
 
 `slidemate ingest lecture.pdf --out data/lectures --language en --notes notes.json --transcript lecture.srt --slide-times times.csv` (notes and transcripts are optional; transcripts may be SRT/VTT/timestamped text with slide change times, or a JSON `{page: text}`).

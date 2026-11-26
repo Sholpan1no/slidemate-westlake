@@ -54,7 +54,7 @@ def verify_manifest(names=None):
 # Agent roles of the paper (Section 3), the judges, the baselines and the app's visual practice, with their default files.
 
 DEFAULT_FILES = {
-    'curator': 'curator.v1.txt', 'questioner': 'questioner.v2.txt', 'critic': 'critic.v1.txt',
+    'curator': 'curator.v1.txt', 'questioner': 'questioner.v2.txt', 'critic': 'critic.v2.txt',
     'assessor': 'assessor.v1.txt', 'tutor_hint': 'tutor-hint.v1.txt', 'tutor_explanation': 'tutor-explanation.v1.txt',
     'student': 'student.v1.txt',
     'judge_concept': 'judge-concept.v1.txt', 'judge_bloom': 'judge-bloom.v1.txt', 'judge_claims': 'judge-claims.v1.txt',

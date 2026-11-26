@@ -47,3 +47,5 @@ The manuscript license is TBD. No repository license or publication metadata is 
 ## In-context augmentation (2026-11-05)
 
 The [augmentation workflow](app/slide-generation.md) adds one source-grounded explanatory slide beside an original lecture slide, with preview confirmation, role/objective context, exact-quote checks, separate model review and bounded adjustment. Auto-Slides informs the architecture, with no reference code copied. It is a classroom-app feature: it does not complete the manuscript's before-class practice pipeline or establish evaluation/learning results. Transport fixtures verify software behavior; live model fidelity, mathematical correctness and pedagogical efficacy require separate evaluation.
+
+The [November 25 baseline scope decision](research/baseline-scope-2026-11-25.md) removes Auto-Slides + prompt from question-generation comparisons and retains it as an auxiliary reference for generating explanatory slides from students' questions. Current baseline configurations and the local manuscript draft follow that scope; older frozen artifacts retain their historical labels.

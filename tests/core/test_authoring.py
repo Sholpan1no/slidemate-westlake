@@ -83,7 +83,7 @@ if __name__ == '__main__':
 class MultimodalInputTests(unittest.TestCase):
     """Teaching artefacts beyond text: slide images reach the agents when the policy asks for them."""
 
-    def test_use_images_attaches_slide_images_to_questioner_and_critic(self):
+    def test_use_images_attaches_slide_images_to_all_authoring_agents(self):
         import io
         from PIL import Image
         from slidemate.core.types import Deck, ImageRef, Slide
@@ -98,7 +98,7 @@ class MultimodalInputTests(unittest.TestCase):
         by_tag = {}
         for request in provider.calls:
             by_tag.setdefault(request.tag, set()).add(request.has_images())
-        self.assertEqual(by_tag['curator'], {False})
+        self.assertEqual(by_tag['curator'], {True})
         self.assertEqual(by_tag['questioner'], {True})
         self.assertEqual(by_tag['critic'], {True})
         text_only = ScriptedProvider(full_script())

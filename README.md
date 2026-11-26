@@ -84,7 +84,7 @@ Every run writes `results/<experiment>/<run-id>/` with per-shard `manifest.<shar
 | `authoring_full` | Curator → Questioner ↔ Critic | the question bank, 10 seeds per lecture |
 | `authoring_ablation` | −Critic, −Bloom, −Open, −Catalog, −Evidence | generation quality per ablation (the two practice ablations are conditions of `simulate_tutoring`) |
 | `authoring_multimodal` | authoring with and without slide images | effect of multimodal input (vision provider) |
-| `baselines_authoring` | Plain LLM, Bloom-CoT, Auto-Slides + prompt, NotebookLM (archived) | question-generation baselines |
+| `baselines_authoring` | Plain LLM, Bloom-CoT, NotebookLM (archived) | question-generation baselines |
 | `judge_authoring` | LLM judge over a finished run (`SLIDEMATE_JUDGE_INPUT=<run dir>`); a second judge family gives inter-judge agreement | coverage, claim support/contradiction, Bloom level, 1–5 ratings, pairwise wins |
 | `judge_sanity` | planted-defect checks of the judge on a finished run | the judge's hit rate per metric kind, no annotation needed |
 | `simulate_tutoring` | simulated students under SlideMate, −Try-first, −Feedback, Answer-first, the uninformative and mismatched controls, Restudy, Tutor prompt, LearnLM, NotebookLM | g_ret, g_tr, misconception detection, hint leakage, simulator checks |
@@ -94,13 +94,15 @@ Every run writes `results/<experiment>/<run-id>/` with per-shard `manifest.<shar
 
 Conditions are policy overrides, never code edits: `slidemate.core.policy.ABLATIONS` names the seven ablations plus Answer-first and the two simulator controls, and any config can override individual `AuthoringPolicy` / `PracticePolicy` fields. Statistics (Mann–Whitney U, Vargha–Delaney Â12, cluster bootstrap CIs over lectures, sign and Wilcoxon tests, Cohen's κ incl. quadratic weights, Krippendorff's α, prediction-powered inference) live in `slidemate.experiments.stats`. See [docs/experiments.md](docs/experiments.md).
 
-**Evaluation set.** A lecture directory holds `deck.json` (from `slidemate ingest`), `instructor.json` (key concepts with keywords, misconceptions, held-out retention/transfer items), optional `bank.json` (an instructor-reviewed bank), `archive/*.jsonl` (archived NotebookLM or Auto-Slides outputs) and `annotations.jsonl`. `tests/fixtures/decks/demo` is a two-slide example with `deck.json`, `instructor.json` and an archived NotebookLM quiz (no page images, bank or annotations); `docs/data.md` documents every file.
+**Evaluation set.** A lecture directory holds `deck.json` (from `slidemate ingest`), `instructor.json` (key concepts with keywords, misconceptions, held-out retention/transfer items), optional `bank.json` (an instructor-reviewed bank), `archive/*.jsonl` (archived NotebookLM outputs and any retained historical artifacts) and `annotations.jsonl`. Auto-Slides archives are historical, not inputs to the current baseline comparison. `tests/fixtures/decks/demo` is a two-slide example with `deck.json`, `instructor.json` and an archived NotebookLM quiz (no page images, bank or annotations); `docs/data.md` documents every file.
 
 **Providers.** `provider` is the system model, `judge_provider` a model from a different family, `student_provider` the small simulated-student model. All speak the OpenAI Chat Completions API (cloud APIs, a campus gateway, or a vLLM server on a GPU node); every call passes through a content-addressed JSONL cache and a call recorder. See [docs/provider.md](docs/provider.md).
 
 ## The classroom app
 
 The student practice panel of the paper's interface (question, attempt, criterion feedback, staged hints, worked explanation) is a small Preact application under `frontend/`, built with Vite into `src/slidemate/app/web/assets/dist/` and mounted into the lecture page; it currently runs the app's reviewed question bank, not yet the paper's Assessor and Tutor (see docs/app/frontend.md); see [docs/app/frontend.md](docs/app/frontend.md). `slidemate demo workspace` starts the local classroom (student and instructor workspaces, PDF upload, reviewed question bank, visual practice) at http://127.0.0.1:8784/student.html with generated credentials. `slidemate serve` serves a single deck. The app routes its model calls through the same provider abstraction and reads the practice condition for a user-study deployment from `SLIDEMATE_STUDY_CONDITION` (`full`, `no_try_first`, `no_feedback`, `answer_first`); `slidemate export-study` exports de-identified study events. Logged-in readers can also insert one source-grounded explanatory slide beside an original slide, with preview, editing and undo; see [docs/app/slide-generation.md](docs/app/slide-generation.md). Product documentation is under [docs/app/](docs/app/) and the study protocol under [docs/study.md](docs/study.md).
+
+Auto-Slides is retained as an auxiliary tool for generating explanatory slides from students' questions and lecture context, outside question-generation baseline comparisons. The local augmentation feature is inspired by its architecture; it does not invoke the external Auto-Slides pipeline. See the [scope decision](docs/research/baseline-scope-2026-11-25.md).
 
 ## Verify
 
@@ -121,7 +123,7 @@ Prompt files are versioned (`*.vN.txt`) and never edited in place; `core/prompts
 ## Limitations
 
 - No evaluation data, archived NotebookLM/LearnLM outputs, annotations or results are included; they must be collected with the instructors' permission and ethics approval.
-- NotebookLM, LearnLM and Auto-Slides are external systems: NotebookLM and Auto-Slides outputs are imported from archives, LearnLM is reached through an OpenAI-compatible endpoint you configure.
+- NotebookLM outputs are imported from archives; LearnLM is reached through a configured OpenAI-compatible endpoint. Auto-Slides is an auxiliary slide-generation reference, excluded from current question-generation baselines; its historical archives remain available for provenance.
 - The paper's tutor prompt baseline paraphrases the public AI-tutor prompt of Mollick & Mollick (2023); verify the wording against the source before reporting.
 - Simulated students are an imperfect proxy; the runner implements the three simulator checks of the paper but cannot replace the human study.
 - The app's reviewed bank still uses the two pre-authored hints of the first release; the staged, misconception-conditioned hints of the paper live in `slidemate.core` and the experiment pipelines.

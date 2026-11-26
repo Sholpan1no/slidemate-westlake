@@ -46,6 +46,21 @@ class ConfigTests(unittest.TestCase):
         for path in sorted(folder.glob('*.json')):
             if path.name.startswith('_'):
                 continue
+            data = json.loads(path.read_text())
+            schema = data.get('schema_version', '')
+            if schema.startswith('slidemate.pilot.ten.'):
+                from slidemate.core.policy import AuthoringPolicy
+                from slidemate.core.prompts import DEFAULT_PROMPTS
+                self.assertEqual(data['budget'], 10)
+                self.assertEqual(AuthoringPolicy(**data['policy']).max_concepts, 10)
+                DEFAULT_PROMPTS.with_overrides(data['prompt_files']).verify(('curator', 'questioner', 'critic'))
+                continue
+            if schema == 'slidemate.lecture-inventory.v1':
+                from slidemate.core.coverage import validate_inventory
+                from slidemate.core.ingest import read_deck
+                deck = read_deck(folder.parents[1] / 'data/lectures' / data['deck_id'] / 'deck.json')
+                validate_inventory(deck, data)
+                continue
             config = ExperimentConfig.from_file(path, env=env)
             names.append(config.name)
             self.assertEqual(config.name, path.stem)

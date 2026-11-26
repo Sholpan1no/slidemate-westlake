@@ -37,13 +37,13 @@ class BaselineTests(unittest.TestCase):
         with self.assertRaises(ModelOutputError):
             plain_llm(self.lecture, bad, count=2, retries=0)
 
-    def test_notebooklm_import_and_autoslides_requirement(self):
+    def test_notebooklm_import_and_retired_autoslides_baseline(self):
         tasks = notebooklm(self.lecture)
         self.assertEqual(len(tasks), 2)
         self.assertEqual(tasks[0].kind.value, 'mcq')
         self.assertEqual(tasks[0].concept_id, 'proj')
         self.assertEqual(len(notebooklm(self.lecture, per_concept=1)), 2)
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(ValueError, 'retired question-generation baseline'):
             generate_baseline('autoslides_prompt', self.lecture, ScriptedProvider({}), count=2)
         with self.assertRaises(ValueError):
             generate_baseline('unknown', self.lecture, ScriptedProvider({}), count=2)

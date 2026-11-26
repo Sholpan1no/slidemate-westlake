@@ -2,6 +2,10 @@
 
 Teachers and students augment an existing lecture inside `/lecture.html?course=...&lecture=...`. Each request produces exactly one explanatory addition. Original slides are immutable to this feature. The standalone Slide Studio, its navigation, whole-deck generation and exports are retired; old project rows remain untouched.
 
+## Research role
+
+Auto-Slides is retained as an auxiliary tool reference for generating an explanatory slide from a student's question and lecture context. It is excluded from the current question-generation baseline comparison. The local feature described here is inspired by its architecture and does not invoke the external Auto-Slides pipeline. A student can submit a clarification question through **Add explanation**; this does not imply automatic routing from chat. See the [baseline scope decision](../research/baseline-scope-2026-11-25.md).
+
 ## Workflow
 
 1. Select an original slide and choose **Add explanation**. Request an explanation, simplification, derivation, worked example, diagram, comparison or custom clarification. Supply an optional learning objective. The authenticated role supplies teacher/student context.

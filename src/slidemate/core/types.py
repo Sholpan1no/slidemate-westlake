@@ -195,6 +195,10 @@ class Concept:
     page: int
     evidence: tuple[Evidence, ...] = ()
     objective: str = ''
+    context_pages: tuple[int, ...] = ()  # explicitly required sources, independent of quote limit
+    context_rationale: str = ''
+    task_kinds: tuple[str, ...] = ()  # ordered source-supported kinds, fixed before drafting
+    kind_rationale: str = ''
 
 
 @dataclass(frozen=True)
@@ -310,6 +314,7 @@ class AuthoredItem:
     rounds: int = 0
     status: str = 'ok'             # ok | flagged | invalid | unusable | error
     error: str | None = None
+    history: tuple[dict, ...] = ()  # drafts, revisions, verdicts and failures in order
 
 
 # --------------------------------------------------------------------------- practice
