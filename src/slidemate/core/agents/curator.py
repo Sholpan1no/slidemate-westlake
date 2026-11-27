@@ -32,9 +32,13 @@ def parse_evidence(items, deck, *, required, what='evidence'):
             raise ModelOutputError(f'{what} cites a page that does not exist')
         quote = model_field(item.get('quote'), 1200, what='quote')
         if not quote_in(quote, pages[item['page']].grounding_text()):
+            matches = [p for p, slide in pages.items() if quote_in(quote, slide.grounding_text())]
+            hint = (f' This exact quotation occurs on supplied physical page(s) {matches}. '
+                    'Use the supplied page field, never the slide number printed inside the text or image; '
+                    'review context_pages and all citations for the same numbering error.' if matches else '')
             raise ModelOutputError(f'{what} quote must occur verbatim in supplied text/notes/transcript '
                                    f'on page {item["page"]}: {quote[:180]!r}. '
-                                   'Image-only text is not a valid textual evidence quotation.')
+                                   'Image-only text is not a valid textual evidence quotation.' + hint)
         out.append(Evidence(int(item['page']), quote))
     if required and not out:
         raise ModelOutputError(f'At least one {what} span is required')
@@ -45,6 +49,30 @@ def parse(data, deck, policy):
     concepts = data.get('concepts')
     if not isinstance(concepts, list) or not 1 <= len(concepts) <= max(policy.max_concepts, 1):
         raise ModelOutputError(f'Provide 1-{policy.max_concepts} concepts')
+    # Collect every citation failure before constructing any concepts. One repair
+    # call must see errors in later spans and later concepts, not just the first.
+    if policy.evidence_spans:
+        errors = []
+        for index, item in enumerate(concepts, 1):
+            if not isinstance(item, dict):
+                errors.append(f'concept[{index}]: Invalid concept')
+                continue
+            spans = item.get('evidence')
+            if not isinstance(spans, list) or not spans or len(spans) > 3:
+                try:
+                    parse_evidence(spans, deck, required=True, what='concept evidence')
+                except ModelOutputError as exc:
+                    errors.append(f'concept[{index}]: {exc.message}')
+                # Still inspect supplied spans even when the list is too long.
+                if not isinstance(spans, list):
+                    continue
+            for span_index, span in enumerate(spans or [], 1):
+                try:
+                    parse_evidence([span], deck, required=True, what='concept evidence')
+                except ModelOutputError as exc:
+                    errors.append(f'concept[{index}].evidence[{span_index}]: {exc.message}')
+        if errors:
+            raise ModelOutputError('Correct ALL citation errors in one complete JSON response:\n' + '\n'.join(errors))
     pages = {s.page for s in deck.slides}
     out, seen = [], set()
     for index, item in enumerate(concepts, 1):

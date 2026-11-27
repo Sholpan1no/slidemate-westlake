@@ -40,7 +40,7 @@ def main():
         ap.error('Unknown lecture subset')
     policy = replace(AuthoringPolicy(**config['policy']), max_concepts=5)
     params = GenerationParams(**config['params'])
-    prompts = DEFAULT_PROMPTS.with_overrides(config['prompt_files']).verify(('curator','questioner','critic'))
+    prompts = DEFAULT_PROMPTS.with_overrides(config['prompt_files']).verify(('curator','questioner','critic','critic_solve'))
     if not policy.use_images or not policy.require_explicit_context or not policy.require_task_plan or config['provider'].get('text_only'):
         ap.error('Requires complete visual input, explicit context and source-supported task plans')
     decks = {}
@@ -62,7 +62,7 @@ def main():
     plan = {'status':'offline_preflight_passed', 'system':'slidemate', 'lectures':len(rows),
             'slots_per_lecture':5, 'planned_slots':len(rows)*5, 'subset':bool(selected),
             'corpus_manifest_sha256':sha(args.corpus.read_bytes()), 'config_sha256':sha(args.config.read_bytes()),
-            'prompt_hashes':prompts.hashes(('curator','questioner','critic')), 'code_hashes':code_hashes(),
+            'prompt_hashes':prompts.hashes(('curator','questioner','critic','critic_solve')), 'code_hashes':code_hashes(),
             'runner_sha256':sha(Path(__file__).read_bytes()), 'policy':to_dict(policy), 'params':params.to_dict(),
             'independent_quality_review':'pending', 'baseline_comparison':'not executed',
             'input_scope':'all physical page images and extracted text'}
@@ -76,8 +76,8 @@ def main():
     save(args.output/'corpus-manifest.json', corpus)
     save(args.output/'config.json', config)
     (args.output/'prompts').mkdir()
-    for role in ('curator','questioner','critic'):
-        (args.output/'prompts'/config['prompt_files'][role]).write_text(prompts.text(role))
+    for role in ('curator','questioner','critic','critic_solve'):
+        (args.output/'prompts'/prompts.file(role)).write_text(prompts.text(role))
     plan['status']='running';plan['outcomes']=[{'lecture_id':r['lecture_id'],'status':'pending','planned_slots':5} for r in rows]
     save(args.output/'manifest.json',plan)
     for index,row in enumerate(rows):

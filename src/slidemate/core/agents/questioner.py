@@ -9,7 +9,7 @@ from .curator import parse_evidence
 TAG = 'questioner'
 
 
-def build_request(concept, slides, policy, *, language, prompts, params=JSON_PARAMS, previous=None, critique=None, kinds=None, index_offset=0):
+def build_request(concept, slides, policy, *, language, prompts, params=JSON_PARAMS, previous=None, critique=None, kinds=None, index_offset=0, accepted_tasks=()):
     kinds = tuple(kinds or policy.effective_kinds())
     data = {'language': language,
             'concept': to_dict(concept) if concept is not None else None,
@@ -19,7 +19,18 @@ def build_request(concept, slides, policy, *, language, prompts, params=JSON_PAR
             'bloom_target': policy.bloom_target(index_offset),
             'evidence': policy.evidence_spans,
             'previous': to_dict(previous) if previous is not None else None,
-            'critique': critique}
+            'critique': critique,
+            'accepted_tasks': [to_dict(t) for t in accepted_tasks]}
+    if 'after-review' in prompts.file('questioner'):
+        data['mathematical_output_contract'] = {
+            'symbols': 'ASCII identifiers, each mapped only to boolean real/positive/nonzero/integer/nonnegative assumptions.',
+            'reserved_names_do_not_declare': ['pi', 'sin', 'cos', 'sqrt', 'exp', 'log', 'abs'],
+            'expression_fields': 'All lhs/rhs/expression/result/variable values are strings, including numeric results.',
+            'equality_semantics': 'Independent symbols are independent. Inline definitions on both sides; K and n_s*hbar**2/m are not equal as free symbols.',
+            'source_binding': 'source_text must occur exactly in final question or reference_answer, named by source_field.',
+            'derivative_example': {'kind': 'derivative', 'expression': 'x**3', 'variable': 'x', 'result': '3*x**2',
+                                   'source_field': 'reference_answer', 'source_text': 'exact substring of your own answer'},
+            'forbidden_shortcuts': 'Do not change the requested Bloom or kind, omit essential witnesses, add solution premises only to the answer, or certify unrelated identities.'}
     return json_request(prompts.text('questioner'), data, tag=TAG, params=params,
                         images=images_for(slides, enabled=policy.use_images, limit=policy.max_images))
 
@@ -76,9 +87,12 @@ def parse(data, concept, deck, policy, *, kinds=None, id_prefix='q'):
             planted = optional_model_field(item.get('planted_misconception_id'), 40, what='planted misconception id') or None
             if planted is None or planted not in {m.id for m in misconceptions}:
                 raise ModelOutputError('A diagnose task must name which anticipated misconception its stimulus commits')
+        certificate = item.get('math_certificate')
+        if certificate is not None and not isinstance(certificate, dict):
+            raise ModelOutputError('math_certificate must be an object when supplied')
         page = evidence[0].page if evidence else (concept.page if concept else (deck.slides[0].page if deck.slides else None))
         out.append(Task(id=tid, kind=TaskKind(kind), question=question, reference_answer=answer,
                         concept_id=concept.id if concept else None, page=page, bloom=bloom, rubric=criteria,
                         anticipated_misconceptions=tuple(misconceptions), evidence=evidence, options=options,
-                        stimulus=stimulus, planted_misconception_id=planted))
+                        stimulus=stimulus, planted_misconception_id=planted, math_certificate=certificate))
     return tuple(out)

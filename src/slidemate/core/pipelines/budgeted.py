@@ -132,7 +132,8 @@ def author_budgeted(deck, provider, policy, *, budget=12, prompts=DEFAULT_PROMPT
             authored = author_unit(concept, contexts[concept.id], scoped, provider, effective,
                                    language=deck.language, prompts=prompts, params=params,
                                    stages=stages, id_prefix=f'{concept.id}-q',
-                                   index_offset=unit['bloom_index_offset'])
+                                   index_offset=unit['bloom_index_offset'],
+                                   accepted_tasks=tuple(i.task for i in items if i.status == 'ok' and i.task is not None))
         except Exception as exc:
             safe = exc.message if isinstance(exc, (CoreError, ProviderError)) else type(exc).__name__
             stages.append({'tag': 'budgeted_unit', 'concept_id': concept.id,

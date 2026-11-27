@@ -69,6 +69,31 @@ class AuthoringPipelineTests(unittest.TestCase):
         self.assertEqual([i.status for i in outcome.items], ['invalid', 'invalid'])
         self.assertEqual(outcome.bank.tasks, ())
 
+    def test_bad_task_repairs_only_its_slot_and_keeps_valid_siblings(self):
+        import copy
+        from slidemate.core.pipelines.authoring import author_unit
+        from .support import CURATOR_OK, questioner_script
+        from slidemate.core.agents import curator
+        policy = AuthoringPolicy(kinds=('explain', 'apply', 'contrast'), retries=0)
+        concept = curator.parse(CURATOR_OK, deck(), policy).concepts[0]
+        calls = []
+        def questioner_response(request):
+            calls.append(request)
+            result = questioner_script(request)
+            if len(calls) == 1:
+                result = copy.deepcopy(result)
+                result['tasks'][1]['kind'] = 'explain'  # only the second slot is invalid
+            return result
+        provider = ScriptedProvider({'questioner': questioner_response, 'critic': CRITIC_PASS})
+        items = author_unit(concept, deck().slides, deck(), provider, policy, language='en', id_prefix='c1-q')
+        self.assertEqual([i.status for i in items], ['ok', 'ok', 'ok'])
+        self.assertEqual([i.task.id for i in items], ['c1-q1', 'c1-q2', 'c1-q3'])
+        self.assertEqual([i.task.kind.value for i in items], ['explain', 'apply', 'contrast'])
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(request_data(calls[1])['kinds'], ['apply'])
+        self.assertEqual(items[0].task.question, 'explain question 1?')
+        self.assertEqual(items[2].task.question, 'contrast question 3?')
+
     def test_slide_windows_cover_every_slide_once(self):
         d = deck()
         windows = slide_windows(d, 5)

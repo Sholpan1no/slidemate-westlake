@@ -265,6 +265,7 @@ class Task:
     planted_misconception_id: str | None = None  # diagnose only: which anticipated misconception the stimulus commits
     flagged: bool = False                       # Critic still failing after revision rounds
     critique: str = ''                          # last Critic feedback, for the instructor
+    math_certificate: dict | None = None        # private machine-checkable claims, never student-facing
 
     def pages(self):
         """The task's page plus every page its evidence cites."""

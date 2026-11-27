@@ -1,6 +1,7 @@
 """Small validators for model output and free-text fields; raise core errors only."""
 import json
 import re
+import unicodedata
 
 from .errors import InputError, ModelOutputError
 
@@ -47,7 +48,7 @@ def parse_json(answer):
 
 
 def normalize_space(text):
-    return ' '.join(str(text or '').split())
+    return ' '.join(unicodedata.normalize('NFKC', str(text or '')).split())
 
 
 def quote_in(quote, source):

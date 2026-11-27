@@ -54,6 +54,17 @@
     "questioner.v5.txt": "4e57314666c03bc091e92f91eb58c5deb8dedede8ca294a6cebbdcbe997e5a22",
     "curator.v4.txt": "1da498f9839d9c6fa688c2d1be67e0cfdc98b11cf1d08aa018c28946da8944c0",
     "questioner.v6.txt": "cece9fccda9f36a891d618ba71706b5a258154240966d63babd4bffcfeadf14e",
-    "critic.v6.txt": "4be1a1a2591d33c49a19b7392bb9ab976884f913f03a0a27a2d3bb3b9d93f033"
+    "critic.v6.txt": "4be1a1a2591d33c49a19b7392bb9ab976884f913f03a0a27a2d3bb3b9d93f033",
+    "curator.v5.txt": "270a1afcbe0dfdddd181224a8db93ffd3d2da4c620cb92c4afbba50bed4daa14",
+    "questioner.v7.txt": "76437d4f45a186963c455271dfa53b0879875e801c5770bc7ce38faf48336ca6",
+    "questioner.v8-after-review.txt": "ba2537eae0d77b87d389c862dda0c4b5307d9e389ed1d2444754f8c1365b1dea",
+    "critic.v7-after-review.txt": "1d000d8458821f0ef515daaa71c180f56e618f3172d3cb13dab8f0bf6ce1a78b",
+    "questioner.v9-after-review.txt": "73b34ae4d56075708340f3c9b2f45b21c358054e7f7e2657922dc60e1530cad6",
+    "critic.v8-after-review.txt": "99f1a35bdff2a11fa8db4e39ec0d9ff54e7457b1961ade366792175e2611cf49",
+    "questioner.v10-after-review.txt": "92266e7ea36f1defdee429d9a8bc6cbeb357c7cdbb7d2ec50a5755333eab42e6",
+    "critic-solve.v1.txt": "8f14a8b91743d1d150da9831a7b82e5590ac80bd02f96702af8e5f569d46ff54",
+    "critic.v9-after-review.txt": "a8da43aec044e4ae6d3498bc176f64e7bd872953c68d34e16abfb823c383ecb6",
+    "critic-solve.v2.txt": "cf861f372049509568d6571cc4ecedd1387fe77af5feee5ea8888570f7449351",
+    "questioner.v11-after-review.txt": "f6611322cc4ed962c91303692bb89a7ffcf6692d4af9c7b6b108458992dff2ae"
   }
 }
