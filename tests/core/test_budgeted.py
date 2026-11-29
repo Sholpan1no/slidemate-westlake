@@ -43,6 +43,27 @@ def scenario(count, *, fail=None, invalid=None, critic=CRITIC_PASS):
 
 
 class BudgetedAuthoringTests(unittest.TestCase):
+    def test_each_fixed_slot_sees_preceding_accepted_siblings_and_keeps_ids(self):
+        deck, provider = scenario(2)
+        original = provider.script['questioner']
+        requests, progress = [], []
+        def capture(request):
+            data = request_data(request)
+            requests.append(data)
+            return original(request)
+        provider.script['questioner'] = capture
+        result = author_budgeted(deck, provider, AuthoringPolicy(), budget=6,
+            on_progress=lambda items, stages: progress.append(len(items)))
+        self.assertEqual(progress, [1, 2, 3, 4, 5, 6])
+        self.assertTrue(all(len(data['kinds']) == 1 for data in requests))
+        self.assertEqual([len(data['accepted_tasks']) for data in requests], list(range(6)))
+        ids = [item.task.id for item in result.outcome.items]
+        self.assertEqual(ids, ['c1-q1', 'c1-q2', 'c1-q3', 'c2-q1', 'c2-q2', 'c2-q3'])
+        self.assertEqual(set(ids), {slot['task_id'] for slot in result.allocation['slots']})
+        self.assertEqual([t['id'] for t in requests[2]['accepted_tasks']], ids[:2])
+        self.assertEqual([d['bloom_targets'][0] for d in requests],
+                         [AuthoringPolicy().bloom_target(i) for i in range(6)])
+
     def test_natural_catalog_sizes_each_get_twelve_slots_before_question_calls(self):
         for count in (3, 7, 12):
             with self.subTest(concepts=count):
@@ -58,7 +79,7 @@ class BudgetedAuthoringTests(unittest.TestCase):
                 self.assertEqual(len(result.outcome.bank.tasks), 12)
                 self.assertEqual(len(result.outcome.catalog.concepts), count)
                 self.assertEqual({s['concept_id'] for s in frozen[0]['slots']}, {f'c{i}' for i in range(1, count + 1)})
-                self.assertEqual(provider.counts, {'curator': 1, 'questioner': count, 'critic': 12})
+                self.assertEqual(provider.counts, {'curator': 1, 'questioner': 12, 'critic': 12})
                 self.assertEqual(result.outcome.policy_sha, policy.sha())
                 expected = {slot['task_id']: slot['kind'] for slot in result.allocation['slots']}
                 self.assertEqual({t.id: t.kind.value for t in result.outcome.bank.tasks}, expected)
@@ -78,7 +99,7 @@ class BudgetedAuthoringTests(unittest.TestCase):
         self.assertEqual(len(result.outcome.items), 12)
         failed_slots = sum(s['concept_id'] == 'c2' for s in result.allocation['slots'])
         self.assertEqual(Counter(i.status for i in result.outcome.items), {'ok': 12-failed_slots, 'error': failed_slots})
-        self.assertEqual(provider.counts['questioner'], 3)
+        self.assertEqual(provider.counts['questioner'], 12)
         self.assertEqual(len(result.outcome.bank.tasks), 12-failed_slots)
         self.assertEqual({t.concept_id for t in result.outcome.bank.tasks}, {'c1', 'c3'})
 
@@ -87,15 +108,16 @@ class BudgetedAuthoringTests(unittest.TestCase):
         result = author_budgeted(deck, provider, AuthoringPolicy())
         self.assertEqual(len(result.outcome.items), 12)
         self.assertEqual(sum(i.status == 'invalid' for i in result.outcome.items), 4)
-        self.assertEqual(provider.counts['questioner'], 4)
+        self.assertEqual(provider.counts['questioner'], 16)
         self.assertEqual(provider.counts['critic'], 8)
 
     def test_failed_critic_keeps_questions_in_place_without_quality_reallocation(self):
         deck, provider = scenario(3, critic=CRITIC_FAIL)
         result = author_budgeted(deck, provider, AuthoringPolicy(critic_max_rounds=0))
         self.assertTrue(all(item.status == 'flagged' for item in result.outcome.items))
-        self.assertEqual(len(result.outcome.bank.tasks), 12)
-        self.assertEqual(provider.counts['questioner'], 3)
+        self.assertEqual(len(result.outcome.bank.tasks), 0)
+        self.assertEqual(sum(item.task is not None for item in result.outcome.items), 12)
+        self.assertEqual(provider.counts['questioner'], 12)
         self.assertEqual(provider.counts['critic'], 12)
         self.assertFalse(result.allocation['quality_selection'])
 

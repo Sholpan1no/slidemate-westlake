@@ -29,10 +29,17 @@ def explicit_failure(task):
 
 
 def build_request(task, concept, slides, *, language, prompts, params=JSON_PARAMS, use_images=False, max_images=3, requested_bloom=None, accepted_tasks=(), programmatic_checks=None, independent_attempt=None):
-    data = {'language': language, 'concept': to_dict(concept) if concept else None,
-            'task': to_dict(task), 'slides': slides_payload(slides),
+    questions_only = 'questions-only' in prompts.file('critic')
+    task_data = to_dict(task)
+    accepted = [to_dict(t) for t in accepted_tasks]
+    if questions_only:
+        task_data.pop('reference_answer', None)
+        for prior in accepted:
+            prior.pop('reference_answer', None)
+    data = {**({} if questions_only else {'language': language}), 'concept': to_dict(concept) if concept else None,
+            'task': task_data, 'slides': slides_payload(slides),
             'requested_bloom': requested_bloom,
-            'accepted_tasks': [to_dict(t) for t in accepted_tasks],
+            'accepted_tasks': accepted,
             'programmatic_checks': programmatic_checks, 'independent_attempt': independent_attempt}
     return json_request(prompts.text('critic'), data, tag=TAG, params=params, images=images_for(slides, enabled=use_images, limit=max_images))
 

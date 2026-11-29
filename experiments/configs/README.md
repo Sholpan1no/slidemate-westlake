@@ -10,6 +10,9 @@ Each JSON config is one experiment of the paper; `_provider_defaults.json.templa
 | `authoring_multimodal.json` | authoring with and without slide images | effect of multimodal input (vision provider) |
 | `authoring_ablation.json` | authoring under the five authoring ablations | −Critic, −Bloom, −Open, −Catalog, −Evidence |
 | `baselines_authoring.json` | Plain LLM, Bloom-CoT, NotebookLM import | question-generation baselines; Auto-Slides is an auxiliary slide tool |
+| `plain_llm_20x4x26.json` | Plain LLM only | prepared DeepSeek run on the frozen 20-lecture corpus: four independent generations of 26 English short-answer questions per lecture, with source page images; no generation has been run |
+| `plain_llm_list_pilot_upenn_20.json` | Plain LLM pilot | 20 open questions from the 91-page lecture in `~/Desktop/list`; checks the largest image input before the full run |
+| `plain_llm_list_20x104.json` | Plain LLM full run | one request for 104 English open questions per PDF in `~/Desktop/list` |
 | `judge_authoring.json` | LLM judge over a finished authoring run (`input`) | coverage, claims, Bloom, ratings, pairwise |
 | `judge_sanity.json` | planted-defect checks of the judge on a finished run (`input`) | the judge's hit rate per metric kind, no annotation needed |
 | `practice_calibration.json` | the Assessor over annotated real answers | κ_w vs adjudicated labels |

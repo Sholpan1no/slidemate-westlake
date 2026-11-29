@@ -62,7 +62,7 @@ DEFAULT_FILES = {
     'judge_rating': 'judge-rating.v1.txt', 'judge_pairwise': 'judge-pairwise.v2.txt',
     'judge_misconception': 'judge-misconception.v1.txt', 'judge_answer': 'judge-answer.v1.txt',
     'judge_leakage': 'judge-leakage.v1.txt', 'judge_expresses': 'judge-expresses.v1.txt',
-    'baseline_plain': 'baseline-plain.v1.txt', 'baseline_bloom_cot': 'baseline-bloom-cot.v1.txt',
+    'baseline_plain': 'prompt_plainLLM.txt', 'baseline_bloom_cot': 'prompt_bloom_cot.txt',
     'baseline_tutor_prompt': 'baseline-tutor-prompt.v1.txt', 'baseline_learnlm': 'baseline-learnlm.v1.txt',
     'visual_curator': 'socratic-curator.v1.txt', 'visual_questioner': 'socratic-questioner.v1.txt',
     'visual_critic': 'socratic-critic.v1.txt', 'visual_assessor': 'socratic-assessor.v1.txt',

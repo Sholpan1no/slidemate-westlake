@@ -1,6 +1,9 @@
 """Build providers from a plain spec and an explicit environment mapping (the process environment is never read)."""
 from __future__ import annotations
 
+import http.client
+from urllib import request as urlrequest
+
 from .cache import CachedProvider
 from .mock import MockProvider
 from .openai_compat import OpenAICompatProvider
@@ -23,7 +26,7 @@ def _retry(spec):
     return RetryPolicy(**fields)
 
 
-def build_provider(spec, *, env):
+def build_provider(spec, *, env, audit_path=None, run_id=''):
     """`spec['kind']` selects the class; `api_key_env` names the key in `env` (absent → no key)."""
     kind = spec.get('kind')
     if kind not in KINDS:
@@ -41,10 +44,25 @@ def build_provider(spec, *, env):
         base_url = spec.get('base_url') or spec.get('api_base')
         if not base_url:
             raise ValueError('openai_compat spec needs base_url')
-        return OpenAICompatProvider(base_url, model, api_key, timeout_s=timeout_s, retry=_retry(spec),
+        source_address = env.get('SLIDEMATE_SOURCE_ADDRESS')
+        opener = None
+        if source_address:
+            class BoundHTTPSHandler(urlrequest.HTTPSHandler):
+                def https_open(self, req):
+                    return self.do_open(
+                        lambda host, **kw: http.client.HTTPSConnection(
+                            host, source_address=(source_address, 0), **kw), req)
+            opener = urlrequest.build_opener(BoundHTTPSHandler()).open
+        provider_type = OpenAICompatProvider
+        audit_options = {}
+        if audit_path is not None:
+            from .audited import AuditedOpenAICompatProvider
+            provider_type = AuditedOpenAICompatProvider
+            audit_options = {'ledger_path': audit_path, 'run_id': run_id}
+        return provider_type(base_url, model, api_key, timeout_s=timeout_s, retry=_retry(spec), opener=opener,
                                     supports_json_mode=bool(spec.get('supports_json_mode', True)),
                                     text_only=bool(spec.get('text_only', False)), extra_body=spec.get('extra_body'),
-                                    name=spec.get('name') or 'openai-compat')
+                                    name=spec.get('name') or 'openai-compat', **audit_options)
     api_base = spec.get('api_base') or spec.get('base_url')
     if not api_base:
         raise ValueError('responses spec needs api_base')

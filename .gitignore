@@ -64,3 +64,6 @@ lecture-files/
 
 # Private pilot evidence, rendered lecture pages and local corpus snapshots.
 /artifacts/
+
+# Append-only experiment evidence may include private source text and model calls.
+/runs/

@@ -217,7 +217,7 @@ def cmd_run(args, *, config_path):
     logging.basicConfig(level=logging.INFO, stream=sys.stderr, format='%(asctime)s %(levelname)s %(message)s')
     run.execute()
     print(json.dumps({'run_dir': str(run.run_dir), 'run_id': run.run_id, 'shard': run.shard, **run.counts}))
-    return 0
+    return 0 if run.status == 'complete' and run.counts['failed'] == 0 and run.counts['done'] + run.counts['skipped'] > 0 else 1
 
 
 def cmd_demo(args, parser):

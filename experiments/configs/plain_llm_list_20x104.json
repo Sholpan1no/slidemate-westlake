@@ -1,0 +1,86 @@
+{
+  "name": "plain_llm_list_20x104",
+  "description": "Twenty PDF lectures from Desktop/list; one generation of 104 open questions per lecture.",
+  "pipeline": "baseline_authoring",
+  "lectures": [
+    "../../artifacts/plain-llm-list-20261127/list-01-5f80684e5b",
+    "../../artifacts/table1-corpus-20261126/toronto-csc2552-f25-lec02",
+    "../../artifacts/table1-corpus-20261126/gsu-pidlit-s24-research-questions",
+    "../../artifacts/table1-corpus-20261126/mit-24-900-s22-lec15",
+    "../../artifacts/table1-corpus-20261126/buffalo-gly102-lec13",
+    "../../artifacts/table1-corpus-20261126/mit-24-01-s16-ses04",
+    "../../artifacts/table1-corpus-20261126/mit-17-41-s23-lec18",
+    "../../artifacts/table1-corpus-20261126/mit-17-50-f22-lec15",
+    "../../artifacts/table1-corpus-20261126/stanford-cs106a-2010-graphical-structures",
+    "../../artifacts/plain-llm-list-20261127/list-10-cbc0df904e",
+    "../../artifacts/table1-corpus-20261126/utexas-ch301-lec01",
+    "../../artifacts/table1-corpus-20261126/upenn-cis3990-f25-lec00",
+    "../../artifacts/table1-corpus-20261126/bnu-cross-2006-lec04",
+    "../../artifacts/table1-corpus-20261126/tamu-chem362-s20-lec10",
+    "../../artifacts/plain-llm-list-20261127/list-15-3bb1e7aa81",
+    "../../artifacts/table1-corpus-20261126/epfl-cs433-f26-lec08a",
+    "../../artifacts/table1-corpus-20261126/mit-18-05-s22-lec02",
+    "../../artifacts/table1-corpus-20261126/princeton-cos330-f26-lec11",
+    "../../artifacts/table1-corpus-20261126/mit-21h-009-s14-lec12",
+    "../../artifacts/table1-corpus-20261126/waterloo-stat940-f23-lec12"
+  ],
+  "languages": [
+    "en"
+  ],
+  "repeats": 1,
+  "seed": 1,
+  "cache": {
+    "enabled": false,
+    "dir": "${SLIDEMATE_CACHE:-../../cache}"
+  },
+  "output": {
+    "dir": "${SLIDEMATE_RESULTS:-../../results}"
+  },
+  "provider": {
+    "kind": "openai_compat",
+    "base_url": "https://hpc-api.westlake.edu.cn/v1",
+    "model": "deepseek-flash",
+    "api_key_env": "SLIDEMATE_API_KEY",
+    "timeout_s": 180,
+    "supports_json_mode": false,
+    "text_only": false,
+    "extra_body": {
+      "reasoning_effort": "none"
+    },
+    "retry": {
+      "max_attempts": 5,
+      "base_s": 1.0,
+      "cap_s": 60.0,
+      "jitter": true,
+      "retry_status": [
+        408,
+        409,
+        425,
+        429,
+        500,
+        502,
+        503,
+        504
+      ]
+    }
+  },
+  "params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 12000,
+    "json_mode": false
+  },
+  "baselines": [
+    "plain_llm"
+  ],
+  "prompts": {
+    "baseline_plain": "prompt_plainLLM.txt"
+  },
+  "simulate": {
+    "questions_per_lecture": 104,
+    "include_images": true,
+    "retries": 0,
+    "language": "en",
+    "corpus_manifest": "../../artifacts/plain-llm-list-20261127/manifest.json"
+  }
+}

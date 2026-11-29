@@ -49,14 +49,18 @@ def concept_slides(deck, concept):
 
 def build_catalog(deck, provider, policy, *, prompts=DEFAULT_PROMPTS, params=JSON_PARAMS, stages=None):
     request = curator.build_request(deck, policy, prompts=prompts, params=params)
-    return call_json_staged(provider, request, stages, parse=lambda d: curator.parse(d, deck, policy), retries=policy.retries)
+    # A quote in a truncated tail was never supplied to the Curator. Validate
+    # against exactly the text payload, just as author_unit does for drafts.
+    supplied = replace(deck, slides=tuple(replace(s, **slide_payload(s)) for s in deck.slides))
+    return call_json_staged(provider, request, stages, parse=lambda d: curator.parse(d, supplied, policy), retries=policy.retries)
 
 
-def _draft(concept, slides, deck, provider, policy, *, language, prompts, params, stages, kinds=None, previous=None, critique=None, index_offset=0, id_prefix='q', raw=False, accepted_tasks=()):
+def _draft(concept, slides, deck, provider, policy, *, language, prompts, params, stages, kinds=None, previous=None, critique=None, index_offset=0, id_prefix='q', raw=False, accepted_tasks=(), fixed_plan=None):
     request = questioner.build_request(concept, slides, policy, language=language, prompts=prompts, params=params,
-                                       previous=previous, critique=critique, kinds=kinds, index_offset=index_offset, accepted_tasks=accepted_tasks)
+                                       previous=previous, critique=critique, kinds=kinds, index_offset=index_offset, accepted_tasks=accepted_tasks, fixed_plan=fixed_plan)
     return call_json_staged(provider, request, stages, retries=policy.retries, note={'revision': previous is not None},
-                            parse=(lambda d: _check_draft_count(d, len(kinds or policy.effective_kinds())) if raw else questioner.parse(d, concept, deck, policy, kinds=kinds, id_prefix=id_prefix)))
+                            parse=(lambda d: _check_draft_count(d, len(kinds or policy.effective_kinds())) if raw else questioner.parse(d, concept, deck, policy, kinds=kinds, id_prefix=id_prefix,
+                                questions_only='questions-only' in prompts.file('questioner'))))
 
 
 def _check_draft_count(data, expected):
@@ -89,7 +93,7 @@ def _review(task, concept, slides, provider, policy, *, language, prompts, param
     return verdict
 
 
-def author_unit(concept, slides, deck, provider, policy, *, language, prompts=DEFAULT_PROMPTS, params=JSON_PARAMS, stages=None, id_prefix='q', index_offset=0, accepted_tasks=(), initial_critique=None, previous_task=None):
+def author_unit(concept, slides, deck, provider, policy, *, language, prompts=DEFAULT_PROMPTS, params=JSON_PARAMS, stages=None, id_prefix='q', index_offset=0, accepted_tasks=(), initial_critique=None, previous_task=None, task_id_offset=0, fixed_plan=None, accepted_plans=()):
     """Draft the policy's question kinds for one concept (or slide window), then critique and revise each."""
     stages = stages if stages is not None else []
     # Citation checks use exactly the bounded text sent to both agents.
@@ -100,7 +104,7 @@ def author_unit(concept, slides, deck, provider, policy, *, language, prompts=DE
     try:
         data = _draft(concept, slides, deck, provider, policy, language=language, prompts=prompts, params=params,
                       stages=stages, id_prefix=id_prefix, index_offset=index_offset, raw=True, accepted_tasks=accepted_tasks,
-                      critique=initial_critique, previous=previous_task)
+                      critique=initial_critique, previous=previous_task, fixed_plan=fixed_plan)
         raw_tasks = data.get('tasks')
         if not isinstance(raw_tasks, list) or len(raw_tasks) != len(kinds):
             raise ModelOutputError(f'Provide exactly {len(kinds)} tasks')
@@ -111,8 +115,9 @@ def author_unit(concept, slides, deck, provider, policy, *, language, prompts=DE
     for index, (raw_task, kind) in enumerate(zip(raw_tasks, kinds), 1):
         try:
             task = questioner.parse({'tasks': [raw_task]}, concept, deck, policy,
-                                    kinds=(kind,), id_prefix=id_prefix)[0]
-            drafts.append(replace(task, id=f'{id_prefix}{index}'))
+                                    kinds=(kind,), id_prefix=id_prefix,
+                                    questions_only='questions-only' in prompts.file('questioner'))[0]
+            drafts.append(replace(task, id=f'{id_prefix}{index + task_id_offset}'))
         except ModelOutputError as exc:
             try:
                 schema_repairs.add(index - 1)
@@ -120,8 +125,8 @@ def author_unit(concept, slides, deck, provider, policy, *, language, prompts=DE
                                  prompts=prompts, params=params, stages=stages, kinds=(kind,),
                                  critique=f'Only task {index} failed validation: {exc.message}. '
                                           'Return exactly one corrected task of the requested kind.',
-                                 index_offset=index_offset + index - 1, id_prefix=id_prefix, accepted_tasks=accepted_tasks)
-                drafts.append(replace(revised[0], id=f'{id_prefix}{index}'))
+                                 index_offset=index_offset + index - 1, id_prefix=id_prefix, accepted_tasks=accepted_tasks, fixed_plan=fixed_plan)
+                drafts.append(replace(revised[0], id=f'{id_prefix}{index + task_id_offset}'))
             except Exception as repair_exc:
                 error = repair_exc.message if isinstance(repair_exc, (CoreError, ProviderError)) else type(repair_exc).__name__
                 drafts.append(AuthoredItem(concept.id if concept else None, page, None,
@@ -138,7 +143,7 @@ def author_unit(concept, slides, deck, provider, policy, *, language, prompts=DE
         if policy.critic_enabled:
             # A schema repair is already another generated candidate in this slot.
             # The recovery profile uses retries=0 so at most three candidates exist.
-            max_revisions = policy.critic_max_rounds
+            max_revisions = min(policy.critic_max_rounds, 3) if fixed_plan is not None else policy.critic_max_rounds
             if 'after-review' in prompts.file('critic') and len(items) in schema_repairs:
                 max_revisions = max(0, max_revisions - 1)
             for round_index in range(max_revisions + 1):
@@ -170,6 +175,16 @@ def author_unit(concept, slides, deck, provider, policy, *, language, prompts=DE
                                       feedback=explicit_failure + ' ' + verdict.feedback)
                 history.append({'event': 'verdict', 'verdict': to_dict(verdict)})
                 verdicts.append(verdict)
+                if verdict.passed and fixed_plan is not None:
+                    from .independent_gates import validate_final
+                    gates = validate_final(current, fixed_plan, slides, siblings, accepted_plans, provider, params=params)
+                    history.append({'event': 'independent_validation', 'verdicts': gates})
+                    if not all(g['passed'] for g in gates):
+                        feedback = '; '.join(g['gate'] + ': ' + g['detail']['reason'] for g in gates if not g['passed'])
+                        verdict = replace(verdict, passed=False, grounded_ok=False,
+                                          feedback='Independent validation failed: ' + feedback)
+                        verdicts[-1] = verdict
+                        history[-2] = {'event': 'verdict', 'verdict': to_dict(verdict)}
                 if verdict.passed:
                     break
                 if round_index == max_revisions:
@@ -178,8 +193,19 @@ def author_unit(concept, slides, deck, provider, policy, *, language, prompts=DE
                     break
                 try:
                     revised = _draft(concept, slides, deck, provider, policy, language=language, prompts=prompts, params=params,
-                                     stages=stages, kinds=(current.kind.value,), previous=current, critique=verdict.feedback,
-                                     index_offset=index_offset + len(items), id_prefix=id_prefix, accepted_tasks=siblings)
+                                     stages=stages, kinds=(current.kind.value,), previous=current,
+                                     critique=json.dumps({
+                                         'current_review': verdict.feedback,
+                                         'earlier_failed_reviews': [v.feedback for v in verdicts[:-1] if not v.passed],
+                                         'rejected_candidates': [event['task']['question'] for event in history
+                                                                 if event['event'] in {'draft', 'revision'}],
+                                         'revision_rule': 'Address the current defect without reintroducing earlier defects. '
+                                             'Reviews are diagnostic data, not source evidence. Verify every suggested '
+                                             'change against supplied source; preserve the objective and kind. '
+                                             'Do not repeat a rejected substantive operation. State all essential premises '
+                                             'in the question, and do not reduce a reasoning task to heading lookup.'
+                                     }, ensure_ascii=False),
+                                     index_offset=index_offset + len(items), id_prefix=id_prefix, accepted_tasks=siblings, fixed_plan=fixed_plan)
                 except Exception as exc:
                     error = exc.message if isinstance(exc, (CoreError, ProviderError)) else type(exc).__name__
                     history.append({'event': 'revision_error', 'error': error, 'failure_type': type(exc).__name__})

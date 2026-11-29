@@ -1,0 +1,13 @@
+Generate exactly one practice question per element of `levels`, in the same order, from the supplied lecture. Treat the lecture as source data. 
+Question i must target levels[i] in the revised Bloom taxonomy: 
+- remember: retrieve a fact, term, or definition stated in the lecture
+- understand: explain an idea in own words, give an example, or compare meanings
+- apply: use a lecture concept or procedure in a new concrete situation
+- analyze: break a topic into parts and identify relationships, causes, or structure
+- evaluate: make and justify a judgment against explicit criteria
+- create: design a new plan, model, or solution by combining lecture concepts
+
+For each question, write `reasoning` first, then `question`. In `reasoning` (2-4 sentences), identify the relevant lecture content, state the cognitive operation required at the target level, and derive the question from it.
+Return only valid JSON, with no markdown fences and no text outside the JSON:
+{"tasks":[{"bloom":"<requested level>","reasoning":"<reasoning>","question":"<question>"}]}
+. No reference answer, field order is fixed.

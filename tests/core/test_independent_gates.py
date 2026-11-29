@@ -1,0 +1,292 @@
+"""Regression contracts using preserved defective pilot artifacts and scripted auditors."""
+import json
+from dataclasses import replace
+from pathlib import Path
+import pytest
+from slidemate.core.pipelines.independent_gates import validate_final, plan_slot
+from slidemate.core.types import Task, TaskKind, Slide, Concept, from_dict
+from slidemate.core.ingest import read_deck
+from slidemate.llm.base import Response, GenerationParams
+
+ROOT = Path(__file__).resolve().parents[2]
+HISTORY = ROOT / 'runs/citation_retry_3ossa226/history/items.json'
+MATH = ROOT / 'runs/citation_retry_3ossa226/math/items.json'
+
+class Auditor:
+    name = 'independent-scripted-auditor'
+    def __init__(self, failed_gate=None): self.failed_gate, self.requests = failed_gate, []
+    def complete(self, request):
+        self.requests.append(request)
+        gate = request.tag.removeprefix('independent_')
+        ok = gate != self.failed_gate
+        fields = {'passed': ok, 'certain': True, 'reason': 'Independent check' if ok else 'Observed defect'}
+        if gate == 'duplicate': fields.update(overlap_id=None if ok else 'earlier-task', plan_adherent=True, kind_adherent=True)
+        if gate == 'duplicate':
+            fields['application_evidence'] = dict(procedure='Use supplied rule', new_case='Explicit new case',
+                required_work='Derive result', answer_present_in_source=False, only_retrieval_or_reordering=False)
+        fields['explanation_evidence'] = {'relationship': 'Supported relation', 'required_reasoning': 'Interpret relation', 'only_definition_or_listing': False}
+        fields['diagnosis_evidence'] = {'false_proposition': 'False claim', 'source_contradiction': 'Explicit source', 'correction': 'True claim', 'objectively_false': True}
+        if gate == 'source': fields['claims_checked'] = 1
+        if gate == 'premise': fields.update(solution='Checked independently', boundary_cases_checked=['zero vector'])
+        return Response(json.dumps(fields), 'scripted')
+
+@pytest.mark.parametrize('label,index,failed_gate', [
+    ('history', 3, 'duplicate'), ('history', 6, 'duplicate'),
+    ('math', 2, 'premise'), ('history', 7, 'source')])
+def test_historical_defect_overrides_positive_critic(label,index,failed_gate):
+    path = HISTORY if label == 'history' else MATH
+    row = json.loads(path.read_text())[index-1]
+    task = from_dict(Task, row['task'])
+    earlier = (from_dict(Task, json.loads(HISTORY.read_text())[1 if index == 3 else 4]['task']),) if failed_gate == 'duplicate' else ()
+    source_deck = read_deck(ROOT / ('data/lectures/chapter_7_3_eigenvectors/deck.json' if label == 'math'
+                              else 'data/lectures/mit_21h009_atlantic_revolutions/deck.json'))
+    pages = [2, 3, 4, 5] if label == 'math' else ([10, 13, 14] if index == 3 else [20, 21])
+    slides = tuple(Slide(s.page, s.title, s.text) for s in source_deck.slides_for_pages(pages))
+    provider = Auditor(failed_gate)
+    plan = {'supported':True,'operation':'Fixed operation','demand':'Fixed demand','source_pages':[1]}
+    checks = validate_final(task, plan, slides, earlier, (), provider,
+                            params=GenerationParams())
+    assert len(checks) == 3 and not all(c['passed'] for c in checks)
+    assert failed_gate in [c['gate'] for c in checks if not c['passed']]
+    assert [r.tag for r in provider.requests] == ['independent_duplicate','independent_source','independent_premise']
+    assert len(json.loads(provider.requests[0].messages[0].text)['accepted_tasks']) == len(earlier)
+    corrected_question = {
+        ('history',3): 'Using page 10, explain how the Old Regime distinguished the three estates.',
+        ('history',6): 'Using Article 3, explain where the Declaration locates sovereignty.',
+        ('history',7): 'What does the 1791 text say the nation is a reuniting of?',
+        ('math',2): 'For an orthogonal projection onto a plane V, choose two linearly independent vectors in V and one nonzero vector in V⊥. Explain why these form an eigenbasis.',
+    }[(label,index)]
+    corrected = Auditor()
+    assert all(c['passed'] for c in validate_final(replace(task, question=corrected_question), plan,
+        slides, earlier, (), corrected, params=GenerationParams()))
+
+
+def test_zero_vector_counterexample_rejects_green_model_audit():
+    row = json.loads(MATH.read_text())[1]['task']
+    task = Task(row['id'], TaskKind(row['kind']), row['question'], '')
+    verdicts = validate_final(task, {}, (Slide(1,'S','Source'),), (), (), Auditor(), params=GenerationParams())
+    premise = next(v for v in verdicts if v['gate'] == 'premise')
+    assert premise['passed'] is False
+    assert any('zero' in x for x in premise['detail']['hard_failures'])
+
+
+def test_relative_clause_referent_rejects_green_model_audit():
+    row = json.loads(HISTORY.read_text())[6]['task']
+    task = Task(row['id'], TaskKind(row['kind']), row['question'], '')
+    source = (Slide(21, 'Declaration', 'The principle of all sovereignty rests essentially in the nation, '
+                    'which is but the reuniting of woman and man.'),)
+    verdicts = validate_final(task, {}, source, (), (), Auditor(), params=GenerationParams())
+    source_gate = next(v for v in verdicts if v['gate'] == 'source')
+    assert source_gate['passed'] is False
+    assert 'nation, not sovereignty' in source_gate['detail']['reason']
+    corrected = replace(task, question='What does the text say the nation is a reuniting of?')
+    assert all(v['passed'] for v in validate_final(corrected, {}, source, (), (), Auditor(), params=GenerationParams()))
+
+
+def test_identity_counterexample_requires_dimension_boundary():
+    row = json.loads((ROOT / 'runs/2026-11-28_independent_gates_cycle/math_v3/items.json').read_text())[6]['task']
+    task = from_dict(Task, row)
+    source = (Slide(9, 'Eigenvalues', 'An n by n matrix with n distinct eigenvalues is diagonalizable.'),)
+    checks = validate_final(task, {}, source, (), (), Auditor(), params=GenerationParams())
+    assert next(c for c in checks if c['gate'] == 'premise')['passed'] is False
+    corrected = replace(task, question=task.question + ' For the converse counterexample, take n >= 2.')
+    assert all(c['passed'] for c in validate_final(corrected, {}, source, (), (), Auditor(), params=GenerationParams()))
+
+
+def test_universal_grammatical_subject_premise_rejects_green_model():
+    row = json.loads((ROOT / 'runs/2026-11-28_independent_gates_cycle/history_v3/items.json').read_text())[5]['task']
+    task = from_dict(Task, row)
+    deck = read_deck(ROOT / 'data/lectures/mit_21h009_atlantic_revolutions/deck.json')
+    slides = tuple(Slide(s.page, s.title, s.text) for s in deck.slides_for_pages([20, 21]))
+    checks = validate_final(task, {}, slides, (), (), Auditor(), params=GenerationParams())
+    source = next(c for c in checks if c['gate'] == 'source')
+    assert source['passed'] is False
+    assert any('Article 3 retains' in s for s in source['detail']['hard_failures'])
+    corrected = replace(task, question=task.question.replace('For each article, identify the specific wording that changes the grammatical subject',
+        'For each article, identify whether the grammatical subject changes, and identify any changed wording'))
+    assert all(c['passed'] for c in validate_final(corrected, {}, slides, (), (), Auditor(), params=GenerationParams()))
+
+class IncompleteAuditor(Auditor):
+    def complete(self,request): return Response('{"passed":true}', 'scripted')
+
+def test_incomplete_independent_review_is_fail_closed():
+    task = Task('t1',TaskKind.EXPLAIN,'Explain source.','')
+    checks = validate_final(task, {}, (Slide(1,'S','Source'),), (), (), IncompleteAuditor(),params=GenerationParams())
+    assert len(checks)==3 and all(not c['passed'] for c in checks)
+
+
+class RepairingAuditor(Auditor):
+    """Drops the explain bookkeeping object once, then reports the same verdict completely."""
+    def __init__(self): super().__init__(); self.duplicate_calls = 0
+    def complete(self, request):
+        data = json.loads(super().complete(request).text)
+        if request.tag == 'independent_duplicate':
+            self.duplicate_calls += 1
+            if self.duplicate_calls == 1:
+                data.pop('explanation_evidence')
+        return Response(json.dumps(data), 'scripted')
+
+
+def test_incomplete_explain_audit_is_repaired_without_losing_the_slot():
+    provider = RepairingAuditor()
+    checks = validate_final(Task('t', TaskKind.EXPLAIN, 'Explain the source relation.', ''), {},
+                            (Slide(1, 'Source', 'Text'),), (), (), provider, params=GenerationParams())
+    assert all(c['passed'] for c in checks)
+    assert next(c for c in checks if c['gate'] == 'duplicate')['audit_attempts'] == 2
+    assert [r.tag for r in provider.requests] == ['independent_duplicate', 'independent_duplicate',
+                                                  'independent_source', 'independent_premise']
+    assert json.loads(provider.requests[1].messages[0].text)['incomplete_audit'] == (
+        'ModelOutputError: Missing explanation evidence')
+
+
+def test_stated_failure_is_never_asked_again():
+    class FailingIncompleteAuditor(Auditor):
+        def complete(self, request):
+            data = json.loads(super().complete(request).text)
+            if request.tag == 'independent_duplicate':
+                data.update(passed=False, overlap_id='earlier-task')
+                data.pop('explanation_evidence')
+            return Response(json.dumps(data), 'scripted')
+    provider = FailingIncompleteAuditor()
+    checks = validate_final(Task('t', TaskKind.EXPLAIN, 'Explain the source relation.', ''), {},
+                            (Slide(1, 'Source', 'Text'),), (), (), provider, params=GenerationParams())
+    duplicate = next(c for c in checks if c['gate'] == 'duplicate')
+    assert duplicate['passed'] is False and duplicate['audit_attempts'] == 1
+    assert [r.tag for r in provider.requests].count('independent_duplicate') == 1
+
+class PlannedAuditor:
+    name='planned'
+    def __init__(self):self.requests=[]
+    def complete(self,request):
+        self.requests.append(request)
+        if request.tag == 'slot_plan_review':
+            return Response(json.dumps({'passed':True,'certain':True,'reason':'Distinct and supported',
+                                        'overlap_id':None}),'scripted')
+        return Response(json.dumps({'supported':True,'operation':'Compare source claims',
+                                    'demand':'Same substantive comparison','source_pages':[1],
+                                    'rationale':'Page 1 supplies both'}),'scripted')
+
+def test_preflight_plan_rejects_repeated_demand_and_passes_prior_plans():
+    provider=PlannedAuditor();slot={'source_context_pages':[1],'kind':'contrast','slot_id':'q2'}
+    concept=Concept('c1','Title','Definition',1)
+    prior=[{'slot_id':'q1','supported':True,'demand':'Same substantive comparison'}]
+    result=plan_slot(provider,slot,concept,(Slide(1,'Source','Content'),),prior,params=GenerationParams())
+    assert result['supported'] is False
+    assert json.loads(provider.requests[0].messages[0].text)['prior_plans']==prior
+
+
+class RepairingPlanner:
+    name = 'repairing-planner'
+    def __init__(self): self.requests=[]; self.plans=0; self.reviews=0
+    def complete(self, request):
+        self.requests.append(request)
+        if request.tag == 'slot_plan':
+            self.plans += 1
+            demand = 'Overlapping demand' if self.plans == 1 else 'Independent source comparison'
+            return Response(json.dumps({'supported':True,'operation':'Compare claims','demand':demand,
+                'source_pages':[1],'rationale':'Page 1 supports it'}),'scripted')
+        self.reviews += 1
+        passed = self.reviews > 1
+        return Response(json.dumps({'passed':passed,'certain':True,
+            'reason':'Overlaps q01' if not passed else 'Distinct and supported',
+            'overlap_id':'q01' if not passed else None}),'scripted')
+
+
+def test_plan_review_rejects_then_replans_before_drafting():
+    provider=RepairingPlanner();slot={'source_context_pages':[1],'kind':'contrast','slot_id':'q2'}
+    result=plan_slot(provider,slot,Concept('c1','Title','Definition',1),(Slide(1,'Source','Content'),),
+                     [{'slot_id':'q01','supported':True,'demand':'Earlier demand'}],params=GenerationParams())
+    assert result['supported'] is True
+    assert result['demand'] == 'Independent source comparison'
+    assert [r.tag for r in provider.requests] == ['slot_plan','slot_plan_review','slot_plan','slot_plan_review']
+    assert json.loads(provider.requests[2].messages[0].text)['prior_rejection'] == 'Overlaps q01'
+    assert len(result['planning_attempts']) == 2
+
+
+@pytest.mark.parametrize('defect', ['missing', 'answer_present_in_source', 'only_retrieval_or_reordering'])
+def test_apply_requires_substantive_transfer_evidence(defect):
+    class ApplicationAuditor(Auditor):
+        def complete(self, request):
+            response = super().complete(request)
+            data = json.loads(response.text)
+            if request.tag == 'independent_duplicate':
+                if defect == 'missing':
+                    data.pop('application_evidence')
+                else:
+                    data['application_evidence'][defect] = True
+            return Response(json.dumps(data), 'scripted')
+    task = Task('t1', TaskKind.APPLY, 'Order the listed events.', '')
+    checks = validate_final(task, {}, (Slide(1, 'Chronology', 'Events'),), (), (),
+                            ApplicationAuditor(), params=GenerationParams())
+    assert not checks[0]['passed']
+    assert all(c['passed'] for c in checks[1:])
+
+
+def test_apply_plan_without_transfer_evidence_is_rejected_before_drafting():
+    provider = PlannedAuditor()
+    slot = {'source_context_pages': [1], 'kind': 'apply', 'slot_id': 'q1'}
+    result = plan_slot(provider, slot, Concept('c1', 'Title', 'Definition', 1),
+                       (Slide(1, 'Source', 'Content'),), [], params=GenerationParams())
+    assert result['supported'] is False
+    assert 'Missing application evidence' in result['rationale']
+    assert len(result['planning_attempts']) == 3
+
+
+@pytest.mark.parametrize('raw', ['[]', 'null', 'true'])
+def test_nonobject_plan_fails_slot_without_crashing_run(raw):
+    class NonobjectPlanner:
+        def complete(self, request):
+            return Response(raw, 'scripted')
+    result = plan_slot(NonobjectPlanner(), {'source_context_pages': [1], 'kind': 'explain'},
+                       Concept('c1', 'Title', 'Definition', 1), (Slide(1, 'Source', 'Content'),),
+                       [], params=GenerationParams())
+    assert result['supported'] is False
+    assert len(result['planning_attempts']) == 3
+
+
+@pytest.mark.parametrize('kind,field,flag,value,gate', [
+    (TaskKind.EXPLAIN, 'explanation_evidence', 'only_definition_or_listing', True, 'duplicate'),
+    (TaskKind.DIAGNOSE, 'diagnosis_evidence', 'objectively_false', False, 'premise')])
+def test_unsupported_reasoning_rejects_otherwise_positive_verdict(kind, field, flag, value, gate):
+    class EvidenceAuditor(Auditor):
+        def complete(self, request):
+            data = json.loads(super().complete(request).text)
+            data[field][flag] = value
+            return Response(json.dumps(data), 'scripted')
+    checks = validate_final(Task('t', kind, 'Question', ''), {}, (Slide(1, 'Source', 'Text'),),
+                            (), (), EvidenceAuditor(), params=GenerationParams())
+    assert not next(c for c in checks if c['gate'] == gate)['passed']
+
+
+def test_citation_repair_offers_exact_source_without_accepting_bad_quote():
+    from slidemate.core.agents.curator import _citation_source_hint
+    from slidemate.core.validation import quote_in
+    source = 'Key comparison:\nalmu(1) = 2,\ngemu(1) = 1.\n(Not equal!)'
+    bad = 'alm u(1) = 2, gemu(1) = 1. (Not equal!)'
+    hint = _citation_source_hint(bad, Slide(7, 'Multiplicity', source))
+    assert 'exact_source_candidates' in hint
+    assert 'almu(1) = 2,' in hint
+    assert not quote_in(bad, source)
+
+
+def test_unicode_subscripts_do_not_hide_zero_vector_defect():
+    task = Task('projection', TaskKind.EXPLAIN,
+        'For projection onto V, explain why choosing two linearly independent vectors '
+        'v₁, v₂ ∈ E₁ together with a vector v₃ ∈ E₀ produces an eigenbasis.', '')
+    checks = validate_final(task, {}, (Slide(3, 'Projection', 'E0 is the perpendicular line'),),
+                            (), (), Auditor(), params=GenerationParams())
+    assert not next(c for c in checks if c['gate'] == 'premise')['passed']
+    fixed = replace(task, question=task.question.replace('a vector v₃', 'a nonzero vector v₃'))
+    assert all(c['passed'] for c in validate_final(fixed, {}, (Slide(3, 'Projection', 'Source'),),
+                                                (), (), Auditor(), params=GenerationParams()))
+
+
+def test_explicit_unsupported_plan_is_not_a_schema_error():
+    class Unsupported:
+        def complete(self, request):
+            return Response('{"supported":false,"rationale":"No supported reasoning operation"}', 'scripted')
+    plan = plan_slot(Unsupported(), {'kind':'explain','source_context_pages':[1]},
+        Concept('c','Title','Definition',1), (Slide(1,'Title','Text'),), [], params=GenerationParams())
+    assert plan['supported'] is False
+    assert plan['rationale'] == 'No supported reasoning operation'
+    assert len(plan['planning_attempts']) == 1

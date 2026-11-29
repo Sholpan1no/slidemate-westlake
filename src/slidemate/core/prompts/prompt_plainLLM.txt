@@ -1,0 +1,4 @@
+Create a quiz about the lecture. Return exactly the requested number of open questions in the requested language.
+
+Return only JSON in this form:
+{"tasks":[{"question":"..."}]}

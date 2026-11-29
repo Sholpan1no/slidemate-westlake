@@ -5,19 +5,20 @@ dispatched as an active baseline. Tutoring baselines live in simulate.tutoring_c
 """
 from dataclasses import replace
 
-from slidemate.core.agents.base import JSON_PARAMS, call_json_staged, json_request, slides_payload
+from slidemate.core.agents.base import JSON_PARAMS, call_json_staged, images_for, json_request, slides_payload
 from slidemate.core.errors import ModelOutputError
 from slidemate.core.policy import DEFAULT_BLOOM_MIX
 from slidemate.core.prompts import DEFAULT_PROMPTS
 from slidemate.core.types import BLOOM_LEVELS, Option, Slide, Task, TaskKind
-from slidemate.core.validation import field
+from slidemate.core.validation import field, model_field
 
 QUESTION_BASELINES = ('plain_llm', 'bloom_cot', 'notebooklm')
 
 
-def _parse_tasks(data, *, count, prefix, with_bloom=False):
+def _parse_tasks(data, *, count, prefix, with_bloom=False, questions_only=False, allow_partial=False):
     tasks = data.get('tasks')
-    if not isinstance(tasks, list) or len(tasks) != count:
+    valid_count = bool(tasks) if isinstance(tasks, list) and allow_partial else isinstance(tasks, list) and len(tasks) == count
+    if not valid_count:
         raise ModelOutputError(f'Provide exactly {count} tasks')
     out = []
     for index, item in enumerate(tasks, 1):
@@ -27,26 +28,47 @@ def _parse_tasks(data, *, count, prefix, with_bloom=False):
         if with_bloom and bloom not in BLOOM_LEVELS:
             raise ModelOutputError('Unknown Bloom level')
         out.append(Task(id=f'{prefix}{index}', kind=TaskKind.OPEN, question=field(item.get('question'), 1500, what='question'),
-                        reference_answer=field(item.get('reference_answer'), 3000, what='reference answer'), bloom=bloom))
+                        reference_answer='' if questions_only else field(item.get('reference_answer'), 3000, what='reference answer'), bloom=bloom))
     return tuple(out)
 
 
-def plain_llm(lecture, provider, *, count, language=None, prompts=DEFAULT_PROMPTS, params=JSON_PARAMS, retries=1, stages=None, slides=None):
+def plain_llm(lecture, provider, *, count, language=None, prompts=DEFAULT_PROMPTS, params=JSON_PARAMS, retries=1, stages=None, slides=None, include_images=False, allow_partial=False):
     """One instruction: write `count` practice questions on the lecture."""
     language = language or lecture.deck.language
-    data = {'language': language, 'slides': slides_payload(slides or lecture.deck.slides), 'count': count}
-    request = json_request(prompts.text('baseline_plain'), data, tag='baseline_plain', params=params)
-    return call_json_staged(provider, request, stages, retries=retries, parse=lambda d: _parse_tasks(d, count=count, prefix='plain-q'))
+    source_slides = slides or lecture.deck.slides
+    data = {'language': language, 'slides': slides_payload(source_slides), 'count': count}
+    images = images_for(source_slides, enabled=include_images, limit=len(source_slides))
+    if include_images and len(images) != len(source_slides):
+        raise ValueError('Plain LLM image input requires an image for every lecture page')
+    request = json_request(prompts.text('baseline_plain'), data, tag='baseline_plain', params=params, images=images)
+    return call_json_staged(provider, request, stages, retries=retries, parse=lambda d: _parse_tasks(d, count=count, prefix='plain-q', questions_only=True, allow_partial=allow_partial))
 
 
-def bloom_cot(lecture, provider, *, count, levels=None, language=None, prompts=DEFAULT_PROMPTS, params=JSON_PARAMS, retries=1, stages=None):
+def bloom_cot(lecture, provider, *, count, levels, language=None, prompts=DEFAULT_PROMPTS, params=JSON_PARAMS, retries=0, stages=None, include_images=False):
     """Bloom-level definitions plus chain-of-thought planning before each question (Scaria et al. 2024)."""
     language = language or lecture.deck.language
-    levels = list(levels or DEFAULT_BLOOM_MIX)
-    targets = [levels[i % len(levels)] for i in range(count)]
-    data = {'language': language, 'slides': slides_payload(lecture.deck.slides), 'count': count, 'levels': targets}
-    request = json_request(prompts.text('baseline_bloom_cot'), data, tag='baseline_bloom_cot', params=params)
-    return call_json_staged(provider, request, stages, retries=retries, parse=lambda d: _parse_tasks(d, count=count, prefix='bloomcot-q', with_bloom=True))
+    if len(levels) != count or any(level not in BLOOM_LEVELS for level in levels):
+        raise ValueError('Bloom targets must contain one valid level per question')
+    slides = lecture.deck.slides
+    images = images_for(slides, enabled=include_images, limit=len(slides))
+    if include_images and len(images) != len(slides):
+        raise ValueError('Bloom-CoT image input requires an image for every lecture page')
+    data = {'language': language, 'slides': slides_payload(slides), 'count': count, 'levels': list(levels)}
+    request = json_request(prompts.text('baseline_bloom_cot'), data, tag='baseline_bloom_cot', params=params, images=images)
+    def parse(data):
+        items = data.get('tasks')
+        if not isinstance(items, list) or len(items) != count:
+            raise ModelOutputError(f'Provide exactly {count} tasks')
+        parsed = []
+        for i, item in enumerate(items):
+            if not isinstance(item, dict) or 'reference_answer' in item or item.get('bloom') != levels[i]:
+                raise ModelOutputError(f'Invalid Bloom task at position {i + 1}')
+            task = Task(id=f'bloomcot-q{i + 1}', kind=TaskKind.OPEN,
+                        question=model_field(item.get('question'), 1500, what='question'),
+                        reference_answer='', bloom=levels[i])
+            parsed.append((task, model_field(item.get('reasoning'), 3000, what='reasoning')))
+        return tuple(parsed)
+    return call_json_staged(provider, request, stages, retries=retries, parse=parse)
 
 
 def autoslides_prompt(lecture, provider, *, count, language=None, prompts=DEFAULT_PROMPTS, params=JSON_PARAMS, retries=1, stages=None):

@@ -5,6 +5,7 @@ files to `merge`. Every model call passes through the cache and the call recorde
 from __future__ import annotations
 
 import contextvars
+import hashlib
 import json
 import logging
 import platform
@@ -39,11 +40,11 @@ def make_run_id():
 
 def git_info(root):
     try:
-        commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True, stderr=subprocess.DEVNULL).strip()
-        branch = subprocess.check_output(['git', 'rev-parse', '--abbrev-ref', 'HEAD'], cwd=root, text=True, stderr=subprocess.DEVNULL).strip()
-        dirty = bool(subprocess.check_output(['git', 'status', '--porcelain'], cwd=root, text=True, stderr=subprocess.DEVNULL).strip())
+        commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True, stderr=subprocess.DEVNULL, timeout=5).strip()
+        branch = subprocess.check_output(['git', 'rev-parse', '--abbrev-ref', 'HEAD'], cwd=root, text=True, stderr=subprocess.DEVNULL, timeout=5).strip()
+        dirty = bool(subprocess.check_output(['git', 'status', '--porcelain'], cwd=root, text=True, stderr=subprocess.DEVNULL, timeout=5).strip())
         return {'commit': commit, 'branch': branch, 'dirty': dirty}
-    except (OSError, subprocess.CalledProcessError):
+    except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired):
         return {'commit': None, 'branch': None, 'dirty': None}
 
 
@@ -112,7 +113,9 @@ class Run:
         self.cache_root = config.cache_dir(cache_root)
         self.shard, self.resume, self.smoke = tuple(shard), resume, smoke
         self.shard_tag = f'{self.shard[0]}of{self.shard[1]}' if self.shard[1] > 1 else 'main'
-        self.prompts = DEFAULT_PROMPTS.with_overrides(config.prompts).verify()
+        prompt_roles = tuple({'plain_llm': 'baseline_plain', 'bloom_cot': 'baseline_bloom_cot'}[name]
+                             for name in config.baselines if name != 'notebooklm') if config.pipeline == 'baseline_authoring' else None
+        self.prompts = DEFAULT_PROMPTS.with_overrides(config.prompts).verify(prompt_roles)
         self.params = config.generation_params()
         self.store_text = store_text
         self.provider = self._wrap(provider or build_provider(config.provider, env=self.env), 'provider')
@@ -149,6 +152,7 @@ class Run:
         return done
 
     def write_manifest(self, status, **extra):
+        self.status = status
         manifest = {'schema': 1, 'experiment': self.config.name, 'run_id': self.run_id, 'status': status,
                     'created_at': datetime.fromtimestamp(self.started, timezone.utc).isoformat(),
                     'updated_at': datetime.now(timezone.utc).isoformat(), 'pipeline': self.config.pipeline,
@@ -173,6 +177,32 @@ class Run:
         patterns = [str(self.config.resolve_path(p)) for p in (*self.config.lectures, *self.config.decks)]
         self.lectures = load_lectures(patterns) if patterns else []
         self.lecture_by_id = {l.id: l for l in self.lectures}
+        corpus_manifest = self.config.simulate.get('corpus_manifest') if self.config.pipeline == 'baseline_authoring' else None
+        if corpus_manifest:
+            manifest = json.loads(self.config.resolve_path(corpus_manifest).read_text(encoding='utf-8'))
+            expected = {row['lecture_id']: row for row in manifest['lectures']}
+            selected = set(self.lecture_by_id)
+            allow_subset = bool(self.config.simulate.get('allow_corpus_subset', False))
+            valid_selection = selected <= set(expected) if allow_subset else selected == set(expected)
+            if len(expected) != len(manifest['lectures']) or not valid_selection:
+                raise ValueError('Baseline lectures differ from the frozen corpus manifest')
+            for lecture in self.lectures:
+                row = expected[lecture.id]
+                if row.get('source_filename'):
+                    source = Path(row['source_pdf_path'])
+                    if not source.is_file() or hashlib.sha256(source.read_bytes()).hexdigest() != row['source_sha256']:
+                        raise ValueError(f'Original PDF missing or changed for {lecture.id}')
+                deck_path = self.root / row['deck_path']
+                if Path(lecture.path).resolve() != deck_path.parent.resolve():
+                    raise ValueError(f'Baseline deck path differs for {lecture.id}')
+                if hashlib.sha256(deck_path.read_bytes()).hexdigest() != row['deck_sha256']:
+                    raise ValueError(f'Baseline deck hash differs for {lecture.id}')
+                if len(lecture.deck.slides) != row['pages']:
+                    raise ValueError(f'Baseline page count differs for {lecture.id}')
+                if self.config.simulate.get('include_images'):
+                    for slide in lecture.deck.slides:
+                        if slide.image is None or hashlib.sha256(slide.image.payload()).hexdigest() != slide.image.sha256:
+                            raise ValueError(f'Baseline image missing or changed for {lecture.id}:{slide.page}')
         wants_dataset = self.config.dataset and not (self.smoke and self.config.pipeline == 'assessment_agreement')
         self.records = load_dataset(self.config.resolve_path(self.config.dataset)) if wants_dataset else []
         self.pairwise_rows = []
@@ -214,9 +244,14 @@ class Run:
                 rows = run_unit(self, unit)
                 for row in rows:
                     append_jsonl(self.items_path, row)
-                append_jsonl(self.units_path, {'unit_id': unit['unit_id'], 'rows': len(rows), 'at': time.time()})
-                self.counts['done'] += 1
-                log.info('unit %s: %d rows in %.1fs', unit['unit_id'], len(rows), time.monotonic() - started)
+                # Pipelines can return explicit error rows without raising.
+                # Finishing the loop must not turn those failures into success.
+                failed = not rows or any(row.get('status') == 'error' for row in rows)
+                append_jsonl(self.units_path, {'unit_id': unit['unit_id'], 'rows': len(rows), 'at': time.time(), 'error': failed})
+                self.counts['failed' if failed else 'done'] += 1
+                log.log(logging.ERROR if failed else logging.INFO,
+                        'unit %s: %d rows in %.1fs%s', unit['unit_id'], len(rows),
+                        time.monotonic() - started, ' (contains failures)' if failed else '')
             except KeyboardInterrupt:
                 self.write_manifest('interrupted', units_planned=len(units))
                 raise
@@ -236,7 +271,10 @@ class Run:
         # shard as complete makes a misconfigured lecture/input path look like
         # successful zero-evidence research, so preserve an explicit partial
         # status until at least one unit has been planned.
-        status = 'complete' if units and not self.counts['failed'] else 'partial'
+        # Resume skips previously recorded units, including failures. Their
+        # persisted outcomes still determine whether this shard is complete.
+        prior_failures = self.units_path.exists() and any(r.get('error') for r in read_jsonl(self.units_path))
+        status = 'complete' if units and not self.counts['failed'] and not prior_failures else 'partial'
         self.write_manifest(status, units_planned=len(units))
         log.info('run %s shard %s %s: %s', self.run_id, self.shard_tag, status, self.counts)
         if self.shard == (0, 1):

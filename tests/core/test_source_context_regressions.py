@@ -6,7 +6,7 @@ from dataclasses import replace
 from slidemate.core.agents import curator
 from slidemate.core.errors import InputError, ModelOutputError
 from slidemate.core.pipelines.budgeted import author_budgeted
-from slidemate.core.pipelines.authoring import author_unit
+from slidemate.core.pipelines.authoring import author_unit, build_catalog
 from slidemate.core.policy import AuthoringPolicy
 from slidemate.core.types import Catalog, Concept, Deck, Evidence, Slide
 from slidemate.llm.base import ProviderError
@@ -15,6 +15,67 @@ from .test_budgeted import scenario
 
 
 class SourceContextRegressions(unittest.TestCase):
+    def test_revisions_retain_previous_failed_reviews(self):
+        import json
+        feedback = ['Do not ask for unsupported causation.', 'Do not replace explanation with heading lookup.']
+        reviews = [{**CRITIC_FAIL, 'feedback': message} for message in feedback] + [CRITIC_PASS]
+        deck, provider = scenario(2, critic=reviews)
+        seen = []
+        original = provider.script['questioner']
+        def capture(request):
+            data = request_data(request)
+            if data.get('previous'):
+                seen.append(json.loads(data['critique']))
+            return original(request)
+        provider.script['questioner'] = capture
+        concept = Concept('c1', 'Rule', 'Rule 1.', 1)
+        result = author_unit(concept, deck.slides[:1], replace(deck, slides=deck.slides[:1]),
+                             provider, AuthoringPolicy(kinds=('explain',), critic_max_rounds=2), language='en')
+        self.assertEqual(len(seen), 2)
+        self.assertEqual(seen[0]['earlier_failed_reviews'], [])
+        self.assertEqual(seen[1]['earlier_failed_reviews'], [feedback[0]])
+        self.assertEqual(seen[1]['current_review'], feedback[1])
+        self.assertEqual(result[0].status, 'ok')
+
+    def test_citation_repair_shows_original_source_without_accepting_typo(self):
+        import json
+        from slidemate.core.agents.base import call_json, json_request
+        text = 'Key comparison:\nalmu(1) = 2,\ngemu(1) = 1.\n(Not equal!)'
+        deck = Deck('citation-regression', 'rev', 'Multiplicity', 'en', (Slide(7, 'Multiplicity', text),))
+        bad = {'evidence': [{'page': 7, 'quote': 'alm u(1) = 2, gemu(1) = 1. (Not equal!)'}]}
+        good = {'evidence': [{'page': 7, 'quote': 'almu(1) = 2,\ngemu(1) = 1.\n(Not equal!)'}]}
+        seen = []
+
+        def respond(request):
+            seen.append(request)
+            if len(seen) == 1:
+                return json.dumps(bad)
+            feedback = request.messages[-1].text
+            self.assertIn('Supplied source excerpt', feedback)
+            self.assertIn(json.dumps(text), feedback)
+            self.assertIn('same citation validation', feedback)
+            return json.dumps(good)
+
+        parse = lambda data: curator.parse_evidence(data['evidence'], deck, required=True)
+        request = json_request('test', {'source': text}, tag='curator')
+        result, responses = call_json(ScriptedProvider({'curator': respond}), request, parse=parse, retries=1)
+        self.assertEqual(len(responses), 2)
+        self.assertEqual(result[0].quote, good['evidence'][0]['quote'])
+        # Repeated invalid spelling and altered mathematical values still fail.
+        for quote in [bad['evidence'][0]['quote'], 'almu(1) = 3, gemu(1) = 1.']:
+            provider = ScriptedProvider({'curator': {'evidence': [{'page': 7, 'quote': quote}]}})
+            with self.assertRaisesRegex(ModelOutputError, 'after 2 attempts'):
+                call_json(provider, request, parse=parse, retries=1)
+
+    def test_curator_cannot_validate_evidence_from_unsupplied_text_tail(self):
+        deck, _ = scenario(2)
+        deck = replace(deck, slides=(replace(deck.slides[0], text='x' * 10000 + ' HIDDEN_TAIL'), deck.slides[1]))
+        provider = ScriptedProvider({'curator': {'concepts': [
+            {'id': 'c1', 'title': 'Hidden', 'definition': 'Hidden', 'page': 1,
+             'evidence': [{'page': 1, 'quote': 'HIDDEN_TAIL'}]}]}})
+        with self.assertRaises(ModelOutputError):
+            build_catalog(deck, provider, AuthoringPolicy(retries=0))
+
     def test_q6_both_declarations_reach_questioner_and_every_critic(self):
         # v2 q6 compared 1791 with 1789 but supplied only page 21. Quotes alone
         # cannot express the complete input plan (they are capped at three).
@@ -64,7 +125,8 @@ class SourceContextRegressions(unittest.TestCase):
         provider.script['critic'] = failure
         result = author_budgeted(deck, provider, AuthoringPolicy(), budget=10)
         self.assertEqual(len(result.outcome.items), 10)
-        self.assertEqual(len(result.outcome.bank.tasks), 10)
+        self.assertEqual(len(result.outcome.bank.tasks), 0)
+        self.assertEqual(sum(item.task is not None for item in result.outcome.items), 10)
         for item in result.outcome.items:
             self.assertEqual(item.status, 'error')
             self.assertTrue(item.task.flagged)
@@ -132,9 +194,9 @@ class SourceContextRegressions(unittest.TestCase):
             if items[0].history:
                 items[0].history[0]['callback_mutation'] = True
         result = author_budgeted(deck, provider, AuthoringPolicy(), budget=10, on_progress=progress)
-        self.assertEqual(len(snapshots), 3)
+        self.assertEqual(len(snapshots), 10)
         self.assertEqual(len(snapshots[-1][0]), 10)
-        self.assertTrue(any(i.status == 'error' for i in snapshots[1][0]))
+        self.assertTrue(any(i.status == 'error' for i in snapshots[-1][0]))
         self.assertNotIn('callback_mutation', result.outcome.stages[0])
         self.assertNotIn('callback_mutation', result.outcome.items[0].history[0])
         self.assertLess(len(snapshots[0][0]), len(snapshots[1][0]))
@@ -154,7 +216,7 @@ class SourceContextRegressions(unittest.TestCase):
         with self.assertRaises(InputError):
             author_budgeted(deck, repeat_provider, policy, budget=10,
                             catalog=changed_catalog, frozen_allocation=first.allocation)
-        self.assertEqual(repeat_provider.counts['questioner'], 3)
+        self.assertEqual(repeat_provider.counts['questioner'], 10)
         modified = copy.deepcopy(first.allocation)
         modified['slots'][0]['kind'] = 'contrast'
         with self.assertRaises(InputError):

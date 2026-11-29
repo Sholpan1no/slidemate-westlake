@@ -8,6 +8,7 @@ from dataclasses import replace
 from pathlib import Path
 
 from slidemate.core.ingest import read_jsonl
+from slidemate.core.errors import ModelOutputError
 from slidemate.core.pipelines import PracticeContext, PracticeRunner, author_deck
 from slidemate.core.policy import FULL_AUTHORING
 from slidemate.core.types import Bank, Task, from_dict, to_dict
@@ -30,7 +31,8 @@ def authoring_unit(run, unit):
     catalog_ids = [c.id for c in outcome.catalog.concepts] if outcome.catalog else None
     rows = []
     for index, item in enumerate(outcome.items, 1):
-        common = run.common_row(unit, item_id=f'{unit["unit_id"]}|{item.task.id if item.task else index}', status='ok' if item.status != 'error' else 'error',
+        # A schema-invalid draft has no usable question; retain it as a failure.
+        common = run.common_row(unit, item_id=f'{unit["unit_id"]}|{item.task.id if item.task else index}', status='error' if item.status in ('error', 'invalid') or item.task is None else 'ok',
                               error=item.error)
         rows.append(schemas.authoring_row(common, concept_id=item.concept_id, page=item.page, task=item.task, verdicts=item.verdicts,
                                           rounds=item.rounds, item_status=item.status, stages=[], catalog_concept_ids=catalog_ids))
@@ -44,14 +46,84 @@ def baseline_authoring_unit(run, unit):
     lecture = run.lecture_by_id[unit['deck_id']]
     count = int(run.config.simulate.get('questions_per_lecture') or len(FULL_AUTHORING.kinds) * FULL_AUTHORING.max_concepts)
     stages = []
-    tasks = baselines_module.generate_baseline(unit['condition'], lecture, run.provider, count=count, prompts=run.prompts,
-                                               params=run.params_for(unit), stages=stages) if unit['condition'] != 'notebooklm' \
-        else baselines_module.notebooklm(lecture, count=count)
+    plain_options = ({'include_images': bool(run.config.simulate.get('include_images', False)),
+                      'retries': int(run.config.simulate.get('retries', 1)),
+                      'language': run.config.simulate.get('language')}
+                     if unit['condition'] == 'plain_llm' else {})
+    batch_size = int(run.config.simulate.get('plain_batch_size') or count)
+    bloom_reasoning = {}
+    if unit['condition'] == 'bloom_cot':
+        match_path = run.config.simulate.get('plain_match_manifest')
+        if not match_path:
+            raise ValueError('Bloom-CoT requires a per-lecture plain match manifest')
+        match = json.loads(run.config.resolve_path(match_path).read_text(encoding='utf-8'))[lecture.id]
+        batch_size = int(match['batch_size'])
+        neutral_retries = int(match['neutral_batch_retries'])
+        parse_retries = int(match['parse_retries'])
+        if batch_size < 1 or neutral_retries < 0 or parse_retries < 0:
+            raise ValueError('Invalid matched batching or retry settings')
+        cycle = run.config.simulate.get('bloom_levels')
+        if not cycle or len(set(cycle)) != 6:
+            raise ValueError('Bloom-CoT requires all six levels in bloom_levels')
+        levels = [cycle[i % len(cycle)] for i in range(count)]
+        tasks = []
+        batch_number = 0
+        while len(tasks) < count:
+            wanted = min(batch_size, count - len(tasks))
+            targets = levels[len(tasks):len(tasks) + wanted]
+            for attempt in range(neutral_retries + 1):
+                batch_number += 1
+                params = run.params_for(unit)
+                if params.seed is not None:
+                    params = replace(params, seed=params.seed + batch_number)
+                try:
+                    batch = baselines_module.bloom_cot(lecture, run.provider, count=wanted, levels=targets,
+                        prompts=run.prompts, params=params, stages=stages, retries=parse_retries,
+                        include_images=bool(run.config.simulate.get('include_images', False)),
+                        language=run.config.simulate.get('language'))
+                    break
+                except ModelOutputError:
+                    if attempt == neutral_retries:
+                        raise
+            for task, reasoning in batch:
+                task = replace(task, id=f'bloomcot-q{len(tasks) + 1}')
+                tasks.append(task)
+                bloom_reasoning[task.id] = reasoning
+    elif unit['condition'] == 'plain_llm' and batch_size < count:
+        if batch_size < 1:
+            raise ValueError('plain_batch_size must be positive')
+        tasks = []
+        batch_number = 0
+        neutral_retries = int(run.config.simulate.get('neutral_batch_retries', 0))
+        if neutral_retries < 0:
+            raise ValueError('neutral_batch_retries must be nonnegative')
+        while len(tasks) < count:
+            wanted = min(batch_size, count - len(tasks))
+            for attempt in range(neutral_retries + 1):
+                batch_number += 1
+                params = run.params_for(unit)
+                if params.seed is not None:
+                    params = replace(params, seed=params.seed + batch_number)
+                try:
+                    batch = baselines_module.generate_baseline('plain_llm', lecture, run.provider, count=wanted,
+                        prompts=run.prompts, params=params, stages=stages, allow_partial=True, **plain_options)
+                    break
+                except ModelOutputError:
+                    if attempt == neutral_retries:
+                        raise
+            for task in batch[:count - len(tasks)]:
+                tasks.append(replace(task, id=f'plain-q{len(tasks) + 1}'))
+    else:
+        tasks = baselines_module.generate_baseline(unit['condition'], lecture, run.provider, count=count, prompts=run.prompts,
+                                                   params=run.params_for(unit), stages=stages, **plain_options) if unit['condition'] != 'notebooklm' \
+            else baselines_module.notebooklm(lecture, count=count)
     rows = []
     for task in tasks:
         common = run.common_row(unit, item_id=f'{unit["unit_id"]}|{task.id}')
         rows.append(schemas.authoring_row(common, concept_id=task.concept_id, page=task.page, task=task, verdicts=(), rounds=0,
                                           item_status='ok', stages=[], baseline=unit['condition']))
+        if unit['condition'] == 'bloom_cot':
+            rows[-1]['generation_reasoning'] = bloom_reasoning[task.id]
     if rows:
         rows[0]['stages'] = stages
     return rows

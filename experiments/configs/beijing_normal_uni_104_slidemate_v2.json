@@ -1,0 +1,54 @@
+{
+  "schema_version": "slidemate.single-lecture.v1",
+  "description": "104 planned SlideMate slots from the frozen Beijing Normal University PDF; v5 prompts and decoding unchanged. Physical-page citation clarification in Curator v5.",
+  "lecture": "beijing_normal_uni",
+  "budget": 104,
+  "prompt_files": {
+    "curator": "curator.v5.txt",
+    "questioner": "questioner.v6.txt",
+    "critic": "critic.v6.txt"
+  },
+  "policy": {
+    "max_concepts": 10,
+    "critic_max_rounds": 3,
+    "retries": 1,
+    "use_images": true,
+    "require_explicit_context": true,
+    "require_task_plan": true,
+    "max_images": 100
+  },
+  "params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 12000,
+    "json_mode": false
+  },
+  "provider": {
+    "kind": "openai_compat",
+    "base_url": "https://hpc-api.westlake.edu.cn/v1",
+    "model": "deepseek-flash",
+    "api_key_env": "SLIDEMATE_API_KEY",
+    "timeout_s": 180,
+    "supports_json_mode": false,
+    "text_only": false,
+    "extra_body": {
+      "reasoning_effort": "none"
+    },
+    "retry": {
+      "max_attempts": 5,
+      "base_s": 1.0,
+      "cap_s": 60.0,
+      "jitter": true,
+      "retry_status": [
+        408,
+        409,
+        425,
+        429,
+        500,
+        502,
+        503,
+        504
+      ]
+    }
+  }
+}

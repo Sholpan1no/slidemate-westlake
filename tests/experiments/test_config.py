@@ -59,12 +59,29 @@ class ConfigTests(unittest.TestCase):
             if path.name.startswith('_'):
                 continue
             data = json.loads(path.read_text())
+            if path.name == 'bloom_cot_plain_match.json':
+                # This is a batching provenance map, not an ExperimentConfig.
+                self.assertTrue(data)
+                for deck_id, match in data.items():
+                    self.assertTrue(deck_id)
+                    self.assertTrue(match['source_run'])
+                    self.assertGreater(match['batch_size'], 0)
+                    self.assertGreaterEqual(match['neutral_batch_retries'], 0)
+                    self.assertGreaterEqual(match['parse_retries'], 0)
+                    self.assertGreater(match['observed_calls'], 0)
+                    self.assertEqual(len(match['observed_seeds']), match['observed_calls'])
+                continue
+            if data.get('schema') == 'slidemate.authoring-launch.v1':
+                from tools.run_authoring_pilot import load_config
+                load_config(path)
+                continue
             schema = data.get('schema_version', '')
-            if schema.startswith('slidemate.pilot.ten.'):
+            if schema.startswith('slidemate.pilot.ten.') or schema == 'slidemate.single-lecture.v1':
                 from slidemate.core.policy import AuthoringPolicy
                 from slidemate.core.prompts import DEFAULT_PROMPTS
-                self.assertEqual(data['budget'], 10)
-                self.assertEqual(AuthoringPolicy(**data['policy']).max_concepts, 10)
+                smoke = path.name == 'westlake_smoke_one_lecture.json'
+                self.assertEqual(data['budget'], 2 if smoke else (104 if schema == 'slidemate.single-lecture.v1' else 10))
+                self.assertEqual(AuthoringPolicy(**data['policy']).max_concepts, 2 if smoke else 10)
                 DEFAULT_PROMPTS.with_overrides(data['prompt_files']).verify(('curator', 'questioner', 'critic'))
                 continue
             if schema == 'slidemate.lecture-inventory.v1':
