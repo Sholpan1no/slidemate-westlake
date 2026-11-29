@@ -299,7 +299,15 @@ def validate_final(task, plan, slides, accepted_tasks, accepted_plans, provider,
                     if 'overlap_id' not in data or (data['overlap_id'] is not None and not isinstance(data['overlap_id'], str)):
                         raise ModelOutputError('Missing or malformed overlap_id')
                     if data['passed'] and (data['overlap_id'] is not None or not data['plan_adherent'] or not data['kind_adherent']):
-                        raise ModelOutputError('Contradictory duplicate or plan-adherence verdict')
+                        if dedup != 'verbatim':
+                            raise ModelOutputError('Contradictory duplicate or plan-adherence verdict')
+                        # The specific finding (repeat, plan or kind) is the judgment; a
+                        # stray passed=true does not override it. Fail closed, no retry.
+                        data['passed'] = False
+                        data['reason'] = 'Finding overrides passed=true (' + ', '.join(
+                            n for n, bad in (('overlap_id set', data['overlap_id'] is not None),
+                                             ('plan_adherent=false', not data['plan_adherent']),
+                                             ('kind_adherent=false', not data['kind_adherent'])) if bad) + '): ' + str(data.get('reason', ''))
                 if gate == 'duplicate' and str(getattr(task.kind, 'value', task.kind)) == 'apply':
                     if not _application_supported(data):
                         data['passed'] = False

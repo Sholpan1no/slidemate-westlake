@@ -256,3 +256,33 @@ def test_diagnose_prompt_documents_objects_and_parser_rejects_wrong_shapes():
     for invalid in (['m1'], [], [{'id': 'other', 'statement': 'Rule 1 never applies.'}]):
         with pytest.raises(ModelOutputError, match='objects'):
             parse({**task, 'anticipated_misconceptions': invalid})
+
+
+def test_until_target_exhausts_concept_and_reassigns_its_slots(tmp_path):
+    from slidemate.core.pipelines.budgeted import author_budgeted
+    deck, provider = scenario(3)
+    def plan(req):
+        slot = json.loads(req.messages[0].text)['slot']
+        if slot['concept_id'] == 'c1' and slot['slot_id'] != 'q01':
+            return json.dumps({'supported': False, 'rationale': 'No new question remains for c1.'})
+        return json.dumps({'supported': True, 'operation': 'Apply rule', 'demand': 'Demand ' + slot['slot_id'],
+                           'source_pages': slot['source_context_pages'][:1], 'rationale': 'Supported.'})
+    ok_review = {'passed': True, 'certain': True, 'reason': 'Fine', 'overlap_id': None,
+                 'application_evidence': {'procedure': 'Rule', 'new_case': 'New', 'required_work': 'Work',
+                                          'answer_present_in_source': False, 'only_retrieval_or_reordering': False}}
+    provider.script.update({'slot_plan': plan, 'slot_plan_review': json.dumps(ok_review),
+        'independent_duplicate': json.dumps({**ok_review, 'plan_adherent': True, 'kind_adherent': True,
+            'explanation_evidence': {'relationship': 'R', 'required_reasoning': 'I', 'only_definition_or_listing': False}}),
+        'independent_source': json.dumps({'passed': True, 'certain': True, 'reason': 'Supported', 'claims_checked': 1}),
+        'independent_premise': json.dumps({'passed': True, 'certain': True, 'reason': 'Solved', 'solution': 'S',
+            'boundary_cases_checked': ['b'], 'diagnosis_evidence': {'false_proposition': 'F', 'source_contradiction': 'C',
+            'correction': 'T', 'objectively_false': True}})})
+    result = author_budgeted(deck, provider, AuthoringPolicy(), budget=9, accepted_target=6,
+                             independent_validation=True, dedup='verbatim')
+    statuses = [(i.concept_id, i.status) for i in result.outcome.items]
+    # q04 (c1 refill) is refused once; c1 is then exhausted and q07 goes elsewhere.
+    assert statuses[3] == ('c1', 'flagged')
+    assert sum(s == 'ok' for _, s in statuses) == 6 and len(statuses) == 7
+    assert result.allocation['exhausted_concepts'] == ['c1']
+    assert [r['from'] for r in result.allocation['reassigned_slots']] == ['c1']
+    assert all(c != 'c1' for c, _ in statuses[4:])

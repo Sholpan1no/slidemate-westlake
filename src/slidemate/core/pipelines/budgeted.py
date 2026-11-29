@@ -245,13 +245,12 @@ def _author_until_target(deck, catalog, allocation, contexts, provider, policy, 
     earlier plan, so no planning is spent on slots that are never reached. The bank is
     exactly the accepted tasks: no selection, ranking or truncation happens afterwards.
     Unreached slots are recorded as not drafted, never as failures.
+    In verbatim mode a concept whose plan is unsupported (no new question left) is
+    exhausted; its later slots pass, in priority rotation, to concepts with material.
+    Every reassignment is recorded in the returned allocation.
     """
     if on_allocation:
         on_allocation(deepcopy(allocation))
-    position = {}
-    for unit in allocation['units']:
-        for local_index, slot_id in enumerate(unit['slots']):
-            position[slot_id] = (unit, local_index)
     # Verbatim mode compares only within the shared-source neighbourhood: a gross repeat
     # (same case, same facts) must cite overlapping pages. This keeps every request
     # bounded by the neighbourhood instead of growing with the whole bank.
@@ -264,12 +263,35 @@ def _author_until_target(deck, catalog, allocation, contexts, provider, policy, 
         # Planning attempts are diagnostic history, not part of a plan's content.
         return tuple({k: v for k, v in r.items() if k != 'planning_attempts'} if isinstance(r, dict) else r
                      for r in rows if concept_of(r) in neighbours[cid])
+    units_by_concept = {u['concept_id']: u for u in allocation['units']}
+    priority = [catalog.concept(cid) for cid in allocation['priority_order']]
+    drafted = {c.id: 0 for c in catalog.concepts}
+    exhausted, reassigned, rotation = [], [], 0
     items, planned, accepted_plans = [], [], []
-    for slot in allocation['slots']:
+    for index, slot in enumerate(list(allocation['slots'])):
         if sum(i.status == 'ok' for i in items) >= target:
             break
-        unit, local_index = position[slot['slot_id']]
+        if slot['concept_id'] in exhausted:
+            # The planner found no new question for that concept: give its slot to the
+            # next concept in priority rotation that still has material.
+            live = [c for c in priority if c.id not in exhausted]
+            if not live:
+                break
+            target_concept = live[rotation % len(live)]; rotation += 1
+            kinds = tuple(target_concept.task_kinds) or (slot['kind'],)
+            kind = kinds[drafted[target_concept.id] % len(kinds)]
+            slot = {**{k: v for k, v in slot.items() if k != 'plan'}, 'concept_id': target_concept.id, 'kind': kind,
+                    'effective_policy_sha': replace(policy, kinds=(kind,)).sha(),
+                    'task_id': f'{target_concept.id}-q{drafted[target_concept.id] + 1}',
+                    'source_context_pages': [sl.page for sl in contexts[target_concept.id]],
+                    'planned_kinds': list(target_concept.task_kinds), 'kind_rationale': target_concept.kind_rationale,
+                    'reassigned_from': allocation['slots'][index]['concept_id']}
+            allocation['slots'][index] = slot
+            slot_concept[slot['slot_id']] = target_concept.id
+            reassigned.append({'slot_id': slot['slot_id'], 'from': slot['reassigned_from'], 'to': target_concept.id})
         concept = catalog.concept(slot['concept_id'])
+        unit, local_index = units_by_concept[concept.id], drafted[concept.id]
+        drafted[concept.id] += 1
         plan = None
         if independent_validation:
             prior = list(scoped(concept.id, lambda r: slot_concept[r['slot_id']], tuple(planned)))
@@ -277,6 +299,8 @@ def _author_until_target(deck, catalog, allocation, contexts, provider, policy, 
             slot['plan'] = plan
             planned.append({'slot_id': slot['slot_id'], **plan})
             if not plan['supported']:
+                if dedup == 'verbatim' and concept.id not in exhausted:
+                    exhausted.append(concept.id)
                 items.append(AuthoredItem(concept.id, concept.page, None, status='flagged',
                     error='Unsupported slot plan: ' + plan['rationale'],
                     history=({'event': 'slot_plan', 'plan': deepcopy(plan)},)))
@@ -305,6 +329,8 @@ def _author_until_target(deck, catalog, allocation, contexts, provider, policy, 
             accepted_plans.append({'task_id': authored[0].task.id, 'slot_id': slot['slot_id'], **plan})
         if on_progress:
             on_progress(deepcopy(tuple(items)), deepcopy(tuple(stages)))
+    allocation['exhausted_concepts'] = exhausted
+    allocation['reassigned_slots'] = reassigned
     allocation['comparison_scope'] = ('concepts sharing a source page' if dedup == 'verbatim'
                                       else 'all accepted tasks and prior plans')
     allocation['stopping'] = {'rule': 'stop-at-accepted-target-v1', 'accepted_target': target,
