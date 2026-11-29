@@ -286,3 +286,39 @@ def test_until_target_exhausts_concept_and_reassigns_its_slots(tmp_path):
     assert result.allocation['exhausted_concepts'] == ['c1']
     assert [r['from'] for r in result.allocation['reassigned_slots']] == ['c1']
     assert all(c != 'c1' for c, _ in statuses[4:])
+
+
+def test_reassigned_slots_keep_plan_and_task_ids_in_sync():
+    # Regression (readiness_v8_math_20261129_181236): q25 was reassigned to c5, and the
+    # next c5 slot (q26) still recorded task_id c5-q3 while it produced c5-q4.
+    from slidemate.core.pipelines.budgeted import author_budgeted
+    deck, provider = scenario(3)
+    def plan(req):
+        slot = json.loads(req.messages[0].text)['slot']
+        if slot['concept_id'] == 'c1' and slot['slot_id'] != 'q01':
+            return json.dumps({'supported': False, 'rationale': 'No new question remains for c1.'})
+        return json.dumps({'supported': True, 'operation': 'Apply rule', 'demand': 'Demand ' + slot['slot_id'],
+                           'source_pages': slot['source_context_pages'][:1], 'rationale': 'Supported.'})
+    ok = {'passed': True, 'certain': True, 'reason': 'Fine', 'overlap_id': None,
+          'application_evidence': {'procedure': 'Rule', 'new_case': 'New', 'required_work': 'Work',
+                                   'answer_present_in_source': False, 'only_retrieval_or_reordering': False}}
+    provider.script.update({'slot_plan': plan, 'slot_plan_review': json.dumps(ok),
+        'independent_duplicate': json.dumps({**ok, 'plan_adherent': True, 'kind_adherent': True,
+            'explanation_evidence': {'relationship': 'R', 'required_reasoning': 'I', 'only_definition_or_listing': False}}),
+        'independent_source': json.dumps({'passed': True, 'certain': True, 'reason': 'Supported', 'claims_checked': 1}),
+        'independent_premise': json.dumps({'passed': True, 'certain': True, 'reason': 'Solved', 'solution': 'S',
+            'boundary_cases_checked': ['b'], 'diagnosis_evidence': {'false_proposition': 'F', 'source_contradiction': 'C',
+            'correction': 'T', 'objectively_false': True}})})
+    result = author_budgeted(deck, provider, AuthoringPolicy(), budget=12, accepted_target=10,
+                             independent_validation=True, dedup='verbatim')
+    slots = result.allocation['slots']
+    drafted = [i for i in result.outcome.items]
+    assert result.allocation['reassigned_slots'], 'scenario must exercise a reassignment'
+    # Every drafted slot records exactly the id its task received.
+    for slot, item in zip(slots, drafted):
+        if item.task is not None:
+            assert slot['task_id'] == item.task.id, (slot['slot_id'], slot['task_id'], item.task.id)
+    # The case from the pilot: a later slot of the receiving concept had a stale scheduled id.
+    assert any('scheduled_task_id' in s for s in slots[:len(drafted)])
+    ids = [i.task.id for i in drafted if i.task is not None]
+    assert len(ids) == len(set(ids))

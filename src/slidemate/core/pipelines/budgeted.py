@@ -292,6 +292,11 @@ def _author_until_target(deck, catalog, allocation, contexts, provider, policy, 
         concept = catalog.concept(slot['concept_id'])
         unit, local_index = units_by_concept[concept.id], drafted[concept.id]
         drafted[concept.id] += 1
+        # A reassignment shifts the per-concept counter, so the scheduled id of a later
+        # slot can be stale: record the id this slot's task will actually receive.
+        actual_id = f'{concept.id}-q{local_index + 1}'
+        if slot['task_id'] != actual_id:
+            slot['scheduled_task_id'], slot['task_id'] = slot['task_id'], actual_id
         plan = None
         if independent_validation:
             prior = list(scoped(concept.id, lambda r: slot_concept[r['slot_id']], tuple(planned)))
@@ -324,6 +329,8 @@ def _author_until_target(deck, catalog, allocation, contexts, provider, policy, 
             authored = [AuthoredItem(concept.id, concept.page, None, status='error', error=safe)]
         if len(authored) != 1:
             raise InputError('Single-slot authoring returned a different number of outcomes')
+        if authored[0].task is not None and authored[0].task.id != slot['task_id']:
+            raise InputError(f"Slot {slot['slot_id']} records task_id {slot['task_id']} but produced {authored[0].task.id}")
         items.extend(authored)
         if plan is not None and authored[0].status == 'ok':
             accepted_plans.append({'task_id': authored[0].task.id, 'slot_id': slot['slot_id'], **plan})
