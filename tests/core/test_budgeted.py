@@ -196,3 +196,65 @@ def test_verbatim_mode_compares_only_with_shared_page_concepts():
     # Slot order c1,c2,c3,c1,c2,c3: a refill sees only its own concept's earlier task.
     assert run('verbatim') == [0, 0, 0, 1, 1, 1]
     assert run('semantic') == [0, 1, 2, 3, 4, 5]
+
+
+def _coverage_deck(n=12):
+    return Deck('lecture', 'rev', 'Whole lecture', 'en',
+                tuple(Slide(i, f'Section {i}', f'Rule {i}: source evidence for section {i}.') for i in range(1, n + 1)))
+
+
+def _curator_for(pages_seen):
+    def curator(request):
+        data = request_data(request)
+        pages = [s['page'] for s in data['slides']]
+        pages_seen.append(pages)
+        chosen = pages[-4:] if len(pages_seen) == 1 else pages[:3]     # first pass misses the start
+        chosen = chosen[:data['max_concepts']]                          # respects the stated limit
+        return {'concepts': [{'id': f'c{k}', 'title': f'T{p}', 'definition': f'Rule {p}.', 'objective': f'Explain rule {p}.',
+                              'page': p, 'evidence': [{'page': p, 'quote': f'Rule {p}: source evidence for section {p}.'}]}
+                             for k, p in enumerate(chosen, 1)]}
+    return curator
+
+
+def test_coverage_pass_adds_concepts_for_a_large_uncovered_block():
+    from slidemate.core.pipelines.budgeted import coverage_pass
+    from slidemate.core.pipelines.authoring import build_catalog
+    deck, seen = _coverage_deck(12), []
+    provider = ScriptedProvider({'curator': _curator_for(seen)})
+    first = build_catalog(deck, provider, AuthoringPolicy())
+    assert [c.page for c in first.concepts] == [9, 10, 11, 12]
+    merged, record = coverage_pass(deck, first, provider, AuthoringPolicy(max_concepts=6),
+                                   prompts=None or __import__('slidemate.core.prompts', fromlist=['x']).DEFAULT_PROMPTS,
+                                   params=__import__('slidemate.core.agents.base', fromlist=['x']).JSON_PARAMS, stages=[])
+    assert record['triggered'] and record['uncovered_blocks'] == [[1, 8]]
+    assert seen[1] == list(range(1, 9))                    # second pass sees only the uncovered block
+    assert [c.id for c in merged.concepts] == ['c1', 'c2', 'c3', 'c4', 'c5', 'c6']   # limit 6 respected
+    assert [c.page for c in merged.concepts][4:] == [1, 2]
+
+
+def test_coverage_pass_ignores_small_gaps():
+    from slidemate.core.pipelines.budgeted import coverage_pass
+    from slidemate.core.prompts import DEFAULT_PROMPTS
+    from slidemate.core.agents.base import JSON_PARAMS
+    from slidemate.core.types import Catalog, Concept
+    deck = _coverage_deck(12)
+    catalog = Catalog('lecture', 'rev', tuple(Concept(f'c{p}', 'T', 'D', p) for p in (1, 3, 4, 5, 7, 8, 9, 11, 12)))
+    provider = ScriptedProvider({})
+    merged, record = coverage_pass(deck, catalog, provider, AuthoringPolicy(max_concepts=26),
+                                   prompts=DEFAULT_PROMPTS, params=JSON_PARAMS, stages=[])
+    assert not record['triggered'] and merged is catalog and not provider.calls
+
+
+def test_failed_coverage_pass_keeps_first_catalog_and_is_recorded():
+    from slidemate.core.pipelines.budgeted import coverage_pass
+    from slidemate.core.pipelines.authoring import build_catalog
+    from slidemate.core.prompts import DEFAULT_PROMPTS
+    from slidemate.core.agents.base import JSON_PARAMS
+    deck, seen = _coverage_deck(12), []
+    good = _curator_for(seen)
+    provider = ScriptedProvider({'curator': good})
+    first = build_catalog(deck, provider, AuthoringPolicy())
+    provider.script['curator'] = {'concepts': []}                     # second pass returns nothing usable
+    merged, record = coverage_pass(deck, first, provider, AuthoringPolicy(max_concepts=6),
+                                   prompts=DEFAULT_PROMPTS, params=JSON_PARAMS, stages=[])
+    assert record['triggered'] and 'error' in record and merged is first

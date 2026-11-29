@@ -344,3 +344,19 @@ def test_identical_plan_wording_is_not_rejected_in_verbatim_mode():
     # v8 ('verbatim') and semantic keep the exact plan-text check.
     for mode in ('verbatim', 'semantic'):
         assert plan_slot(Planner(), slot, concept, source, prior, params=GenerationParams(), dedup=mode)['supported'] is False
+
+
+def test_exact_plan_text_check_can_be_disabled_in_v8_mode():
+    import json as _json
+    class Planner:
+        name = 'scripted'
+        def complete(self, request):
+            if request.tag == 'slot_plan':
+                return Response(_json.dumps({'supported': True, 'operation': 'Compute', 'demand': 'Same words',
+                                             'source_pages': [5], 'rationale': 'Page 5.'}), 'scripted')
+            return Response(_json.dumps({'passed': True, 'certain': True, 'reason': 'Fine', 'overlap_id': None}), 'scripted')
+    slot, concept = {'slot_id': 'q09', 'kind': 'explain', 'source_context_pages': [5]}, Concept('c9', 'T', 'D', 5)
+    prior, source = [{'slot_id': 'q02', 'supported': True, 'demand': 'Same words'}], (Slide(5, 'T', 'text'),)
+    assert plan_slot(Planner(), slot, concept, source, prior, params=GenerationParams(), dedup='verbatim',
+                     exact_plan_text_check=False)['supported'] is True
+    assert plan_slot(Planner(), slot, concept, source, prior, params=GenerationParams(), dedup='verbatim')['supported'] is False

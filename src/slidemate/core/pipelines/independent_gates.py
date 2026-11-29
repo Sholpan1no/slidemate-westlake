@@ -249,7 +249,8 @@ def _complete_json(provider, system, payload, *, tag, params, slides=()):
     return parse_json(response.text)
 
 
-def plan_slot(provider, slot, concept, slides, prior_plans, *, params, max_attempts=3, dedup='semantic'):
+def plan_slot(provider, slot, concept, slides, prior_plans, *, params, max_attempts=3, dedup='semantic',
+              exact_plan_text_check=True):
     plan_system, review_system = _dedup_system(PLAN_SYSTEM, dedup), _dedup_system(PLAN_REVIEW_SYSTEM, dedup)
     attempts = []
     feedback = None
@@ -283,7 +284,7 @@ def plan_slot(provider, slot, concept, slides, prior_plans, *, params, max_attem
                 continue
             # Verbatim mode judges repeats on the task itself; identical plan wording alone
             # is not a repeated question, so the exact-text check applies only otherwise.
-            same = None if dedup == 'verbatim_numbers' else next((p for p in prior_plans if p.get('supported')
+            same = None if (dedup == 'verbatim_numbers' or not exact_plan_text_check) else next((p for p in prior_plans if p.get('supported')
                          and data['demand'].strip().casefold() == p['demand'].strip().casefold()), None)
             if same is not None:
                 raise ModelOutputError(f"Plan demand text is identical to slot {same.get('slot_id')}'s; "

@@ -1,25 +1,26 @@
 #!/bin/zsh
 # Table 1 main run, one lecture per call (stop at 104 accepted, cap 140 candidates).
 # Launched by the operator.
-#   v8 (default): duplicates are gross near-verbatim repeats only
-#   v9:           number-only variants of an accepted task also count as repeats
+#   v10 (default): v8 + second Curator pass over a large uncovered block + no exact plan-text check
+#   v8:  duplicates are gross near-verbatim repeats only (number-only variants allowed)
+#   v9:  number-only variants of an accepted task also count as repeats
 #
-#   zsh tools/run_table1_slidemate.sh <lecture_id> [v8|v9]   # run one lecture
+#   zsh tools/run_table1_slidemate.sh <lecture_id> [v10|v8|v9]   # run one lecture
 #   zsh tools/run_table1_slidemate.sh --list                 # show lecture ids
 #
-# The two lectures used to tune the protocol are forced to split=dev; the
-# others run as split=test. A new timestamped output folder is used each time.
+# Lectures used to tune the protocol are forced to split=dev; the others
+# run as split=test. A new timestamped output folder is used each time.
 set -u
 cd "${0:A:h:h}"
 manifest=artifacts/plain-llm-list-20261127/manifest.json
-tuned=(list-01-5f80684e5b mit-21h-009-s14-lec12)
+tuned=(list-01-5f80684e5b mit-21h-009-s14-lec12 stanford-cs106a-2010-graphical-structures bnu-cross-2006-lec04)
 
 if [[ $# -lt 1 || $# -gt 2 ]]; then
-  print -u2 "usage: $0 <lecture_id> [v8|v9] | --list"; exit 2
+  print -u2 "usage: $0 <lecture_id> [v10|v8|v9] | --list"; exit 2
 fi
-protocol=${2:-v8}
-if [[ "$protocol" != v8 && "$protocol" != v9 ]]; then
-  print -u2 "protocol must be v8 or v9"; exit 2
+protocol=${2:-v10}
+if [[ "$protocol" != v8 && "$protocol" != v9 && "$protocol" != v10 ]]; then
+  print -u2 "protocol must be v10, v8 or v9"; exit 2
 fi
 config=experiments/configs/slidemate_single_lecture_${protocol}.json
 if [[ "$1" == --list ]]; then

@@ -118,6 +118,13 @@ def test_budgeted_pipeline_outputs_and_failure_denominator(tmp_path, monkeypatch
     assert len(json.loads((until / 'bank.json').read_text())['tasks']) == 3
     assert len(json.loads((until / 'items.json').read_text())) == 3
     assert not (until / 'selection.json').exists() and not (until / 'candidate_bank.json').exists()
+    v10 = tmp_path / 'v10'; v10.mkdir()
+    flagged = execute({'budget': 4, 'accepted_target': 3, 'stopping': 'until_target', 'dedup': 'verbatim',
+                       'coverage_pass': True, 'exact_plan_text_check': False},
+                      AuthoringPolicy(), GenerationParams(seed=1), DEFAULT_PROMPTS, deck, v10, provider=provider)
+    assert flagged['status'] == 'complete'
+    record = json.loads((v10 / 'allocation.json').read_text())['coverage_pass']
+    assert record['rule'] == 'coverage-pass-v1' and record['triggered'] is False   # every page already covered
     planned = json.loads((until / 'allocation.planned.json').read_text())
     assert planned['stopping']['slots_drafted'] == 3 and 'plan' not in json.loads((until / 'allocation.json').read_text())['slots'][0]
 

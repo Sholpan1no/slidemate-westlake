@@ -126,10 +126,66 @@ def _allocation(deck, catalog, policy, budget, protocol=ALLOCATION_V1):
     return allocation, contexts
 
 
+COVERAGE_MIN_BLOCK = 3        # pages; shorter uncovered runs are title/agenda/transition pages
+COVERAGE_TRIGGER = 0.20       # fraction of lecture pages in uncovered blocks that triggers a pass
+
+
+def _uncovered_blocks(deck, catalog):
+    """Contiguous runs (>= COVERAGE_MIN_BLOCK pages) that no concept cites in any way."""
+    covered = set()
+    for c in catalog.concepts:
+        covered |= {c.page, *c.context_pages, *(e.page for e in c.evidence)}
+    blocks, run = [], []
+    for slide in deck.slides:
+        if slide.page in covered:
+            if len(run) >= COVERAGE_MIN_BLOCK: blocks.append(run)
+            run = []
+        else:
+            run.append(slide.page)
+    if len(run) >= COVERAGE_MIN_BLOCK: blocks.append(run)
+    return blocks
+
+
+def coverage_pass(deck, catalog, provider, policy, *, prompts, params, stages):
+    """Second Curator pass over a large content block the first catalog missed.
+
+    Runs only when uncovered blocks hold >= COVERAGE_TRIGGER of the lecture's pages and
+    the concept limit is not reached. The unchanged Curator prompt sees only those pages;
+    its concepts are appended with new ids and the total never exceeds max_concepts.
+    Returns (catalog, record); a failed pass keeps the first catalog and is recorded.
+    """
+    blocks = _uncovered_blocks(deck, catalog)
+    pages = [p for b in blocks for p in b]
+    room = policy.max_concepts - len(catalog.concepts)
+    record = {'rule': 'coverage-pass-v1', 'min_block_pages': COVERAGE_MIN_BLOCK, 'trigger_fraction': COVERAGE_TRIGGER,
+              'uncovered_blocks': [[b[0], b[-1]] for b in blocks], 'uncovered_pages': len(pages),
+              'lecture_pages': len(deck.slides), 'first_pass_concepts': len(catalog.concepts), 'triggered': False}
+    if not pages or len(pages) < COVERAGE_TRIGGER * len(deck.slides) or room < 1:
+        return catalog, record
+    record['triggered'] = True
+    wanted = set(pages)
+    sub = replace(deck, slides=tuple(sl for sl in deck.slides if sl.page in wanted))
+    try:
+        extra = build_catalog(sub, provider, replace(policy, max_concepts=room), prompts=prompts,
+                              params=params, stages=stages)
+    except (CoreError, ProviderError) as exc:
+        record['error'] = exc.message
+        return catalog, record
+    used = {c.id for c in catalog.concepts}
+    added, n = [], len(catalog.concepts)
+    for concept in extra.concepts[:room]:
+        n += 1
+        while f'c{n}' in used: n += 1
+        added.append(replace(concept, id=f'c{n}')); used.add(f'c{n}')
+    record['added_concepts'] = [{'id': c.id, 'source_id': s.id, 'title': c.title, 'context_pages': list(c.context_pages)}
+                                for c, s in zip(added, extra.concepts)]
+    return replace(catalog, concepts=tuple(catalog.concepts) + tuple(added)), record
+
+
 def author_budgeted(deck, provider, policy, *, budget=12, prompts=DEFAULT_PROMPTS,
                     params=JSON_PARAMS, on_allocation=None, catalog=None, on_catalog=None, frozen_allocation=None, on_progress=None,
                     independent_validation=False, allocation_protocol=ALLOCATION_V1,
-                    dedup='semantic', accepted_target=None):
+                    dedup='semantic', accepted_target=None, coverage=False, exact_plan_text_check=True):
     """Return fixed slots, including failures, using unchanged Curator/Questioner/Critic.
 
     on_allocation receives a detached JSON-compatible dict before the first
@@ -151,6 +207,10 @@ def author_budgeted(deck, provider, policy, *, budget=12, prompts=DEFAULT_PROMPT
         raise InputError('Image limit would silently omit lecture pages; increase it or explicitly scope the input before generation.')
     stages = []
     catalog = catalog or build_catalog(deck, provider, policy, prompts=prompts, params=params, stages=stages)
+    coverage_record = None
+    if coverage:
+        catalog, coverage_record = coverage_pass(deck, catalog, provider, policy, prompts=prompts,
+                                                 params=params, stages=stages)
     if catalog.deck_id != deck.id or catalog.revision != deck.revision:
         raise InputError('Frozen catalog does not match lecture revision')
     if policy.require_explicit_context and any(not c.context_pages or not c.context_rationale or not c.objective for c in catalog.concepts):
@@ -158,6 +218,10 @@ def author_budgeted(deck, provider, policy, *, budget=12, prompts=DEFAULT_PROMPT
     if on_catalog:
         on_catalog(catalog)
     allocation, contexts = _allocation(deck, catalog, policy, budget, allocation_protocol)
+    if coverage_record is not None:
+        allocation['coverage_pass'] = coverage_record
+        allocation['sha256'] = hashlib.sha256(json.dumps({k: v for k, v in allocation.items() if k != 'sha256'},
+                                              sort_keys=True, ensure_ascii=False).encode()).hexdigest()
     if frozen_allocation is not None:
         if independent_validation:
             unplanned = deepcopy(frozen_allocation)
@@ -180,7 +244,8 @@ def author_budgeted(deck, provider, policy, *, budget=12, prompts=DEFAULT_PROMPT
             raise InputError('accepted_target must be an integer between 1 and the candidate budget.')
         return _author_until_target(deck, catalog, allocation, contexts, provider, policy, prompts=prompts,
             params=params, stages=stages, on_allocation=on_allocation, on_progress=on_progress,
-            independent_validation=independent_validation, dedup=dedup, target=accepted_target)
+            independent_validation=independent_validation, dedup=dedup, target=accepted_target,
+            exact_plan_text_check=exact_plan_text_check)
     # Freeze every intended operation before any Questioner request.
     if independent_validation and frozen_allocation is None:
         planned = []
@@ -237,7 +302,8 @@ def author_budgeted(deck, provider, policy, *, budget=12, prompts=DEFAULT_PROMPT
 
 
 def _author_until_target(deck, catalog, allocation, contexts, provider, policy, *, prompts, params, stages,
-                         on_allocation, on_progress, independent_validation, dedup, target):
+                         on_allocation, on_progress, independent_validation, dedup, target,
+                         exact_plan_text_check=True):
     """Draft slots in allocation order and stop as soon as `target` tasks are accepted.
 
     Slot order is one slot per concept first, so stopping early never starves a concept
@@ -300,7 +366,8 @@ def _author_until_target(deck, catalog, allocation, contexts, provider, policy, 
         plan = None
         if independent_validation:
             prior = list(scoped(concept.id, lambda r: slot_concept[r['slot_id']], tuple(planned)))
-            plan = plan_slot(provider, slot, concept, contexts[concept.id], prior, params=params, dedup=dedup)
+            plan = plan_slot(provider, slot, concept, contexts[concept.id], prior, params=params, dedup=dedup,
+                             exact_plan_text_check=exact_plan_text_check)
             slot['plan'] = plan
             planned.append({'slot_id': slot['slot_id'], **plan})
             if not plan['supported']:
