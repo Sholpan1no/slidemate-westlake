@@ -128,7 +128,8 @@ def _allocation(deck, catalog, policy, budget, protocol=ALLOCATION_V1):
 
 def author_budgeted(deck, provider, policy, *, budget=12, prompts=DEFAULT_PROMPTS,
                     params=JSON_PARAMS, on_allocation=None, catalog=None, on_catalog=None, frozen_allocation=None, on_progress=None,
-                    independent_validation=False, allocation_protocol=ALLOCATION_V1):
+                    independent_validation=False, allocation_protocol=ALLOCATION_V1,
+                    dedup='semantic', accepted_target=None):
     """Return fixed slots, including failures, using unchanged Curator/Questioner/Critic.
 
     on_allocation receives a detached JSON-compatible dict before the first
@@ -172,12 +173,20 @@ def author_budgeted(deck, provider, policy, *, budget=12, prompts=DEFAULT_PROMPT
             allocation = deepcopy(frozen_allocation)
         elif allocation != frozen_allocation:
             raise InputError('Frozen allocation differs from recomputed fixed slots and source context')
+    if accepted_target is not None:
+        if frozen_allocation is not None:
+            raise InputError('Stopping at an accepted target cannot resume a frozen allocation.')
+        if type(accepted_target) is not int or not 1 <= accepted_target <= budget:
+            raise InputError('accepted_target must be an integer between 1 and the candidate budget.')
+        return _author_until_target(deck, catalog, allocation, contexts, provider, policy, prompts=prompts,
+            params=params, stages=stages, on_allocation=on_allocation, on_progress=on_progress,
+            independent_validation=independent_validation, dedup=dedup, target=accepted_target)
     # Freeze every intended operation before any Questioner request.
     if independent_validation and frozen_allocation is None:
         planned = []
         for slot in allocation['slots']:
             concept = catalog.concept(slot['concept_id'])
-            plan = plan_slot(provider, slot, concept, contexts[concept.id], planned, params=params)
+            plan = plan_slot(provider, slot, concept, contexts[concept.id], planned, params=params, dedup=dedup)
             slot['plan'] = plan
             planned.append({'slot_id':slot['slot_id'], **plan})
         allocation['sha256'] = hashlib.sha256(json.dumps({k:v for k,v in allocation.items() if k!='sha256'},
@@ -208,7 +217,7 @@ def author_budgeted(deck, provider, policy, *, budget=12, prompts=DEFAULT_PROMPT
                     stages=stages, id_prefix=f'{concept.id}-q', task_id_offset=local_index,
                     index_offset=unit['bloom_index_offset'] + local_index,
                     accepted_tasks=tuple(i.task for i in items if i.status == 'ok' and i.task is not None),
-                    fixed_plan=plan, accepted_plans=tuple(accepted_plans))
+                    fixed_plan=plan, accepted_plans=tuple(accepted_plans), dedup=dedup)
             except Exception as exc:
                 safe = exc.message if isinstance(exc, (CoreError, ProviderError)) else type(exc).__name__
                 stages.append({'tag': 'budgeted_slot', 'concept_id': concept.id,
@@ -223,5 +232,71 @@ def author_budgeted(deck, provider, policy, *, budget=12, prompts=DEFAULT_PROMPT
             if on_progress:
                 on_progress(deepcopy(tuple(items)), deepcopy(tuple(stages)))
     bank = Bank(deck.id, deck.revision, tuple(item.task for item in items if item.status == 'ok' and item.task is not None), policy.sha())
+    outcome = AuthoringOutcome(deck.id, deck.revision, policy.sha(), catalog, tuple(items), bank, tuple(stages))
+    return BudgetedOutcome(outcome, allocation)
+
+
+def _author_until_target(deck, catalog, allocation, contexts, provider, policy, *, prompts, params, stages,
+                         on_allocation, on_progress, independent_validation, dedup, target):
+    """Draft slots in allocation order and stop as soon as `target` tasks are accepted.
+
+    Slot order is one slot per concept first, so stopping early never starves a concept
+    of its first slot. Each plan is made just before its slot is drafted, seeing every
+    earlier plan, so no planning is spent on slots that are never reached. The bank is
+    exactly the accepted tasks: no selection, ranking or truncation happens afterwards.
+    Unreached slots are recorded as not drafted, never as failures.
+    """
+    if on_allocation:
+        on_allocation(deepcopy(allocation))
+    position = {}
+    for unit in allocation['units']:
+        for local_index, slot_id in enumerate(unit['slots']):
+            position[slot_id] = (unit, local_index)
+    items, planned, accepted_plans = [], [], []
+    for slot in allocation['slots']:
+        if sum(i.status == 'ok' for i in items) >= target:
+            break
+        unit, local_index = position[slot['slot_id']]
+        concept = catalog.concept(slot['concept_id'])
+        plan = None
+        if independent_validation:
+            plan = plan_slot(provider, slot, concept, contexts[concept.id], planned, params=params, dedup=dedup)
+            slot['plan'] = plan
+            planned.append({'slot_id': slot['slot_id'], **plan})
+            if not plan['supported']:
+                items.append(AuthoredItem(concept.id, concept.page, None, status='flagged',
+                    error='Unsupported slot plan: ' + plan['rationale'],
+                    history=({'event': 'slot_plan', 'plan': deepcopy(plan)},)))
+                if on_progress:
+                    on_progress(deepcopy(tuple(items)), deepcopy(tuple(stages)))
+                continue
+        effective = replace(policy, kinds=(slot['kind'],))
+        try:
+            authored = author_unit(concept, contexts[concept.id], replace(deck, slides=contexts[concept.id]),
+                provider, effective, language=deck.language, prompts=prompts, params=params,
+                stages=stages, id_prefix=f'{concept.id}-q', task_id_offset=local_index,
+                index_offset=unit['bloom_index_offset'] + local_index,
+                accepted_tasks=tuple(i.task for i in items if i.status == 'ok' and i.task is not None),
+                fixed_plan=plan, accepted_plans=tuple(accepted_plans), dedup=dedup)
+        except Exception as exc:
+            safe = exc.message if isinstance(exc, (CoreError, ProviderError)) else type(exc).__name__
+            stages.append({'tag': 'budgeted_slot', 'concept_id': concept.id, 'slot_id': slot['slot_id'],
+                           'error': safe, 'failure_type': type(exc).__name__})
+            authored = [AuthoredItem(concept.id, concept.page, None, status='error', error=safe)]
+        if len(authored) != 1:
+            raise InputError('Single-slot authoring returned a different number of outcomes')
+        items.extend(authored)
+        if plan is not None and authored[0].status == 'ok':
+            accepted_plans.append({'task_id': authored[0].task.id, **plan})
+        if on_progress:
+            on_progress(deepcopy(tuple(items)), deepcopy(tuple(stages)))
+    allocation['stopping'] = {'rule': 'stop-at-accepted-target-v1', 'accepted_target': target,
+                              'candidate_cap': len(allocation['slots']), 'slots_drafted': len(items),
+                              'accepted': sum(i.status == 'ok' for i in items)}
+    allocation['sha256'] = hashlib.sha256(json.dumps({k: v for k, v in allocation.items() if k != 'sha256'},
+                                          sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+    if on_allocation:
+        on_allocation(deepcopy(allocation))
+    bank = Bank(deck.id, deck.revision, tuple(i.task for i in items if i.status == 'ok' and i.task is not None), policy.sha())
     outcome = AuthoringOutcome(deck.id, deck.revision, policy.sha(), catalog, tuple(items), bank, tuple(stages))
     return BudgetedOutcome(outcome, allocation)

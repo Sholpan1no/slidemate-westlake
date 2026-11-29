@@ -138,6 +138,27 @@ def _hard_premise_failures(task):
     return failures
 
 
+DEDUP_MODES = ('semantic', 'verbatim')
+VERBATIM_DEDUP = """
+
+DUPLICATE POLICY OVERRIDE (verbatim mode; this paragraph takes precedence over every
+earlier duplicate, distinctness, overlap or uniqueness instruction above): a candidate
+is a duplicate ONLY when it is a gross repeat of an accepted task or prior plan, that is
+the same question on the same case and the same facts, identical or nearly word for word,
+differing at most in phrasing. The same skill, procedure, theorem or operation applied to a
+different case, matrix, numbers, example, article, passage or scenario is NOT a duplicate.
+A different kind or Bloom level on the same facts is NOT a duplicate. Sharing a concept,
+source page or method is NOT a duplicate. Set overlap_id only for a gross repeat, and then
+name the repeated task. Every other requirement (source support, answerability,
+correctness, kind adherence, evidence objects) is unchanged and stays strict."""
+
+
+def _dedup_system(system, dedup):
+    if dedup not in DEDUP_MODES:
+        raise ValueError(f'Unknown dedup mode {dedup!r}')
+    return system + VERBATIM_DEDUP if dedup == 'verbatim' else system
+
+
 def _hard_source_failures(task, slides):
     """Check explicit relative-clause referents where the question restates them.
 
@@ -186,7 +207,8 @@ def _complete_json(provider, system, payload, *, tag, params, slides=()):
     return parse_json(response.text)
 
 
-def plan_slot(provider, slot, concept, slides, prior_plans, *, params, max_attempts=3):
+def plan_slot(provider, slot, concept, slides, prior_plans, *, params, max_attempts=3, dedup='semantic'):
+    plan_system, review_system = _dedup_system(PLAN_SYSTEM, dedup), _dedup_system(PLAN_REVIEW_SYSTEM, dedup)
     attempts = []
     feedback = None
     prior_response = None
@@ -194,7 +216,7 @@ def plan_slot(provider, slot, concept, slides, prior_plans, *, params, max_attem
         payload = {'slot': slot, 'concept': to_dict(concept), 'source': slides_payload(slides),
                    'prior_plans': prior_plans, 'attempt': attempt, 'prior_rejection': feedback, 'previous_plan': prior_response}
         try:
-            data = _complete_json(provider, PLAN_SYSTEM, payload, tag='slot_plan', params=params, slides=slides)
+            data = _complete_json(provider, plan_system, payload, tag='slot_plan', params=params, slides=slides)
             prior_response = data
             if not isinstance(data, dict): raise ModelOutputError('Plan must be a JSON object')
             if not isinstance(data.get('supported'), bool): raise ModelOutputError('Plan missing supported boolean')
@@ -220,7 +242,7 @@ def plan_slot(provider, slot, concept, slides, prior_plans, *, params, max_attem
             if any(data['demand'].strip().casefold()==p['demand'].strip().casefold() for p in prior_plans if p.get('supported')):
                 raise ModelOutputError('Plan duplicates an earlier substantive demand')
             review_payload = {**payload, 'proposed_plan': data}
-            review = _complete_json(provider, PLAN_REVIEW_SYSTEM, review_payload,
+            review = _complete_json(provider, review_system, review_payload,
                                     tag='slot_plan_review', params=params, slides=slides)
             if not isinstance(review, dict): raise ModelOutputError('Plan review must be a JSON object')
             if type(review.get('passed')) is not bool or type(review.get('certain')) is not bool:
@@ -243,7 +265,7 @@ def plan_slot(provider, slot, concept, slides, prior_plans, *, params, max_attem
             'planning_attempts': attempts}
 
 
-def validate_final(task, plan, slides, accepted_tasks, accepted_plans, provider, *, params, max_attempts=2):
+def validate_final(task, plan, slides, accepted_tasks, accepted_plans, provider, *, params, max_attempts=2, dedup='semantic'):
     """Return all verdicts; no positive Critic result can override a failure.
 
     An incomplete audit is asked once more, naming the defect: a dropped
@@ -260,7 +282,8 @@ def validate_final(task, plan, slides, accepted_tasks, accepted_plans, provider,
         for attempt in range(1, max_attempts + 1):
             data = None
             try:
-                data = _complete_json(provider, SYSTEMS[gate],
+                system = _dedup_system(SYSTEMS[gate], dedup) if gate == 'duplicate' else SYSTEMS[gate]
+                data = _complete_json(provider, system,
                                       payload if defect is None else {**payload, 'incomplete_audit': defect},
                                       tag='independent_'+gate, params=params, slides=slides)
                 if type(data.get('passed')) is not bool or type(data.get('certain')) is not bool:

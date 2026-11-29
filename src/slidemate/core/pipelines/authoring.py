@@ -93,7 +93,7 @@ def _review(task, concept, slides, provider, policy, *, language, prompts, param
     return verdict
 
 
-def author_unit(concept, slides, deck, provider, policy, *, language, prompts=DEFAULT_PROMPTS, params=JSON_PARAMS, stages=None, id_prefix='q', index_offset=0, accepted_tasks=(), initial_critique=None, previous_task=None, task_id_offset=0, fixed_plan=None, accepted_plans=()):
+def author_unit(concept, slides, deck, provider, policy, *, language, prompts=DEFAULT_PROMPTS, params=JSON_PARAMS, stages=None, id_prefix='q', index_offset=0, accepted_tasks=(), initial_critique=None, previous_task=None, task_id_offset=0, fixed_plan=None, accepted_plans=(), dedup='semantic'):
     """Draft the policy's question kinds for one concept (or slide window), then critique and revise each."""
     stages = stages if stages is not None else []
     # Citation checks use exactly the bounded text sent to both agents.
@@ -177,7 +177,7 @@ def author_unit(concept, slides, deck, provider, policy, *, language, prompts=DE
                 verdicts.append(verdict)
                 if verdict.passed and fixed_plan is not None:
                     from .independent_gates import validate_final
-                    gates = validate_final(current, fixed_plan, slides, siblings, accepted_plans, provider, params=params)
+                    gates = validate_final(current, fixed_plan, slides, siblings, accepted_plans, provider, params=params, dedup=dedup)
                     history.append({'event': 'independent_validation', 'verdicts': gates})
                     if not all(g['passed'] for g in gates):
                         feedback = '; '.join(g['gate'] + ': ' + g['detail']['reason'] for g in gates if not g['passed'])

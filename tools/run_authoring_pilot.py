@@ -22,6 +22,7 @@ sys.path.insert(0, str(ROOT / 'src'))
 from slidemate.core.agents import curator
 from slidemate.core.ingest import read_deck, write_deck, append_jsonl
 from slidemate.core.pipelines.budgeted import ALLOCATION_PROTOCOLS, ALLOCATION_V1, author_budgeted
+from slidemate.core.pipelines.independent_gates import DEDUP_MODES
 from slidemate.core.policy import AuthoringPolicy
 from slidemate.core.prompts import DEFAULT_PROMPTS
 from slidemate.core.types import to_dict
@@ -46,13 +47,19 @@ def save(path, value):
 def load_config(path):
     config = json.loads(Path(path).read_text())
     expected = {'schema', 'purpose', 'budget', 'prompt_files', 'policy', 'params', 'provider'}
-    if set(config) - {'accepted_target', 'allocation'} != expected or config['schema'] != 'slidemate.authoring-launch.v1':
+    if set(config) - {'accepted_target', 'allocation', 'dedup', 'stopping'} != expected or config['schema'] != 'slidemate.authoring-launch.v1':
         raise ValueError('Expected authoring-launch.v1 with exactly the documented keys')
     if config['purpose'] not in ('pilot', 'single_lecture'):
         raise ValueError('Unknown run purpose')
     if type(config['budget']) is not int or config['budget'] < 2:
         raise ValueError('Budget must be an integer >= 2')
     target = config.get('accepted_target')
+    if config.get('dedup', 'semantic') not in DEDUP_MODES:
+        raise ValueError(f'dedup must be one of {DEDUP_MODES}')
+    if config.get('stopping', 'fixed_budget') not in ('fixed_budget', 'until_target'):
+        raise ValueError('stopping must be fixed_budget or until_target')
+    if config.get('stopping') == 'until_target' and target is None:
+        raise ValueError('stopping=until_target requires accepted_target')
     if config.get('allocation', ALLOCATION_V1) not in ALLOCATION_PROTOCOLS:
         raise ValueError(f'allocation must be one of {ALLOCATION_PROTOCOLS}')
     if target is not None and (type(target) is not int or not 1 <= target <= config['budget']):
@@ -124,13 +131,15 @@ def execute(config, policy, params, prompts, deck, output, *, provider=None):
         result = author_budgeted(deck, provider, policy, budget=config['budget'],
             prompts=prompts, params=params, independent_validation=True,
             allocation_protocol=config.get('allocation', ALLOCATION_V1),
+            dedup=config.get('dedup', 'semantic'),
+            accepted_target=config['accepted_target'] if config.get('stopping') == 'until_target' else None,
             on_catalog=lambda c: save(output / 'catalog.json', to_dict(c)),
             on_allocation=lambda a: save(output / 'allocation.json', a),
             on_progress=lambda items, stages: append_jsonl(output / 'progress.jsonl',
                 {'items': to_dict(items), 'stages': stages}))
         items = to_dict(result.outcome.items)
         bank = to_dict(result.outcome.bank)
-        if config.get('accepted_target') is not None:
+        if config.get('accepted_target') is not None and config.get('stopping') != 'until_target':
             save(output / 'candidate_bank.json', bank)
             bank = {**bank, 'tasks': bank['tasks'][:config['accepted_target']]}
             save(output / 'selection.json', {'protocol': 'bounded-candidates-first-accepted-v1',
@@ -159,8 +168,12 @@ def execute(config, policy, params, prompts, deck, output, *, provider=None):
     required_outputs = ('items.json', 'bank.json', 'stages.json', 'allocation.json', 'catalog.json')
     persisted = all((output / name).is_file() for name in required_outputs)
     target = config.get('accepted_target', config['budget'])
-    return {'status': 'complete' if failure is None and persisted and len(items) == config['budget'] and counts.get('ok', 0) >= target else 'complete_with_failures',
-            'counts': counts, 'accepted_target': target, 'selection_protocol': 'bounded-candidates-first-accepted-v1' if 'accepted_target' in config else 'fixed-budget-v1', 'planned_slots': config['budget'], 'failure': failure,
+    until = config.get('stopping') == 'until_target'
+    finished = (counts.get('ok', 0) == target and len(items) <= config['budget']) if until else (
+        len(items) == config['budget'] and counts.get('ok', 0) >= target)
+    return {'status': 'complete' if failure is None and persisted and finished else 'complete_with_failures',
+            'stopping': 'stop-at-accepted-target-v1' if until else 'fixed-budget', 'slots_drafted': len(items),
+            'counts': counts, 'accepted_target': target, 'selection_protocol': ('none: generation stopped at target' if until else 'bounded-candidates-first-accepted-v1') if 'accepted_target' in config else 'fixed-budget-v1', 'planned_slots': config['budget'], 'failure': failure,
             'elapsed_seconds': time.monotonic() - started, 'provider_calls': len(calls),
             'transport_attempts': sum(c.get('attempts') or 0 for c in calls), 'usage': usage,
             'cost_usd': None, 'cost_note': 'No verified tariff supplied; unknown is not zero.',

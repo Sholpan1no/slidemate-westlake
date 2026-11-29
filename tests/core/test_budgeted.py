@@ -148,3 +148,28 @@ def test_allocation_v2_refills_distinct_planned_kinds_before_repeating():
     # v2 spends refills on the three unused planned kinds (b:1, c:2) first, then round-robins.
     assert [x.id for x in _refill_order(priority, priority, 8, ALLOCATION_V2)] == ['b', 'c', 'c', 'a', 'b']
     assert [x.id for x in _refill_order(priority, priority, 4, ALLOCATION_V2)] == ['b']
+
+
+def test_until_target_stops_exactly_at_accepted_target_in_slot_order():
+    deck, provider = scenario(3)
+    result = author_budgeted(deck, provider, AuthoringPolicy(), budget=9, accepted_target=4)
+    items = result.outcome.items
+    assert [i.status for i in items] == ['ok'] * 4
+    # Round-robin slot order: every concept gets its first slot before any refill.
+    assert [i.concept_id for i in items] == ['c1', 'c2', 'c3', 'c1']
+    assert len(result.outcome.bank.tasks) == 4
+    assert result.allocation['stopping']['slots_drafted'] == 4
+    assert result.allocation['stopping']['accepted_target'] == 4
+
+
+def test_until_target_rejects_target_above_cap():
+    import pytest
+    deck, provider = scenario(3)
+    with pytest.raises(InputError):
+        author_budgeted(deck, provider, AuthoringPolicy(), budget=4, accepted_target=5)
+
+
+def test_verbatim_dedup_override_is_opt_in():
+    from slidemate.core.pipelines.independent_gates import _dedup_system, VERBATIM_DEDUP, SYSTEMS
+    assert _dedup_system(SYSTEMS['duplicate'], 'semantic') == SYSTEMS['duplicate']
+    assert _dedup_system(SYSTEMS['duplicate'], 'verbatim').endswith(VERBATIM_DEDUP)
