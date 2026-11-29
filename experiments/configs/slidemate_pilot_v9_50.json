@@ -54,5 +54,5 @@
   "allocation": "natural-catalog-fixed-budget-v2",
   "accepted_target": 50,
   "stopping": "until_target",
-  "dedup": "verbatim"
+  "dedup": "verbatim_numbers"
 }

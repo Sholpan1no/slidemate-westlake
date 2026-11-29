@@ -138,10 +138,26 @@ def _hard_premise_failures(task):
     return failures
 
 
-DEDUP_MODES = ('semantic', 'verbatim')
+# verbatim: v8 protocol (gross near-verbatim repeats only).
+# verbatim_numbers: v9 protocol; also number-only variants are repeats, and identical
+# plan wording alone is not. VERBATIM_MODES share every other verbatim behaviour.
+DEDUP_MODES = ('semantic', 'verbatim', 'verbatim_numbers')
+VERBATIM_MODES = ('verbatim', 'verbatim_numbers')
 VERBATIM_DEDUP = """
 
 DUPLICATE POLICY OVERRIDE (verbatim mode; this paragraph takes precedence over every
+earlier duplicate, distinctness, overlap or uniqueness instruction above): a candidate
+is a duplicate ONLY when it is a gross repeat of an accepted task or prior plan, that is
+the same question on the same case and the same facts, identical or nearly word for word,
+differing at most in phrasing. The same skill, procedure, theorem or operation applied to a
+different case, matrix, numbers, example, article, passage or scenario is NOT a duplicate.
+A different kind or Bloom level on the same facts is NOT a duplicate. Sharing a concept,
+source page or method is NOT a duplicate. Set overlap_id only for a gross repeat, and then
+name the repeated task. Every other requirement (source support, answerability,
+correctness, kind adherence, evidence objects) is unchanged and stays strict."""
+VERBATIM_NUMBERS_DEDUP = """
+
+DUPLICATE POLICY OVERRIDE (verbatim_numbers mode; this paragraph takes precedence over every
 earlier duplicate, distinctness, overlap or uniqueness instruction above): a candidate
 is a duplicate ONLY when it is a gross repeat of an accepted task or prior plan, that is
 the same question on the same case and the same facts, identical or nearly word for word,
@@ -182,7 +198,7 @@ def number_variant(task, others, threshold=NUMBER_VARIANT_THRESHOLD):
 def _dedup_system(system, dedup):
     if dedup not in DEDUP_MODES:
         raise ValueError(f'Unknown dedup mode {dedup!r}')
-    return system + VERBATIM_DEDUP if dedup == 'verbatim' else system
+    return system + {'verbatim': VERBATIM_DEDUP, 'verbatim_numbers': VERBATIM_NUMBERS_DEDUP}.get(dedup, '')
 
 
 def _hard_source_failures(task, slides):
@@ -267,7 +283,7 @@ def plan_slot(provider, slot, concept, slides, prior_plans, *, params, max_attem
                 continue
             # Verbatim mode judges repeats on the task itself; identical plan wording alone
             # is not a repeated question, so the exact-text check applies only otherwise.
-            same = None if dedup == 'verbatim' else next((p for p in prior_plans if p.get('supported')
+            same = None if dedup == 'verbatim_numbers' else next((p for p in prior_plans if p.get('supported')
                          and data['demand'].strip().casefold() == p['demand'].strip().casefold()), None)
             if same is not None:
                 raise ModelOutputError(f"Plan demand text is identical to slot {same.get('slot_id')}'s; "
@@ -308,7 +324,7 @@ def validate_final(task, plan, slides, accepted_tasks, accepted_plans, provider,
     payload = {'task': to_dict(task), 'plan': plan, 'source': slides_payload(slides),
                'accepted_tasks': [to_dict(t) for t in accepted_tasks], 'accepted_plans': accepted_plans}
     verdicts = []
-    variant = number_variant(task, accepted_tasks) if dedup == 'verbatim' else None
+    variant = number_variant(task, accepted_tasks) if dedup == 'verbatim_numbers' else None
     for gate in ('duplicate','source','premise'):
         if gate == 'duplicate' and variant is not None:
             reason = (f'Gross repeat: the candidate keeps the wording and steps of accepted task {variant[0]} '
@@ -336,7 +352,7 @@ def validate_final(task, plan, slides, accepted_tasks, accepted_plans, provider,
                     if 'overlap_id' not in data or (data['overlap_id'] is not None and not isinstance(data['overlap_id'], str)):
                         raise ModelOutputError('Missing or malformed overlap_id')
                     if data['passed'] and (data['overlap_id'] is not None or not data['plan_adherent'] or not data['kind_adherent']):
-                        if dedup != 'verbatim':
+                        if dedup not in VERBATIM_MODES:
                             raise ModelOutputError('Contradictory duplicate or plan-adherence verdict')
                         # The specific finding (repeat, plan or kind) is the judgment; a
                         # stray passed=true does not override it. Fail closed, no retry.

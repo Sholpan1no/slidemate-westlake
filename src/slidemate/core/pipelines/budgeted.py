@@ -15,7 +15,7 @@ from ..prompts import DEFAULT_PROMPTS
 from ..types import AuthoredItem, Bank, to_dict
 from ...llm.base import ProviderError
 from .authoring import AuthoringOutcome, author_unit, build_catalog, concept_slides
-from .independent_gates import plan_slot
+from .independent_gates import VERBATIM_MODES, plan_slot
 
 
 @dataclass(frozen=True)
@@ -258,7 +258,7 @@ def _author_until_target(deck, catalog, allocation, contexts, provider, policy, 
     neighbours = {a: {b for b in pages if pages[a] & pages[b]} for a in pages}
     slot_concept = {sl['slot_id']: sl['concept_id'] for sl in allocation['slots']}
     def scoped(cid, concept_of, rows):
-        if dedup != 'verbatim':
+        if dedup not in VERBATIM_MODES:
             return rows
         # Planning attempts are diagnostic history, not part of a plan's content.
         return tuple({k: v for k, v in r.items() if k != 'planning_attempts'} if isinstance(r, dict) else r
@@ -304,7 +304,7 @@ def _author_until_target(deck, catalog, allocation, contexts, provider, policy, 
             slot['plan'] = plan
             planned.append({'slot_id': slot['slot_id'], **plan})
             if not plan['supported']:
-                if dedup == 'verbatim' and concept.id not in exhausted:
+                if dedup in VERBATIM_MODES and concept.id not in exhausted:
                     exhausted.append(concept.id)
                 items.append(AuthoredItem(concept.id, concept.page, None, status='flagged',
                     error='Unsupported slot plan: ' + plan['rationale'],
@@ -338,7 +338,7 @@ def _author_until_target(deck, catalog, allocation, contexts, provider, policy, 
             on_progress(deepcopy(tuple(items)), deepcopy(tuple(stages)))
     allocation['exhausted_concepts'] = exhausted
     allocation['reassigned_slots'] = reassigned
-    allocation['comparison_scope'] = ('concepts sharing a source page' if dedup == 'verbatim'
+    allocation['comparison_scope'] = ('concepts sharing a source page' if dedup in VERBATIM_MODES
                                       else 'all accepted tasks and prior plans')
     allocation['stopping'] = {'rule': 'stop-at-accepted-target-v1', 'accepted_target': target,
                               'candidate_cap': len(allocation['slots']), 'slots_drafted': len(items),
