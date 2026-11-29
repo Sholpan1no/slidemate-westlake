@@ -110,6 +110,17 @@ def test_budgeted_pipeline_outputs_and_failure_denominator(tmp_path, monkeypatch
     assert len(json.loads((reserve / 'items.json').read_text())) == 4
     assert json.loads((reserve / 'selection.json').read_text())['selected_ids'] == [t['id'] for t in selected]
 
+    # v8 protocol: stop generation at the target; no selection file, nothing over target.
+    until = tmp_path / 'until'; until.mkdir()
+    stopped = execute({'budget': 4, 'accepted_target': 3, 'stopping': 'until_target', 'dedup': 'verbatim'},
+                      AuthoringPolicy(), GenerationParams(seed=1), DEFAULT_PROMPTS, deck, until, provider=provider)
+    assert stopped['status'] == 'complete' and stopped['counts'] == {'ok': 3} and stopped['failure'] is None
+    assert len(json.loads((until / 'bank.json').read_text())['tasks']) == 3
+    assert len(json.loads((until / 'items.json').read_text())) == 3
+    assert not (until / 'selection.json').exists() and not (until / 'candidate_bank.json').exists()
+    planned = json.loads((until / 'allocation.planned.json').read_text())
+    assert planned['stopping']['slots_drafted'] == 3 and 'plan' not in json.loads((until / 'allocation.json').read_text())['slots'][0]
+
     from slidemate.core.pipelines.budgeted import author_budgeted
     from slidemate.core.types import Catalog, from_dict
     frozen = json.loads((out / 'allocation.json').read_text())

@@ -239,8 +239,11 @@ def plan_slot(provider, slot, concept, slides, prior_plans, *, params, max_attem
                 attempts.append({'attempt': attempt, 'plan': data, 'review': {'passed': False, 'reason': data['rationale']}})
                 feedback = data['rationale']
                 continue
-            if any(data['demand'].strip().casefold()==p['demand'].strip().casefold() for p in prior_plans if p.get('supported')):
-                raise ModelOutputError('Plan duplicates an earlier substantive demand')
+            same = next((p for p in prior_plans if p.get('supported')
+                         and data['demand'].strip().casefold() == p['demand'].strip().casefold()), None)
+            if same is not None:
+                raise ModelOutputError(f"Plan demand text is identical to slot {same.get('slot_id')}'s; "
+                                       'state the specific new case, facts or operation that make this slot different')
             review_payload = {**payload, 'proposed_plan': data}
             review = _complete_json(provider, review_system, review_payload,
                                     tag='slot_plan_review', params=params, slides=slides)

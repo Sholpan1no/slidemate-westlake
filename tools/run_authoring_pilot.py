@@ -147,6 +147,8 @@ def execute(config, policy, params, prompts, deck, output, *, provider=None):
                  'selected_ids': [t['id'] for t in bank['tasks']],
                  'rule': 'First accepted tasks in recorded generation order; all candidates retained; no score ranking.'})
         save(output / 'bank.json', bank)
+        if config.get('stopping') == 'until_target':
+            save(output / 'allocation.planned.json', result.allocation)
         save(output / 'stages.json', result.outcome.stages)
         failure = None
     except Exception as exc:

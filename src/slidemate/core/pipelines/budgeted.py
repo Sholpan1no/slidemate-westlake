@@ -293,10 +293,10 @@ def _author_until_target(deck, catalog, allocation, contexts, provider, policy, 
     allocation['stopping'] = {'rule': 'stop-at-accepted-target-v1', 'accepted_target': target,
                               'candidate_cap': len(allocation['slots']), 'slots_drafted': len(items),
                               'accepted': sum(i.status == 'ok' for i in items)}
+    # on_allocation already froze the slots before drafting; the planned, stopped
+    # allocation is returned for the caller to persist separately.
     allocation['sha256'] = hashlib.sha256(json.dumps({k: v for k, v in allocation.items() if k != 'sha256'},
                                           sort_keys=True, ensure_ascii=False).encode()).hexdigest()
-    if on_allocation:
-        on_allocation(deepcopy(allocation))
     bank = Bank(deck.id, deck.revision, tuple(i.task for i in items if i.status == 'ok' and i.task is not None), policy.sha())
     outcome = AuthoringOutcome(deck.id, deck.revision, policy.sha(), catalog, tuple(items), bank, tuple(stages))
     return BudgetedOutcome(outcome, allocation)
