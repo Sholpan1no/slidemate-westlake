@@ -136,3 +136,15 @@ class BudgetedAuthoringTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+def test_allocation_v2_refills_distinct_planned_kinds_before_repeating():
+    from types import SimpleNamespace as C
+    from slidemate.core.pipelines.budgeted import ALLOCATION_V1, ALLOCATION_V2, _refill_order
+    a, b, c = C(id='a', task_kinds=('explain',)), C(id='b', task_kinds=('apply', 'explain')), C(id='c', task_kinds=('diagnose', 'contrast', 'explain'))
+    priority = [a, b, c]
+    # v1 is unchanged: plain round-robin over priority, ignoring planned kinds.
+    assert [x.id for x in _refill_order(priority, priority, 8, ALLOCATION_V1)] == ['a', 'b', 'c', 'a', 'b']
+    # v2 spends refills on the three unused planned kinds (b:1, c:2) first, then round-robins.
+    assert [x.id for x in _refill_order(priority, priority, 8, ALLOCATION_V2)] == ['b', 'c', 'c', 'a', 'b']
+    assert [x.id for x in _refill_order(priority, priority, 4, ALLOCATION_V2)] == ['b']

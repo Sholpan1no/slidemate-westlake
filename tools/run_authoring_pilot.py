@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
 from slidemate.core.agents import curator
 from slidemate.core.ingest import read_deck, write_deck, append_jsonl
-from slidemate.core.pipelines.budgeted import author_budgeted
+from slidemate.core.pipelines.budgeted import ALLOCATION_PROTOCOLS, ALLOCATION_V1, author_budgeted
 from slidemate.core.policy import AuthoringPolicy
 from slidemate.core.prompts import DEFAULT_PROMPTS
 from slidemate.core.types import to_dict
@@ -46,13 +46,15 @@ def save(path, value):
 def load_config(path):
     config = json.loads(Path(path).read_text())
     expected = {'schema', 'purpose', 'budget', 'prompt_files', 'policy', 'params', 'provider'}
-    if set(config) - {'accepted_target'} != expected or config['schema'] != 'slidemate.authoring-launch.v1':
+    if set(config) - {'accepted_target', 'allocation'} != expected or config['schema'] != 'slidemate.authoring-launch.v1':
         raise ValueError('Expected authoring-launch.v1 with exactly the documented keys')
     if config['purpose'] not in ('pilot', 'single_lecture'):
         raise ValueError('Unknown run purpose')
     if type(config['budget']) is not int or config['budget'] < 2:
         raise ValueError('Budget must be an integer >= 2')
     target = config.get('accepted_target')
+    if config.get('allocation', ALLOCATION_V1) not in ALLOCATION_PROTOCOLS:
+        raise ValueError(f'allocation must be one of {ALLOCATION_PROTOCOLS}')
     if target is not None and (type(target) is not int or not 1 <= target <= config['budget']):
         raise ValueError('accepted_target must be an integer between 1 and candidate budget')
     policy = AuthoringPolicy(**config['policy'])
@@ -121,6 +123,7 @@ def execute(config, policy, params, prompts, deck, output, *, provider=None):
     try:
         result = author_budgeted(deck, provider, policy, budget=config['budget'],
             prompts=prompts, params=params, independent_validation=True,
+            allocation_protocol=config.get('allocation', ALLOCATION_V1),
             on_catalog=lambda c: save(output / 'catalog.json', to_dict(c)),
             on_allocation=lambda a: save(output / 'allocation.json', a),
             on_progress=lambda items, stages: append_jsonl(output / 'progress.jsonl',

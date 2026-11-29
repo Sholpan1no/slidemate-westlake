@@ -156,6 +156,12 @@ def _hard_source_failures(task, slides):
         referent, predicate = match.groups()
         for claim in re.finditer(r'\b([a-z]+) is (?:but )?(?:the |a )?' + re.escape(predicate) + r'\b', question):
             claimed = claim.group(1)
+            # A verbatim restatement ("nation, which is but the ...") keeps the
+            # source's own relative pronoun; its referent is the preceding noun.
+            if claimed in ('which', 'that', 'who'):
+                head = re.search(r'\b([a-z]+),?\s*$', question[:claim.start()])
+                if head and head.group(1) == referent:
+                    continue
             if claimed != referent:
                 failures.append(f'Source attributes "{predicate}" to {referent}, not {claimed}.')
     if re.search(r'\bfor each article\b.*\bchanges? the grammatical subject\b', question):

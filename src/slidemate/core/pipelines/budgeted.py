@@ -24,7 +24,40 @@ class BudgetedOutcome:
     allocation: dict
 
 
-def _allocation(deck, catalog, policy, budget):
+ALLOCATION_V1 = 'natural-catalog-fixed-budget-v1'
+ALLOCATION_V2 = 'natural-catalog-fixed-budget-v2'
+ALLOCATION_PROTOCOLS = (ALLOCATION_V1, ALLOCATION_V2)
+_METHODS = {
+    ALLOCATION_V1: 'One slot per natural concept; remaining slots round-robin in descending source-context page-count/character-count priority; ties by page/id.',
+    ALLOCATION_V2: ('One slot per natural concept; each remaining slot goes, in the same page-count/character-count '
+                    'priority order, to the next concept that still has a Curator-planned kind without a slot; '
+                    'only when every planned kind holds a slot do the rest round-robin as in v1.'),
+}
+
+
+def _refill_order(concepts, priority, budget, protocol):
+    """Concepts receiving slots beyond the first one per concept, in slot order.
+
+    v2 spends refills on distinct planned kinds first: a second slot of the same kind
+    on the same concept is the demand the slot planner most often rejects as a duplicate.
+    It uses only the frozen catalog plan, never a quality score.
+    """
+    extra = budget - len(concepts)
+    if protocol == ALLOCATION_V1:
+        return [priority[i % len(priority)] for i in range(extra)]
+    spare = {c.id: max(0, len(dict.fromkeys(c.task_kinds)) - 1) for c in concepts}
+    order = []
+    while len(order) < extra and any(spare.values()):
+        for concept in priority:
+            if len(order) < extra and spare[concept.id]:
+                order.append(concept); spare[concept.id] -= 1
+    order.extend(priority[i % len(priority)] for i in range(extra - len(order)))
+    return order
+
+
+def _allocation(deck, catalog, policy, budget, protocol=ALLOCATION_V1):
+    if protocol not in ALLOCATION_PROTOCOLS:
+        raise InputError(f'Unknown allocation protocol {protocol!r}')
     concepts = tuple(catalog.concepts)
     if not 2 <= len(concepts) <= budget:
         raise InputError('The natural Curator catalog must contain 2 to budget concepts; no question sampling or forced concepts are used.')
@@ -41,7 +74,7 @@ def _allocation(deck, catalog, policy, budget):
     priority = sorted(concepts, key=lambda c: (-len(contexts[c.id]),
                         -sum(len(s.grounding_text()) for s in contexts[c.id]), c.page, c.id))
     chosen = list(concepts)
-    chosen.extend(priority[i % len(priority)] for i in range(budget - len(chosen)))
+    chosen.extend(_refill_order(concepts, priority, budget, protocol))
     kinds = tuple(dict.fromkeys(policy.kinds))
     used = {c.id: set() for c in concepts}
     slots, cursor, local_counts = [], 0, {c.id: 0 for c in concepts}
@@ -81,10 +114,10 @@ def _allocation(deck, catalog, policy, budget):
                       'source_context_characters': sum(len(s.grounding_text()) for s in contexts[concept.id]),
                       'unit_allocation_policy_sha': effective.sha(), 'bloom_index_offset': offset})
         offset += len(allocated)
-    allocation = {'protocol': 'natural-catalog-fixed-budget-v1', 'deck_id': deck.id,
+    allocation = {'protocol': protocol, 'deck_id': deck.id,
                   'revision': deck.revision, 'budget': budget, 'natural_concept_count': len(concepts),
                   'base_policy_sha': policy.sha(),
-                  'method': 'One slot per natural concept; remaining slots round-robin in descending source-context page-count/character-count priority; ties by page/id.',
+                  'method': _METHODS[protocol],
                   'priority_order': [c.id for c in priority], 'slots': slots, 'units': units,
                   'quality_selection': False, 'reference_concepts_supplied': False,
                   'draft_batch_size': 1, 'draft_order': 'concept units, then frozen slots within each unit',
@@ -95,7 +128,7 @@ def _allocation(deck, catalog, policy, budget):
 
 def author_budgeted(deck, provider, policy, *, budget=12, prompts=DEFAULT_PROMPTS,
                     params=JSON_PARAMS, on_allocation=None, catalog=None, on_catalog=None, frozen_allocation=None, on_progress=None,
-                    independent_validation=False):
+                    independent_validation=False, allocation_protocol=ALLOCATION_V1):
     """Return fixed slots, including failures, using unchanged Curator/Questioner/Critic.
 
     on_allocation receives a detached JSON-compatible dict before the first
@@ -123,7 +156,7 @@ def author_budgeted(deck, provider, policy, *, budget=12, prompts=DEFAULT_PROMPT
         raise InputError('Frozen catalog lacks explicit source context plans')
     if on_catalog:
         on_catalog(catalog)
-    allocation, contexts = _allocation(deck, catalog, policy, budget)
+    allocation, contexts = _allocation(deck, catalog, policy, budget, allocation_protocol)
     if frozen_allocation is not None:
         if independent_validation:
             unplanned = deepcopy(frozen_allocation)

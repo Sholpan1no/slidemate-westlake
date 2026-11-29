@@ -83,6 +83,19 @@ def test_relative_clause_referent_rejects_green_model_audit():
     assert all(v['passed'] for v in validate_final(corrected, {}, source, (), (), Auditor(), params=GenerationParams()))
 
 
+def test_verbatim_relative_clause_quote_is_not_a_misattribution():
+    # readiness_v6 ready/history c5: quoting the source clause verbatim was
+    # misread as attributing the predicate to "which" and rejected four times.
+    source = (Slide(21, 'Declaration', 'The principle of all sovereignty rests essentially in the nation, '
+                    'which is but the reuniting of woman and man.'),)
+    quoted = Task('c5-q1', TaskKind.CONTRAST, "How does 'the nation, which is but the reuniting of woman "
+                  "and man' alter Article 3's account of where sovereignty rests?", '')
+    assert all(v['passed'] for v in validate_final(quoted, {}, source, (), (), Auditor(), params=GenerationParams()))
+    wrong = replace(quoted, question="How does 'the sovereignty, which is but the reuniting of woman and man' alter Article 3?")
+    gate = next(v for v in validate_final(wrong, {}, source, (), (), Auditor(), params=GenerationParams()) if v['gate'] == 'source')
+    assert gate['passed'] is False
+
+
 def test_identity_counterexample_requires_dimension_boundary():
     row = json.loads((ROOT / 'runs/2026-11-28_independent_gates_cycle/math_v3/items.json').read_text())[6]['task']
     task = from_dict(Task, row)
