@@ -252,6 +252,18 @@ def _author_until_target(deck, catalog, allocation, contexts, provider, policy, 
     for unit in allocation['units']:
         for local_index, slot_id in enumerate(unit['slots']):
             position[slot_id] = (unit, local_index)
+    # Verbatim mode compares only within the shared-source neighbourhood: a gross repeat
+    # (same case, same facts) must cite overlapping pages. This keeps every request
+    # bounded by the neighbourhood instead of growing with the whole bank.
+    pages = {c.id: {sl.page for sl in contexts[c.id]} for c in catalog.concepts}
+    neighbours = {a: {b for b in pages if pages[a] & pages[b]} for a in pages}
+    slot_concept = {sl['slot_id']: sl['concept_id'] for sl in allocation['slots']}
+    def scoped(cid, concept_of, rows):
+        if dedup != 'verbatim':
+            return rows
+        # Planning attempts are diagnostic history, not part of a plan's content.
+        return tuple({k: v for k, v in r.items() if k != 'planning_attempts'} if isinstance(r, dict) else r
+                     for r in rows if concept_of(r) in neighbours[cid])
     items, planned, accepted_plans = [], [], []
     for slot in allocation['slots']:
         if sum(i.status == 'ok' for i in items) >= target:
@@ -260,7 +272,8 @@ def _author_until_target(deck, catalog, allocation, contexts, provider, policy, 
         concept = catalog.concept(slot['concept_id'])
         plan = None
         if independent_validation:
-            plan = plan_slot(provider, slot, concept, contexts[concept.id], planned, params=params, dedup=dedup)
+            prior = list(scoped(concept.id, lambda r: slot_concept[r['slot_id']], tuple(planned)))
+            plan = plan_slot(provider, slot, concept, contexts[concept.id], prior, params=params, dedup=dedup)
             slot['plan'] = plan
             planned.append({'slot_id': slot['slot_id'], **plan})
             if not plan['supported']:
@@ -276,8 +289,10 @@ def _author_until_target(deck, catalog, allocation, contexts, provider, policy, 
                 provider, effective, language=deck.language, prompts=prompts, params=params,
                 stages=stages, id_prefix=f'{concept.id}-q', task_id_offset=local_index,
                 index_offset=unit['bloom_index_offset'] + local_index,
-                accepted_tasks=tuple(i.task for i in items if i.status == 'ok' and i.task is not None),
-                fixed_plan=plan, accepted_plans=tuple(accepted_plans), dedup=dedup)
+                accepted_tasks=scoped(concept.id, lambda t: t.concept_id,
+                    tuple(i.task for i in items if i.status == 'ok' and i.task is not None)),
+                fixed_plan=plan, accepted_plans=scoped(concept.id, lambda r: slot_concept[r['slot_id']],
+                    tuple(accepted_plans)), dedup=dedup)
         except Exception as exc:
             safe = exc.message if isinstance(exc, (CoreError, ProviderError)) else type(exc).__name__
             stages.append({'tag': 'budgeted_slot', 'concept_id': concept.id, 'slot_id': slot['slot_id'],
@@ -287,9 +302,11 @@ def _author_until_target(deck, catalog, allocation, contexts, provider, policy, 
             raise InputError('Single-slot authoring returned a different number of outcomes')
         items.extend(authored)
         if plan is not None and authored[0].status == 'ok':
-            accepted_plans.append({'task_id': authored[0].task.id, **plan})
+            accepted_plans.append({'task_id': authored[0].task.id, 'slot_id': slot['slot_id'], **plan})
         if on_progress:
             on_progress(deepcopy(tuple(items)), deepcopy(tuple(stages)))
+    allocation['comparison_scope'] = ('concepts sharing a source page' if dedup == 'verbatim'
+                                      else 'all accepted tasks and prior plans')
     allocation['stopping'] = {'rule': 'stop-at-accepted-target-v1', 'accepted_target': target,
                               'candidate_cap': len(allocation['slots']), 'slots_drafted': len(items),
                               'accepted': sum(i.status == 'ok' for i in items)}

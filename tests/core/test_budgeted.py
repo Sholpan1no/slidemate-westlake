@@ -173,3 +173,19 @@ def test_verbatim_dedup_override_is_opt_in():
     from slidemate.core.pipelines.independent_gates import _dedup_system, VERBATIM_DEDUP, SYSTEMS
     assert _dedup_system(SYSTEMS['duplicate'], 'semantic') == SYSTEMS['duplicate']
     assert _dedup_system(SYSTEMS['duplicate'], 'verbatim').endswith(VERBATIM_DEDUP)
+
+
+def test_verbatim_mode_compares_only_with_shared_page_concepts():
+    def run(dedup):
+        deck, provider = scenario(3)          # each concept cites only its own page
+        original = provider.script['questioner']
+        seen = []
+        def capture(request):
+            seen.append(len(request_data(request)['accepted_tasks']))
+            return original(request)
+        provider.script['questioner'] = capture
+        author_budgeted(deck, provider, AuthoringPolicy(), budget=6, accepted_target=6, dedup=dedup)
+        return seen
+    # Slot order c1,c2,c3,c1,c2,c3: a refill sees only its own concept's earlier task.
+    assert run('verbatim') == [0, 0, 0, 1, 1, 1]
+    assert run('semantic') == [0, 1, 2, 3, 4, 5]
