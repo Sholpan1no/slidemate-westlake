@@ -145,12 +145,38 @@ DUPLICATE POLICY OVERRIDE (verbatim mode; this paragraph takes precedence over e
 earlier duplicate, distinctness, overlap or uniqueness instruction above): a candidate
 is a duplicate ONLY when it is a gross repeat of an accepted task or prior plan, that is
 the same question on the same case and the same facts, identical or nearly word for word,
-differing at most in phrasing. The same skill, procedure, theorem or operation applied to a
-different case, matrix, numbers, example, article, passage or scenario is NOT a duplicate.
+differing at most in phrasing. A task that keeps an accepted task's wording and required
+steps and changes only its numbers, values, sizes or coordinates is ALSO a gross repeat.
+The same skill, procedure, theorem or operation applied to a genuinely different case,
+example, article, passage or scenario, with a different question, is NOT a duplicate.
 A different kind or Bloom level on the same facts is NOT a duplicate. Sharing a concept,
 source page or method is NOT a duplicate. Set overlap_id only for a gross repeat, and then
 name the repeated task. Every other requirement (source support, answerability,
 correctness, kind adherence, evidence objects) is unchanged and stays strict."""
+
+
+NUMBER_VARIANT_THRESHOLD = 0.85
+
+
+def _masked_words(task):
+    text = ' '.join(str(getattr(task, f, '') or '') for f in ('question', 'stimulus'))
+    return set(re.findall(r'\w+', re.sub(r'\d+(?:[.,]\d+)?', '#', text).casefold()))
+
+
+def number_variant(task, others, threshold=NUMBER_VARIANT_THRESHOLD):
+    """Return (task_id, overlap) when `task` repeats an accepted task with only numbers changed.
+
+    Numbers are masked before comparing words. Calibrated on the 2026-11-29 pilots:
+    number-swapped clones score >= 0.91, the closest distinct pair 0.67.
+    """
+    words = _masked_words(task)
+    best = None
+    for other in others:
+        theirs = _masked_words(other)
+        overlap = len(words & theirs) / len(words | theirs) if words | theirs else 0.0
+        if overlap >= threshold and (best is None or overlap > best[1]):
+            best = (other.id, overlap)
+    return best
 
 
 def _dedup_system(system, dedup):
@@ -239,7 +265,9 @@ def plan_slot(provider, slot, concept, slides, prior_plans, *, params, max_attem
                 attempts.append({'attempt': attempt, 'plan': data, 'review': {'passed': False, 'reason': data['rationale']}})
                 feedback = data['rationale']
                 continue
-            same = next((p for p in prior_plans if p.get('supported')
+            # Verbatim mode judges repeats on the task itself; identical plan wording alone
+            # is not a repeated question, so the exact-text check applies only otherwise.
+            same = None if dedup == 'verbatim' else next((p for p in prior_plans if p.get('supported')
                          and data['demand'].strip().casefold() == p['demand'].strip().casefold()), None)
             if same is not None:
                 raise ModelOutputError(f"Plan demand text is identical to slot {same.get('slot_id')}'s; "
@@ -280,7 +308,16 @@ def validate_final(task, plan, slides, accepted_tasks, accepted_plans, provider,
     payload = {'task': to_dict(task), 'plan': plan, 'source': slides_payload(slides),
                'accepted_tasks': [to_dict(t) for t in accepted_tasks], 'accepted_plans': accepted_plans}
     verdicts = []
+    variant = number_variant(task, accepted_tasks) if dedup == 'verbatim' else None
     for gate in ('duplicate','source','premise'):
+        if gate == 'duplicate' and variant is not None:
+            reason = (f'Gross repeat: the candidate keeps the wording and steps of accepted task {variant[0]} '
+                      f'and changes only its numbers (word overlap {variant[1]:.2f} with numbers masked). '
+                      'Ask a genuinely different question, not new values in the same one.')
+            verdicts.append({'gate': gate, 'passed': False, 'audit_attempts': 0,
+                             'detail': {'passed': False, 'certain': True, 'reason': reason,
+                                        'overlap_id': variant[0], 'hard_failures': [reason]}})
+            continue
         defect = None
         for attempt in range(1, max_attempts + 1):
             data = None

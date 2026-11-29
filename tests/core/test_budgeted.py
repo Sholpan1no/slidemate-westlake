@@ -18,6 +18,13 @@ def scenario(count, *, fail=None, invalid=None, critic=CRITIC_PASS):
                'objective': f'Explain and apply rule {i}.', 'page': i,
                'evidence': [{'page': i, 'quote': f'Rule {i}: source evidence for section {i}.'}]}
                for i in range(1, count + 1)]}
+    drafts = []
+    def distinct_case():
+        # Letters only: a number-only change would (rightly) count as a repeat.
+        n = len(drafts); drafts.append(n)
+        letters = 'abcdefghijklmnopqrstuvwxyz'
+        return ' '.join(letters[(n * 5 + k) % 26] + letters[(n * 11 + 3 * k) % 26] + letters[(n + 7 * k) % 26]
+                        for k in range(10))
     def questions(request):
         data = request_data(request)
         cid = data['concept']['id']
@@ -28,7 +35,7 @@ def scenario(count, *, fail=None, invalid=None, critic=CRITIC_PASS):
         source = data['slides'][0]
         tasks = []
         for index, kind in enumerate(data['kinds']):
-            task = {'kind': kind, 'question': f'How does {cid} apply in a new case?',
+            task = {'kind': kind, 'question': f'How does {cid} apply in the new case {distinct_case()}?',
                     'reference_answer': f"Apply {source['text']}",
                     'bloom': data['bloom_targets'][index],
                     'rubric': [{'label': 'Reasoning', 'expected': source['text']}],

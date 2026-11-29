@@ -1,16 +1,16 @@
 #!/bin/zsh
-# Table 1 main run, one lecture per call: SlideMate v8 protocol (stop at 104
-# accepted, cap 140 candidates, verbatim-only dedup). Launched by the operator.
+# Table 1 main run, one lecture per call: SlideMate v9 protocol (stop at 104
+# accepted, cap 140 candidates, verbatim dedup incl. number-only variants). Launched by the operator.
 #
-#   zsh tools/run_table1_slidemate_v8.sh <lecture_id>     # run one lecture
-#   zsh tools/run_table1_slidemate_v8.sh --list           # show lecture ids
+#   zsh tools/run_table1_slidemate_v9.sh <lecture_id>     # run one lecture
+#   zsh tools/run_table1_slidemate_v9.sh --list           # show lecture ids
 #
 # The two lectures used to tune the protocol are forced to split=dev; the
 # others run as split=test. A new timestamped output folder is used each time.
 set -u
 cd "${0:A:h:h}"
 manifest=artifacts/plain-llm-list-20261127/manifest.json
-config=experiments/configs/slidemate_single_lecture_v8.json
+config=experiments/configs/slidemate_single_lecture_v9.json
 tuned=(list-01-5f80684e5b mit-21h-009-s14-lec12)
 
 if [[ $# -ne 1 ]]; then
@@ -27,7 +27,7 @@ if [[ -z "$deck" ]]; then
 fi
 split=test
 (( ${tuned[(Ie)$lecture]} )) && split=dev
-output="runs/$(date +%Y-%m-%d_%H%M%S)_slidemate_v8_${lecture}"
+output="runs/$(date +%Y-%m-%d_%H%M%S)_slidemate_v9_${lecture}"
 print "lecture=$lecture split=$split output=$output"
 python tools/research_execution.py python tools/run_authoring_pilot.py \
   --config "$config" --deck "$deck" --split "$split" --output "$output" --execute

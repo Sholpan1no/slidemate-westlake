@@ -303,3 +303,41 @@ def test_explicit_unsupported_plan_is_not_a_schema_error():
     assert plan['supported'] is False
     assert plan['rationale'] == 'No supported reasoning operation'
     assert len(plan['planning_attempts']) == 1
+
+
+def test_number_only_variant_is_a_gross_repeat_in_verbatim_mode():
+    # readiness 2026-11-29 CS106A pilot: c9-q2/q4/q5/q6 differed only in width/height.
+    source = (Slide(5, 'GFace', 'GFace places eyes, nose and mouth at fractional positions of width and height.'),)
+    first = Task('c9-q2', TaskKind.APPLY, 'A GFace is constructed with width = 200 and height = 100. '
+                 'Using the fractional placement formulas, compute the coordinates passed to add for each eye.', '')
+    clone = replace(first, id='c9-q4', question=first.question.replace('200', '400').replace('100', '200'))
+    other = replace(first, id='c9-q3', question='Explain why GFace stores its features as instance variables '
+                    'rather than recomputing them inside paint, citing the constructor on page 5.')
+    gates = validate_final(clone, {}, source, (first,), (), Auditor(), params=GenerationParams(), dedup='verbatim')
+    dup = next(v for v in gates if v['gate'] == 'duplicate')
+    assert dup['passed'] is False and dup['detail']['overlap_id'] == 'c9-q2'
+    assert all(v['passed'] for v in validate_final(other, {}, source, (first,), (), Auditor(),
+               params=GenerationParams(), dedup='verbatim'))
+    # Semantic (older) protocol is unchanged: no deterministic number-variant gate.
+    assert next(v for v in validate_final(clone, {}, source, (first,), (), Auditor(), params=GenerationParams())
+                if v['gate'] == 'duplicate')['passed'] is True
+
+
+def test_identical_plan_wording_is_not_rejected_in_verbatim_mode():
+    from slidemate.core.pipelines.independent_gates import plan_slot
+    import json as _json
+    class Planner:
+        name = 'scripted'
+        def __init__(self): self.calls = []
+        def complete(self, request):
+            self.calls.append(request.tag)
+            if request.tag == 'slot_plan':
+                return Response(_json.dumps({'supported': True, 'operation': 'Compute', 'demand': 'Compute the eye coordinates',
+                                             'source_pages': [5], 'rationale': 'Page 5.'}), 'scripted')
+            return Response(_json.dumps({'passed': True, 'certain': True, 'reason': 'Fine', 'overlap_id': None}), 'scripted')
+    slot = {'slot_id': 'q09', 'kind': 'explain', 'source_context_pages': [5]}
+    concept = Concept('c9', 'GFace', 'Def', 5)
+    prior = [{'slot_id': 'q02', 'supported': True, 'demand': 'Compute the eye coordinates'}]
+    source = (Slide(5, 'GFace', 'text'),)
+    assert plan_slot(Planner(), slot, concept, source, prior, params=GenerationParams(), dedup='verbatim')['supported'] is True
+    assert plan_slot(Planner(), slot, concept, source, prior, params=GenerationParams())['supported'] is False
