@@ -195,6 +195,25 @@ def number_variant(task, others, threshold=NUMBER_VARIANT_THRESHOLD):
     return best
 
 
+def _normalized_text(task):
+    text = ' '.join(str(getattr(task, f, '') or '') for f in ('question', 'stimulus'))
+    return ' '.join(re.findall(r'\w+', text.casefold()))
+
+
+def exact_repeat(task, others):
+    """Return the id of an accepted task with the same question and stimulus, else None.
+
+    Case, whitespace and punctuation are ignored; numbers are kept, so number-only
+    variants are not caught here (that is `number_variant`, v9 only). Applies in every
+    dedup mode: an identical task is a gross repeat under every protocol, and the LLM
+    duplicate gate was observed to pass such repeats (2026-11-30 v10 lec04 run).
+    """
+    mine = _normalized_text(task)
+    if not mine:
+        return None
+    return next((other.id for other in others if _normalized_text(other) == mine), None)
+
+
 def _dedup_system(system, dedup):
     if dedup not in DEDUP_MODES:
         raise ValueError(f'Unknown dedup mode {dedup!r}')
@@ -325,8 +344,17 @@ def validate_final(task, plan, slides, accepted_tasks, accepted_plans, provider,
     payload = {'task': to_dict(task), 'plan': plan, 'source': slides_payload(slides),
                'accepted_tasks': [to_dict(t) for t in accepted_tasks], 'accepted_plans': accepted_plans}
     verdicts = []
+    repeat = exact_repeat(task, accepted_tasks)
     variant = number_variant(task, accepted_tasks) if dedup == 'verbatim_numbers' else None
     for gate in ('duplicate','source','premise'):
+        if gate == 'duplicate' and repeat is not None:
+            reason = (f'Gross repeat: the candidate has the same question and stimulus as accepted task {repeat} '
+                      '(exact match after normalising case, whitespace and punctuation). '
+                      'Ask a genuinely different question.')
+            verdicts.append({'gate': gate, 'passed': False, 'audit_attempts': 0,
+                             'detail': {'passed': False, 'certain': True, 'reason': reason,
+                                        'overlap_id': repeat, 'hard_failures': [reason]}})
+            continue
         if gate == 'duplicate' and variant is not None:
             reason = (f'Gross repeat: the candidate keeps the wording and steps of accepted task {variant[0]} '
                       f'and changes only its numbers (word overlap {variant[1]:.2f} with numbers masked). '

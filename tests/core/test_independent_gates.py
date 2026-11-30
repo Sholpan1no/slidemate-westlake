@@ -360,3 +360,28 @@ def test_exact_plan_text_check_can_be_disabled_in_v8_mode():
     assert plan_slot(Planner(), slot, concept, source, prior, params=GenerationParams(), dedup='verbatim',
                      exact_plan_text_check=False)['supported'] is True
     assert plan_slot(Planner(), slot, concept, source, prior, params=GenerationParams(), dedup='verbatim')['supported'] is False
+
+
+@pytest.mark.parametrize('dedup', ['semantic', 'verbatim', 'verbatim_numbers'])
+def test_exact_repeat_rejected_without_model_duplicate_call(dedup):
+    # 2026-11-30 v10 lec04: the LLM gate passed c2-q10/c2-q12 identical to accepted c2-q7.
+    stimulus = 'Since ns and n0 share Ψ, they must be the same quantity: ns = n0.'
+    accepted = Task('c2-q7', TaskKind('diagnose'), 'Identify and correct the false belief in the stimulus.', '',
+                    stimulus=stimulus)
+    candidate = replace(accepted, id='c2-q10', question='identify and correct the false belief  in the stimulus',
+                        stimulus=stimulus.upper())
+    provider = Auditor()
+    verdicts = validate_final(candidate, {}, (Slide(1, 'S', 'Source'),), (accepted,), (), provider,
+                              params=GenerationParams(), dedup=dedup)
+    duplicate = next(v for v in verdicts if v['gate'] == 'duplicate')
+    assert duplicate['passed'] is False and duplicate['detail']['overlap_id'] == 'c2-q7'
+    assert 'independent_duplicate' not in [r.tag for r in provider.requests]
+
+
+def test_different_stimulus_or_numbers_is_not_exact_repeat():
+    from slidemate.core.pipelines.independent_gates import exact_repeat
+    base = Task('a', TaskKind('apply'), 'Compute c1 for K = 3.2e9 Pa and rho = 800 kg/m^3.', '')
+    assert exact_repeat(replace(base, id='b', question='Compute c1 for K = 1.8e9 Pa and rho = 450 kg/m^3.'), (base,)) is None
+    diag = Task('d', TaskKind('diagnose'), 'Identify and correct the false belief in the stimulus.', '', stimulus='ns = n0.')
+    assert exact_repeat(replace(diag, id='e', stimulus='ns = |Ψ|².'), (diag,)) is None
+    assert exact_repeat(replace(base, id='f'), (base,)) == 'a'
