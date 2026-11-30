@@ -1,0 +1,169 @@
+{
+  "protocol": "v16",
+  "git_commit": "7cd5e66af95442c4b9c7e83e98563075d2aeca12",
+  "frozen_at": "2026-11-30",
+  "lecture_count": 20,
+  "total_selected": 2029,
+  "lectures": [
+    {
+      "lecture_id": "bnu-cross-2006-lec04",
+      "run": "2026-11-30_160724_slidemate_v16_bnu-cross-2006-lec04",
+      "bank": "2026-11-30_160724_slidemate_v16_bnu-cross-2006-lec04/bank.json",
+      "selected_count": 104,
+      "shortfall": 0,
+      "status": "complete"
+    },
+    {
+      "lecture_id": "buffalo-gly102-lec13",
+      "run": "2026-11-30_202729_slidemate_v16_buffalo-gly102-lec13",
+      "bank": "2026-11-30_202729_slidemate_v16_buffalo-gly102-lec13/bank.json",
+      "selected_count": 103,
+      "shortfall": 1,
+      "status": "complete_with_failures"
+    },
+    {
+      "lecture_id": "chapter_7_3_eigenvectors",
+      "run": "2026-11-30_164829_slidemate_v16_chapter_7_3_eigenvectors",
+      "bank": "2026-11-30_164829_slidemate_v16_chapter_7_3_eigenvectors/bank.json",
+      "selected_count": 95,
+      "shortfall": 9,
+      "status": "complete_with_failures"
+    },
+    {
+      "lecture_id": "chemistry_molecular_orbitals",
+      "run": "2026-11-30_183211_slidemate_v16_chemistry_molecular_orbitals_retry",
+      "bank": "2026-11-30_183211_slidemate_v16_chemistry_molecular_orbitals_retry/bank.json",
+      "selected_count": 104,
+      "shortfall": 0,
+      "status": "complete"
+    },
+    {
+      "lecture_id": "epfl-cs433-f26-lec08a",
+      "run": "2026-11-30_204606_slidemate_v16_epfl-cs433-f26-lec08a",
+      "bank": "2026-11-30_204606_slidemate_v16_epfl-cs433-f26-lec08a/bank.json",
+      "selected_count": 104,
+      "shortfall": 0,
+      "status": "complete"
+    },
+    {
+      "lecture_id": "gsu-pidlit-s24-research-questions",
+      "run": "2026-11-30_224809_slidemate_v16_gsu-pidlit-s24-research-questions",
+      "bank": "2026-11-30_224809_slidemate_v16_gsu-pidlit-s24-research-questions/bank.json",
+      "selected_count": 87,
+      "shortfall": 17,
+      "status": "complete_with_failures"
+    },
+    {
+      "lecture_id": "list-10-cbc0df904e",
+      "run": "2026-11-30_191115_slidemate_v16_list-10-cbc0df904e",
+      "bank": "2026-11-30_191115_slidemate_v16_list-10-cbc0df904e/bank.json",
+      "selected_count": 104,
+      "shortfall": 0,
+      "status": "complete"
+    },
+    {
+      "lecture_id": "list-15-3bb1e7aa81",
+      "run": "2026-11-30_193000_slidemate_v16_list-15-3bb1e7aa81",
+      "bank": "2026-11-30_193000_slidemate_v16_list-15-3bb1e7aa81/bank.json",
+      "selected_count": 104,
+      "shortfall": 0,
+      "status": "complete"
+    },
+    {
+      "lecture_id": "mit-17-41-s23-lec18",
+      "run": "2026-11-30_210714_slidemate_v16_mit-17-41-s23-lec18",
+      "bank": "2026-11-30_210714_slidemate_v16_mit-17-41-s23-lec18/bank.json",
+      "selected_count": 91,
+      "shortfall": 13,
+      "status": "complete_with_failures"
+    },
+    {
+      "lecture_id": "mit-17-50-f22-lec15",
+      "run": "2026-11-30_211921_slidemate_v16_mit-17-50-f22-lec15",
+      "bank": "2026-11-30_211921_slidemate_v16_mit-17-50-f22-lec15/bank.json",
+      "selected_count": 101,
+      "shortfall": 3,
+      "status": "complete_with_failures"
+    },
+    {
+      "lecture_id": "mit-24-01-s16-ses04",
+      "run": "2026-11-30_212327_slidemate_v16_mit-24-01-s16-ses04",
+      "bank": "2026-11-30_212327_slidemate_v16_mit-24-01-s16-ses04/bank.json",
+      "selected_count": 104,
+      "shortfall": 0,
+      "status": "complete"
+    },
+    {
+      "lecture_id": "mit-24-900-s22-lec15",
+      "run": "2026-11-30_200754_slidemate_v16_mit-24-900-s22-lec15",
+      "bank": "2026-11-30_200754_slidemate_v16_mit-24-900-s22-lec15/bank.json",
+      "selected_count": 96,
+      "shortfall": 8,
+      "status": "complete_with_failures"
+    },
+    {
+      "lecture_id": "mit18_05_s22_lec02",
+      "run": "2026-11-30_180040_slidemate_v16_mit18_05_s22_lec02",
+      "bank": "2026-11-30_180040_slidemate_v16_mit18_05_s22_lec02/bank.json",
+      "selected_count": 104,
+      "shortfall": 0,
+      "status": "complete"
+    },
+    {
+      "lecture_id": "mit_21h009_atlantic_revolutions",
+      "run": "2026-11-30_174552_slidemate_v16_atlantic_revolutions",
+      "bank": "2026-11-30_174552_slidemate_v16_atlantic_revolutions/bank.json",
+      "selected_count": 104,
+      "shortfall": 0,
+      "status": "complete"
+    },
+    {
+      "lecture_id": "princeton-cos330-f26-lec11",
+      "run": "2026-11-30_223335_slidemate_v16_princeton-cos330-f26-lec11",
+      "bank": "2026-11-30_223335_slidemate_v16_princeton-cos330-f26-lec11/bank.json",
+      "selected_count": 104,
+      "shortfall": 0,
+      "status": "complete"
+    },
+    {
+      "lecture_id": "stanford-cs106a-2010-graphical-structures",
+      "run": "2026-11-30_204502_slidemate_v16_stanford-cs106a-2010-graphical-structures",
+      "bank": "2026-11-30_204502_slidemate_v16_stanford-cs106a-2010-graphical-structures/bank.json",
+      "selected_count": 104,
+      "shortfall": 0,
+      "status": "complete"
+    },
+    {
+      "lecture_id": "toronto-csc2552-f25-lec02",
+      "run": "2026-11-30_194936_slidemate_v16_toronto-csc2552-f25-lec02",
+      "bank": "2026-11-30_194936_slidemate_v16_toronto-csc2552-f25-lec02/bank.json",
+      "selected_count": 104,
+      "shortfall": 0,
+      "status": "complete"
+    },
+    {
+      "lecture_id": "upenn-cis3990-f25-lec00",
+      "run": "2026-11-30_230229_slidemate_v16_upenn-cis3990-f25-lec00",
+      "bank": "2026-11-30_230229_slidemate_v16_upenn-cis3990-f25-lec00/bank.json",
+      "selected_count": 104,
+      "shortfall": 0,
+      "status": "complete"
+    },
+    {
+      "lecture_id": "utexas-ch301-lec01",
+      "run": "2026-11-30_210615_slidemate_v16_utexas-ch301-lec01",
+      "bank": "2026-11-30_210615_slidemate_v16_utexas-ch301-lec01/bank.json",
+      "selected_count": 104,
+      "shortfall": 0,
+      "status": "complete"
+    },
+    {
+      "lecture_id": "waterloo-stat940-f23-lec12",
+      "run": "2026-11-30_185059_slidemate_v16_waterloo-stat940-f23-lec12",
+      "bank": "2026-11-30_185059_slidemate_v16_waterloo-stat940-f23-lec12/bank.json",
+      "selected_count": 104,
+      "shortfall": 0,
+      "status": "complete"
+    }
+  ]
+}
