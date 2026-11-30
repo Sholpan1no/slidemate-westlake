@@ -1,11 +1,18 @@
 #!/bin/zsh
-# Table 1 main run, one lecture per call (stop at 104 accepted, cap 140 candidates).
+# Table 1 authoring run, one lecture per call.
 # Launched by the operator.
-#   v10 (default): v8 + no exact plan-text check; keep accepted questions without semantic reranking
+#   v14 (default): v13 generation; one read-only Critic review per candidate,
+#                  then exact and number-masked near dedup in allocation order.
+#   v13: 130 fixed slots, first 104 distinct question+stimulus texts selected.
+#                  Exact repeats are recorded after generation, without model calls.
+#   v12: 104 fixed slots, source catalog and one Questioner draft per slot;
+#                  no per-question Critic, planning gates, or quality-based refill.
+#                  The Curator selects supported kinds; prior questions are not re-sent.
+#   v10: v8 + no exact plan-text check; keep accepted questions without semantic reranking
 #   v8:  duplicates are gross near-verbatim repeats only (number-only variants allowed)
 #   v9:  number-only variants of an accepted task also count as repeats
 #
-#   zsh tools/run_table1_slidemate.sh <lecture_id> [v10|v8|v9]   # run one lecture
+#   zsh tools/run_table1_slidemate.sh <lecture_id> [v14|v13|v12|v10|v8|v9]   # run one lecture
 #   zsh tools/run_table1_slidemate.sh --list                 # show lecture ids
 #
 # Lectures used to tune the protocol are forced to split=dev; the others
@@ -16,11 +23,11 @@ manifest=artifacts/plain-llm-list-20261127/manifest.json
 tuned=(list-01-5f80684e5b mit-21h-009-s14-lec12 stanford-cs106a-2010-graphical-structures bnu-cross-2006-lec04)
 
 if [[ $# -lt 1 || $# -gt 2 ]]; then
-  print -u2 "usage: $0 <lecture_id> [v10|v8|v9] | --list"; exit 2
+  print -u2 "usage: $0 <lecture_id> [v14|v13|v12|v10|v8|v9] | --list"; exit 2
 fi
-protocol=${2:-v10}
-if [[ "$protocol" != v8 && "$protocol" != v9 && "$protocol" != v10 ]]; then
-  print -u2 "protocol must be v10, v8 or v9"; exit 2
+protocol=${2:-v14}
+if [[ "$protocol" != v8 && "$protocol" != v9 && "$protocol" != v10 && "$protocol" != v12 && "$protocol" != v13 && "$protocol" != v14 ]]; then
+  print -u2 "protocol must be v14, v13, v12, v10, v8 or v9"; exit 2
 fi
 config=experiments/configs/slidemate_single_lecture_${protocol}.json
 if [[ "$1" == --list ]]; then
