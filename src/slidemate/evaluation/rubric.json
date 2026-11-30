@@ -1,0 +1,38 @@
+{
+  "version": "eval-rubric.v1",
+  "prompt_file": "prompts/judge.v1.txt",
+  "answers": ["yes", "no"],
+  "grounding": {
+    "G1": {"name": "supported", "quotes_required_when": "yes", "column": "Sup."},
+    "G2": {"name": "consistent", "quotes_required_when": "no", "column": "Con."}
+  },
+  "dimensions": {
+    "correctness":   {"column": "Corr.", "checks": {"COR1": "critical", "COR2": "major", "COR3": "minor", "COR4": "minor"}},
+    "answerability": {"column": "Ans.",  "checks": {"ANS1": "critical", "ANS2": "major", "ANS3": "minor", "ANS4": "minor"}},
+    "clarity":       {"column": "Clar.", "checks": {"CLA1": "critical", "CLA2": "major", "CLA3": "minor", "CLA4": "minor"}},
+    "diagnostic":    {"column": "Diag.", "checks": {"DIA1": "critical", "DIA2": "major", "DIA3": "minor", "DIA4": "minor"}}
+  },
+  "score_rule": {
+    "critical_failed": -2,
+    "major_failed": -1,
+    "two_minor_failed": 0,
+    "one_minor_failed": 1,
+    "all_passed": 2,
+    "order": "first matching condition wins, top to bottom"
+  },
+  "reason_required": {"on_no": "every check, G1 and G2", "on_yes": ["DIA3"]},
+  "quotes": {"min": 1, "max": 3},
+  "bloom": {
+    "levels": ["remember", "understand", "apply", "analyze", "evaluate", "create"],
+    "apply_plus": ["apply", "analyze", "evaluate", "create"],
+    "aliases": {"analyse": "analyze", "remembering": "remember", "understanding": "understand", "applying": "apply",
+                "analyzing": "analyze", "analysing": "analyze", "evaluating": "evaluate", "creating": "create"}
+  },
+  "failed_slot": {
+    "supported": false,
+    "contradicted": true,
+    "dimension_score": -2,
+    "bloom_level": null,
+    "apply_plus": false
+  }
+}
