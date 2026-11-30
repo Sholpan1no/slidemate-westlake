@@ -185,7 +185,8 @@ def coverage_pass(deck, catalog, provider, policy, *, prompts, params, stages):
 def author_budgeted(deck, provider, policy, *, budget=12, prompts=DEFAULT_PROMPTS,
                     params=JSON_PARAMS, on_allocation=None, catalog=None, on_catalog=None, frozen_allocation=None, on_progress=None,
                     independent_validation=False, allocation_protocol=ALLOCATION_V1,
-                    dedup='semantic', accepted_target=None, coverage=False, exact_plan_text_check=True):
+                    dedup='semantic', accepted_target=None, coverage=False, exact_plan_text_check=True,
+                    include_prior_questions=True):
     """Return fixed slots, including failures, using unchanged Curator/Questioner/Critic.
 
     on_allocation receives a detached JSON-compatible dict before the first
@@ -281,7 +282,8 @@ def author_budgeted(deck, provider, policy, *, budget=12, prompts=DEFAULT_PROMPT
                     language=deck.language, prompts=prompts, params=params,
                     stages=stages, id_prefix=f'{concept.id}-q', task_id_offset=local_index,
                     index_offset=unit['bloom_index_offset'] + local_index,
-                    accepted_tasks=tuple(i.task for i in items if i.status == 'ok' and i.task is not None),
+                    accepted_tasks=tuple(i.task for i in items if i.status == 'ok' and i.task is not None)
+                        if include_prior_questions else (),
                     fixed_plan=plan, accepted_plans=tuple(accepted_plans), dedup=dedup)
             except Exception as exc:
                 safe = exc.message if isinstance(exc, (CoreError, ProviderError)) else type(exc).__name__
