@@ -55,6 +55,6 @@
   "accepted_target": 104,
   "stopping": "until_target",
   "dedup": "verbatim",
-  "coverage_pass": true,
+  "coverage_pass": false,
   "exact_plan_text_check": false
 }

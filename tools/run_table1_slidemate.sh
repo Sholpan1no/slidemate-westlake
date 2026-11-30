@@ -1,7 +1,7 @@
 #!/bin/zsh
 # Table 1 main run, one lecture per call (stop at 104 accepted, cap 140 candidates).
 # Launched by the operator.
-#   v10 (default): v8 + second Curator pass over a large uncovered block + no exact plan-text check
+#   v10 (default): v8 + no exact plan-text check; keep accepted questions without semantic reranking
 #   v8:  duplicates are gross near-verbatim repeats only (number-only variants allowed)
 #   v9:  number-only variants of an accepted task also count as repeats
 #
