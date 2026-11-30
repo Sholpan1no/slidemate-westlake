@@ -49,7 +49,7 @@ def save(path, value):
 def load_config(path):
     config = json.loads(Path(path).read_text())
     expected = {'schema', 'purpose', 'budget', 'prompt_files', 'policy', 'params', 'provider'}
-    if set(config) - {'accepted_target', 'allocation', 'dedup', 'stopping', 'coverage_pass', 'exact_plan_text_check', 'independent_validation', 'include_prior_questions', 'selection', 'posthoc_review'} != expected or config['schema'] != 'slidemate.authoring-launch.v1':
+    if set(config) - {'accepted_target', 'allocation', 'dedup', 'stopping', 'coverage_pass', 'exact_plan_text_check', 'independent_validation', 'include_prior_questions', 'selection', 'posthoc_review', 'batch_by_concept'} != expected or config['schema'] != 'slidemate.authoring-launch.v1':
         raise ValueError('Expected authoring-launch.v1 with exactly the documented keys')
     if config['purpose'] not in ('pilot', 'single_lecture'):
         raise ValueError('Unknown run purpose')
@@ -58,7 +58,7 @@ def load_config(path):
     target = config.get('accepted_target')
     if config.get('dedup', 'semantic') not in DEDUP_MODES:
         raise ValueError(f'dedup must be one of {DEDUP_MODES}')
-    for flag in ('coverage_pass', 'exact_plan_text_check', 'independent_validation', 'include_prior_questions', 'posthoc_review'):
+    for flag in ('coverage_pass', 'exact_plan_text_check', 'independent_validation', 'include_prior_questions', 'posthoc_review', 'batch_by_concept'):
         if flag in config and type(config[flag]) is not bool:
             raise ValueError(f'{flag} must be a boolean')
     if config.get('stopping', 'fixed_budget') not in ('fixed_budget', 'until_target'):
@@ -152,6 +152,7 @@ def execute(config, policy, params, prompts, deck, output, *, provider=None):
             exact_plan_text_check=config.get('exact_plan_text_check', True),
             accepted_target=config['accepted_target'] if config.get('stopping') == 'until_target' else None,
             include_prior_questions=config.get('include_prior_questions', True),
+            batch_by_concept=config.get('batch_by_concept', False),
             on_catalog=lambda c: save(output / 'catalog.json', to_dict(c)),
             on_allocation=lambda a: save(output / 'allocation.json', a),
             on_progress=lambda items, stages: append_jsonl(output / 'progress.jsonl',

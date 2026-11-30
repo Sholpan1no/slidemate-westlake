@@ -186,7 +186,7 @@ def author_budgeted(deck, provider, policy, *, budget=12, prompts=DEFAULT_PROMPT
                     params=JSON_PARAMS, on_allocation=None, catalog=None, on_catalog=None, frozen_allocation=None, on_progress=None,
                     independent_validation=False, allocation_protocol=ALLOCATION_V1,
                     dedup='semantic', accepted_target=None, coverage=False, exact_plan_text_check=True,
-                    include_prior_questions=True):
+                    include_prior_questions=True, batch_by_concept=False):
     """Return fixed slots, including failures, using unchanged Curator/Questioner/Critic.
 
     on_allocation receives a detached JSON-compatible dict before the first
@@ -263,6 +263,31 @@ def author_budgeted(deck, provider, policy, *, budget=12, prompts=DEFAULT_PROMPT
     accepted_plans = []
     for unit in allocation['units']:
         concept = catalog.concept(unit['concept_id'])
+        if batch_by_concept:
+            effective = replace(policy, kinds=tuple(unit['kinds']))
+            try:
+                scoped = replace(deck, slides=contexts[concept.id])
+                authored = author_unit(concept, contexts[concept.id], scoped, provider, effective,
+                    language=deck.language, prompts=prompts, params=params, stages=stages,
+                    id_prefix=f'{concept.id}-q', task_id_offset=0,
+                    index_offset=unit['bloom_index_offset'],
+                    accepted_tasks=(), fixed_plan=None, accepted_plans=(), dedup=dedup)
+                if len(authored) != len(unit['slots']):
+                    raise InputError('Batch Questioner returned a different number of tasks')
+            except Exception as exc:
+                safe = exc.message if isinstance(exc, (CoreError, ProviderError)) else type(exc).__name__
+                stages.append({'tag': 'budgeted_concept_batch', 'concept_id': concept.id,
+                               'error': safe, 'failure_type': type(exc).__name__})
+                authored = [AuthoredItem(concept.id, concept.page, None, status='invalid', error=safe)
+                            for _ in unit['slots']]
+            for slot_id, item in zip(unit['slots'], authored):
+                if item.task is not None:
+                    local = unit['slots'].index(slot_id)
+                    item = replace(item, task=replace(item.task, id=f'{concept.id}-q{local + 1}'))
+                items.append(item)
+                if on_progress:
+                    on_progress(deepcopy(tuple(items)), deepcopy(tuple(stages)))
+            continue
         # Draft each preallocated slot separately so accepted siblings are visible
         # before generation, not only during Critic review. Never refill a failure.
         for local_index, kind in enumerate(unit['kinds']):
