@@ -3,6 +3,7 @@ import re
 from types import SimpleNamespace
 
 from slidemate.core.agents import critic
+from slidemate.core.errors import ModelOutputError
 from slidemate.core.pipelines.authoring import concept_slides
 from slidemate.core.pipelines.independent_gates import _masked_words
 from slidemate.core.types import to_dict
@@ -53,7 +54,7 @@ def select(items, allocation, reviews, target):
 
 
 def review(items, allocation, catalog, deck, provider, policy, prompts, params):
-    """One Critic response per finished task; a failure never triggers revision."""
+    """Retry malformed Critic output once; never retry a returned verdict."""
     concepts = {concept.id: concept for concept in catalog.concepts}
     tasks = {item.task.id: item.task for item in items if item.task is not None}
     rows = []
@@ -64,12 +65,22 @@ def review(items, allocation, catalog, deck, provider, policy, prompts, params):
         concept = concepts[slot['concept_id']]
         request = critic.build_request(task, concept, concept_slides(deck, concept), language=deck.language,
             prompts=prompts, params=params, use_images=policy.use_images, max_images=policy.max_images)
-        try:
-            response = provider.complete(request)
-            verdict = critic.parse(parse_json(response.text), declared_bloom=task.bloom)
-            rows.append({'id': task.id, 'slot_index': slot['slot_index'], 'passed': verdict.passed,
-                         'verdict': to_dict(verdict), 'error': None})
-        except Exception as exc:
-            rows.append({'id': task.id, 'slot_index': slot['slot_index'], 'passed': False,
-                         'verdict': None, 'error': {'type': type(exc).__name__, 'message': str(exc)}})
+        for attempt in (1, 2):
+            try:
+                response = provider.complete(request)
+                verdict = critic.parse(parse_json(response.text), declared_bloom=task.bloom)
+                rows.append({'id': task.id, 'slot_index': slot['slot_index'], 'attempts': attempt,
+                             'passed': verdict.passed, 'verdict': to_dict(verdict), 'error': None})
+                break
+            except ModelOutputError as exc:
+                if attempt == 1:
+                    continue
+                rows.append({'id': task.id, 'slot_index': slot['slot_index'], 'attempts': attempt,
+                             'passed': False, 'verdict': None,
+                             'error': {'type': type(exc).__name__, 'message': str(exc)}})
+            except Exception as exc:
+                rows.append({'id': task.id, 'slot_index': slot['slot_index'], 'attempts': attempt,
+                             'passed': False, 'verdict': None,
+                             'error': {'type': type(exc).__name__, 'message': str(exc)}})
+                break
     return rows

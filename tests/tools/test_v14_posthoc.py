@@ -59,6 +59,31 @@ def test_review_error_is_recorded_after_one_call(monkeypatch):
     assert outcome[0]['error']['type'] == 'RuntimeError'
 
 
+def test_json_failure_retried_once_but_failed_verdict_not_retried(monkeypatch):
+    from tools import v14_posthoc
+    monkeypatch.setattr(v14_posthoc, 'concept_slides', lambda deck, concept: ())
+    monkeypatch.setattr(v14_posthoc.critic, 'build_request', lambda *args, **kwargs: object())
+    good = '{"bloom_ok":true,"own_words_ok":true,"diagnostic_ok":true,"grounded_ok":true,"feedback":"ok"}'
+    failed = '{"bloom_ok":false,"own_words_ok":true,"diagnostic_ok":true,"grounded_ok":true,"feedback":"wrong level"}'
+    items = [SimpleNamespace(task=SimpleNamespace(id='a', bloom='apply')),
+             SimpleNamespace(task=SimpleNamespace(id='b', bloom='apply'))]
+    slots = {'slots': [{'slot_index': i, 'task_id': tid, 'concept_id': 'c1'}
+                       for i, tid in enumerate(('a', 'b'))]}
+    outputs = iter(('not JSON', good, failed))
+    calls = []
+
+    class Provider:
+        def complete(self, request):
+            calls.append(request)
+            return SimpleNamespace(text=next(outputs))
+
+    rows = review(items, slots, SimpleNamespace(concepts=[SimpleNamespace(id='c1')]),
+                  SimpleNamespace(language='en'), Provider(),
+                  SimpleNamespace(use_images=False, max_images=0), None, None)
+    assert len(calls) == 3
+    assert [(row['passed'], row['attempts']) for row in rows] == [(True, 2), (False, 1)]
+
+
 def test_shortfall_is_reported_without_refill():
     items = [task('a', 'Explain phase dynamics.'), task('b', 'Explain phase dynamics.')]
     selected, record = select(items, allocation('a', 'b'), reviews('a', 'b'), 2)
