@@ -1,0 +1,6 @@
+arm,n_slots,n_generated,n_judged,bloom_apply_plus_pct,grounded_in_lecture_pct,has_exact_quote_pct,diagnostic_value_mean,diagnostic_value_2_pct,is_open_ended_pct,n_paired_with_full,paired_delta_full_minus_arm_bloom_apply_plus_pct,paired_delta_full_minus_arm_grounded_in_lecture_pct,paired_delta_full_minus_arm_has_exact_quote_pct,paired_delta_full_minus_arm_diagnostic_value_mean,paired_delta_full_minus_arm_diagnostic_value_2_pct,paired_delta_full_minus_arm_is_open_ended_pct
+full,100,100,100,71.0,96.0,100.0,1.99,99.0,100.0,100,0.0,0.0,0.0,0.0,0.0,0.0
+no_critic,100,99,99,68.68686868686869,96.96969696969697,100.0,1.9494949494949494,94.94949494949495,100.0,99,2.0202020202020208,-1.0101010101010104,0.0,0.04040404040404044,4.0404040404040416,0.0
+no_bloom,100,100,100,67.0,96.0,100.0,1.95,95.0,100.0,100,4.0,0.0,0.0,0.040000000000000036,4.0,0.0
+no_evidence,100,100,100,70.0,91.0,0.0,1.96,96.0,100.0,100,1.0,5.0,100.0,0.030000000000000027,3.0,0.0
+no_open,100,100,100,64.0,96.0,100.0,1.7,70.0,0.0,100,7.0,0.0,0.0,0.29000000000000004,29.0,100.0

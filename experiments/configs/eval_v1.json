@@ -1,0 +1,81 @@
+{
+  "name": "eval_v1",
+  "seed": 1,
+  "slots_per_lecture": 104,
+  "max_lecture_chars": 60000,
+  "registry": "artifacts/plain-llm-list-20261127/manifest.json",
+  "systems": {
+    "plain_llm": {
+      "adapter": "plain_llm",
+      "path": "results/plain_llm_evaluation_frozen_20261128",
+      "missing_policy": "fail"
+    },
+    "bloom_cot": {
+      "adapter": "bloom_cot",
+      "path": "results/bloom_cot_20x104_collection",
+      "missing_policy": "fail"
+    },
+    "notebooklm": {
+      "adapter": "notebooklm",
+      "path": "results/notebooklm-all20-questions.jsonl",
+      "missing_policy": "exclude"
+    },
+    "slidemate": {
+      "adapter": "slidemate",
+      "runs": [
+        "runs/2026-11-30_160724_slidemate_v16_bnu-cross-2006-lec04",
+        "runs/2026-11-30_202729_slidemate_v16_buffalo-gly102-lec13",
+        "runs/2026-11-30_164829_slidemate_v16_chapter_7_3_eigenvectors",
+        "runs/2026-11-30_183211_slidemate_v16_chemistry_molecular_orbitals_retry",
+        "runs/2026-11-30_204606_slidemate_v16_epfl-cs433-f26-lec08a",
+        "runs/2026-11-30_224809_slidemate_v16_gsu-pidlit-s24-research-questions",
+        "runs/2026-11-30_191115_slidemate_v16_list-10-cbc0df904e",
+        "runs/2026-11-30_193000_slidemate_v16_list-15-3bb1e7aa81",
+        "runs/2026-11-30_210714_slidemate_v16_mit-17-41-s23-lec18",
+        "runs/2026-11-30_211921_slidemate_v16_mit-17-50-f22-lec15",
+        "runs/2026-11-30_212327_slidemate_v16_mit-24-01-s16-ses04",
+        "runs/2026-11-30_200754_slidemate_v16_mit-24-900-s22-lec15",
+        "runs/2026-11-30_180040_slidemate_v16_mit18_05_s22_lec02",
+        "runs/2026-11-30_174552_slidemate_v16_atlantic_revolutions",
+        "runs/2026-11-30_223335_slidemate_v16_princeton-cos330-f26-lec11",
+        "runs/2026-11-30_204502_slidemate_v16_stanford-cs106a-2010-graphical-structures",
+        "runs/2026-11-30_194936_slidemate_v16_toronto-csc2552-f25-lec02",
+        "runs/2026-11-30_230229_slidemate_v16_upenn-cis3990-f25-lec00",
+        "runs/2026-11-30_210615_slidemate_v16_utexas-ch301-lec01",
+        "runs/2026-11-30_185059_slidemate_v16_waterloo-stat940-f23-lec12"
+      ],
+      "missing_policy": "exclude",
+      "invalid_policy": "exclude"
+    }
+  },
+  "target": "slidemate",
+  "baselines": [
+    "plain_llm",
+    "bloom_cot",
+    "notebooklm"
+  ],
+  "judge": {
+    "provider": {
+      "kind": "openai_compat",
+      "base_url": "https://hpc-api.westlake.edu.cn/v1",
+      "model": "Qwen",
+      "api_key_env": "SLIDEMATE_API_KEY",
+      "timeout_s": 180,
+      "supports_json_mode": true,
+      "extra_body": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "retry": {
+        "max_attempts": 5,
+        "base_s": 1.0,
+        "cap_s": 60.0,
+        "jitter": true
+      }
+    },
+    "max_tokens": 8000,
+    "json_mode": true,
+    "workers": 8
+  }
+}

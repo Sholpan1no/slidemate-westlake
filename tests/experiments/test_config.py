@@ -59,6 +59,17 @@ class ConfigTests(unittest.TestCase):
             if path.name.startswith('_'):
                 continue
             data = json.loads(path.read_text())
+            if path.name == 'eval_v1.json':
+                # The fixed-rubric evaluator has its own config contract; it is
+                # not an authoring ExperimentConfig. Do not read private inputs.
+                self.assertEqual(data['name'], path.stem)
+                self.assertEqual(data['slots_per_lecture'], 104)
+                self.assertEqual(set(data['systems']), {'plain_llm', 'bloom_cot', 'notebooklm', 'slidemate'})
+                self.assertEqual(data['systems']['slidemate']['missing_policy'], 'exclude')
+                self.assertEqual(data['systems']['slidemate']['invalid_policy'], 'exclude')
+                self.assertEqual(data['judge']['provider']['model'], 'Qwen')
+                self.assertEqual(data['judge']['provider']['api_key_env'], 'SLIDEMATE_API_KEY')
+                continue
             schema = data.get('schema_version', '')
             if schema.startswith('slidemate.pilot.ten.'):
                 from slidemate.core.policy import AuthoringPolicy

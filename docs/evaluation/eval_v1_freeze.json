@@ -1,0 +1,31 @@
+{
+  "frozen": "2026-12-01",
+  "judge_model": "Qwen (campus gateway alias; no versioned ID exposed by /v1/models)",
+  "thinking": "disabled via extra_body chat_template_kwargs.enable_thinking=false; verified reasoning_tokens=0 in results/eval_v1/probe/probe_results.json",
+  "config_sha256": "8a2b581619c063b1c13f9ffa38dafc3e21f5780d9de0148601de40304854fcfe",
+  "rubric_sha256": "f3a419358ecf4da1c162f9dee7ca52835a56e979eb0da4ddbd92d1b85b6da9b5",
+  "prompts_sha256": {
+    "src/slidemate/evaluation/prompts/judge.v1.txt": "f3f575ec7314913fc03627265e8cf2342010e55904ebc1fdc3ee13b4c57fe0b1"
+  },
+  "prepared_items_sha256": "6f0b8927f9073d4f183fb7720ab53647aa9409ce235ec9f98d66a33caf42130b",
+  "prepared_lectures_sha256": "9f846b3aed6ccac378beef6aee1fbc8c60b2badf3d25cdda4d90a16b34d7b786",
+  "gate": {
+    "rule": ">=14/15 canaries caught; 0 truncations and 0 failures in each 20-question system group; single pass, no retries",
+    "result": {
+      "canaries_caught": 14,
+      "canary_truncations": 0,
+      "canaries_ok": true,
+      "systems_ok": true,
+      "pass": true
+    },
+    "canary_forms_sha256": "f5ce64654be63476a668e364dd138d6bae1498eead879f939af6a8e6e28f3cf4",
+    "sample_forms_sha256": "9a858141e811e8a6cc9c557a440518bb2e86f43471584e4aced85aa82f67709a",
+    "selection_sha256": "fff139e51baf22874d34fc23dac5612ed5f1dbc08c2d591f31ea0fc4996e81bb"
+  },
+  "item_counts": {
+    "plain_llm": 2080,
+    "bloom_cot": 2080,
+    "notebooklm": 2074,
+    "slidemate": 2029
+  }
+}

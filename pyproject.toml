@@ -24,6 +24,7 @@ where = ["src"]
 namespaces = false
 
 [tool.setuptools.package-data]
+"slidemate.evaluation" = ["rubric.json", "prompts/*.txt"]
 "slidemate.core.prompts" = ["*.txt", "manifest.json"]
 "slidemate.app" = ["web/**/*"]
 
