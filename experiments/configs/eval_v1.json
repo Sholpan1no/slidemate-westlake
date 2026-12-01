@@ -62,7 +62,11 @@
       "api_key_env": "SLIDEMATE_API_KEY",
       "timeout_s": 180,
       "supports_json_mode": true,
-      "extra_body": {},
+      "extra_body": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
       "retry": {
         "max_attempts": 5,
         "base_s": 1.0,
