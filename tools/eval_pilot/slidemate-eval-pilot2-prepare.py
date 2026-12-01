@@ -6,7 +6,7 @@ import json
 import random
 import sys
 
-root=Path('/Users/sholpanamankeldy/Documents/slidemate-evaluation-v1')
+root=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(root/'src'))
 from slidemate.evaluation.schema import Item, write_jsonl, write_json, sha256_file
 from slidemate.evaluation.corpus import _verified_lecture, lecture_records

@@ -7,8 +7,8 @@ import runpy
 import sys
 from urllib import request as urlrequest
 
-source_root = Path('/Users/sholpanamankeldy/Documents/slidemate-westlake')
-worktree = Path('/Users/sholpanamankeldy/Documents/slidemate-evaluation-v1')
+source_root = Path(os.environ.get('SLIDEMATE_SOURCE_ROOT', Path(__file__).resolve().parents[2]))
+worktree = Path(__file__).resolve().parents[2]
 runtime = runpy.run_path(str(source_root/'tools/research_execution.py'))
 env = runtime['private_environment']()
 runtime['check_hpc_network'](env)

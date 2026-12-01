@@ -2,7 +2,7 @@
 import http.client, json, os, runpy, sys, time
 from pathlib import Path
 from urllib import request as R
-src = Path('/Users/sholpanamankeldy/Documents/slidemate-westlake')
+src = Path(os.environ.get('SLIDEMATE_SOURCE_ROOT', Path(__file__).resolve().parents[2]))
 out = Path(__file__).resolve().parents[2]/'results/eval_v1/probe'
 rt = runpy.run_path(str(src/'tools/research_execution.py'))
 env = rt['private_environment'](); rt['check_hpc_network'](env)
