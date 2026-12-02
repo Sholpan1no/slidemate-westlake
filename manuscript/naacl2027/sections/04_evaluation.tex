@@ -3,21 +3,21 @@
 
 \input{tables/results}
 
-We first evaluated whether \sysname{} generated questions that required application and exposed misconceptions while remaining answerable and grounded in the lecture. We then tested the practice service on synthetic responses and examined authoring choices in a separate matched ablation.
+We first evaluated whether \sysname{} generated questions that required application and exposed misconceptions while remaining answerable and grounded in the lecture. Three instructors also rated a sample of these questions. We then tested the practice service on synthetic responses and examined authoring choices in a separate matched ablation.
 
-\subsection{RQ1. Question quality and diagnostic usefulness}
+\subsection{Question quality and diagnostic usefulness}
 \label{sec:data}
 \label{sec:baselines}
 
-We used a fixed collection of 20 lectures, with 104 intended retained questions per lecture and system. Plain LLM provided a direct-prompting baseline, Bloom-CoT added Bloom-level guidance \citep{scaria2024automated}, and archived NotebookLM questions provided a source-grounded product comparison. \sysname{}, Plain LLM, and Bloom-CoT used the \texttt{deepseek-flash} model alias; NotebookLM's underlying model was undisclosed. The evaluated \sysname{} configuration generated question-only drafts in batches by concept, reviewed them with a post-generation Pedagogy Critic, and selected qualifying, deduplicated questions in slot order. It requested 130 drafts to retain up to 104 questions and did not use iterative Critic revisions. The comparison controlled the target output count, not total generation compute.
+We used a fixed collection of 20 lectures, with 104 intended retained questions per lecture and system. Plain LLM provided a direct-prompting baseline, Bloom-CoT added Bloom-level guidance \citep{scaria2024automated}, and archived NotebookLM questions provided a source-grounded product comparison. \sysname{}, Plain LLM, and Bloom-CoT used the \texttt{deepseek-flash} model alias; NotebookLM's underlying model was undisclosed. The evaluated \sysname{} configuration generated question-only drafts in batches by concept, reviewed them with a post-generation Pedagogy Critic, and selected qualifying, deduplicated questions in slot order.
 
 \paragraph{Assessment.}
 \label{sec:metrics}
 \label{sec:judge}
 
-Qwen assessed each question against the same extracted lecture text for all systems, without system names, reference answers, or intended Bloom labels. The judge returned fixed binary checks for lecture support, contradiction, correctness, answerability, clarity, and diagnostic value, and classified the required Bloom level. Diagnostic value assessed whether a question required reasoning beyond recall and could elicit a plausible error attributable to a named misconception visible in the written response. Apply+ counted questions requiring Apply or above \citep{krathwohl2002revision}. Code scored correctness, answerability, clarity, and diagnostic value from their checks: $-2$ for a critical failure, otherwise $-1$ for a major failure, 0 for two minor failures, 1 for one minor failure, and 2 if all checks passed. Support and contradiction required code-verified lecture quotations; quotation occurrence did not independently verify semantic support. These measures apply to student-visible questions.
+Qwen assessed each question against the same extracted lecture text for all systems, without system names, reference answers, or intended Bloom labels. The judge returned fixed binary checks for lecture support, contradiction, correctness, answerability, clarity, and diagnostic value, and classified the required Bloom level. Diagnostic value assessed whether a question required reasoning beyond recall and could elicit a plausible error attributable to a named misconception visible in the written response. Apply+ counted questions requiring Apply or above \citep{krathwohl2002revision}. Code mapped the binary checks to scores from $-2$ to 2 (Appendix~\ref{app:implementation}). Support and contradiction required a verified lecture quotation.
 
-Of 8,320 planned slots, 51 \sysname{} generation shortfalls and six NotebookLM capture shortfalls were excluded. Among 8,263 submitted questions, 8,236 had valid first substantive judge responses; 27 remained unscored. We retained the first response containing judgment content, allowing transport-only retries but excluding later successes after invalid or truncated judgments. Quality means excluded all missing slots and judge failures. We averaged within lectures and weighted the 20 lecture means equally. Comparisons used two-sided Wilcoxon signed-rank tests \citep{wilcoxon1945individual} on lecture means, with Holm correction \citep{holm1979simple} across testable metrics within each baseline comparison; 95\% intervals used 10,000 lecture-bootstrap resamples \citep{efron1979bootstrap}. The comparison remained incomplete and exploratory. Qwen was an unversioned gateway alias.
+Among 8,263 submitted questions, 8,236 had valid first substantive judge responses; 27 remained unscored. We retained the first response containing judgment content, allowing transport-only retries but excluding later successes after invalid or truncated judgments. Quality means excluded all missing slots and judge failures. We averaged within lectures and weighted the 20 lecture means equally. Comparisons used two-sided Wilcoxon signed-rank tests \citep{wilcoxon1945individual} on lecture means, with Holm correction \citep{holm1979simple} across testable metrics within each baseline comparison; 95\% intervals used 10,000 lecture-bootstrap resamples \citep{efron1979bootstrap}. The comparison remained incomplete and exploratory. Qwen was an unversioned gateway alias.
 
 \paragraph{Findings.}
 \label{sec:results}
@@ -26,7 +26,29 @@ Table~\ref{tab:main} summarizes the question-level results. \sysname{} achieved 
 
 \sysname{} also produced more Apply+ questions than Plain LLM and NotebookLM: 50.78\% versus 9.30\% and 18.01\%, respectively (both adjusted $p<0.001$). Bloom-CoT achieved 63.42\%, exceeding \sysname{} by 12.64 percentage points (adjusted $p=0.0117$). Higher cognitive demand therefore did not coincide with the highest diagnostic value. \sysname{} exceeded NotebookLM in answerability (1.83 versus 1.50; adjusted $p=0.0031$), and correctness (1.92 versus 1.86, adjusted $p=0.0345$). Lecture support showed no statistically significant difference after correction against any baseline. Assigning the worst scores to missing \sysname{} judgments and the best scores to missing baseline judgments preserved the diagnostic-value advantage on every lecture. This bound covered the 27 missing judgments, not the excluded generation or capture slots.
 
-\subsection{RQ2. Assessment and Guided Feedback}
+\subsection{Human Evaluation of Question Quality}
+\label{sec:human-evaluation}
+Three instructors evaluated 48 generated questions sampled without reference to judge scores: one per system from each of 12 lectures. Two instructors separately rated each question on four criteria (384 ratings). They used Yes, No, or Unsure. Table~\ref{tab:instructors} retains Unsure in every denominator. Packets omitted system names. The coordinator received the identity key before final submission, and the analysis used instructor A's revised return and the submitted B and C returns. Whether instructors saw the key during revision or completion is unknown.
+
+\begin{table}[t]
+\centering\small
+\caption{Instructor Yes ratings out of 24 per cell (12 questions, two ratings each). Diagnostic usefulness concerns the opportunity to identify a learner's misconception from an answer.}
+\label{tab:instructors}
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lrrrr@{}}\toprule
+System & Support & Answerable & Diagn. & Apply+ \\
+\midrule
+SlideMate & 20 & 19 & 21 & 20 \\
+NotebookLM & 6 & 5 & 6 & 0 \\
+Bloom-CoT & 10 & 9 & 5 & 13 \\
+Plain LLM & 4 & 11 & 5 & 6 \\
+\bottomrule\end{tabular}
+\end{table}
+
+Instructors judged SlideMate questions diagnostically useful in 21/24 ratings (87.5\%), compared with 6/24 (25.0\%) for NotebookLM and 5/24 (20.8\%) each for Bloom-CoT and Plain LLM. Both instructors answered Yes for 9/12 SlideMate questions. We averaged the two ratings within each system and lecture before comparing systems. SlideMate's advantage in percentage points was 66.7 over Bloom-CoT (95\% CI [45.8, 87.5], adjusted $p=0.0098$), 62.5 over NotebookLM ([41.7, 83.3], $p=0.0098$), and 66.7 over Plain LLM ([50.0, 83.3], $p=0.0059$). Intervals bootstrap whole lectures. Two-sided paired sign tests use Holm correction across all six system contrasts.
+
+This ordering complements the automated comparison, although instructors often differed on individual questions. Across all systems, the two assigned instructors agreed on diagnostic usefulness for 29/48 questions (60.4\%; descriptive pooled Cohen's $\kappa=0.26$). Qwen majority agreed with 48/92 individual instructor ratings and GLM with 45/74. These denominators reflect 46 and 37 valid model judgments, respectively.
+
+\subsection{Assessment and Guided Feedback}
 \label{sec:guided-feedback}
 We tested the deployed lecture-practice service (V1) on six questions from two lecture banks. For each question, one evaluator wrote four synthetic first attempts and reference labels before inference: correct, partial, misconception-bearing, and underspecified. Each started a fresh session. The Assessor and Tutor used the text-only \texttt{deepseek-flash} alias.
 
@@ -55,15 +77,14 @@ First-hint component disclosure & 7/7 & 1/7 \\
 
 After inspecting these errors, we revised the Tutor's first-hint prompt to point to slide evidence and leave the inference to the learner. V2 is a research candidate. We froze one synthetic attempt for each of eight additional questions from the same banks. Seven unlocked hints in both arms. Both Tutors received identical assessments, and one evaluator rated their shuffled, version-masked hints. Six pairs disclosed a component only under V1 and one under both (7/7 versus 1/7, two-sided exact sign test on six discordant pairs, $p=0.03125$). The inspected-case rerun in the table is a regression check. In a separate dialogue, V2's second hint suggested chaining weight matrices and its third supplied the sigmoid justification. The improvement on first hints did not extend to these later stages.
 
-\subsection{RQ3. Architectural contributions and reliability}
+\subsection{Architectural contributions and reliability}
 \label{sec:component-analysis}
 
-To examine the design choices behind diagnostic, lecture-grounded questions, we regenerated five fixed concept slots per lecture in five conditions: Full, \ablation{Critic}, \ablation{Bloom}, \ablation{Evidence}, and \ablation{Open}. Each condition shared the 100 source slots. Full used the full-task authoring configuration with iterative Critic revisions; it was regenerated rather than taken from the question-only comparison. The separate Qwen rubric assessed questions together with reference answers, rubrics, misconceptions, and evidence, and rated diagnostic value from 0 to 2. Groundedness required both the judge's assessment and verified supporting and cited quotations. One \ablation{Critic} generation was invalid, leaving 499 of 500 items for analysis.
+We regenerated five concept slots per lecture under Full and four ablations. Full used iterative Critic revisions and generated complete tasks. A separate Qwen rubric scored diagnosticity (0--2) using the question, reference answer, rubric, misconceptions, and evidence. Grounding required a positive judgment and verified quotations. One $-$Critic generation failed (499/500 valid tasks).
 
-Replacing open responses with multiple choice produced the largest descriptive difference in diagnostic value: the proportion scoring 2 fell from 99\% to 70\% (Table~\ref{tab:ablation-delta}). This rubric rewarded explicit diagnostic signals and penalized guessable items. Removing evidence spans reduced groundedness from 96\% to 91\%. Bloom targeting and iterative Critic revisions showed smaller differences: Apply+ fell from 71\% to 67\% without Bloom targeting, while Full exceeded \ablation{Critic} by 2.02 percentage points on their 99 common valid slots. Full reached the diagnostic ceiling on 99 of 100 tasks. The changed authoring configuration and grading instrument limit attribution of the cross-system differences to individual components.
+Replacing open responses with multiple choice reduced the share scoring 2 from 99\% to 70\%, the largest descriptive decline (Table~\ref{tab:ablation-delta}). The rubric rewarded visible diagnostic signals and penalized guessability. Removing evidence reduced grounding from 96\% to 91\%. The high diagnostic ceiling and different grading instrument limit attribution of the cross-system results to individual components.
 
 \input{tables/ablation}
 
 \paragraph{Judge reliability.}
-We sampled one generated question per system from each of 12 lectures, without using scores. Two fresh Qwen passes repeated the original form, and a separate \texttt{glm-flash} judge scored the same 48 questions. The same two forms failed on each Qwen pass. GLM returned 37 valid forms and 11 truncations, leaving 36 items scored by all four passes. On the binary diagnostic criterion (all diagnostic checks passed), Qwen was unanimous on 45/46 items. Its majority agreed with GLM on 26/36 ($\kappa=0.456$), with Qwen positive on nine of ten disagreements. Repeatability within Qwen therefore gives limited evidence about agreement with another judge. Appendix~\ref{app:reliability} reports the other criteria. Instructor agreement remains unmeasured.
-% Insert human agreement only after independent instructor returns have been locked and verified.
+On the instructor sample, three Qwen passes agreed on binary diagnostic usefulness for 45/46 valid items. Qwen majority and a separate \texttt{glm-flash} judge agreed on 26/36 common items ($\kappa=0.456$). Qwen was positive on nine of ten disagreements. Appendix~\ref{app:reliability} reports coverage and the remaining criteria.

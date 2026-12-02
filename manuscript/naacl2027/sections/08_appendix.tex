@@ -1,8 +1,7 @@
-\clearpage
 \section{Evaluation Details}
 \label{app:implementation}
 \paragraph{Question scoring.}
-For the fixed 104 slots per lecture and system, the four systems each had 2,080 planned outputs. SlideMate supplied 2,029 questions, Plain LLM and Bloom-CoT supplied 2,080 each, and NotebookLM supplied 2,074. Four SlideMate, four Plain LLM, thirteen Bloom-CoT, and six NotebookLM judgments were unresolved. For a joint descriptive check, we counted questions with verified support and a diagnosticity score of 2. The lecture-averaged shares were 76.81\% for SlideMate, 37.06\% for Plain LLM, 66.26\% for Bloom-CoT, and 48.71\% for NotebookLM. Fourteen substantive forms remained invalid and thirteen were truncated. A sensitivity analysis retained the lecture denominator and bounded the contribution of these missing judgments by the endpoints of each metric.
+A critical failure scored $-2$, a major failure $-1$, two minor failures 0, one minor failure 1, and all checks passing 2. Quotation occurrence alone cannot verify semantic support. For the fixed 104 slots per lecture and system, the four systems each had 2,080 planned outputs. SlideMate supplied 2,029 questions, Plain LLM and Bloom-CoT supplied 2,080 each, and NotebookLM supplied 2,074. Four SlideMate, four Plain LLM, thirteen Bloom-CoT, and six NotebookLM judgments were unresolved. For a joint descriptive check, we counted questions with verified support and a diagnosticity score of 2. The lecture-averaged shares were 76.81\% for SlideMate, 37.06\% for Plain LLM, 66.26\% for Bloom-CoT, and 48.71\% for NotebookLM. The scored counts in Table~\ref{tab:main} were 2,025 for SlideMate, 2,076 for Plain LLM, 2,067 for Bloom-CoT, and 2,068 for NotebookLM. Fourteen substantive forms remained invalid and thirteen were truncated. A sensitivity analysis retained the lecture denominator and bounded the contribution of these missing judgments by the endpoints of each metric.
 
 \paragraph{Matched full-task ablation.}
 Five distinct concept slots per lecture were selected with seed 1. All arms used the same source slots and learning goals. The full-task judge saw the question, reference answer, rubric, misconceptions, and evidence. Its diagnostic rating ranged from 0 to 2. The control scored 71\% Apply+, 96\% grounded, and 99\% maximally diagnostic. The comparison with the arm lacking the iterative Critic uses 99 common valid slots. All other contrasts use 100.
@@ -12,7 +11,7 @@ Resampling the six original questions with all their attempts gave 95\% percenti
 
 \section{Judge Agreement}
 \label{app:reliability}
-Both judges received the same student-visible item and lecture context. The two gateway aliases were unversioned. Table~\ref{tab:judge-agreement} reports agreement conditional on valid forms. Across all 48 items, the missing-data bounds for diagnostic agreement were 54.2--79.2\%, assigning all 12 missing comparisons the worst or best outcome. The corresponding 95\% interval from 4,000 whole-lecture bootstrap draws on complete cases was 58.3--86.1\%.
+The same two forms failed on all three Qwen passes. GLM returned 37 valid forms and 11 truncations. Both judges received the same student-visible item and lecture context. The two gateway aliases were unversioned. Table~\ref{tab:judge-agreement} reports agreement conditional on valid forms. Across all 48 items, the missing-data bounds for diagnostic agreement were 54.2--79.2\%, assigning all 12 missing comparisons the worst or best outcome. The corresponding 95\% interval from 4,000 whole-lecture bootstrap draws on complete cases was 58.3--86.1\%.
 
 \begin{table}[ht]
 \centering\small
@@ -28,7 +27,7 @@ Apply+ & 46/46 & 31/36 & 0.643 \\
 \bottomrule\end{tabular}
 \end{table}
 
-Three-pass majority voting changed one support decision, reducing agreement with GLM from 31/36 to 30/36. It left agreement on the other three criteria unchanged. Neither this comparison nor the original pilot's detection of 14/15 synthetic defects measures agreement with instructors.
+Three-pass majority voting changed one support decision, reducing agreement with GLM from 31/36 to 30/36. It left agreement on the other three criteria unchanged. The original pilot detected 14/15 synthetic defects. The instructor comparisons in Section~\ref{sec:human-evaluation} use the four binary projections and retain Unsure as a distinct human response.
 
 \section{Exploratory First-Hint Revision}
-One held-out attempt elicited clarification in both conditions, so it contributed no hint pair to Section~\ref{sec:guided-feedback}. In the remaining V2 disclosure, the hint named the theorem that similar matrices share eigenvalues and supplied the mismatch strategy. Another V2 hint misstated where to look on the affine-network slide. The four-attempt backward-pass probe was scored separately from both first-hint comparisons. All three hint stages were reached in that dialogue. V1 had no recorded stage violations there, while V2 over-disclosed at stages two and three. With seven eligible pairs from familiar lecture banks and one evaluator, the held-out result characterizes these cases. It does not establish deployment-wide disclosure rates or student learning.
+One held-out attempt elicited clarification in both conditions, so it contributed no hint pair to Section~\ref{sec:guided-feedback}. In the remaining V2 disclosure, the hint named the theorem that similar matrices share eigenvalues and supplied the mismatch strategy. Another V2 hint misstated where to look on the affine-network slide. The separate four-attempt probe reached all three stages. V1 had no recorded stage violations there. V2 over-disclosed at stages two and three. The seven held-out pairs support inference only about first hints on these synthetic cases.

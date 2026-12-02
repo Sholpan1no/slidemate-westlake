@@ -1,11 +1,11 @@
 \begin{table*}[t]
 \centering\small
-\caption{Preliminary Qwen ratings on 20 lectures. The first column of counts gives valid forms. Each metric weights lectures equally. Support, contradiction, Apply+, and Ready are percentages. Ready requires verified support and scores of at least 1 on all four dimensions (correctness, answerability, clarity, diagnosticity, each scored $-2$ to 2).}
+\caption{Preliminary Qwen ratings on 20 lectures. Valid-form counts appear in Appendix~\ref{app:implementation}. Each metric weights lectures equally. Support, contradiction, Apply+, and Ready are percentages. Ready requires verified support and scores of at least 1 on all four dimensions (correctness, answerability, clarity, diagnosticity, each scored $-2$ to 2).}
 \label{tab:main}
-\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
-System & Scored & Support & Contrad. & Apply+ & Correct. & Answer. & Clarity & Diagn. & Ready \\ \midrule
-Plain LLM & 2076 & 85.55 & 0.05 & 9.30 & 1.96 & 1.83 & 1.98 & -0.17 & 36.29 \\
-Bloom-CoT & 2067 & 84.53 & 0.00 & 63.42 & 1.96 & 1.80 & 1.98 & 1.20 & 63.85 \\
-NotebookLM & 2068 & 79.72 & 0.00 & 18.01 & 1.86 & 1.50 & 1.94 & 0.62 & 45.53 \\
-SlideMate & 2025 & 81.92 & 0.00 & 50.78 & 1.92 & 1.83 & 1.95 & 1.77 & 76.17 \\
+\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+System  & Support & Contrad. & Apply+ & Correct. & Answer. & Clarity & Diagn. & Ready \\ \midrule
+Plain LLM  & 85.55 & 0.05 & 9.30 & 1.96 & 1.83 & 1.98 & -0.17 & 36.29 \\
+Bloom-CoT  & 84.53 & 0.00 & 63.42 & 1.96 & 1.80 & 1.98 & 1.20 & 63.85 \\
+NotebookLM  & 79.72 & 0.00 & 18.01 & 1.86 & 1.50 & 1.94 & 0.62 & 45.53 \\
+SlideMate  & 81.92 & 0.00 & 50.78 & 1.92 & 1.83 & 1.95 & 1.77 & 76.17 \\
 \bottomrule\end{tabular}\end{table*}
