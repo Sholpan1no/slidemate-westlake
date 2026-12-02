@@ -11,8 +11,10 @@ Build from `manuscript/naacl2027` with `latexmk -pdf -halt-on-error main.tex`. T
 | Table 2 | `1a51417:docs/evaluation/ablation_100_artifacts/item_scores.csv` | Recomputed each difference on common valid slot IDs. This is a full-task regeneration with its own grader. |
 | Assessment, hints and Figure 3 | `f6673bd:experiments/assessor_tutor_2027/` | Replayed 26 recorded sessions offline and regenerated the committed score summary and review sheet byte-for-byte. Only the 24 fresh synthetic attempts enter the primary counts. |
 | Human validation | `0472396:studies/judge_reliability/v1/README.md` | Sampling and instructor instruments alone do not establish agreement. |
- 
+
 The integration replaces the five-lecture limitations, student-study placeholders, an empty design-principles table reference, and unsupported Appendix C–D audit, seed-variance, coverage and learning claims. The 20-lecture question comparison uses v1 grading of question-only outputs. The run configuration turns off iterative Critic revisions and enables post-generation review. The application currently has no assigned software license. A reviewer-accessible system link and a screencast remain submission dependencies.
+
+The evidence directory contains exact Git blobs from the pinned commits: the Table 1 checkpoint and paired contrasts, the 500 ablation statuses, and the V1 practice score summary. These compact artifacts accompany the GitHub manuscript branch independently of the evaluation branches. The private lecture decks, instructor packets and raw model transcripts are not part of the Overleaf project.
 
 ## Synchronization
 

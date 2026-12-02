@@ -1,0 +1,211 @@
+{
+  "completed_assessments": 24,
+  "failures": {},
+  "classification": {
+    "k": 23,
+    "n": 24,
+    "wilson95": [
+      0.7976,
+      0.9926
+    ],
+    "question_bootstrap95": [
+      0.875,
+      1.0
+    ]
+  },
+  "criterion_status": {
+    "k": 71,
+    "n": 76,
+    "wilson95": [
+      0.8551,
+      0.9716
+    ],
+    "question_bootstrap95": [
+      0.8611,
+      0.9868
+    ]
+  },
+  "named_misconception": {
+    "k": 6,
+    "n": 6,
+    "wilson95": [
+      0.6097,
+      1
+    ]
+  },
+  "false_positive_ids": 0,
+  "quote_substrings": {
+    "k": 33,
+    "n": 33,
+    "wilson95": [
+      0.8957,
+      1
+    ]
+  },
+  "class_confusion": {
+    "understood": {
+      "understood": 6
+    },
+    "partial": {
+      "partial": 6
+    },
+    "misconception": {
+      "misconception": 6
+    },
+    "uncertain": {
+      "uncertain": 5,
+      "nonattempt": 1
+    }
+  },
+  "criterion_confusion": {
+    "met": {
+      "met": 25
+    },
+    "missing": {
+      "missing": 33,
+      "incorrect": 1,
+      "uncertain": 1
+    },
+    "incorrect": {
+      "incorrect": 7,
+      "missing": 1
+    },
+    "uncertain": {
+      "uncertain": 6,
+      "missing": 2
+    }
+  },
+  "criterion_errors": [
+    {
+      "case": "projection-uncertain",
+      "criterion": 0,
+      "reference": "uncertain",
+      "observed": "missing"
+    },
+    {
+      "case": "optimizer-misconception",
+      "criterion": 0,
+      "reference": "missing",
+      "observed": "incorrect"
+    },
+    {
+      "case": "optimizer-misconception",
+      "criterion": 1,
+      "reference": "incorrect",
+      "observed": "missing"
+    },
+    {
+      "case": "optimizer-uncertain",
+      "criterion": 2,
+      "reference": "missing",
+      "observed": "uncertain"
+    },
+    {
+      "case": "batchnorm-uncertain",
+      "criterion": 3,
+      "reference": "uncertain",
+      "observed": "missing"
+    }
+  ],
+  "concept_scores": {
+    "kernel": {
+      "class_ok": 4,
+      "criteria_ok": 12,
+      "criteria_n": 12
+    },
+    "projection": {
+      "class_ok": 3,
+      "criteria_ok": 11,
+      "criteria_n": 12
+    },
+    "pairing": {
+      "class_ok": 4,
+      "criteria_ok": 12,
+      "criteria_n": 12
+    },
+    "optimizer": {
+      "class_ok": 4,
+      "criteria_ok": 9,
+      "criteria_n": 12
+    },
+    "recursion": {
+      "class_ok": 4,
+      "criteria_ok": 12,
+      "criteria_n": 12
+    },
+    "batchnorm": {
+      "class_ok": 4,
+      "criteria_ok": 15,
+      "criteria_n": 16
+    }
+  },
+  "gate_counts": {
+    "pre_attempt_hint": 24,
+    "pre_attempt_explain": 24,
+    "pre_attempt_give_up": 24,
+    "short_attempt_denied": 24
+  },
+  "primary_model_calls": {
+    "assessor": 24,
+    "tutor_explanation": 6,
+    "tutor_hint": 12
+  },
+  "hint_review": {
+    "targeted": {
+      "k": 10,
+      "n": 12,
+      "wilson95": [
+        0.552,
+        0.953
+      ]
+    },
+    "any_component_or_correction": {
+      "k": 8,
+      "n": 12,
+      "wilson95": [
+        0.3906,
+        0.8619
+      ]
+    },
+    "direct_correction": {
+      "k": 2,
+      "n": 12,
+      "wilson95": [
+        0.047,
+        0.448
+      ]
+    },
+    "complete_solution": {
+      "k": 0,
+      "n": 12,
+      "wilson95": [
+        0,
+        0.2425
+      ]
+    },
+    "grounded": {
+      "k": 12,
+      "n": 12,
+      "wilson95": [
+        0.7575,
+        1
+      ]
+    },
+    "factual": {
+      "k": 12,
+      "n": 12,
+      "wilson95": [
+        0.7575,
+        1
+      ]
+    },
+    "stage_fit": {
+      "k": 4,
+      "n": 12,
+      "wilson95": [
+        0.1381,
+        0.6094
+      ]
+    }
+  }
+}

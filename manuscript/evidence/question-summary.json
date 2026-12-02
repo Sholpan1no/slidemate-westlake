@@ -1,0 +1,137 @@
+{
+  "selection": {
+    "rule": "First non-transport form per item; transport-only retries are allowed.",
+    "source_forms_sha256": "419e854897e339c7f6f608c7920b54f4ca9ab68810b0a458c4230473b59db82e",
+    "selected_forms_sha256": "9951f0de353192e2da429276fedb0fdf4827c945359eda801e25bd0c0512be85",
+    "selected_items": 8263,
+    "statuses": {
+      "ok": 8236,
+      "judge_failed": 27
+    },
+    "later_content_successes_excluded": 8,
+    "later_content_successes_excluded_by_system": {
+      "plain_llm": 1,
+      "bloom_cot": 5,
+      "notebooklm": 2
+    }
+  },
+  "hashes": {
+    "scored.jsonl": "8460c938926c57d791bb78539f35e5fe8dab3d163ff33ee574f41339ef0b2bc9",
+    "system_table.jsonl": "4221fe26b44c996ca510bfd1ef99c1449bcf228be9d5aba32378c0a8f3491eea",
+    "lecture_table.jsonl": "878d819deb3519dd5c39cd01c8e12208426ec5d49d917f6ebbc20538c1d58c5c",
+    "comparisons.json": "456fe1152ad853e529e38bb1b1669b924550dff2b0e66d105c6df616925d62bc",
+    "forms.first_content.jsonl": "9951f0de353192e2da429276fedb0fdf4827c945359eda801e25bd0c0512be85"
+  },
+  "systems": {
+    "slidemate": {
+      "sup": 81.92,
+      "con": 0.0,
+      "apply_plus": 50.78,
+      "corr": 1.92,
+      "ans": 1.83,
+      "clar": 1.95,
+      "diag": 1.77,
+      "ready": 76.17,
+      "matches_printed": true,
+      "eligible": 2029,
+      "n_slots": 2080,
+      "n_excluded": 51,
+      "n_scored": 2025,
+      "n_judge_failed": 4
+    },
+    "bloom_cot": {
+      "sup": 84.53,
+      "con": 0.0,
+      "apply_plus": 63.42,
+      "corr": 1.96,
+      "ans": 1.8,
+      "clar": 1.98,
+      "diag": 1.2,
+      "ready": 63.85,
+      "matches_printed": true,
+      "eligible": 2080,
+      "n_slots": 2080,
+      "n_excluded": 0,
+      "n_scored": 2067,
+      "n_judge_failed": 13
+    },
+    "notebooklm": {
+      "sup": 79.72,
+      "con": 0.0,
+      "apply_plus": 18.01,
+      "corr": 1.86,
+      "ans": 1.5,
+      "clar": 1.94,
+      "diag": 0.62,
+      "ready": 45.53,
+      "matches_printed": true,
+      "eligible": 2074,
+      "n_slots": 2080,
+      "n_excluded": 6,
+      "n_scored": 2068,
+      "n_judge_failed": 6
+    },
+    "plain_llm": {
+      "sup": 85.55,
+      "con": 0.05,
+      "apply_plus": 9.3,
+      "corr": 1.96,
+      "ans": 1.83,
+      "clar": 1.98,
+      "diag": -0.17,
+      "ready": 36.29,
+      "matches_printed": true,
+      "eligible": 2080,
+      "n_slots": 2080,
+      "n_excluded": 0,
+      "n_scored": 2076,
+      "n_judge_failed": 4
+    }
+  },
+  "missing_sensitivity": {
+    "method": "Assign each missing SlideMate form the worst allowed value and each missing baseline form the best allowed value within its lecture. Excluded generation slots remain outside quality denominators.",
+    "results": {
+      "diag": {
+        "plain_llm": {
+          "mean_difference_lower_bound": 1.9310737794254387,
+          "lectures_target_better_lower_bound": 20,
+          "n_lectures": 20,
+          "minimum_lecture_difference_lower_bound": 0.7115384615384615
+        },
+        "bloom_cot": {
+          "mean_difference_lower_bound": 0.5522276255792846,
+          "lectures_target_better_lower_bound": 20,
+          "n_lectures": 20,
+          "minimum_lecture_difference_lower_bound": 0.23076923076923084
+        },
+        "notebooklm": {
+          "mean_difference_lower_bound": 1.1316588837338748,
+          "lectures_target_better_lower_bound": 20,
+          "n_lectures": 20,
+          "minimum_lecture_difference_lower_bound": 0.09615384615384626
+        }
+      },
+      "apply_plus": {
+        "plain_llm": {
+          "mean_difference_lower_bound": 41.197649948331104,
+          "lectures_target_better_lower_bound": 20,
+          "n_lectures": 20,
+          "minimum_lecture_difference_lower_bound": 21.016483516483518
+        },
+        "bloom_cot": {
+          "mean_difference_lower_bound": -12.985042359361207,
+          "lectures_target_better_lower_bound": 4,
+          "n_lectures": 20,
+          "minimum_lecture_difference_lower_bound": -38.46153846153847
+        },
+        "notebooklm": {
+          "mean_difference_lower_bound": 32.39099407736686,
+          "lectures_target_better_lower_bound": 20,
+          "n_lectures": 20,
+          "minimum_lecture_difference_lower_bound": 12.5
+        }
+      }
+    }
+  },
+  "ready_definition_changes_any_lecture": false
+}
