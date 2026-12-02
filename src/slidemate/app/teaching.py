@@ -189,6 +189,8 @@ class Teaching:
                        (course, lecture))
             for table in ('study_events', 'slide_notes', 'lecture_versions'):
                 db.execute(f'DELETE FROM {table} WHERE course=? AND lecture=?', (course, lecture))
+            if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='lecture_practice'").fetchone():
+                db.execute('DELETE FROM lecture_practice WHERE course=? AND lecture=?', (course, lecture))
             db.execute('DELETE FROM teaching_lectures WHERE course=? AND id=?', (course, lecture))
         # Do not remove files before the database transaction has successfully committed.
         for path in targets:

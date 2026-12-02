@@ -26,7 +26,7 @@ test('postJSON raises ApiError with the server message', async () => {
   await assert.rejects(postJSON('/api/x', {}, { fetchImpl: fakeFetch(500, null, []) }), /HTTP 500/);
 });
 
-test('learning client maps actions onto /api/learning with language and classroom headers', async () => {
+test('lecture practice client scopes actions to the authenticated lecture endpoint', async () => {
   const calls = [];
   const client = createLearningClient({ language: 'zh', headers: () => ({ 'X-Classroom-Room': 'R' }), scope: { course: 'la', lecture: 'l1' }, fetchImpl: fakeFetch(200, { session: 's1' }, calls) });
   await client.start('c1', 'q1');
@@ -36,5 +36,5 @@ test('learning client maps actions onto /api/learning with language and classroo
   assert.deepEqual(bodies.map((b) => b.action), ['start', 'attempt', 'hint']);
   assert.deepEqual(bodies[0], { action: 'start', language: 'zh', course: 'la', lecture: 'l1', concept: 'c1', task: 'q1' });
   assert.equal(calls[0].init.headers['X-Classroom-Room'], 'R');
-  assert.ok(calls.every((c) => c.url === '/api/learning'));
+  assert.ok(calls.every((c) => c.url === '/api/lecture-practice'));
 });

@@ -97,4 +97,12 @@ class WorkspaceAuthTests(unittest.TestCase):
         self.assertIsNone(self.accounts.login('202400000',self.teacher_password,'ip-limit'))
         self.assertIsNotNone(self.accounts.login('202400000',self.teacher_password,'another'))
 
+    def test_local_demo_replaces_an_existing_student_password(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            accounts = Accounts(Path(tmp) / 'accounts.sqlite3')
+            accounts.seed('PreviousStudent123!', 'PreviousTeacher123!')
+            accounts.seed_local_demo('PreviousTeacher123!')
+            self.assertIsNotNone(accounts.login('DEMO2026', 'DEMO2026', 'fixed-demo'))
+            self.assertIsNone(accounts.login('DEMO2026', 'PreviousStudent123!', 'old-demo'))
+
 if __name__ == '__main__': unittest.main()

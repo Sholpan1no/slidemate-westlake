@@ -99,6 +99,11 @@
     "curator.v10-questions-only.txt": "a1721279ae7bf0c7a0a8a3a4a9c9d7b9136776e4158cedc3fbe56989b197093a",
     "critic.v13-questions-only.txt": "7677fcc91aeae16a9d9cff71865cb9841d5576325537f6ea98d316ee1b2a748e",
     "curator.v11-questions-only.txt": "804646b52745f44a1f987906c82f11f2d86ed3e2d906c176edd276eca134e028",
-    "critic.v14-questions-only.txt": "cc9c2969e970e56856137d5c93fe5e1f83dbf13d2142c832c841a69bed1a1b0f"
+    "critic.v14-questions-only.txt": "cc9c2969e970e56856137d5c93fe5e1f83dbf13d2142c832c841a69bed1a1b0f",
+    "web-critic.v2.txt": "fbcc0ac48453fd235374b53bba4c42e1b8462e1352e879c145100f534c79261c",
+    "web-questioner.v3.txt": "89981a92435860c24497613efc7512debfc46371241b0cc424fb79f7b8610f8a",
+    "web-curator.v2.txt": "9d63b8b6fcbcff55ccf85ddbded686df5be21a3d8e9905bcc67f1a4661cdbe7c",
+    "web-assessor.v2.txt": "a420ecc7fd8938f27aeb1f4b7ae74f2177fccb7730cdbbadbc7e0aa80961c151",
+    "web-tutor-hint.v2.txt": "e251dc0c1f27d8887b72232a01d72ca4dbff289e1dc736ba746c861058f17f2d"
   }
 }

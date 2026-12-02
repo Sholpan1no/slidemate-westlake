@@ -26,6 +26,8 @@ test('hint gate follows try-first and the study condition', () => {
   assert.equal(canHint(session({ attempts: 1 }), 'no_feedback'), false);
   assert.equal(canHint(session({ attempts: 1 }), 'answer_first'), false);
   assert.equal(canHint(session({ attempts: 1, exposed: true }), 'full'), false);
+  assert.equal(canHint(session({ attempts: 2, canHint: false, state: 'nonattempt' }), 'full'), false);
+  assert.equal(canHint(session({ attempts: 3, hintCount: 2, canHint: true, hintsTotal: 3 }), 'full'), true);
 });
 
 test('explanation and attempt gates', () => {

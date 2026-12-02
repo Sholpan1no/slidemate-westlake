@@ -7,12 +7,12 @@ The classroom app ships two kinds of browser code.
 
 ## The practice panel
 
-`frontend/src/practice/` is the student interface of the paper (Figure 2): the question next to its slide, a free-text attempt, criterion feedback, hints, and the worked explanation that unlocks under try-first. **Today it talks to the app's reviewed question bank (`/api/learning`, `app/classroom/learning.py`)**, which scores attempts per criterion and ships two instructor-reviewed hints per question; the paper's Assessor (named misconception, feedback text) and Tutor (three misconception-conditioned hints) live in `slidemate.core` and the experiment pipelines and are not yet wired into this endpoint. The panel is a small Preact application:
+`frontend/src/practice/` is the student interface: the question next to its slide, a free-text attempt, criterion feedback, hints, and the worked explanation. In the course reader it uses `/api/lecture-practice`, which connects the core Assessor and Tutor to a lecture-scoped instructor-reviewed bank. The server provides the hint/explanation gates and three staged, assessment-conditioned hints. `assets/practice-review.js` mounts the Curator/Questioner/Critic review flow on the existing teacher lecture page. [Guided pipeline](guided-pipeline.md) describes the exact contracts and limits. Standalone legacy demos retain `/api/learning` and their two pre-authored hints. The panel is a small Preact application:
 
 | File | Responsibility |
 |---|---|
 | `state.js` | pure view model: reducer, hint/explain/attempt gates for the deployment's study condition (`full`, `no_try_first`, `no_feedback`, `answer_first`), labels in both languages |
-| `api.js` | the `/api/learning` client (`catalogue`, `start`, `attempt`, `hint`, `explain`, `forget`) |
+| `api.js` | course-scoped `/api/lecture-practice`, with `/api/learning` retained for standalone demos (`catalogue`, `start`, `attempt`, `hint`, `explain`, `forget`) |
 | `Panel.jsx` | components: catalogue of reviewed concepts, session view, feedback, hints, explanation |
 | `mount.js` | launcher button and side panel; reads the page's `PPTClassroom` headers and navigates slides through `PPTDeck` |
 | `practice.css` | styles, following the chat panel palette |

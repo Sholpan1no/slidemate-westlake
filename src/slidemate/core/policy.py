@@ -85,6 +85,9 @@ class PracticePolicy:
     use_images: bool = False                 # attach the task's slide images to Assessor and Tutor requests
     max_images: int = 3
     retries: int = 1
+    auto_hint: bool = True                      # web practice lets the learner request the next hint
+    auto_explain: bool = True                   # web practice offers the unlocked explanation as a button
+    strict_support_stages: bool = False         # web profile requires stage-matched hints and a final revision
 
     def __post_init__(self):
         if self.feedback_mode not in ('normal', 'uninformative', 'mismatched'):
@@ -165,9 +168,9 @@ def can_hint(state, policy):
     """An on-demand hint (app) needs feedback enabled, an attempt since the last hint, and hints left."""
     if not policy.feedback or state.exposed or hints_exhausted(state, policy):
         return False
-    if policy.try_first and state.attempt_count <= state.hints_used:
+    if not state.attempts or state.label in (Label.NONATTEMPT, Label.UNCERTAIN, Label.UNDERSTOOD):
         return False
-    return state.label is not Label.UNDERSTOOD
+    return state.attempt_count > state.hint_after_attempt
 
 
 def can_explain(state, policy):
@@ -176,7 +179,9 @@ def can_explain(state, policy):
         return True
     if policy.unlock_on_correct and state.label is Label.UNDERSTOOD:
         return True
-    return state.attempt_count > 0 and hints_exhausted(state, policy)
+    return (state.label not in (None, Label.NONATTEMPT, Label.UNCERTAIN)
+            and hints_exhausted(state, policy)
+            and (not policy.strict_support_stages or state.attempt_count > state.hint_after_attempt))
 
 
 def require_explain(state, policy):

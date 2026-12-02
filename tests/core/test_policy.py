@@ -9,7 +9,7 @@ from slidemate.core.types import Assessment, Attempt, PracticeState
 
 def state_after(labels, hints_used=0, exposed=False, gave_up=False):
     attempts = tuple(Attempt(i + 1, f'answer number {i}', Assessment(Label(l))) for i, l in enumerate(labels))
-    return PracticeState('q', attempts, hints_used, exposed, gave_up)
+    return PracticeState('q', attempts, hints_used, exposed, gave_up, hint_after_attempt=hints_used)
 
 
 class PolicyTests(unittest.TestCase):
@@ -45,11 +45,12 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(check_answer('  a fresh long answer ', s, p), 'a fresh long answer')
 
     def test_try_first_unlock_rules(self):
-        p = PracticePolicy(hints_total=3)
+        p = PracticePolicy(hints_total=3, strict_support_stages=True)
         self.assertFalse(can_explain(PracticeState('q'), p))
         self.assertTrue(can_explain(state_after(['understood']), p))
         self.assertFalse(can_explain(state_after(['partial', 'partial'], hints_used=2), p))
-        self.assertTrue(can_explain(state_after(['partial'] * 3, hints_used=3), p))
+        self.assertFalse(can_explain(state_after(['partial'] * 3, hints_used=3), p))
+        self.assertTrue(can_explain(state_after(['partial'] * 4, hints_used=3), p))
         self.assertTrue(can_explain(state_after(['partial'], gave_up=True), p))
         self.assertTrue(can_explain(PracticeState('q'), PracticePolicy(try_first=False)))
 

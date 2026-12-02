@@ -1,5 +1,13 @@
 # Configuration
 
+## Integrated guided-practice demo
+
+For `hpc-api.westlake.edu.cn`, the shared Chat Completions provider uses the direct campus route: bypass system proxies and, on macOS, bind to the current IPv4 address of `en0`. `SLIDEMATE_SOURCE_ADDRESS` can explicitly select the source address, matching the research runner. The original HTTPS hostname and certificate validation are preserved. This requires working campus DNS and routing; it does not edit VPN, system DNS or hosts files. Other provider hosts retain their existing transport.
+
+The workspace now starts in shared operator mode. Configure its provider once with `python -m slidemate configure-provider --config ~/.local/share/slidemate-demo/provider.json`; key entry is hidden. `demo workspace --provider-config /absolute/private/provider.json` selects another private configuration. No provider call occurs at startup. The fixed student login remains `DEMO2026` / `DEMO2026`. Students do not need a personal token in this mode. See [guided pipeline](guided-pipeline.md) for instructor review and publishing. Legacy university settings below apply when that mode is explicitly selected.
+
+`SLIDEMATE_APP_TIMEOUT_SECONDS` defaults to 180 seconds for a full-lecture Curator or Questioner call and is limited to 30–600 seconds. `tools/prepare_demo_practice.py --timeout 180` sets it explicitly for batch preparation.
+
 Settings are read before server startup; restart after changes. `.env.example` is a reference and is not loaded automatically. Environment values override the private JSON selected by `PPT_CONFIG_PATH` (default `~/.config/slidemate/config.json`). Only `OPENAI_API_KEY`, `OPENAI_MODEL`, `OPENAI_API_BASE`, `TEACHER_PASSWORD`, `CLASSROOM_DATA_DIR` are imported from that JSON. All other settings are environment-only.
 
 ## Serving and persistence
@@ -8,7 +16,7 @@ Settings are read before server startup; restart after changes. `.env.example` i
 
 `PPT_WEB_ROOT` defaults to the installed `slidemate/app/web/` package data. `PPT_DECK=deck.html` must be a filename within that directory. `PPT_DECK_ID=slidemate` identifies standalone classroom state; preserve it when intentionally migrating state. `CLASSROOM_DATA_DIR` defaults to `~/.local/share/slidemate/slidemate/`. `WORKSPACE_AUTH_DB` defaults to `CLASSROOM_DATA_DIR/accounts.sqlite3`, must be outside the web root, and should always be outside the repository. Uploads live beside that database in `lecture-files/`.
 
-`slidemate demo workspace` uses its own private directory (`~/.local/share/slidemate-demo`) and generated `demo-access.json`; it forces loopback, disables the optional compiler/research configuration, uses university mode and clears inherited operator credentials. It creates no fake activity unless `--mock-events` is explicit. Seeds are idempotent and do not reset edited accounts/courses. Do not reuse a production directory for tests.
+`slidemate demo workspace` uses its own private directory (`~/.local/share/slidemate-demo`), the fixed local student credential `DEMO2026` / `DEMO2026`, and a generated teacher password stored in `demo-access.json`; it forces loopback, disables the optional compiler/research configuration, uses university mode and clears inherited operator credentials. It creates no fake activity unless `--mock-events` is explicit. Seeds preserve edited accounts/courses while enforcing the documented local student password. Do not reuse a production directory for tests.
 
 `LECTURE_UPLOAD_MB=40`; max 200 pages, synchronous PDF rendering. `LIBREOFFICE_BIN` optionally selects an absolute `soffice` path for static PPTX conversion. `TEACHING_ANONYMIZED=1` hides account IDs in teacher question responses; `0` exposes IDs, never student names. This affects presentation, not database storage or retention.
 

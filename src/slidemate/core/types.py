@@ -376,6 +376,7 @@ class PracticeState:
     exposed: bool = False                       # worked explanation has been shown
     gave_up: bool = False
     turns: tuple[Turn, ...] = ()                # full transcript in order
+    hint_after_attempt: int = 0                 # at most one hint per substantive attempt
 
     @property
     def label(self):

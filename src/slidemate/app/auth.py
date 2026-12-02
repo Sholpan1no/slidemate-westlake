@@ -68,6 +68,24 @@ class Accounts:
                 db.execute('INSERT OR IGNORE INTO accounts VALUES (?,?,?,?)',
                            (account_id, name, password_hash(password), teacher))
 
+    def seed_local_demo(self, teacher_password):
+        """Seed the loopback-only demo with its documented fixed student password."""
+        if len(teacher_password) < 12:
+            raise ValueError('Seed passwords must contain at least 12 characters')
+        student_password = 'DEMO2026'
+        with self.connect() as db:
+            for account_id, name in [
+                ('DEMO2026', 'Demo Student'),
+                ('20243841001', 'Demo Student One'),
+                ('20243841002', 'Demo Student Two'),
+                ('20243841003', 'Demo Student Three')]:
+                db.execute(
+                    'INSERT INTO accounts VALUES (?,?,?,0) '
+                    'ON CONFLICT(id) DO UPDATE SET password_hash=excluded.password_hash',
+                    (account_id, name, password_hash(student_password)))
+            db.execute('INSERT OR IGNORE INTO accounts VALUES (?,?,?,1)',
+                       ('202400000', 'Demo Teacher', password_hash(teacher_password)))
+
     def login(self, account_id, password, address):
         account_id = account_id if isinstance(account_id, str) and len(account_id) <= 40 else ''
         password = password if isinstance(password, str) and len(password) <= 1024 else ''

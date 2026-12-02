@@ -2,7 +2,8 @@ import { postJSON } from '../lib/api.js';
 
 /** The reviewed-bank practice API (/api/learning) as plain functions; classroom headers are optional. */
 export function createLearningClient({ language = 'en', headers = () => ({}), scope = {}, fetchImpl } = {}) {
-  const call = (action, data = {}) => postJSON('/api/learning', { action, language, ...scope, ...data }, { headers: headers() || {}, fetchImpl });
+  const endpoint = scope.course && scope.lecture ? '/api/lecture-practice' : '/api/learning';
+  const call = (action, data = {}) => postJSON(endpoint, { action, language, ...scope, ...data }, { headers: headers() || {}, fetchImpl });
   return {
     catalogue: () => call('catalogue'),
     start: (concept, task) => call('start', { concept, task }),

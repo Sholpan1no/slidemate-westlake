@@ -16,7 +16,9 @@ This is a local/internal research prototype, not a production identity platform.
 
 **Visual practice:** a user explicitly starts a request sending frozen slide pixels/text and later dialogue to the operator provider. Sessions retain snapshots, private rubrics and dialogue in bounded process memory (30-minute expiry). Browser text saving is opt-in, capped at 100 records, excluding image pixels, private rubrics and full answers. University mode refuses this feature.
 
-**University tokens:** sent only through same-origin POST and the fixed campus endpoint, held in server memory behind random sessions. Default lifetime two hours; disconnect, workspace logout, expiry or restart invalidates them. Tokens are not returned to the browser or stored in localStorage, SQLite, archives, logs or config. The adapter redacts credential echoes and bounds responses. Remote plain HTTP token entry is rejected; campus connectivity is needed on the server.
+**Optional legacy university tokens:** sent only through same-origin POST and the fixed campus endpoint, held in server memory behind random sessions. Default lifetime two hours; disconnect, workspace logout, expiry or restart invalidates them. Tokens are not returned to the browser or stored in localStorage, SQLite, archives, logs or config. The adapter redacts credential echoes and bounds responses. Remote plain HTTP token entry is rejected; campus connectivity is needed on the server.
+
+The default shared server key is stored only in the private administrator configuration/environment, outside the repository and web root. Students never enter it, and status endpoints/browser assets omit it. Model routes served by the application require sign-in and apply request limits.
 
 Operator Responses requests use `store: false`; campus Chat Completions has its own request format. Neither proves provider-wide non-retention. Do not make a blanket zero-storage claim. Already submitted upstream requests can continue until timeout after local cancellation.
 

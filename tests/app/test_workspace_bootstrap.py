@@ -42,9 +42,10 @@ class WorkspaceBootstrapTests(unittest.TestCase):
                         self.assertEqual(access.read_bytes(), access_before)
                     access_before = access.read_bytes()
                     credentials = json.loads(access_before)
+                    self.assertEqual(credentials['student_password'], 'DEMO2026')
                     client = build_opener(HTTPCookieProcessor())
                     request = Request(base + '/api/auth/login', method='POST',
-                                      data=json.dumps({'id': 'DEMO2026', 'password': credentials['student_password']}).encode(),
+                                      data=json.dumps({'id': 'DEMO2026', 'password': 'DEMO2026'}).encode(),
                                       headers={'Content-Type': 'application/json', 'Origin': base})
                     with client.open(request) as response:
                         self.assertEqual(response.status, 200)

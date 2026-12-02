@@ -74,6 +74,13 @@ def main(argv=None):
     serve.add_argument('--host')
     serve.add_argument('--port', type=int)
 
+    configure = commands.add_parser('configure-provider', help='Set the shared server provider once; key entry is hidden')
+    configure.add_argument('--config', type=Path, default=Path.home() / '.config/slidemate/config.json')
+    configure.add_argument('--base-url', default='https://hpc-api.westlake.edu.cn/v1')
+    configure.add_argument('--model', default='deepseek-flash')
+    configure.add_argument('--kind', choices=['openai_compat', 'responses'], default='openai_compat')
+    configure.add_argument('--key-env', help='Read the key from this environment variable instead of the hidden prompt')
+
     demo = commands.add_parser('demo', help='Run an isolated demonstration of the app')
     demo.add_argument('topic', choices=['workspace', 'eigen', 'determinants', 'courses'])
     demo.add_argument('--output', type=Path)
@@ -81,6 +88,7 @@ def main(argv=None):
     demo.add_argument('--mock-events', action='store_true')
     demo.add_argument('--port', type=int)
     demo.add_argument('--mock', action='store_true')
+    demo.add_argument('--provider-config', type=Path, help='Explicit private server-provider JSON for the workspace')
 
     test = commands.add_parser('test', help='Run Python and JavaScript checks')
     test.add_argument('--suite', choices=['unit', 'python', 'browser', 'all'], default='unit')
@@ -93,6 +101,9 @@ def main(argv=None):
 
 
 def dispatch(args, parser):
+    if args.command == 'configure-provider':
+        from .app.provider_setup import configure
+        return configure(args)
     if args.command == 'ingest':
         return cmd_ingest(args)
     if args.command == 'run':
@@ -230,12 +241,14 @@ def cmd_demo(args, parser):
             options += ['--data-dir', str(args.data_dir)]
         if args.mock_events:
             options.append('--mock-events')
+        if args.provider_config:
+            options += ['--provider-config', str(args.provider_config)]
         workspace_main(options)
         return 0
     if not args.output:
         parser.error('this demo requires --output (an empty directory)')
-    if args.data_dir or args.mock_events:
-        parser.error('--data-dir/--mock-events apply only to workspace')
+    if args.data_dir or args.mock_events or args.provider_config:
+        parser.error('--data-dir/--mock-events/--provider-config apply only to workspace')
     name = 'eigen' if args.topic in ('eigen', 'courses') else 'learning'
     command = [sys.executable, '-m', 'slidemate.app.demos.' + name, '--output', str(args.output), '--port', str(args.port if args.port is not None else 8782)]
     if args.topic == 'courses':

@@ -23,6 +23,8 @@ Every displayed question passes a separate prompted model check; this is not a g
 
 ### University model switching
 
+These personal-connection endpoints are available only in explicitly selected legacy university mode. Shared mode returns `required: false` from status, and refuses connect/model requests with HTTP 410.
+
 `POST /api/university/model` accepts `{"model":"Qwen"}` (or configured `deepseek-flash` / `glm-flash`) with the existing HttpOnly student session and same-origin JSON requirements. No Private Token is accepted or returned by this action. The server reuses the session credential for a completed non-streaming inference probe (`max_tokens: 16`), then updates only that session's active model. Success returns connected/model/expiresAt without rotating the cookie or extending expiry. Validation failure leaves the previous model unchanged; expired/disconnected sessions cannot activate a model. Student and global request limits apply; overlapping requests are rejected.
 
 
@@ -32,7 +34,7 @@ Every displayed question passes a separate prompted model check; this is not a g
 
 `GET /api/teacher/today`, `/api/teacher/courses`, `/api/teacher/lecture?course=...&lecture=...` require a current teacher account. POST actions `new-course`, `status`, `rename`, `reorder`, `note`, `flag`, `delete` require course ownership where applicable. Binary `/api/teacher/upload?course=...&replace=...` accepts percent-encoded `X-Filename`. New/replacement uploads are Draft. `POST /api/study/open` records authenticated student slide activity; course question logging occurs in the chat handler. Private rendered files use `/api/lecture-file/:token/:file` with publication/ownership checks. `tests/app/test_teaching.py` and `tests/app/test_workspace_auth.py` specify rejection and persistence behavior.
 
-`GET /api/courses` returns published course summaries; `/lecture.html?course=...&lecture=...` renders the selected lecture. Course chat forces university mode and current-page text. Direct published lecture pages follow the inherited resource policy and are not all login-gated. `/api/university/connect`, `/api/university/status`, `/api/university/disconnect` and `/api/university/model` handle separate student provider connections. Never send a campus password or maintainer credential.
+`GET /api/courses` returns published course summaries; `/lecture.html?course=...&lecture=...` renders the selected lecture. Course chat uses the configured shared server provider by default, requires workspace sign-in, and sends the selected lecture context. Direct published lecture pages follow the inherited resource policy and are not all login-gated. `/api/university/connect`, `/api/university/status`, `/api/university/disconnect` and `/api/university/model` handle separate student provider connections. Never send a campus password or maintainer credential.
 
 ## In-context lecture augmentation
 

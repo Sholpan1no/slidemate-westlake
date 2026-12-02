@@ -33,7 +33,7 @@ def json_request(system, data, *, tag, params=JSON_PARAMS, images=()):
                    messages=(Message('user', json.dumps(data, ensure_ascii=False), tuple(images)),))
 
 
-def call_json(provider, request, *, parse=None, retries=1):
+def call_json(provider, request, *, parse=None, retries=1, repair_feedback=False):
     """Call the provider and parse a JSON object; re-ask up to `retries` times on contract failures.
 
     `parse(data) -> value` may raise ModelOutputError to trigger a retry. Returns (value, responses).
@@ -51,6 +51,11 @@ def call_json(provider, request, *, parse=None, retries=1):
                         'not transcribed from an image. Images may still support reasoning, but do not invent '
                         'textual quotations or substitute irrelevant citations to pass validation. '
                         'Use a relevant textual span on an appropriate supplied page.')))
+        if attempt and repair_feedback:
+            retry_request = replace(request.with_params(seed=_bump_seed(request, attempt)),
+                                    messages=request.messages + (Message('user',
+                                        'The previous JSON failed validation: ' + last.message[:600] +
+                                        '\nReturn a complete corrected JSON object using the original source.'),))
         response = provider.complete(retry_request)
         responses.append(response)
         try:
@@ -66,13 +71,13 @@ def _bump_seed(request, attempt):
     return None if seed is None else seed + attempt
 
 
-def call_json_staged(provider, request, stages, *, parse=None, retries=1, note=None):
+def call_json_staged(provider, request, stages, *, parse=None, retries=1, note=None, repair_feedback=False):
     """call_json plus one stage-summary record appended to `stages` (a list, or None to skip).
 
     `note` adds keys to the record: a dict, or a callable of the parsed value.
     """
     try:
-        value, responses = call_json(provider, request, parse=parse, retries=retries)
+        value, responses = call_json(provider, request, parse=parse, retries=retries, repair_feedback=repair_feedback)
     except ModelOutputError as exc:
         if stages is not None:
             stages.append({'tag': request.tag, 'calls': retries + 1, 'error': exc.message})

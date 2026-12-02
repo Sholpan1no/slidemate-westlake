@@ -2,11 +2,11 @@
 // Output names are fixed (no hashes) because the Python server serves them from an explicit allowlist.
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
-import preact from '@preact/preset-vite';
 
-export default defineConfig({
+export default defineConfig(async ({ command }) => ({
   root: fileURLToPath(new URL('.', import.meta.url)),
-  plugins: [preact()],
+  plugins: command === 'serve' ? [(await import('@preact/preset-vite')).default()] : [],
+  esbuild: { jsx: 'automatic', jsxImportSource: 'preact' },
   build: {
     outDir: '../src/slidemate/app/web/assets/dist',
     emptyOutDir: true,
@@ -17,4 +17,4 @@ export default defineConfig({
       output: { entryFileNames: '[name].js', chunkFileNames: '[name].js', assetFileNames: '[name][extname]' },
     },
   },
-});
+}));

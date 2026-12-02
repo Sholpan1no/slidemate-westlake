@@ -33,9 +33,14 @@ def settings():
     config = Path(os.environ.get('PPT_CONFIG_PATH', str(Path.home()/'.config/slidemate/config.json'))).expanduser()
     if config.exists():
         private = json.loads(config.read_text(encoding='utf-8'))
-        for name in ('OPENAI_API_KEY', 'OPENAI_MODEL', 'OPENAI_API_BASE', 'TEACHER_PASSWORD', 'CLASSROOM_DATA_DIR'):
+        for name in ('OPENAI_API_KEY', 'OPENAI_MODEL', 'OPENAI_API_BASE', 'TEACHER_PASSWORD', 'CLASSROOM_DATA_DIR',
+                     'PPT_AI_MODE', 'SLIDEMATE_APP_API_KIND', 'SLIDEMATE_APP_THINKING', 'SLIDEMATE_APP_IMAGES'):
             if private.get(name):
                 os.environ.setdefault(name, str(private[name]))
+    ai_mode()
+    api_kind()
+    app_thinking()
+    app_images()
     web = Path(os.environ.get('PPT_WEB_ROOT', str(WEB_ROOT))).expanduser().resolve()
     deck = os.environ.get('PPT_DECK', 'deck.html')
     if Path(deck).name != deck or deck in ('.', '..'):
@@ -54,6 +59,41 @@ def settings():
 
 def api_key():
     return os.environ.get('OPENAI_API_KEY','').strip()
+
+
+def ai_mode():
+    value = os.environ.get('PPT_AI_MODE', 'operator')
+    if value not in ('operator', 'university'):
+        raise ValueError('PPT_AI_MODE must be operator or university')
+    return value
+
+
+def api_kind():
+    value = os.environ.get('SLIDEMATE_APP_API_KIND', 'responses')
+    if value not in ('responses', 'openai_compat'):
+        raise ValueError('SLIDEMATE_APP_API_KIND must be responses or openai_compat')
+    return value
+
+
+def app_thinking():
+    """Optional Chat Completions extension; default leaves provider behavior unchanged."""
+    value = os.environ.get('SLIDEMATE_APP_THINKING', 'default')
+    if value not in ('default', 'disabled', 'enabled'):
+        raise ValueError('SLIDEMATE_APP_THINKING must be default, disabled or enabled')
+    return value
+
+
+def app_images():
+    """Explicit shared Chat Completions image opt-in; does not assert gateway support."""
+    value = os.environ.get('SLIDEMATE_APP_IMAGES', 'disabled')
+    if value not in ('disabled', 'enabled'):
+        raise ValueError('SLIDEMATE_APP_IMAGES must be disabled or enabled')
+    return value
+
+
+def app_timeout_seconds():
+    """Bounded timeout for server-side model calls, including lecture authoring."""
+    return max(30, min(600, int(os.environ.get('SLIDEMATE_APP_TIMEOUT_SECONDS', '180'))))
 
 
 STUDY_CONDITIONS = ('full', 'no_try_first', 'no_feedback', 'answer_first')

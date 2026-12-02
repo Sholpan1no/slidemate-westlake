@@ -230,7 +230,12 @@
     status(text, error = false) { $('agentStatusText').textContent = text; $('agentStatusDot').className = 'agent-status-dot ' + (error ? 'error' : 'ready'); }
     L(en,zh) { return PPTI18n.language==='en'?en:zh; }
     mountConnection() {
-      this.access={required:true,connected:false,models:[],available:false};
+      this.access={required:false,configured:false,connected:false,models:[],available:false,images:false};
+      window.addEventListener('ppt-language-change',()=>queueMicrotask(()=>this.accessLabels()));
+      window.addEventListener('focus',()=>this.health());
+      this.accessTimer=setInterval(()=>{if(this.access.required&&this.access.connected&&Date.now()/1000>=this.access.expiresAt){this.access.connected=false;this.accessError=this.L('SlideMate connection expired. Reconnect; your question draft is retained.','SlideMate 连接已过期，请重新连接；问题草稿已保留。');if(this.connection)this.connection.open=true;this.accessLabels();}},15000);
+    }
+    mountUniversityConnection() {
       this.connection=make('details','university-connection'); this.connection.id='universityConnection';
       this.connection.open=true;
       this.connectionSummary=make('summary');this.connection.append(this.connectionSummary);
@@ -269,13 +274,19 @@
       // Inside the existing scrollable conversation, so mobile retains the composer.
       this.log.prepend(this.connection);
       this.connection.addEventListener('keydown',e=>e.stopPropagation());
-      this.accessLabels();window.addEventListener('ppt-language-change',()=>queueMicrotask(()=>this.accessLabels()));
-      window.addEventListener('focus',()=>this.health());
-      this.accessTimer=setInterval(()=>{if(this.access.connected&&Date.now()/1000>=this.access.expiresAt){this.access.connected=false;this.accessError=this.L('SlideMate connection expired. Reconnect; your question draft is retained.','SlideMate 连接已过期，请重新连接；问题草稿已保留。');this.connection.open=true;this.accessLabels();}},15000);
     }
     accessLabels() {
-      if(!this.connection)return;
       const a=this.access;
+      if(!a.required){
+        this.connection?.remove();this.connection=null;
+        $('agentModelLabel').textContent=a.configured?a.model:this.L('SlideMate AI','小西 AI');
+        if(!this.busy)this.status(this.accessError||(a.configured?this.L('SlideMate AI is ready','小西 AI 已就绪'):this.L('AI is temporarily unavailable. Please contact the instructor.','AI 暂不可用，请联系教师。')),!a.configured||!!this.accessError);
+        if(this.upload)this.upload.disabled=this.busy||this.processing||!a.images;
+        const privacy=this.panel.querySelector('.chat-privacy');
+        if(privacy){privacy.hidden=false;privacy.textContent=this.L('Your question and selected lecture context are sent to the course AI service.','你的问题和选定的讲义上下文会发送给课程 AI 服务。');}
+        this.learning?.syncAccess?.();return;
+      }
+      if(!this.connection)this.mountUniversityConnection();
       this.connection.hidden=a.required===false;
       this.connectionSummary.textContent=a.connected?this.L('Connected · ','已连接 · ')+a.model:this.L('Connect university AI account','连接大学 AI 账号');
       this.connectHeading.textContent=a.connected?this.L('Model settings','模型设置'):this.L('Connect your university AI account','连接你的大学 AI 账号');
@@ -312,12 +323,11 @@
       try {
         const r=await fetch('/api/university/status',{cache:'no-store'});if(!r.ok)throw Error();
         this.access=await r.json();this.accessLabels();
-        if(!this.access.required){const h=await (await fetch('/api/health')).json();$('agentModelLabel').textContent=h.model;if(!this.busy)this.status(h.configured?'整套文字已就绪 · 支持图片提问':'需要配置 API Key',!h.configured);}
       } catch (_) {this.accessError=this.L('Cannot reach SlideMate. Check the local server; your draft is retained.','无法连接 SlideMate，请检查本地服务；草稿已保留。');this.accessLabels();}
     }
     requireConnection(draft) {
       if(this.connecting||this.switching)return false;
-      if(!this.access.required)return true;
+      if(!this.access.required){if(!this.access.configured)this.accessLabels();return !!this.access.configured;}
       if(this.access.connected&&Date.now()/1000<this.access.expiresAt)return true;
       if(this.access.connected)this.accessError=this.L('SlideMate connection expired. Reconnect; your question draft is retained.','SlideMate 连接已过期，请重新连接；问题草稿已保留。');
       this.access.connected=false;if(draft&&!this.input.value)this.input.value=draft;
@@ -393,7 +403,7 @@
       } finally { bitmap.close(); }
     }
     async addFiles(files) {
-      if(this.access?.required&&!this.access.images){this.notice.textContent=this.L('University image input is not verified. Use a text question.','大学图片输入尚未验证，请使用文字问题。');return;}
+      if(!this.access?.images){this.notice.textContent=this.L('This course AI uses text. Please ask a text question.','课程 AI 使用文字，请输入文字问题。');return;}
       if(this.busy || this.processing) {this.notice.textContent='请等待当前操作结束再添加图片。';return;}
       if(!files.length) return;
       if(this.pending.length+files.length>3) {this.notice.textContent='每次最多添加 3 张图片。';return;}
@@ -416,7 +426,7 @@
     controls() {
       this.accessLabels();
       this.createSlides.disabled=this.busy||this.processing||this.switching;
-      $('agentSend').disabled=this.busy||this.processing||this.switching; this.upload.disabled=this.busy||this.processing||this.switching||(this.access?.required&&!this.access.images);
+      $('agentSend').disabled=this.busy||this.processing||this.switching; this.upload.disabled=this.busy||this.processing||this.switching||!this.access?.images;
       $('agentClear').disabled=this.busy||this.processing||this.switching; this.stop.hidden=!this.busy;
       this.retry.disabled=!!this.switching;
       this.retry.hidden=this.busy||!this.lastRequest||!['error','stopped'].includes(this.messages.at(-1)?.status);

@@ -17,6 +17,7 @@ from urllib import request, error
 from urllib.parse import urlsplit
 
 from .requests import compact_text, build_request
+from slidemate.app.config import ai_mode
 
 ENDPOINT = os.environ.get('UNIVERSITY_ENDPOINT', 'https://hpc-api.westlake.edu.cn/v1/chat/completions')
 ALIASES = ('deepseek-flash', 'glm-flash', 'Qwen')
@@ -120,8 +121,8 @@ def models():
 
 
 def enabled(server=None):
-    # Catalog workflow always requires students' own tokens, including in legacy deployments.
-    return bool(getattr(server, 'catalog_home', False)) or os.environ.get('PPT_AI_MODE', 'university') != 'operator'
+    # The shared server provider is the default for both the catalog and standalone reader.
+    return ai_mode() == 'university'
 
 
 def secure_origin(handler):

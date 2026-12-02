@@ -38,6 +38,7 @@ export function condition(catalogue) {
 export function canHint(session, cond = 'full') {
   if (!session || session.exposed) return false;
   if (cond === 'no_feedback' || cond === 'answer_first') return false;
+  if (typeof session.canHint === 'boolean') return session.canHint;
   return session.hintCount < MAX_HINTS && session.attempts > session.hintCount;
 }
 
@@ -70,9 +71,9 @@ export function describeCondition(cond, lang = 'en') {
 }
 
 export function stateLabel(state, lang = 'en') {
-  const en = { understood: 'understood', partial: 'partially understood', misunderstood: 'misconception', uncertain: 'uncertain', unassessed: 'not assessed yet',
-               correct: 'met', missing: 'missing', incorrect: 'incorrect' };
-  const zh = { understood: '已理解', partial: '部分理解', misunderstood: '存在误解', uncertain: '不确定', unassessed: '尚未评估',
-               correct: '满足', missing: '缺失', incorrect: '错误' };
+  const en = { understood: 'criteria met on this attempt', partial: 'partially demonstrated', misunderstood: 'possible misconception', misconception: 'possible misconception', uncertain: 'more evidence needed', nonattempt: 'own reasoning needed', unassessed: 'not assessed yet',
+               correct: 'met', met: 'met', missing: 'missing', incorrect: 'needs revision' };
+  const zh = { understood: '本次达到标准', partial: '部分体现', misunderstood: '可能存在误解', misconception: '可能存在误解', uncertain: '需要更多依据', nonattempt: '请写出自己的推理', unassessed: '尚未评估',
+               correct: '满足', met: '满足', missing: '缺失', incorrect: '需要修正' };
   return (lang === 'zh' ? zh : en)[state] || state;
 }

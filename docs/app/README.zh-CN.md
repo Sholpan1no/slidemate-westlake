@@ -97,7 +97,7 @@ slidemate demo workspace
 
 打开 **http://127.0.0.1:8784/student.html**。私有仓库需有 GitHub 访问权限才能克隆。Windows PowerShell 使用 `.venv\Scripts\Activate.ps1` 激活环境。`python -m slidemate` 等价于 `slidemate`；源码目录也可使用 `python run.py`。
 
-启动工具将随机密码写入 `~/.local/share/slidemate-demo/demo-access.json`（私有权限），请仅在本机读取，禁止提交。学生账号 **DEMO2026**，教师账号 **202400000**。复用数据目录重启会保留账号、上传和课程修改，不重置密码或覆盖编辑。Ctrl+C 停止。
+本地学生账号和密码均为 **DEMO2026**。教师账号为 **202400000**，其随机密码写入 `~/.local/share/slidemate-demo/demo-access.json`（私有权限），请仅在本机读取，禁止提交。复用数据目录重启会保留账号、上传和课程修改，学生密码仍为 **DEMO2026**。Ctrl+C 停止。
 
 ```sh
 # 指定新的私有目录，创建独立演示。

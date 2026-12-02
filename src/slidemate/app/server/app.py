@@ -17,7 +17,7 @@ from urllib.parse import unquote, urlsplit, parse_qsl
 
 from slidemate.app.teaching import Teaching, TeachingError
 from slidemate.app.auth import Accounts, MESSAGE
-from slidemate.app.config import settings, api_key, LEGACY_DECK
+from slidemate.app.config import settings, api_key, api_kind, LEGACY_DECK
 from slidemate.core.prompts import load_prompt
 from slidemate.core.types import ImageRef
 from slidemate.llm.base import GenerationParams, Message, Request
@@ -516,15 +516,18 @@ class PresentationHandler(SimpleHTTPRequestHandler):
             student = None
             try: student = university.SESSIONS.get(self.student_sid())
             except university.AccessError: pass
-            self.json_response(200, {'required': university.enabled(self.server),
+            required = university.enabled(self.server)
+            self.json_response(200, {'required': required,
+                'configured': bool(api_key()), 'model': student.model if required and student else OPENAI_MODEL,
                 'available': bool(university.secure_origin(self)), 'connected': student is not None,
-                'models': university.models(), 'model': student.model if student else None,
+                'models': university.models() if required else [],
                 'expiresAt': student.expires if student else None, 'lifetime': university.SESSIONS.lifetime,
-                'images': False, 'stream': False}, head)
+                'images': not required and api_kind() == 'responses',
+                'stream': not required and api_kind() == 'responses'}, head)
             return
         if name == "api/health":
             self.json_response(200, {"ok": True, "configured": bool(api_key()),
-                "model": OPENAI_MODEL, "stream": True, "images": True}, head)
+                "model": OPENAI_MODEL, "stream": api_kind() == 'responses', "images": api_kind() == 'responses'}, head)
             return
         path = BASE_DIR / name
         if name not in PUBLIC_FILES or path.is_symlink() or not path.is_file() or BASE_DIR not in path.resolve().parents:
@@ -583,6 +586,9 @@ class PresentationHandler(SimpleHTTPRequestHandler):
             origin = self.headers.get("Origin")
             expected_origin = university.secure_origin(self) or f"http://{self.headers.get('Host')}"
             route = unquote(urlsplit(self.path).path)
+            from slidemate.app.server.practice import post as practice_post
+            if route == '/api/lecture-practice' and practice_post(self, route, origin, expected_origin, accounts(), teaching(), REQUEST_LIMITS):
+                return
             from slidemate.app.server.generation import post as slides_post
             if (route.startswith("/api/slides/") or route=="/api/lecture-augmentation") and slides_post(self, route, origin, expected_origin, accounts(), teaching(), REQUEST_LIMITS):
                 return
@@ -592,6 +598,13 @@ class PresentationHandler(SimpleHTTPRequestHandler):
                 self.json_response(403, {"error": "不接受跨站请求。"})
                 return
             if route.startswith('/api/university/'):
+                if not university.enabled(self.server):
+                    if route == '/api/university/disconnect':
+                        university.SESSIONS.remove(self.student_sid())
+                        self.student_response({'connected': False}, '')
+                    else:
+                        self.json_response(410, {'error': 'SlideMate uses its shared server AI connection. Personal tokens are not needed.'})
+                    return
                 self.student_access()
                 if origin != expected_origin or self.headers.get('Sec-Fetch-Site') == 'cross-site':
                     university.fail(403, 'origin', 'Same-origin request required. / 仅接受同源请求。')
@@ -635,6 +648,11 @@ class PresentationHandler(SimpleHTTPRequestHandler):
                 self.student_response({'connected': True, 'model': data['model'],
                     'expiresAt': university.SESSIONS.get(sid).expires}, sid)
                 return
+            shared_account = None
+            if route in ('/api/chat', '/api/personal-slides', '/api/socratic', '/api/learning') and not university.enabled(self.server) and getattr(self.server, 'require_shared_auth', getattr(self.server, 'catalog_home', False)):
+                shared_account = accounts().account(self.workspace_token())
+                if not shared_account:
+                    raise TeachingError(403, 'Sign in to use SlideMate AI.')
             if route in ('/api/chat', '/api/personal-slides', '/api/socratic', '/api/learning') and university.enabled(self.server):
                 self.student_access()
                 if origin != expected_origin:
@@ -724,7 +742,7 @@ class PresentationHandler(SimpleHTTPRequestHandler):
             if length <= 0 or length > MAX_REQUEST_BYTES:
                 self.json_response(413, {"error": "请求为空或超过 12 MiB。"})
                 return
-            identity = self.student_sid() if student else self.client_address[0]
+            identity = self.student_sid() if student else (shared_account['id'] if shared_account else self.client_address[0])
             if not student and self.headers.get('X-Classroom-Room'):
                 identity = classroom().ai_identity(self.headers['X-Classroom-Room'], self.headers.get('X-Classroom-Token',''))
             limited = REQUEST_LIMITS.acquire(identity)
@@ -809,6 +827,7 @@ def main():
     ThreadingHTTPServer.request_queue_size = 128
     server = ThreadingHTTPServer((HOST, PORT), PresentationHandler)
     server.catalog_home = globals().get('CATALOG_HOME', False)
+    server.require_shared_auth = True
     print(f"Westlake HTML presentation: http://{HOST}:{server.server_port}", flush=True)
     try:
         server.serve_forever()

@@ -6,9 +6,15 @@
 
 ## 启动
 
-使用 `python -m pip install -e .` 安装，再运行 `slidemate demo workspace`，打开 [http://127.0.0.1:8784/student.html](http://127.0.0.1:8784/student.html)。随机密码保存在 `~/.local/share/slidemate-demo/demo-access.json`，仅在本机读取；学生账号 DEMO2026，教师账号 202400000。禁止公开密码文件。复用数据目录会保留编辑与账号；端口占用时使用 `--port`，新建独立演示时使用 `--data-dir`。Ctrl+C 停止服务。
+使用 `python -m pip install -e .` 安装，再运行 `slidemate demo workspace`，打开 [http://127.0.0.1:8784/student.html](http://127.0.0.1:8784/student.html)。本地学生账号和密码均为 `DEMO2026`。教师账号为 202400000，其随机密码保存在 `~/.local/share/slidemate-demo/demo-access.json`。禁止公开密码文件。复用数据目录会保留编辑与账号；端口占用时使用 `--port`，新建独立演示时使用 `--data-dir`。Ctrl+C 停止服务。
+
+## 引导练习
+
+先运行 `python -m slidemate configure-provider --config ~/.local/share/slidemate-demo/provider.json` 配置服务端模型；密钥输入隐藏。教师提取概念、生成并审核题目，再发布给学生。学生在讲义旁的 Practice 中作答并获得分阶段支持。演示前需要验证真实模型连接。详见 [完整流程](guided-pipeline.md)。
 
 ## 学生
+
+本地 20 份研究讲义：创建演示工作区后，在仓库目录运行 `python tools/import_demo_corpus.py --manifest artifacts/plain-llm-list-20261127/manifest.json`。工具验证原始 PDF 哈希并导入私有演示数据库；重复运行跳过已有讲义，保留内置示例。需要本地清单和原始 PDF。导入后需要教师审核并发布题库，才能使用引导练习。
 
 1. 登录后搜索或筛选课程，选择讲义。随包提供四门课程、七份 HTML 示例；EN/中文只切换界面，不翻译正文。
 2. 翻页、打开目录、使用备注/荧光笔或演讲者视图。浏览器标注仅在本机保存，不修改源文件。

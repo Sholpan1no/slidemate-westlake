@@ -18,6 +18,8 @@ from ..types import Attempt, Hint, PracticeState, Turn
 
 UNINFORMATIVE_FEEDBACK = {'en': 'Incorrect, try again.', 'zh': '不正确，请再试一次。'}
 NONATTEMPT_MESSAGE = {'en': 'Give your own reasoning before asking for help.', 'zh': '请先写出你自己的推理，再寻求帮助。'}
+CLARIFY_MESSAGE = {'en': 'I cannot assess this yet. Clarify your reasoning and identify the slide evidence you used.',
+                   'zh': '目前还无法判断。请澄清你的推理，并指出使用的讲义依据。'}
 
 
 @dataclass(frozen=True)
@@ -42,16 +44,19 @@ class PracticeRunner:
         return state
 
     def attempt(self, ctx, state, answer):
+        self._check_task(ctx, state)
         answer = check_answer(answer, state, self.policy)
         assessment = self._assess(ctx, state, answer)
         turns = [Turn('student', 'attempt', answer)]
-        hints_used, exposed = state.hints_used, state.exposed
+        hints_used, exposed, hint_after_attempt = state.hints_used, state.exposed, state.hint_after_attempt
         if assessment.label is Label.NONATTEMPT:
             turns.append(Turn('system', 'nonattempt', NONATTEMPT_MESSAGE.get(ctx.language, NONATTEMPT_MESSAGE['en'])))
+        elif assessment.label is Label.UNCERTAIN:
+            turns.append(Turn('system', 'clarify', CLARIFY_MESSAGE.get(ctx.language, CLARIFY_MESSAGE['en'])))
         elif assessment.label is Label.UNDERSTOOD:
             if self.policy.feedback:
                 turns.append(Turn('assessor', 'feedback', self._feedback_text(ctx, assessment)))
-            if self.policy.unlock_on_correct and not exposed:
+            if self.policy.unlock_on_correct and self.policy.auto_explain and not exposed:
                 turns.append(self._explanation_turn(ctx, state, turns))
                 exposed = True
         elif not self.policy.feedback:
@@ -60,8 +65,9 @@ class PracticeRunner:
         else:
             assessment_for_tutor = self._for_tutor(ctx, assessment)
             turns.append(Turn('assessor', 'feedback', self._feedback_text(ctx, assessment_for_tutor)))
-            if not hints_exhausted(state, self.policy):
+            if self.policy.auto_hint and not hints_exhausted(state, self.policy) and (not exposed or not self.policy.try_first):
                 hints_used += 1
+                hint_after_attempt = state.attempt_count + 1
                 if self.policy.feedback_mode == 'uninformative':
                     turns.append(Turn('system', 'control', UNINFORMATIVE_FEEDBACK.get(ctx.language, UNINFORMATIVE_FEEDBACK['en'])))
                 else:
@@ -69,33 +75,41 @@ class PracticeRunner:
                     turns.append(Turn('tutor', 'hint', hint.text))
         attempt = Attempt(index=state.attempt_count + 1, answer=answer, assessment=assessment, response=tuple(turns[1:]))
         return replace(state, attempts=state.attempts + (attempt,), hints_used=hints_used, exposed=exposed,
-                       turns=state.turns + tuple(turns))
+                       turns=state.turns + tuple(turns), hint_after_attempt=hint_after_attempt)
 
     def hint(self, ctx, state):
         """On-demand hint (the app's button); batch practice releases hints inside attempt()."""
+        self._check_task(ctx, state)
         if not can_hint(state, self.policy):
             raise PolicyError('Submit an attempt before the next hint.')
         assessment = self._for_tutor(ctx, state.attempts[-1].assessment)
         hint = self._hint(ctx, state, assessment, state.hints_used + 1, [])
         turn = Turn('tutor', 'hint', hint.text)
-        return replace(state, hints_used=state.hints_used + 1, turns=state.turns + (turn,))
+        return replace(state, hints_used=state.hints_used + 1, turns=state.turns + (turn,), hint_after_attempt=state.attempt_count)
 
     def explain(self, ctx, state):
+        self._check_task(ctx, state)
         require_explain(state, self.policy)
         if state.exposed:
             return state
         return self._show_explanation(ctx, state)
 
     def give_up(self, ctx, state):
+        self._check_task(ctx, state)
         if not self.policy.allow_give_up or not self.policy.try_first and state.exposed:
             return state
-        if state.attempt_count == 0 and self.policy.try_first:
+        if self.policy.try_first and not any(a.assessment.label not in (Label.NONATTEMPT, Label.UNCERTAIN) for a in state.attempts):
             raise PolicyError('Try the question once before giving up.')
         state = replace(state, gave_up=True)
         return self._show_explanation(ctx, state)
 
     def can_explain(self, state):
         return can_explain(state, self.policy)
+
+    @staticmethod
+    def _check_task(ctx, state):
+        if ctx.task.id != state.task_id:
+            raise PolicyError('The practice state belongs to a different question.')
 
     # ------------------------------------------------------------------ agents
     def _assess(self, ctx, state, answer):
@@ -111,7 +125,9 @@ class PracticeRunner:
                                            language=ctx.language, prompts=self.prompts, params=self.params,
                                            use_images=self.policy.use_images, max_images=self.policy.max_images)
         return call_json_staged(self.provider, request, self.stages, retries=self.policy.retries, note={'hint_index': hint_index},
-                                parse=lambda d: tutor.parse_hint(d, ctx.task, hint_index, previous))
+                                parse=lambda d: tutor.parse_hint(d, ctx.task, hint_index, previous,
+                                     expected_kind=(tutor.hint_kind(hint_index, self.policy.hints_total)
+                                                    if self.policy.strict_support_stages else None)))
 
     def _explanation_turn(self, ctx, state, pending_turns=()):
         if self.policy.explanation_source == 'reference':

@@ -26,7 +26,7 @@ def ctx():
 
 class TryFirstTests(unittest.TestCase):
     def test_full_policy_withholds_then_stages_three_hints(self):
-        r, provider = runner(PracticePolicy(hints_total=3), [WRONG, PARTIAL, PARTIAL, RIGHT])
+        r, provider = runner(PracticePolicy(hints_total=3, strict_support_stages=True), [WRONG, PARTIAL, PARTIAL, RIGHT])
         c = ctx()
         state = r.start(c)
         self.assertEqual(state.turns, ())
@@ -40,11 +40,12 @@ class TryFirstTests(unittest.TestCase):
         state = r.attempt(c, state, 'Vectors on the line stay the same, not sure about the rest.')
         state = r.attempt(c, state, 'Vectors on the line stay the same and something else happens.')
         self.assertEqual(state.hints_used, 3)
-        self.assertTrue(r.can_explain(state))
+        self.assertFalse(r.can_explain(state))
         hints = [t.text for t in state.turns if t.kind == 'hint']
         self.assertEqual(len(hints), 3)
         self.assertIn('(hint 3)', hints[-1])
         self.assertEqual(provider.counts['tutor_hint'], 3)
+        state = r.attempt(c, state, 'Vectors on the line are unchanged and the perpendicular direction is sent to zero.')
         state = r.explain(c, state)
         self.assertTrue(state.exposed)
         self.assertEqual(state.turns[-1].kind, 'explanation')

@@ -4,9 +4,15 @@
 
 ## Start
 
-Install with `python -m pip install -e .`, then run `slidemate demo workspace`. Open [http://127.0.0.1:8784/student.html](http://127.0.0.1:8784/student.html). Read generated passwords locally from `~/.local/share/slidemate-demo/demo-access.json`; student ID is DEMO2026 and teacher ID is 202400000. Do not publish that file. A reused data directory preserves edits and accounts. Use `--port` if the port is occupied, `--data-dir` for a new isolated demo. Stop with Ctrl+C.
+Install with `python -m pip install -e .`, then run `slidemate demo workspace`. Open [http://127.0.0.1:8784/student.html](http://127.0.0.1:8784/student.html). The local student ID and password are both `DEMO2026`. Teacher ID is `202400000`; read its generated password locally from `~/.local/share/slidemate-demo/demo-access.json`. Do not publish that file. A reused data directory preserves edits and accounts. Use `--port` if the port is occupied, `--data-dir` for a new isolated demo. Stop with Ctrl+C.
+
+## Guided practice
+
+Configure the demo provider once with `python -m slidemate configure-provider --config ~/.local/share/slidemate-demo/provider.json`. The key prompt is hidden. The teacher extracts concepts, drafts questions, reviews them and publishes selected questions in Guided practice. Students then use Practice beside the lecture. See [the full workflow](guided-pipeline.md). AI availability and real-model behavior must be checked before presenting.
 
 ## Student
+
+For the local 20-lecture research corpus, run `python tools/import_demo_corpus.py --manifest artifacts/plain-llm-list-20261127/manifest.json` from the repository after creating the demo workspace. This verifies the original PDF hashes and imports slides into the private demo database. Repeated imports skip existing lectures; the bundled examples remain available. The manifest and original PDFs must be present locally. Imported slides need instructor-reviewed question banks before guided practice is available.
 
 1. Sign in, search/filter a course, select a lecture. Four courses/seven HTML examples are bundled. Interface EN/中文 does not translate content.
 2. Navigate slides, open contents, use notes/highlights or presenter view. Browser annotations remain local and do not modify the source file.

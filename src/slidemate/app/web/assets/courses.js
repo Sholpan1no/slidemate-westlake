@@ -7,7 +7,7 @@ import { motion } from './student-integrations.js';
     courses:['Courses','课程'],workspace:['Your space to understand.','在这里，理解每一个新想法。'],workspaceTitle:['Learning workspace','学习工作区'],
     heading:['Your courses','我的课程'],description:['Choose a subject. Find your next idea.','选择一门课程，开始探索新的知识。'],
     all:['All courses','全部课程'],math:['Mathematics','数学'],cs:['Computer science','计算机科学'],loading:['Loading courses…','正在加载课程…'],
-    sampleNote:['Course materials & teaching samples · Not an official course catalog','课程资料与教学示例 · 非官方课程目录'],lectureList:['COURSE LECTURES','课程讲义'],
+    sampleNote:['Course materials & teaching samples','课程资料与教学示例'],lectureList:['COURSE LECTURES','课程讲义'],
     lectureNote:['Samples open in self-study mode. The existing Linear Algebra demo retains its own practice and class quiz.','示例以自学模式打开。原有线性代数演示保留练习与课堂测验。']
   };
   const paths = {
@@ -53,7 +53,7 @@ import { motion } from './student-integrations.js';
     if(!data)return;
     const query=$('courseSearch').value.toLocaleLowerCase().trim();
     const courses=data.courses.filter(c=>(filter==='all'||c.category===filter)&&(!query||JSON.stringify(c).toLocaleLowerCase().includes(query)));
-    $('courseCount').textContent=L(`${courses.length} courses`,`${courses.length} 门课程`);
+    $('courseCount').textContent=L(`${courses.length} courses · ${courses.reduce((sum, c) => sum + c.lectures.length, 0)} lectures`,`${courses.length} 门课程`);
     $('catalogStatus').textContent=courses.length?'':L('No matching courses. Try another search.','没有匹配的课程，请尝试其他关键词。');
     $('catalogStatus').hidden=Boolean(courses.length);
     const initial = firstCards;
@@ -87,9 +87,6 @@ import { motion } from './student-integrations.js';
       firstCards=false;
     }
     updateVisibleCards(courses, initial);
-    $('currentPresentation').hidden=data.current.isEigen;
-    $('currentPresentation').replaceChildren(document.createTextNode(L('Looking for your existing presentation? ','查看原有演示？ ')));
-    const original=make('a','',L('Open current presentation →','打开原有演示 →'));original.href=data.current.href;$('currentPresentation').append(original);
     if(selected)fillLectures(selected);
   }
   function updateVisibleCards(matches, initial) {

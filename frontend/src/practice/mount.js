@@ -25,12 +25,13 @@ export function mountPractice({ root = document.body, win = window } = {}) {
   launcher.setAttribute('aria-expanded', 'false');
   const host = document.createElement('aside');
   host.className = 'sm-practice-host';
+  host.setAttribute('aria-label', lang === 'zh' ? '概念练习' : 'Guided practice');
   host.hidden = true;
   root.append(launcher, host);
 
   const api = {
-    open() { host.hidden = false; launcher.setAttribute('aria-expanded', 'true'); render(h(Panel, { client, lang, navigate, onClose: api.close }), host); },
-    close() { host.hidden = true; launcher.setAttribute('aria-expanded', 'false'); },
+    open() { host.hidden = false; launcher.setAttribute('aria-expanded', 'true'); render(h(Panel, { client, lang, navigate, onClose: api.close }), host); host.querySelector('.sm-close')?.focus(); },
+    close() { host.hidden = true; launcher.setAttribute('aria-expanded', 'false'); launcher.focus(); },
     toggle() { host.hidden ? api.open() : api.close(); },
   };
   launcher.addEventListener('click', api.toggle);

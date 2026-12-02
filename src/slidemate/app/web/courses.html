@@ -20,12 +20,11 @@
   </aside>
   <div class="catalog-main">
     <main id="main" class="page-surface">
-      <div class="catalog-heading"><div><p class="catalog-eyebrow">EXPLORE · UNDERSTAND · PRACTICE</p><h1 data-label="heading">Your courses</h1><p class="catalog-description" data-label="description">Choose a subject. Find your next idea.</p></div><button id="catalogLanguage" class="catalog-language" type="button">中文</button></div>
+      <div class="catalog-heading"><div><h1 data-label="heading">Your courses</h1><p class="catalog-description" data-label="description">Choose a subject. Find your next idea.</p></div><button id="catalogLanguage" class="catalog-language" type="button">中文</button></div>
       <div class="catalog-toolbar"><span class="catalog-count" id="courseCount" aria-live="polite"></span><label class="catalog-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="courseSearch" type="search" aria-label="Search courses" placeholder="Search courses or lectures"></label><div class="catalog-filters" role="group" aria-label="Course category"><button type="button" data-filter="all" aria-pressed="true" data-label="all">All courses</button><button type="button" data-filter="Mathematics" aria-pressed="false" data-label="math">Mathematics</button><button type="button" data-filter="Computer science" aria-pressed="false" data-label="cs">Computer science</button></div></div>
       <p id="catalogStatus" role="status" data-label="loading">Loading courses…</p>
       <div class="course-grid" id="courseGrid"></div>
-      <aside class="catalog-original" id="currentPresentation" hidden></aside>
-      <footer class="catalog-footer"><span data-label="sampleNote">Introductory teaching samples · Not an official course catalog</span><span>XIAOXI / LEARN WITH CONTEXT</span></footer>
+      <footer class="catalog-footer"><span data-label="sampleNote">Introductory teaching samples</span></footer>
     </main>
   </div>
   <dialog id="lectureDialog" aria-labelledby="lectureDialogTitle"><div class="lecture-dialog-top"><span class="catalog-eyebrow" data-label="lectureList">COURSE LECTURES</span><button type="button" id="closeLectures" aria-label="Close lecture list">×</button></div><h2 id="lectureDialogTitle"></h2><div id="lectureCourseMeta" class="lecture-course-meta" hidden></div><p id="lectureDialogDescription"></p><div id="lectureList"></div><p class="lecture-note" data-label="lectureNote">Samples open in self-study mode. The existing Linear Algebra demo retains its own practice and class quiz.</p></dialog>

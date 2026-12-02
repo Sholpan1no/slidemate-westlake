@@ -4,7 +4,7 @@ import queue
 import socket
 import threading
 from urllib import request as urlrequest, error as urlerror
-from slidemate.app.config import settings, api_key
+from slidemate.app.config import settings, api_key, api_kind
 from .requests import build_request
 OPENAI_MODEL = settings().model
 OPENAI_API_BASE = settings().api_base
@@ -36,6 +36,8 @@ def extract_output_text(data):
 def call_openai(payload, body=None, *, transport=None):
     body = build_request(payload) if body is None else body
     body["stream"] = False
+    if api_kind() == 'openai_compat':
+        return call_shared(body)
     with (transport or open_upstream)(body) as response:
         data = json.load(response)
     if data.get("status") in ("incomplete", "failed"):
@@ -44,6 +46,28 @@ def call_openai(payload, body=None, *, transport=None):
     if not answer:
         raise RuntimeError("上游未返回可显示文字。")
     return answer, data.get("model", OPENAI_MODEL)
+
+
+def call_shared(body):
+    """Translate the established app payload into the same provider used by the five agents."""
+    from slidemate.app.practice.adapters import operator_provider
+    from slidemate.llm.base import GenerationParams, Message, Request, ProviderError
+    from slidemate.core.types import ImageRef
+    messages = []
+    for item in body.get('input', []):
+        content = item['content']
+        images = ()
+        if isinstance(content, list):
+            images = tuple(ImageRef.from_data_url(p['image_url']) for p in content if p.get('type') == 'input_image')
+            content = '\n'.join(p['text'] for p in content if p.get('type') in ('input_text', 'output_text'))
+        messages.append(Message(item['role'], content, images))
+    request = Request(system=body.get('instructions', ''), messages=tuple(messages), tag='app',
+                      params=GenerationParams(max_tokens=body.get('max_output_tokens', settings().max_output_tokens)))
+    try:
+        response = operator_provider().complete(request)
+    except ProviderError as exc:
+        raise RuntimeError(exc.message) from exc
+    return response.text, response.model
 
 def sse_events(response):
     lines, size = [], 0
@@ -67,6 +91,13 @@ def sse_events(response):
             yield json.loads(data)
 
 def stream_response(body, emit, *, transport=None):
+    if api_kind() == 'openai_compat':
+        # Preserve the reader's NDJSON contract without assuming provider SSE support.
+        emit({'type': 'start', 'model': OPENAI_MODEL})
+        answer, model = call_shared(body)
+        emit({'type': 'delta', 'text': answer})
+        emit({'type': 'done', 'model': model})
+        return
     events = queue.Queue(maxsize=32)
     stopped = threading.Event()
     holder = []

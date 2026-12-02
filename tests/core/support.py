@@ -87,5 +87,5 @@ def assessment(label, *, quote='', misconception=None, statuses=('met', 'met'), 
 
 def full_script():
     return {'curator': CURATOR_OK, 'questioner': questioner_script, 'critic': CRITIC_PASS,
-            'tutor_hint': lambda r: {'hint': f"Look at page 1: 'sends its perpendicular direction to zero' (hint {request_data(r)['hint_index']}).", 'kind': 'evidence'},
+            'tutor_hint': lambda r: {'hint': f"Look at page 1: 'sends its perpendicular direction to zero' (hint {request_data(r)['hint_index']}).", 'kind': request_data(r)['hint_kind']},
             'tutor_explanation': {'explanation': 'Vectors on the line are fixed, so eigenvalue 1; the perpendicular direction is sent to zero, so eigenvalue 0.'}}
