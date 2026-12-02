@@ -1,0 +1,11 @@
+\clearpage
+\section{Evaluation Details}
+\label{app:implementation}
+\paragraph{Question scoring.}
+For the fixed 104 slots per lecture and system, the four systems each had 2,080 planned outputs. SlideMate supplied 2,029 questions, Plain LLM and Bloom-CoT supplied 2,080 each, and NotebookLM supplied 2,074. Four SlideMate, four Plain LLM, thirteen Bloom-CoT, and six NotebookLM judgments were unresolved. For a joint descriptive check, we counted questions with verified support and a diagnosticity score of 2. The lecture-averaged shares were 76.81\% for SlideMate, 37.06\% for Plain LLM, 66.26\% for Bloom-CoT, and 48.71\% for NotebookLM. Fourteen substantive forms remained invalid and thirteen were truncated. A sensitivity analysis retained the lecture denominator and bounded the contribution of these missing judgments by the endpoints of each metric.
+
+\paragraph{Matched full-task ablation.}
+Five distinct concept slots per lecture were selected with seed 1. All arms used the same source slots and learning goals. The full-task judge saw the question, reference answer, rubric, misconceptions, and evidence. Its diagnostic rating ranged from 0 to 2. The control scored 71\% Apply+, 96\% grounded, and 99\% maximally diagnostic. The comparison with the arm lacking the iterative Critic uses 99 common valid slots. All other contrasts use 100.
+
+\paragraph{Practice evidence.}
+Each task had three or four ordered rubric criteria. The labels and task-local misconception references were withheld from the service. Across 24 fresh sessions the service made 24 assessment, 12 first-hint, and six explanation requests. The browser illustration and two multi-turn probes were separate from these accuracy denominators. In one probe the learner supplied four scripted attempts that exercised the three hint stages. Such trajectories illustrate the service's release policy and cannot establish learning gains.

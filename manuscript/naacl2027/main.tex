@@ -1,0 +1,54 @@
+\documentclass[11pt]{article}
+% NAACL 2027 System Demonstrations: single-blind, so authors are shown. The preprint option keeps page numbers.
+\usepackage[preprint]{acl}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\newcommand{\sysname}{SlideMate}
+\newcommand{\ablation}[1]{$-$#1}
+
+\title{\sysname{}: Turning Lecture Slides into Useful Practice}
+\author{
+  Sholpan Amankeldi \quad Wenjia Jiang \quad Chi Zhang \\
+  AGI Lab, Westlake University, Hangzhou, China \\
+\texttt{chizhang@westlake.edu.cn}
+}
+\date{}
+
+\begin{document}
+\maketitle
+\input{sections/00_abstract}
+
+% Defined after the abstract so that Figure 1 floats to the top of the right column on page 1.
+\input{figures/motivation}
+
+\input{sections/01_introduction}
+
+\input{sections/02_related_work}
+
+\input{sections/03_system}
+
+\input{sections/04_evaluation}
+
+\input{sections/05_conclusion}
+
+\input{sections/06_limitations_ethics}
+
+\input{sections/07_acknowledgments}
+
+\bibliography{references}
+
+\appendix
+
+\input{sections/08_appendix}
+
+\end{document}

@@ -1,0 +1,10 @@
+\section{Introduction}
+\label{sec:introduction}
+When an assistant explains a worked solution, an instructor has little evidence of which steps a student could have taken independently. In a field experiment, students with unrestricted GPT assistance performed better during practice and worse on a subsequent unassisted exam than controls \citep{bastani2025generative}. Research on retrieval and self-explanation motivates asking learners to attempt a problem before revealing the reasoning \citep{roediger2006test,chi1989self,chi2014icap,dunlosky2013improving}.
+
+We propose \sysname{}, a multi-agent system that integrates lecture-grounded question authoring with \emph{try-first} practice (Figure~\ref{fig:overview}).
+Five LLM agents connect the preparation of instructor-reviewed practice materials to the assessment of student responses. During authoring, the \emph{Curator} extracts a concept catalog with supporting lecture evidence, and the \emph{Questioner} generates open-ended questions with reference answers, rubrics, and target levels of the revised Bloom taxonomy \citep{krathwohl2002revision}. The \emph{Pedagogy Critic} evaluates drafts for lecture support, cognitive demand, and diagnostic value, providing feedback for revision before instructor review. During practice, the \emph{Assessor} evaluates each free-text response against the question's rubric and identifies potential misconceptions; the \emph{Tutor} uses this assessment to guide staged hints and the subsequent release of a worked explanation. The interface enforces the try-first policy by requiring an initial attempt before hints or explanations become available.
+
+\input{figures/overview}
+
+We ask whether lecture-grounded authoring yields questions that expose misconceptions, and whether the practice service can recognize errors while leaving a useful next step to the learner. A 20-lecture comparison addresses the first question. Scripted answers to six archived questions let us inspect the second at the level of individual rubric decisions and hints. A separate matched authoring ablation tests which changes most affect the judge's ratings.

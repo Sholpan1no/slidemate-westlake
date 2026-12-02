@@ -1,0 +1,43 @@
+# NAACL 2027 demonstration manuscript
+
+Build from `manuscript/naacl2027` with `latexmk -pdf -halt-on-error main.tex`. This directory contains the files needed to build the manuscript. The canonical Overleaf project also contains unused author assets and historical draft fragments.
+
+## Evidence used in the integration
+
+| Manuscript claim | Frozen evidence | Scope |
+| --- | --- | --- |
+| Table 1 and the paired comparisons | `0472396:studies/judge_reliability/v1/checkpoint/`, evaluation code and freeze at `1a51417` | Hashes of prepared items, lectures, selected forms and four derived score products checked against the frozen files. All 20 lectures have valid observations in all four systems. |
+| Grounded questions with maximum diagnostic score | First-substantive `scored.jsonl`, grouped by lecture and system | The canonical table mixed selections. Its 48.69% and 37.04% become 48.71% and 37.06% for NotebookLM and Plain LLM under the common selection. These descriptive percentages now appear in the appendix. |
+| Table 2 | `1a51417:docs/evaluation/ablation_100_artifacts/item_scores.csv` | Recomputed each difference on common valid slot IDs. This is a full-task regeneration with its own grader. |
+| Assessment, hints and Figure 3 | `f6673bd:experiments/assessor_tutor_2027/` | Replayed 26 recorded sessions offline and regenerated the committed score summary and review sheet byte-for-byte. Only the 24 fresh synthetic attempts enter the primary counts. |
+| Human validation | `0472396:studies/judge_reliability/v1/README.md` | Sampling and instructor instruments alone do not establish agreement. |
+ 
+The integration replaces the five-lecture limitations, student-study placeholders, an empty design-principles table reference, and unsupported Appendix C–D audit, seed-variance, coverage and learning claims. The 20-lecture question comparison uses v1 grading of question-only outputs. The run configuration turns off iterative Critic revisions and enables post-generation review. The application currently has no assigned software license. A reviewer-accessible system link and a screencast remain submission dependencies.
+
+## Synchronization
+
+Overleaf project `6ad1f29e0f2bc8e7666dd5bc` has its own Git history on `main`. Integration began from `b8f5074c32313bf39083b70507109b8a950d05b8`. Earlier Git commits and browser edits are interleaved on this branch. The application's ZIP export targets a separate historical project and does not reconcile collaborator edits.
+
+For subsequent edits, fetch and inspect both histories first. From the application repository root, set `previous` to the last GitHub manuscript commit synchronized with Overleaf, and `canonical` to its paired Overleaf revision. Run these commands in one shell. The patch contains only manuscript changes since the last synchronization.
+
+```sh
+app=$(git rev-parse --show-toplevel)
+work=$(mktemp -d)
+git clone --branch main https://git.overleaf.com/6ad1f29e0f2bc8e7666dd5bc "$work/overleaf"
+git -C "$work/overleaf" diff "$canonical"..HEAD
+git -C "$app/manuscript/naacl2027" diff --relative --binary "$previous"..HEAD -- . > "$work/manuscript.patch"
+git -C "$work/overleaf" apply --check "$work/manuscript.patch" &&
+  git -C "$work/overleaf" apply --index "$work/manuscript.patch"
+git -C "$work/overleaf" diff --cached --stat
+(cd "$work/overleaf" && latexmk -pdf -halt-on-error -outdir="$work/build" main.tex)
+```
+
+Inspect overlapping edits and the compiled paper before committing. Reconcile conflicts in the isolated clone and mirror any relevant collaborator changes back to GitHub. Fetch again before pushing. A non-fast-forward rejection requires another reconciliation and build.
+
+```sh
+git -C "$work/overleaf" commit -m "Integrate verified manuscript revisions"
+git -C "$work/overleaf" fetch origin main &&
+  git -C "$work/overleaf" merge-base --is-ancestor origin/main HEAD &&
+  git -C "$work/overleaf" push origin HEAD:refs/heads/main
+git -C "$work/overleaf" ls-remote origin refs/heads/main
+```

@@ -1,0 +1,39 @@
+\section{\sysname{}}
+\label{sec:system}
+
+\sysname{} turns lecture slides with text, speaker notes, and optionally aligned transcript segments into guided browser practice (Figure~\ref{fig:overview}). Students practice beside the source slide (Figure~\ref{fig:interface}). The system separates preparation from practice: the Curator, Questioner, and Pedagogy Critic build an instructor-reviewed concept catalog and question bank before class, while the Assessor and Tutor evaluate attempts and provide support during practice. The repository currently specifies no software license. Appendix~\ref{app:implementation} gives additional evaluation details.
+
+\subsection{Design Principles}
+\label{sec:principles}
+
+\sysname{} implements four principles through removable components, and Section~\ref{sec:component-analysis}
+evaluates the authoring components through question-generation metrics. Retrieval practice motivates \emph{try-first} interaction: attempting to retrieve or construct an answer can strengthen memory more than restudying, even when the attempt fails, with advantages that can grow on delayed and transfer tests \citep{roediger2006test,dunlosky2013improving}. Help before the attempt removes this desirable difficulty \citep{bjork1994desirable}, so the interface withholds hints and explanations until the first answer.
+
+Constructive engagement and self-explanation support learning beyond reading or recognition \citep{chi1989self,chi2014icap}. Explanation, application, and counterexample questions ask students to construct an explanation, use a concept, or identify where a plausible claim fails. Contrast questions distinguish neighbouring concepts \citep{schwartz1998time}, while error-diagnosis questions ask students to find and fix an anticipated misconception in a worked solution \citep{grosse2007finding}. Restricting the Questioner to multiple choice (\ablation{Open}) is therefore predicted to reduce diagnostic value.
+
+The revised Bloom taxonomy orders processes from Remember and Understand to Apply, Analyze, Evaluate, and Create \citep{krathwohl2002revision}. Drafts target Apply or above; removing the target or Critic (\ablation{Bloom}, \ablation{Critic}) is predicted to reduce the Apply+ share. Formative assessment motivates feedback that states the learner's position and next step, targets the specific error, and names misconceptions. Hints then fade from slide evidence to a partial reasoning step \citep{black1998assessment,shute2008feedback,butterfield2001hypercorrection,wood1976scaffolding}. Grounding is a precondition for these principles: bypassing the Curator catalog (\ablation{Catalog}) is predicted to reduce concept coverage, while dropping evidence spans (\ablation{Evidence}) is predicted to increase contradictory claims.
+
+
+
+\subsection{Authoring Agents}
+\label{sec:authoring}
+
+\paragraph{Curator.}
+The Curator extracts candidate concepts from slide text, notes, and transcript segments. Each concept includes a definition and quoted evidence; a deterministic check verifies that every quote occurs in the cited lecture fields. The instructor may edit, merge, or remove concepts. The reviewed catalog is stored with a lecture-source hash so later questions and student records refer to a fixed version.
+
+\paragraph{Questioner.}
+In full-task authoring, the Questioner drafts explanation, application, counterexample, contrast, and error-diagnosis questions, and the instructor can change their mix. Each draft targets one Bloom level at Apply or above under a configurable target mix, and includes a reference answer, rubric criteria, anticipated misconceptions, and slide evidence. Explanation questions use the ``why'' prompt characteristic of elaborative interrogation \citep{dunlosky2013improving}.
+
+\paragraph{Pedagogy Critic.}
+The Critic checks four properties: whether the question requires the target Bloom level, elicits an answer in the student's own words, reveals a specific misconception when answered incorrectly, and remains supported by the cited evidence. In the full-task configuration, the Questioner revises failed drafts for up to three rounds; remaining failures are flagged for instructor review. The question-only configuration uses post-generation review and selection without this revision loop.
+
+\subsection{Practice Agents}
+\label{sec:practice}
+
+\paragraph{Assessor.}
+On the lecture-practice route, the Assessor receives the answer, dialogue, cited slides, rubric, and anticipated misconceptions. It returns criterion statuses and an overall label. The parser checks criterion indices and requires a matching student-text span for a met or incorrect criterion. The public panel shows criterion statuses and supporting phrases. The named misconception and free-text diagnosis remain internal.
+
+\paragraph{Tutor.}
+After an assessable, unsuccessful attempt, a student may request a hint. The three stages point to evidence, give a cue, and supply a partial step \citep{wood1976scaffolding}. Each subsequent hint requires a distinct attempt. An understood answer unlocks the worked explanation on request. The lecture interface also allows release after the last hint and a further assessable revision. The policy checks stage and verbatim overlap, while the model determines how much reasoning the hint reveals (Figure~\ref{fig:interface}).
+
+\input{figures/interface}
