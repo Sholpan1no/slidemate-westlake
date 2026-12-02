@@ -1,0 +1,364 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric}
+\usepackage{xcolor}
+\definecolor{navy}{RGB}{20,48,80}
+\definecolor{blue}{RGB}{38,104,160}
+\definecolor{teal}{RGB}{0,125,125}
+\definecolor{light}{RGB}{244,247,250}
+\definecolor{warn}{RGB}{150,77,0}
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{frametitle}{fg=navy}
+\setbeamercolor{structure}{fg=blue}
+\setbeamercolor{title}{fg=navy}
+\setbeamercolor{footline}{fg=gray}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{footline}{\hfill\scriptsize\insertshorttitle\quad|\quad\insertframenumber/\inserttotalframenumber\hspace{1em}\vspace{0.55em}}
+\setbeamersize{text margin left=1.0cm,text margin right=1.0cm}
+\setlength{\tabcolsep}{5pt}
+\sloppy
+\newcommand{\source}[1]{\vfill\par{\tiny\color{gray}\raggedright Evidence: #1\par}}
+\newcommand{\good}[1]{{\color{teal}\textbf{#1}}}
+\newcommand{\caution}[1]{{\color{warn}\textbf{#1}}}
+\newcommand{\metric}[2]{\begin{beamercolorbox}[wd=.29\textwidth,sep=6pt,rounded=true]{block body}\centering\footnotesize\textbf{#1}\\[-1pt]\tiny #2\end{beamercolorbox}}
+\title[SlideMate progress]{SlideMate --- Research Progress \& Evaluation Update}
+\subtitle{Internal research report}
+\author{Sholpan Amankeldi}
+\institute{AGI Lab, Westlake University}
+\date{December 2, 2026}
+\begin{document}
+
+\begin{frame}
+  \titlepage
+  \vfill
+  \begin{beamercolorbox}[wd=\textwidth,sep=8pt,rounded=true]{block body}
+  \small Central question: \textbf{Does the current evidence show that SlideMate produces better educational practice questions than the evaluated alternatives, and which components account for any improvement?}
+  \end{beamercolorbox}
+\end{frame}
+
+\begin{frame}{LLMs are now part of lecture study, but fast help is not necessarily practice}
+\begin{columns}[T]
+\column{.52\textwidth}
+\textbf{Typical student workflow}
+\begin{itemize}\small
+  \item Upload or paste lecture material into an assistant.
+  \item Ask for a summary, explanation, solved example, or quiz.
+  \item Receive a fluent response immediately and move on.
+\end{itemize}
+\vspace{.6em}
+\textbf{What this supports well:} rapid explanation and access to worked solutions.
+\column{.43\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,sep=8pt,rounded=true]{block body}\small
+\textbf{But completion is not evidence of understanding.} When help arrives on demand, neither the student nor the instructor sees whether the student could retrieve, apply, or explain the lecture concept independently.
+\end{beamercolorbox}
+\vspace{.5em}
+\caution{Research problem:} How can an assistant turn a lecture into practice that makes understanding observable before it explains?
+\end{columns}
+\source{Paper introduction: .paper-draft/sections/01\_introduction.tex.}
+\end{frame}
+
+\begin{frame}{The pedagogical gap: answers and quizzes can both bypass understanding}
+\centering
+\begin{tikzpicture}[node distance=8mm, every node/.style={font=\scriptsize,align=center}, box/.style={draw=blue,rounded corners,fill=light,minimum width=3.15cm,minimum height=1.05cm}, gap/.style={draw=warn,rounded corners,fill=warn!8,minimum width=3.15cm,minimum height=1.05cm}, arr/.style={-{Stealth[length=2mm]},thick,blue}]
+\node[box] (chat) {General chatbot\\answer on demand};
+\node[gap,right=of chat] (gap) {No required attempt;\\no diagnosis of understanding};
+\node[box,right=of gap] (quiz) {Quiz generator\\question on demand};
+\node[box,below=8mm of chat] (source) {Often detached from\\a specific lecture};
+\node[box,below=8mm of quiz] (context) {Often no link from\\response to source context};
+\draw[arr] (chat)--(gap); \draw[arr] (gap)--(quiz);
+\draw[arr] (source)--(chat); \draw[arr] (context)--(quiz);
+\end{tikzpicture}
+\vspace{.65em}
+\begin{columns}[T]\small
+\column{.48\textwidth}\textbf{General assistants:} may not know what a particular lecture taught; instructors cannot necessarily review the learning path.
+\column{.48\textwidth}\textbf{Source-grounded quiz tools:} can use course material, but may emphasize recognition and make explanations immediately available.
+\end{columns}
+\source{Paper introduction: .paper-draft/sections/01\_introduction.tex. These are design limitations motivating the system, not comparative outcome claims.}
+\end{frame}
+
+\begin{frame}{Why the gap matters: apparent progress can conceal fragile learning}
+\begin{columns}[T]
+\column{.30\textwidth}\metric{Thinking}{Immediate solutions can remove the attempt to retrieve or construct an answer.}
+\column{.30\textwidth}\metric{Exam readiness}{Assisted completion need not transfer when the assistant is absent.}
+\column{.30\textwidth}\metric{Trust \& oversight}{Without grounding and reviewable interactions, what AI-generated practice tests is unclear.}
+\end{columns}
+\vspace{.75em}
+\begin{beamercolorbox}[wd=.88\textwidth,sep=8pt,rounded=true]{block body}\small
+The paper's motivation is behavioral, not anti-LLM: a cited field experiment found that unrestricted GPT-4 access improved practice grades, yet performance fell below a no-AI control when the model was removed for the exam. The same paper reports that pedagogical guardrails largely avoided that drop.
+\end{beamercolorbox}
+\source{Paper introduction (citing Bastani et al., 2025); .paper-draft/sections/01\_introduction.tex. This external result motivates the design; it is not a SlideMate result.}
+\end{frame}
+
+\begin{frame}{SlideMate's direction: turn a lecture into practice around \emph{try first, explain later}}
+\centering
+\begin{tikzpicture}[node distance=6mm, every node/.style={font=\scriptsize,align=center}, box/.style={draw=blue,rounded corners,fill=light,minimum width=2.25cm,minimum height=.9cm}, focus/.style={draw=teal,rounded corners,fill=teal!10,minimum width=2.6cm,minimum height=1.1cm}, arr/.style={-{Stealth[length=2mm]},thick,blue}]
+\node[box] (lec) {Lecture slides, notes,\\optional transcript};
+\node[box,right=of lec] (q) {Source-grounded\\practice question};
+\node[focus,right=of q] (try) {Student attempts\\before help};
+\node[box,right=of try] (help) {Feedback, staged hints,\\worked explanation};
+\draw[arr] (lec)--(q); \draw[arr] (q)--(try); \draw[arr] (try)--(help);
+\end{tikzpicture}
+\vspace{.75em}
+\begin{columns}[T]\small
+\column{.47\textwidth}\textbf{Authoring goal:} generate instructor-reviewable questions tied to the lecture's concepts and evidence.
+\column{.47\textwidth}\textbf{Interaction goal:} use the attempt to reveal what the student understands before the system supplies support.
+\end{columns}
+\source{Paper introduction and system overview: .paper-draft/sections/{01\_introduction,03\_system}.tex.}
+\end{frame}
+
+\begin{frame}{The design turns learning principles into inspectable system responsibilities}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{.19\textwidth}p{.22\textwidth}X@{}}\toprule
+\textbf{Component} & \textbf{Immediate responsibility} & \textbf{Design rationale}\\\midrule
+Curator & Concepts + verified lecture evidence & Ground the bank in the source lecture; retain an instructor-reviewable catalog.\\
+Questioner & Open questions, types, Bloom targets & Elicit explanation/application rather than recognition alone.\\
+Pedagogy Critic & Check answerability, evidence, cognitive action, giveaway wording & Apply quality gates before release; it is \emph{not} an independent evaluator.\\
+Assessor & Mark an attempted answer; name a misconception when available & Make the learner's position and next step visible.\\
+Tutor & Staged hints, then explanation & Preserve try-first practice and scaffold only after an attempt.\\\bottomrule
+\end{tabularx}
+\vspace{.45em}
+\begin{beamercolorbox}[wd=\textwidth,sep=5pt,rounded=true]{block body}\footnotesize
+This mapping makes evaluation consequential: does the authoring pipeline produce better questions, and does removing a component change its intended quality signal?
+\end{beamercolorbox}
+\source{.paper-draft/sections/{01\_introduction,03\_system}.tex; .paper-draft/tables/principles.tex. Current v16 uses a question-only authoring profile; practice outcomes remain unevaluated.}
+\end{frame}
+
+\begin{frame}{SlideMate turns lecture materials into source-grounded guided practice}
+\begin{columns}[T]
+\column{.53\textwidth}
+\textbf{Research problem.} Lecture slides rarely provide practice that reveals a learner's misconception.
+\vspace{0.4em}
+\begin{itemize}\small
+  \item Input: slides, notes, and optional aligned transcript/images.
+  \item Output: open practice questions with a task type, Bloom label, and cited source evidence; the app supports try-first practice.
+  \item Design aim: make question generation source-grounded and pedagogically structured rather than a single unconstrained prompt.
+\end{itemize}
+\column{.47\textwidth}
+\centering
+\begin{tikzpicture}[node distance=3mm, every node/.style={font=\tiny,align=center}, box/.style={draw=blue,rounded corners,fill=light,minimum width=1.68cm,minimum height=.7cm}, arr/.style={-{Stealth[length=1.5mm]},thick,blue}]
+\node[box] (src) {Lecture\\materials};
+\node[box,right=of src] (auth) {Authoring\\agents};
+\node[box,right=of auth] (bank) {Question\\bank};
+\node[box,below=of bank] (practice) {Try-first practice\\+ feedback};
+\draw[arr] (src)--(auth); \draw[arr] (auth)--(bank); \draw[arr] (bank)--(practice);
+\end{tikzpicture}
+\end{columns}
+\source{README.md; .paper-draft/sections/03\_system.tex.}
+\end{frame}
+
+\begin{frame}{Recent work shifted evaluation from historical artifacts to a frozen v16 bank}
+\begin{columns}[T]
+\column{.49\textwidth}
+\textbf{Current v16 generation profile}
+\begin{itemize}\small
+  \item 20-lecture fixed inventory; budget 130, target 104 accepted items/lecture.
+  \item Curator $\rightarrow$ batched Questioner $\rightarrow$ one post-hoc Critic review $\rightarrow$ deterministic de-duplication/selection.
+  \item Question-only outputs: question, type, Bloom label, source evidence; no generated reference answer/rubric.
+  \item Critic revision loop is \emph{disabled}; review is not an independent evaluation.
+\end{itemize}
+\column{.49\textwidth}
+\textbf{What is no longer evidence for the current comparison}
+\begin{itemize}\small
+  \item Auto-Slides: excluded from question-generation baselines.
+  \item Legacy simulated-student/tutoring results: outside the paper.
+  \item Earlier pairwise-preference ledgers: provenance-qualified and not the v16 evaluation.
+\end{itemize}
+\vspace{.6em}\caution{Important:} full v16 cross-system scoring is not yet complete.
+\end{columns}
+\source{experiments/configs/slidemate\_single\_lecture\_v16.json; tools/run\_table1\_slidemate.sh; docs/evaluation/v16\_freeze\_manifest.json; README.md.}
+\end{frame}
+
+\begin{frame}{Current evaluation pipeline: freeze generation first; score independently afterward}
+\centering
+\begin{tikzpicture}[node distance=4mm, every node/.style={font=\scriptsize,align=center}, box/.style={draw=blue,rounded corners,fill=light,minimum width=2.05cm,minimum height=.95cm}, arr/.style={-{Stealth[length=2mm]},thick,blue}]
+\node[box] (a) {20 lectures\\(text + images)};
+\node[box,right=of a] (b) {Systems generate\\fixed slots};
+\node[box,right=of b] (c) {Freeze banks,\\shortfalls visible};
+\node[box,right=of c] (d) {Rubric form\\per question};
+\node[box,right=of d] (e) {Code-side score\\+ lecture aggregate};
+\node[box,below=8mm of d] (f) {Quote verification\\and failure accounting};
+\node[box,left=of f] (g) {Canaries / human\\validation: pending};
+\draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d); \draw[arr] (d)--(e); \draw[arr] (d)--(f); \draw[arr] (f)--(e); \draw[arr] (g)--(f);
+\end{tikzpicture}
+\vspace{.55em}
+\begin{beamercolorbox}[wd=.92\textwidth,sep=7pt,rounded=true]{block body}\small
+Evidence-first safeguards: fixed slot budget; saved prompts/configs/hashes; no silent dropping; verified quotes; scores computed by code rather than supplied by the judge.
+\end{beamercolorbox}
+\source{Evaluation v1 implementation and rubric: src/slidemate/evaluation/{IMPLEMENTATION.md,rubric.json}; v16 freeze manifest.}
+\end{frame}
+
+\begin{frame}{Experimental status: v16 generation is complete; comparative inference is not}
+\begin{columns}[T]
+\column{.53\textwidth}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+\textbf{Element} & \textbf{Verified current status}\\\midrule
+Lecture bank & 20 lectures; 2,029 selected / 2,080 target slots\\
+SlideMate shortfall & 51 slots across 6 lectures; retained as failures\\
+Baselines in scope & Plain LLM, Bloom-CoT; archived NotebookLM is conditional on audit\\
+Comparison unit & Question; 20-lecture means used in preliminary v1 analysis\\
+Current v16 results & No completed v16 cross-system judge/aggregate output located\\\bottomrule
+\end{tabularx}
+\column{.42\textwidth}
+\small
+\textbf{Completed quantitative artifacts used here}
+\begin{itemize}\small
+  \item Preliminary v1: 8,263 judge-eligible questions across four systems.
+  \item Matched ablation: 5 slots $\times$ 20 lectures $\times$ 5 arms = 500 planned items.
+\end{itemize}
+\caution{Scope discipline:} the next results slides report these artifacts as preliminary/descriptive, not as v16 final-table estimates.
+\end{columns}
+\source{docs/evaluation/v16\_freeze\_manifest.json; .paper-draft/sections/04\_evaluation.tex; docs/evaluation/eval\_v1\_interim\_review.md (evaluation-v1 worktree).}
+\end{frame}
+
+\begin{frame}{LLM-as-a-judge is constrained to a fixed evidence form, not an overall score}
+\begin{columns}[T]
+\column{.5\textwidth}
+\textbf{Judge receives}
+\begin{itemize}\small
+  \item lecture text (page-marked) and the student-visible question;
+  \item stimulus/options only when present;
+  \item a frozen 19-field JSON form: G1/G2, 16 checks, one Bloom label.
+\end{itemize}
+\textbf{Judge does not receive}
+\begin{itemize}\small
+  \item system identity, reference answer, intended Bloom target, internal evidence, Critic output, hints, or flags;
+  \item a request to solve, rewrite, rank, or assign a numeric score.
+\end{itemize}
+\column{.46\textwidth}
+\textbf{Scoring and controls}
+\begin{itemize}\small
+  \item Temperature 0, seed 1; fixed prompt/rubric hashes.
+  \item Code validates JSON; one repair only for malformed forms.
+  \item G1/G2 quotations must match lecture text after normalization.
+  \item Failed forms remain explicit; no quality metric silently imputes them.
+\end{itemize}
+\vspace{.35em}\caution{Limitation:} v1 used an unversioned campus Qwen alias; human agreement is not established.
+\end{columns}
+\source{src/slidemate/evaluation/prompts/judge.v1.txt; IMPLEMENTATION.md §§6--7; eval\_v1\_interim\_review.md.}
+\end{frame}
+
+\begin{frame}{Metrics separate source grounding, question quality, and cognitive demand}
+\small
+\begin{tabularx}{\textwidth}{@{}p{.19\textwidth}X p{.27\textwidth}X@{}}\toprule
+\textbf{Metric} & \textbf{Measures} & \textbf{Computed from} & \textbf{Why it matters}\\\midrule
+Lecture support / contradiction & Whether key claims are supported / conflict with lecture & G1/G2 plus code-verified quotes & Grounds questions in the assigned lecture\\
+Correctness & Well-posedness, truth, terms, notation & Fixed yes/no checks $\rightarrow -2..2$ severity rule & Avoids faulty premises\\
+Answerability & Sufficiency, determinacy, assumptions, answer form & Fixed yes/no checks $\rightarrow -2..2$ & Student can reasonably respond\\
+Clarity & Misleading wording, readability, references, task focus & Fixed yes/no checks $\rightarrow -2..2$ & Avoids wording confounds\\
+Diagnosticity & Beyond recall; plausible, visible misconception & Fixed yes/no checks $\rightarrow -2..2$ & Tests formative-assessment value\\
+Apply+ & \shortstack{Apply/Analyze/\\Evaluate/Create} & Judge Bloom label & Tracks cognitive operation, not surface verbs\\\bottomrule
+\end{tabularx}
+\source{src/slidemate/evaluation/rubric.json; evaluation v1 scoring rules. Metrics are preliminary-v1 definitions, not the manuscript's final planned estimands.}
+\end{frame}
+
+\begin{frame}{Preliminary v1: SlideMate is most diagnostic; Bloom-CoT leads Apply+}
+\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+\textbf{20-lecture mean} & \textbf{SlideMate} & Plain LLM & Bloom-CoT & NotebookLM\\\midrule
+Support (\%) & 81.92 & \textbf{85.55} & 84.53 & 79.72\\
+Apply+ (\%) & 50.78 & 9.30 & \textbf{63.42} & 18.01\\
+Correctness ($-2..2$) & 1.92 & \textbf{1.96} & \textbf{1.96} & 1.86\\
+Answerability ($-2..2$) & \good{1.83} & \good{1.83} & 1.80 & 1.50\\
+Clarity ($-2..2$) & 1.95 & \textbf{1.98} & \textbf{1.98} & 1.94\\
+Diagnosticity ($-2..2$) & \good{1.77} & -0.17 & 1.20 & 0.62\\\bottomrule
+\end{tabular}
+\vspace{.5em}
+\begin{beamercolorbox}[wd=\textwidth,sep=6pt,rounded=true]{block body}\small
+\good{Largest supported preliminary difference:} diagnosticity is +1.94 vs Plain LLM, +0.57 vs Bloom-CoT, and +1.15 vs NotebookLM; Holm-corrected $p<0.001$ for each paired 20-lecture comparison.
+\end{beamercolorbox}
+\source{docs/evaluation/eval\_v1\_interim\_review.md (preliminary v1; 2,025/2,076/2,067/2,068 scored questions respectively).}
+\end{frame}
+
+\begin{frame}{What the preliminary comparison supports---and does not support}
+\begin{columns}[T]
+\column{.49\textwidth}
+\textbf{Supported within preliminary v1}
+\begin{itemize}\small
+  \item SlideMate has higher diagnosticity on all 20 lectures vs each baseline; the missing-form worst/best sensitivity keeps that ordering.
+  \item Apply+ is +41.47 points vs Plain LLM and +32.77 vs NotebookLM, but \textbf{12.64 points below Bloom-CoT}. 
+  \item Against NotebookLM, SlideMate has higher answerability and correctness in Holm-corrected paired tests.
+\end{itemize}
+\column{.49\textwidth}
+\textbf{Not yet supported}
+\begin{itemize}\small
+  \item A final v16 system comparison or a general superiority claim.
+  \item Human-aligned educational quality, learning gains, or student outcomes.
+  \item Equal compute/budget comparability across all systems.
+\end{itemize}
+\vspace{.6em}\caution{Why:} 51 SlideMate shortfalls; 27 failed judge forms; every v1 system marked incomplete; unversioned judge alias; no human validation.
+\end{columns}
+\source{eval\_v1\_interim\_review.md; .paper-draft/sections/04\_evaluation.tex.}
+\end{frame}
+
+\begin{frame}{Matched ablation: removing open-response format most reduces diagnosticity}
+\small
+\begin{tabular}{@{}lrrrrl@{}}\toprule
+\textbf{Condition} & \textbf{Valid} & \textbf{Apply+} & \textbf{Grounded} & \textbf{Diag.=2} & \textbf{$\Delta$ vs Full}\\\midrule
+Full & 100/100 & 71.0\% & 96.0\% & \good{99.0\%} & ---\\
+$-$Critic & 99/100 & 68.7\% & 97.0\% & 94.9\% & Full +4.0 pp diag.=2 (99 slots)\\
+$-$Bloom & 100/100 & 67.0\% & 96.0\% & 95.0\% & Full +4.0 pp Apply+; +4.0 pp diag.=2\\
+$-$Evidence & 100/100 & 70.0\% & 91.0\% & 96.0\% & Full +5.0 pp grounded\\
+$-$Open & 100/100 & 64.0\% & 96.0\% & 70.0\% & \good{Full +29.0 pp diag.=2; +7.0 pp Apply+}\\\bottomrule
+\end{tabular}
+\vspace{.55em}
+\begin{beamercolorbox}[wd=\textwidth,sep=6pt,rounded=true]{block body}\small
+Interpretation: in this controlled 100-slot sample, constructed response is the clearest contributor to the judge's diagnostic-value metric. Evidence removal reduces grounding by 5 points. These are descriptive Qwen-graded comparisons, not learning effects.
+\end{beamercolorbox}
+\source{docs/evaluation/ablation\_100.md and ablation\_100\_artifacts/ablation\_table.csv (evaluation-v1 worktree).}
+\end{frame}
+
+\begin{frame}{Current component picture: authoring is evaluated; practice is implemented but unevaluated}
+\centering
+\begin{tikzpicture}[node distance=5mm, every node/.style={font=\scriptsize,align=center}, box/.style={draw=blue,rounded corners,fill=light,minimum width=2.3cm,minimum height=.8cm}, muted/.style={draw=gray,rounded corners,fill=gray!12,minimum width=2.3cm,minimum height=.8cm}, arr/.style={-{Stealth[length=2mm]},thick,blue}]
+\node[box] (cur) {Curator\\concepts + evidence};
+\node[box,right=of cur] (que) {Questioner\\question-only drafts};
+\node[box,right=of que] (cri) {Critic\\post-hoc review};
+\node[box,right=of cri] (bank) {Frozen question\\bank};
+\node[muted,below=9mm of que] (ass) {Assessor\\attempt labels};
+\node[muted,right=of ass] (tut) {Tutor\\hints/explanation};
+\draw[arr](cur)--(que); \draw[arr](que)--(cri); \draw[arr](cri)--(bank); \draw[arr](bank)--(ass); \draw[arr](ass)--(tut);
+\end{tikzpicture}
+\vspace{.6em}
+\begin{columns}[T]\small
+\column{.48\textwidth}\textbf{Evaluated authoring components:} Curator, Questioner, post-hoc Critic/selection; candidate open/Bloom/evidence ablations.
+\column{.48\textwidth}\textbf{Implemented, not evidence of learning:} Assessor/Tutor try-first workflow; planned user study remains unverified.
+\end{columns}
+\source{.paper-draft/sections/03\_system.tex; v16 config; README.md.}
+\end{frame}
+
+\begin{frame}{Current takeaways: promising question-quality evidence, not a finished efficacy claim}
+\begin{enumerate}\large
+  \item \textbf{Generation is now frozen at scale:} 2,029 selected questions from 20 lectures, with 51 deficits explicitly retained.
+  \vspace{.45em}
+  \item \textbf{Preliminary independent-form scoring favors SlideMate on diagnosticity} against all three evaluated alternatives; Bloom-CoT remains stronger on Apply+.
+  \vspace{.45em}
+  \item \textbf{The ablation most clearly implicates open response} in diagnostic value; evidence spans contribute to grounding. Critic/Bloom effects are smaller in the matched sample.
+  \vspace{.45em}
+  \item \textbf{The evidence is not publication-final:} v16 scoring, judge versioning/human validation, and learner outcomes are outstanding.
+\end{enumerate}
+\source{v16 freeze manifest; eval\_v1\_interim\_review.md; ablation\_100.md; manuscript evaluation section.}
+\end{frame}
+
+\begin{frame}{Next steps: convert a promising pipeline into a defensible final evaluation}
+\begin{enumerate}\small
+  \item Complete the v16 evaluation with fixed lecture revisions, retained failure accounting, and predeclared baseline eligibility/budgets.
+  \item Pin a version-identifiable independent judge; retain prompts, parameters, orders, raw forms, and code-side aggregation.
+  \item Add human validation of rubric/judge judgments and report calibration/agreement before treating judge outcomes as final.
+  \item Resolve formal estimands that current question-only outputs cannot support (e.g., reference-answer claim support); do not retrofit them from generator metadata.
+  \item Run the planned learner study only after ethics, deployed treatment fidelity, instruments, and recruitment are established.
+\end{enumerate}
+\vspace{.5em}
+\begin{beamercolorbox}[wd=\textwidth,sep=7pt,rounded=true]{block body}\small
+Advisor decision point: whether the preliminary result pattern is sufficient to invest in a fully audited v16 cross-system evaluation and human validation, rather than further system feature expansion.
+\end{beamercolorbox}
+\source{.paper-draft/sections/04\_evaluation.tex; docs/protocol/table1-run-readiness.md; docs/protocol/reproduction.md.}
+\end{frame}
+\end{document}
