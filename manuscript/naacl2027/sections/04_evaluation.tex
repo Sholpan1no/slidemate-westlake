@@ -3,7 +3,14 @@
 
 \input{tables/results}
 
-We first evaluated whether \sysname{} generated questions that required application and exposed misconceptions while remaining answerable and grounded in the lecture. Three instructors also rated a sample of these questions. We then tested the practice service on synthetic responses and examined authoring choices in a separate matched ablation.
+\begin{figure*}[t]
+\centering
+\input{figures/instructor-diagnostic}
+\caption{Three instructors rated 48 questions from 12 lectures. Panel A shows Yes ratings out of 24 per system (two ratings per question), retaining Unsure in the denominator. Panel B averages the paired differences within each lecture. Whiskers are 95\% confidence intervals from resampling whole lectures. The dashed line marks zero difference.}
+\label{fig:instructor-diagnostic}
+\end{figure*}
+
+We compared question quality across systems, tested feedback on synthetic attempts, and evaluated four authoring ablations.
 
 \subsection{Question quality and diagnostic usefulness}
 \label{sec:data}
@@ -28,23 +35,9 @@ Table~\ref{tab:main} summarizes the question-level results. \sysname{} achieved 
 
 \subsection{Human Evaluation of Question Quality}
 \label{sec:human-evaluation}
-Three instructors evaluated 48 generated questions sampled without reference to judge scores: one per system from each of 12 lectures. Two instructors separately rated each question on four criteria (384 ratings). They used Yes, No, or Unsure. Table~\ref{tab:instructors} retains Unsure in every denominator. Packets omitted system names. The coordinator received the identity key before final submission, and the analysis used instructor A's revised return and the submitted B and C returns. Whether instructors saw the key during revision or completion is unknown.
+We sampled one generated question per system from each of 12 lectures without consulting judge scores. Two of three instructors independently rated each question on four criteria using Yes, No, or Unsure (384 ratings; Appendix~\ref{app:instructors}). Packets omitted system names. The coordinator received the identity key before final submission, and the analysis used instructor A's revised return and the submitted B and C returns. Whether instructors saw the key during revision or completion is unknown.
 
-\begin{table}[t]
-\centering\small
-\caption{Instructor Yes ratings out of 24 per cell (12 questions, two ratings each). Diagnostic usefulness concerns the opportunity to identify a learner's misconception from an answer.}
-\label{tab:instructors}
-\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lrrrr@{}}\toprule
-System & Support & Answerable & Diagn. & Apply+ \\
-\midrule
-SlideMate & 20 & 19 & 21 & 20 \\
-NotebookLM & 6 & 5 & 6 & 0 \\
-Bloom-CoT & 10 & 9 & 5 & 13 \\
-Plain LLM & 4 & 11 & 5 & 6 \\
-\bottomrule\end{tabular}
-\end{table}
-
-Instructors judged SlideMate questions diagnostically useful in 21/24 ratings (87.5\%), compared with 6/24 (25.0\%) for NotebookLM and 5/24 (20.8\%) each for Bloom-CoT and Plain LLM. Both instructors answered Yes for 9/12 SlideMate questions. We averaged the two ratings within each system and lecture before comparing systems. SlideMate's advantage in percentage points was 66.7 over Bloom-CoT (95\% CI [45.8, 87.5], adjusted $p=0.0098$), 62.5 over NotebookLM ([41.7, 83.3], $p=0.0098$), and 66.7 over Plain LLM ([50.0, 83.3], $p=0.0059$). Intervals bootstrap whole lectures. Two-sided paired sign tests use Holm correction across all six system contrasts.
+Instructors more frequently rated SlideMate questions diagnostically useful than questions from each baseline (Figure~\ref{fig:instructor-diagnostic}). Both instructors answered Yes for 9/12 SlideMate questions. The lecture-paired advantages ranged from 62.5 to 66.7 percentage points (two-sided sign tests, Holm-adjusted $p<0.01$ across six contrasts; Appendix~\ref{app:instructors}).
 
 This ordering complements the automated comparison, although instructors often differed on individual questions. Across all systems, the two assigned instructors agreed on diagnostic usefulness for 29/48 questions (60.4\%; descriptive pooled Cohen's $\kappa=0.26$). Qwen majority agreed with 48/92 individual instructor ratings and GLM with 45/74. These denominators reflect 46 and 37 valid model judgments, respectively.
 

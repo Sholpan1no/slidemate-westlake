@@ -31,3 +31,21 @@ Three-pass majority voting changed one support decision, reducing agreement with
 
 \section{Exploratory First-Hint Revision}
 One held-out attempt elicited clarification in both conditions, so it contributed no hint pair to Section~\ref{sec:guided-feedback}. In the remaining V2 disclosure, the hint named the theorem that similar matrices share eigenvalues and supplied the mismatch strategy. Another V2 hint misstated where to look on the affine-network slide. The separate four-attempt probe reached all three stages. V1 had no recorded stage violations there. V2 over-disclosed at stages two and three. The seven held-out pairs support inference only about first hints on these synthetic cases.
+
+\section{Instructor Ratings}
+\label{app:instructors}
+\begin{table}[t]
+\centering\small
+\caption{Instructor Yes ratings out of 24 per cell (12 questions, two ratings each). Diagnostic usefulness concerns the opportunity to identify a learner's misconception from an answer.}
+\label{tab:instructors}
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lrrrr@{}}\toprule
+System & Support & Answerable & Diagn. & Apply+ \\
+\midrule
+SlideMate & 20 & 19 & 21 & 20 \\
+NotebookLM & 6 & 5 & 6 & 0 \\
+Bloom-CoT & 10 & 9 & 5 & 13 \\
+Plain LLM & 4 & 11 & 5 & 6 \\
+\bottomrule\end{tabular}
+\end{table}
+
+SlideMate received 21/24 diagnostic Yes ratings (87.5\%), NotebookLM 6/24 (25.0\%), and Bloom-CoT and Plain LLM 5/24 each (20.8\%). SlideMate's paired advantage over Bloom-CoT was 66.7 percentage points (95\% CI [45.8, 87.5], adjusted $p=0.0098$), over NotebookLM 62.5 ([41.7, 83.3], $p=0.0098$), and over Plain LLM 66.7 ([50.0, 83.3], $p=0.0059$). Each lecture contributed one contrast per pair of systems, averaging the two assigned instructors. Percentile intervals use 4,000 whole-lecture bootstrap draws.

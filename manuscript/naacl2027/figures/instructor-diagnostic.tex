@@ -1,0 +1,48 @@
+% Human-evaluation checkpoint 4520bac. Panel B uses whole-lecture bootstrap intervals.
+\begin{tikzpicture}[
+  x=1cm,y=1cm,font=\small,
+  lab/.style={anchor=east,inner sep=0pt},
+  tick/.style={anchor=north,inner sep=2pt,font=\footnotesize},
+  head/.style={anchor=west,inner sep=0pt,font=\small\bfseries}
+]
+\definecolor{diagnosticInk}{HTML}{14516B}
+\definecolor{baselineGray}{gray}{0.69}
+\node[font=\normalsize\bfseries,inner sep=0pt] at (7.65,3.11)
+  {Instructor-Rated Diagnostic Usefulness of SlideMate and Baselines.};
+
+\node[head] at (0,2.55) {A\quad Positive instructor ratings};
+\node[head] at (7.95,2.55) {B\quad Lecture-paired advantage};
+\begin{scope}[shift={(1.70,0)},x=0.048cm]
+  \foreach \x in {0,25,50,75,100}{
+    \draw[black!16,line width=.3pt] (\x,.38)--(\x,2.20);
+    \node[tick] at (\x,.36) {\x};
+  }
+  \foreach \name/\v/\y/\barshade in {
+    SlideMate/87.5/2/diagnosticInk,NotebookLM/25.0/1.53/baselineGray,
+    Bloom-CoT/20.8/1.06/baselineGray,Plain LLM/20.8/.59/baselineGray}{
+    \node[lab] at (-2.2,\y) {\name};
+    \fill[\barshade] (0,\y-.115) rectangle (\v,\y+.115);
+    \node[anchor=west,inner sep=1.8pt,font=\footnotesize] at (\v,\y) {\v\%};
+  }
+  \node[font=\footnotesize,inner sep=0pt] at (50,-.20) {Yes ratings (\%)};
+\end{scope}
+
+\begin{scope}[shift={(9.74,0)},x=0.054cm]
+  \foreach \x in {25,50,75,100}{
+    \draw[black!16,line width=.3pt] (\x,.38)--(\x,2.20);
+    \node[tick] at (\x,.36) {\x};
+  }
+  \draw[black!70,dashed,line width=.55pt] (0,.38)--(0,2.20);
+  \node[tick] at (0,.36) {0};
+  \foreach \name/\v/\lo/\hi/\y in {
+    Bloom-CoT/66.7/45.8/87.5/1.98,NotebookLM/62.5/41.7/83.3/1.33,
+    Plain LLM/66.7/50.0/83.3/.68}{
+    \node[lab] at (-2.2,\y) {\name};
+    \draw[line width=.85pt] (\lo,\y)--(\hi,\y);
+    \foreach \endpt in {\lo,\hi} \draw[line width=.75pt] (\endpt,\y-.075)--(\endpt,\y+.075);
+    \fill (\v,\y) circle[radius=2.2pt];
+    \node[above,inner sep=3pt,font=\footnotesize] at (\v,\y) {+\v};
+  }
+  \node[font=\footnotesize,inner sep=0pt] at (50,-.20) {SlideMate minus baseline (percentage points)};
+\end{scope}
+\end{tikzpicture}
