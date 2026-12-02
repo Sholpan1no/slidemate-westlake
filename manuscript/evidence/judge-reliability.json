@@ -1,0 +1,2454 @@
+{
+  "runs": {
+    "qwen1": {
+      "ledger_sha256": "9951f0de353192e2da429276fedb0fdf4827c945359eda801e25bd0c0512be85",
+      "status": {
+        "ok": 46,
+        "judge_failed": 2
+      },
+      "model": {
+        "Qwen": 48
+      },
+      "errors": {
+        "invalid_form": 2
+      },
+      "status_by_system": {
+        "bloom_cot": {
+          "ok": 11,
+          "invalid_form": 1
+        },
+        "notebooklm": {
+          "ok": 12
+        },
+        "plain_llm": {
+          "ok": 12
+        },
+        "slidemate": {
+          "ok": 11,
+          "invalid_form": 1
+        }
+      },
+      "completed_with_repair": 4,
+      "recorded_calls": 58,
+      "cached_calls": 0,
+      "reported_tokens": {
+        "prompt_tokens": 375138,
+        "completion_tokens": 24968,
+        "total_tokens": 400106
+      }
+    },
+    "qwen2": {
+      "ledger_sha256": "3d5dff94bba15158946e4975bf79b9174ff6a461d06efe0261aea3f350d6f8b2",
+      "status": {
+        "ok": 46,
+        "judge_failed": 2
+      },
+      "model": {
+        "Qwen": 48
+      },
+      "errors": {
+        "invalid_form": 2
+      },
+      "status_by_system": {
+        "bloom_cot": {
+          "ok": 11,
+          "invalid_form": 1
+        },
+        "notebooklm": {
+          "ok": 12
+        },
+        "plain_llm": {
+          "ok": 12
+        },
+        "slidemate": {
+          "ok": 11,
+          "invalid_form": 1
+        }
+      },
+      "completed_with_repair": 4,
+      "recorded_calls": 54,
+      "cached_calls": 0,
+      "reported_tokens": {
+        "prompt_tokens": 351841,
+        "completion_tokens": 23131,
+        "total_tokens": 374972
+      }
+    },
+    "qwen3": {
+      "ledger_sha256": "80da44695cb96f83d528c71c3686b531a535dc58ed437c585fa7c8305d8db56d",
+      "status": {
+        "ok": 46,
+        "judge_failed": 2
+      },
+      "model": {
+        "Qwen": 48
+      },
+      "errors": {
+        "invalid_form": 2
+      },
+      "status_by_system": {
+        "bloom_cot": {
+          "ok": 11,
+          "invalid_form": 1
+        },
+        "notebooklm": {
+          "ok": 12
+        },
+        "plain_llm": {
+          "ok": 12
+        },
+        "slidemate": {
+          "ok": 11,
+          "invalid_form": 1
+        }
+      },
+      "completed_with_repair": 6,
+      "recorded_calls": 56,
+      "cached_calls": 0,
+      "reported_tokens": {
+        "prompt_tokens": 374586,
+        "completion_tokens": 24020,
+        "total_tokens": 398606
+      }
+    },
+    "glm-flash": {
+      "ledger_sha256": "f73ab26046e87f8b5a94899310654e3d452c2aecad7f9f003d31490b38d9585f",
+      "status": {
+        "ok": 37,
+        "judge_failed": 11
+      },
+      "model": {
+        "glm-flash": 37,
+        "None": 11
+      },
+      "errors": {
+        "truncated": 11
+      },
+      "status_by_system": {
+        "bloom_cot": {
+          "ok": 10,
+          "truncated": 2
+        },
+        "notebooklm": {
+          "ok": 10,
+          "truncated": 2
+        },
+        "plain_llm": {
+          "ok": 9,
+          "truncated": 3
+        },
+        "slidemate": {
+          "ok": 8,
+          "truncated": 4
+        }
+      },
+      "completed_with_repair": 0,
+      "recorded_calls": 48,
+      "cached_calls": 0,
+      "reported_tokens": {
+        "prompt_tokens": 207336,
+        "completion_tokens": 161785,
+        "total_tokens": 369121
+      }
+    }
+  },
+  "qwen_repeat_pairs": {
+    "qwen1 vs qwen2": {
+      "planned": 48,
+      "both_valid": 46,
+      "same_status": 48,
+      "same_valid_form": 11,
+      "identical_first_response": 11
+    },
+    "qwen1 vs qwen3": {
+      "planned": 48,
+      "both_valid": 46,
+      "same_status": 48,
+      "same_valid_form": 16,
+      "identical_first_response": 16
+    },
+    "qwen2 vs qwen3": {
+      "planned": 48,
+      "both_valid": 46,
+      "same_status": 48,
+      "same_valid_form": 17,
+      "identical_first_response": 17
+    }
+  },
+  "metrics": {
+    "support": {
+      "pairwise": {
+        "qwen1 vs qwen2": {
+          "n": 46,
+          "lectures": 12,
+          "labels": [
+            "No",
+            "Yes"
+          ],
+          "confusion": [
+            [
+              7,
+              0
+            ],
+            [
+              3,
+              36
+            ]
+          ],
+          "exact": 0.9347826086956522,
+          "exact_ci": [
+            0.8695652173913043,
+            1.0
+          ],
+          "kappa": 0.7850467289719628,
+          "kappa_ci": [
+            0.49893390191897624,
+            1.0
+          ],
+          "defined_boot_kappa": 4000
+        },
+        "qwen1 vs qwen3": {
+          "n": 46,
+          "lectures": 12,
+          "labels": [
+            "No",
+            "Yes"
+          ],
+          "confusion": [
+            [
+              7,
+              0
+            ],
+            [
+              3,
+              36
+            ]
+          ],
+          "exact": 0.9347826086956522,
+          "exact_ci": [
+            0.8372093023255814,
+            1.0
+          ],
+          "kappa": 0.7850467289719628,
+          "kappa_ci": [
+            0.4041210263740187,
+            1.0
+          ],
+          "defined_boot_kappa": 4000
+        },
+        "qwen1 vs glm-flash": {
+          "n": 36,
+          "lectures": 12,
+          "labels": [
+            "No",
+            "Yes"
+          ],
+          "confusion": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              31
+            ]
+          ],
+          "exact": 0.8611111111111112,
+          "exact_ci": [
+            0.7272727272727273,
+            0.9722222222222222
+          ],
+          "kappa": -0.046511627906976105,
+          "kappa_ci": [
+            -0.11999999999999998,
+            0.0
+          ],
+          "defined_boot_kappa": 3967
+        },
+        "qwen2 vs qwen3": {
+          "n": 46,
+          "lectures": 12,
+          "labels": [
+            "No",
+            "Yes"
+          ],
+          "confusion": [
+            [
+              9,
+              1
+            ],
+            [
+              1,
+              35
+            ]
+          ],
+          "exact": 0.9565217391304348,
+          "exact_ci": [
+            0.8958333333333334,
+            1.0
+          ],
+          "kappa": 0.8722222222222223,
+          "kappa_ci": [
+            0.7403314917127071,
+            1.0
+          ],
+          "defined_boot_kappa": 4000
+        },
+        "qwen2 vs glm-flash": {
+          "n": 36,
+          "lectures": 12,
+          "labels": [
+            "No",
+            "Yes"
+          ],
+          "confusion": [
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              29
+            ]
+          ],
+          "exact": 0.8055555555555556,
+          "exact_ci": [
+            0.6341463414634146,
+            0.9444444444444444
+          ],
+          "kappa": -0.04999999999999961,
+          "kappa_ci": [
+            -0.14285714285714285,
+            0.0
+          ],
+          "defined_boot_kappa": 3992
+        },
+        "qwen3 vs glm-flash": {
+          "n": 36,
+          "lectures": 12,
+          "labels": [
+            "No",
+            "Yes"
+          ],
+          "confusion": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              30
+            ]
+          ],
+          "exact": 0.8333333333333334,
+          "exact_ci": [
+            0.7058278867102397,
+            0.9444444444444444
+          ],
+          "kappa": -0.048543689320387856,
+          "kappa_ci": [
+            -0.1295081967213116,
+            0.0
+          ],
+          "defined_boot_kappa": 3992
+        }
+      },
+      "qwen_unanimity": {
+        "n": 46,
+        "lectures": 12,
+        "estimate": 0.9130434782608695,
+        "ci": [
+          0.8125,
+          1.0
+        ]
+      },
+      "majority_changes_first": 1,
+      "majority_glm_all48_agreement_bounds": [
+        0.625,
+        0.875
+      ],
+      "majority_vs_glm": {
+        "n": 36,
+        "lectures": 12,
+        "labels": [
+          "Yes",
+          "No"
+        ],
+        "confusion": [
+          [
+            30,
+            1
+          ],
+          [
+            5,
+            0
+          ]
+        ],
+        "exact": 0.8333333333333334,
+        "exact_ci": [
+          0.7058278867102397,
+          0.9444444444444444
+        ],
+        "kappa": -0.048543689320387856,
+        "kappa_ci": [
+          -0.1295081967213116,
+          0.0
+        ],
+        "defined_boot_kappa": 3992
+      },
+      "majority_minus_first_glm_agreement": {
+        "n": 36,
+        "lectures": 12,
+        "estimate": -0.027777777777777776,
+        "ci": [
+          -0.08333333333333333,
+          0.0
+        ]
+      }
+    },
+    "answerability": {
+      "pairwise": {
+        "qwen1 vs qwen2": {
+          "n": 46,
+          "lectures": 12,
+          "labels": [
+            "No",
+            "Yes"
+          ],
+          "confusion": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              45
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": 1.0,
+          "kappa_ci": [
+            1.0,
+            1.0
+          ],
+          "defined_boot_kappa": 2601
+        },
+        "qwen1 vs qwen3": {
+          "n": 46,
+          "lectures": 12,
+          "labels": [
+            "No",
+            "Yes"
+          ],
+          "confusion": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              45
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": 1.0,
+          "kappa_ci": [
+            1.0,
+            1.0
+          ],
+          "defined_boot_kappa": 2601
+        },
+        "qwen1 vs glm-flash": {
+          "n": 36,
+          "lectures": 12,
+          "labels": [
+            "Yes"
+          ],
+          "confusion": [
+            [
+              36
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": null,
+          "kappa_ci": null,
+          "defined_boot_kappa": 0
+        },
+        "qwen2 vs qwen3": {
+          "n": 46,
+          "lectures": 12,
+          "labels": [
+            "No",
+            "Yes"
+          ],
+          "confusion": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              45
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": 1.0,
+          "kappa_ci": [
+            1.0,
+            1.0
+          ],
+          "defined_boot_kappa": 2601
+        },
+        "qwen2 vs glm-flash": {
+          "n": 36,
+          "lectures": 12,
+          "labels": [
+            "Yes"
+          ],
+          "confusion": [
+            [
+              36
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": null,
+          "kappa_ci": null,
+          "defined_boot_kappa": 0
+        },
+        "qwen3 vs glm-flash": {
+          "n": 36,
+          "lectures": 12,
+          "labels": [
+            "Yes"
+          ],
+          "confusion": [
+            [
+              36
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": null,
+          "kappa_ci": null,
+          "defined_boot_kappa": 0
+        }
+      },
+      "qwen_unanimity": {
+        "n": 46,
+        "lectures": 12,
+        "estimate": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ]
+      },
+      "majority_changes_first": 0,
+      "majority_glm_all48_agreement_bounds": [
+        0.75,
+        1.0
+      ],
+      "majority_vs_glm": {
+        "n": 36,
+        "lectures": 12,
+        "labels": [
+          "Yes",
+          "No"
+        ],
+        "confusion": [
+          [
+            36,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "exact": 1.0,
+        "exact_ci": [
+          1.0,
+          1.0
+        ],
+        "kappa": null,
+        "kappa_ci": null,
+        "defined_boot_kappa": 0
+      },
+      "majority_minus_first_glm_agreement": {
+        "n": 36,
+        "lectures": 12,
+        "estimate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "diagnostic": {
+      "pairwise": {
+        "qwen1 vs qwen2": {
+          "n": 46,
+          "lectures": 12,
+          "labels": [
+            "No",
+            "Yes"
+          ],
+          "confusion": [
+            [
+              12,
+              0
+            ],
+            [
+              0,
+              34
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": 1.0,
+          "kappa_ci": [
+            1.0,
+            1.0
+          ],
+          "defined_boot_kappa": 4000
+        },
+        "qwen1 vs qwen3": {
+          "n": 46,
+          "lectures": 12,
+          "labels": [
+            "No",
+            "Yes"
+          ],
+          "confusion": [
+            [
+              11,
+              1
+            ],
+            [
+              0,
+              34
+            ]
+          ],
+          "exact": 0.9782608695652174,
+          "exact_ci": [
+            0.9347826086956522,
+            1.0
+          ],
+          "kappa": 0.9420654911838792,
+          "kappa_ci": [
+            0.828258221680877,
+            1.0
+          ],
+          "defined_boot_kappa": 4000
+        },
+        "qwen1 vs glm-flash": {
+          "n": 36,
+          "lectures": 12,
+          "labels": [
+            "No",
+            "Yes"
+          ],
+          "confusion": [
+            [
+              10,
+              1
+            ],
+            [
+              9,
+              16
+            ]
+          ],
+          "exact": 0.7222222222222222,
+          "exact_ci": [
+            0.5833333333333334,
+            0.8611111111111112
+          ],
+          "kappa": 0.4561933534743203,
+          "kappa_ci": [
+            0.21320827473574386,
+            0.7001620745542951
+          ],
+          "defined_boot_kappa": 4000
+        },
+        "qwen2 vs qwen3": {
+          "n": 46,
+          "lectures": 12,
+          "labels": [
+            "No",
+            "Yes"
+          ],
+          "confusion": [
+            [
+              11,
+              1
+            ],
+            [
+              0,
+              34
+            ]
+          ],
+          "exact": 0.9782608695652174,
+          "exact_ci": [
+            0.9347826086956522,
+            1.0
+          ],
+          "kappa": 0.9420654911838792,
+          "kappa_ci": [
+            0.828258221680877,
+            1.0
+          ],
+          "defined_boot_kappa": 4000
+        },
+        "qwen2 vs glm-flash": {
+          "n": 36,
+          "lectures": 12,
+          "labels": [
+            "No",
+            "Yes"
+          ],
+          "confusion": [
+            [
+              10,
+              1
+            ],
+            [
+              9,
+              16
+            ]
+          ],
+          "exact": 0.7222222222222222,
+          "exact_ci": [
+            0.5833333333333334,
+            0.8611111111111112
+          ],
+          "kappa": 0.4561933534743203,
+          "kappa_ci": [
+            0.21320827473574386,
+            0.7001620745542951
+          ],
+          "defined_boot_kappa": 4000
+        },
+        "qwen3 vs glm-flash": {
+          "n": 36,
+          "lectures": 12,
+          "labels": [
+            "No",
+            "Yes"
+          ],
+          "confusion": [
+            [
+              9,
+              1
+            ],
+            [
+              10,
+              16
+            ]
+          ],
+          "exact": 0.6944444444444444,
+          "exact_ci": [
+            0.5714285714285714,
+            0.8214285714285714
+          ],
+          "kappa": 0.4036144578313252,
+          "kappa_ci": [
+            0.1962784787942516,
+            0.6181923890063425
+          ],
+          "defined_boot_kappa": 4000
+        }
+      },
+      "qwen_unanimity": {
+        "n": 46,
+        "lectures": 12,
+        "estimate": 0.9782608695652174,
+        "ci": [
+          0.9347826086956522,
+          1.0
+        ]
+      },
+      "majority_changes_first": 0,
+      "majority_glm_all48_agreement_bounds": [
+        0.5416666666666666,
+        0.7916666666666666
+      ],
+      "majority_vs_glm": {
+        "n": 36,
+        "lectures": 12,
+        "labels": [
+          "Yes",
+          "No"
+        ],
+        "confusion": [
+          [
+            16,
+            9
+          ],
+          [
+            1,
+            10
+          ]
+        ],
+        "exact": 0.7222222222222222,
+        "exact_ci": [
+          0.5833333333333334,
+          0.8611111111111112
+        ],
+        "kappa": 0.4561933534743203,
+        "kappa_ci": [
+          0.21320827473574386,
+          0.7001620745542951
+        ],
+        "defined_boot_kappa": 4000
+      },
+      "majority_minus_first_glm_agreement": {
+        "n": 36,
+        "lectures": 12,
+        "estimate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "apply_plus": {
+      "pairwise": {
+        "qwen1 vs qwen2": {
+          "n": 46,
+          "lectures": 12,
+          "labels": [
+            "No",
+            "Yes"
+          ],
+          "confusion": [
+            [
+              33,
+              0
+            ],
+            [
+              0,
+              13
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": 1.0,
+          "kappa_ci": [
+            1.0,
+            1.0
+          ],
+          "defined_boot_kappa": 4000
+        },
+        "qwen1 vs qwen3": {
+          "n": 46,
+          "lectures": 12,
+          "labels": [
+            "No",
+            "Yes"
+          ],
+          "confusion": [
+            [
+              33,
+              0
+            ],
+            [
+              0,
+              13
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": 1.0,
+          "kappa_ci": [
+            1.0,
+            1.0
+          ],
+          "defined_boot_kappa": 4000
+        },
+        "qwen1 vs glm-flash": {
+          "n": 36,
+          "lectures": 12,
+          "labels": [
+            "No",
+            "Yes"
+          ],
+          "confusion": [
+            [
+              24,
+              2
+            ],
+            [
+              3,
+              7
+            ]
+          ],
+          "exact": 0.8611111111111112,
+          "exact_ci": [
+            0.7352941176470589,
+            0.9714285714285714
+          ],
+          "kappa": 0.6428571428571429,
+          "kappa_ci": [
+            0.3583450422409966,
+            0.9145898986457712
+          ],
+          "defined_boot_kappa": 4000
+        },
+        "qwen2 vs qwen3": {
+          "n": 46,
+          "lectures": 12,
+          "labels": [
+            "No",
+            "Yes"
+          ],
+          "confusion": [
+            [
+              33,
+              0
+            ],
+            [
+              0,
+              13
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": 1.0,
+          "kappa_ci": [
+            1.0,
+            1.0
+          ],
+          "defined_boot_kappa": 4000
+        },
+        "qwen2 vs glm-flash": {
+          "n": 36,
+          "lectures": 12,
+          "labels": [
+            "No",
+            "Yes"
+          ],
+          "confusion": [
+            [
+              24,
+              2
+            ],
+            [
+              3,
+              7
+            ]
+          ],
+          "exact": 0.8611111111111112,
+          "exact_ci": [
+            0.7352941176470589,
+            0.9714285714285714
+          ],
+          "kappa": 0.6428571428571429,
+          "kappa_ci": [
+            0.3583450422409966,
+            0.9145898986457712
+          ],
+          "defined_boot_kappa": 4000
+        },
+        "qwen3 vs glm-flash": {
+          "n": 36,
+          "lectures": 12,
+          "labels": [
+            "No",
+            "Yes"
+          ],
+          "confusion": [
+            [
+              24,
+              2
+            ],
+            [
+              3,
+              7
+            ]
+          ],
+          "exact": 0.8611111111111112,
+          "exact_ci": [
+            0.7352941176470589,
+            0.9714285714285714
+          ],
+          "kappa": 0.6428571428571429,
+          "kappa_ci": [
+            0.3583450422409966,
+            0.9145898986457712
+          ],
+          "defined_boot_kappa": 4000
+        }
+      },
+      "qwen_unanimity": {
+        "n": 46,
+        "lectures": 12,
+        "estimate": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ]
+      },
+      "majority_changes_first": 0,
+      "majority_glm_all48_agreement_bounds": [
+        0.6458333333333334,
+        0.8958333333333334
+      ],
+      "majority_vs_glm": {
+        "n": 36,
+        "lectures": 12,
+        "labels": [
+          "Yes",
+          "No"
+        ],
+        "confusion": [
+          [
+            7,
+            3
+          ],
+          [
+            2,
+            24
+          ]
+        ],
+        "exact": 0.8611111111111112,
+        "exact_ci": [
+          0.7352941176470589,
+          0.9714285714285714
+        ],
+        "kappa": 0.6428571428571429,
+        "kappa_ci": [
+          0.3583450422409966,
+          0.9145898986457712
+        ],
+        "defined_boot_kappa": 4000
+      },
+      "majority_minus_first_glm_agreement": {
+        "n": 36,
+        "lectures": 12,
+        "estimate": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "bloom": {
+      "pairwise": {
+        "qwen1 vs qwen2": {
+          "n": 46,
+          "lectures": 12,
+          "labels": [
+            "analyze",
+            "apply",
+            "create",
+            "evaluate",
+            "remember",
+            "understand"
+          ],
+          "confusion": [
+            [
+              7,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              12,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              21
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": 1.0,
+          "kappa_ci": [
+            1.0,
+            1.0
+          ],
+          "defined_boot_kappa": 4000
+        },
+        "qwen1 vs qwen3": {
+          "n": 46,
+          "lectures": 12,
+          "labels": [
+            "analyze",
+            "apply",
+            "create",
+            "evaluate",
+            "remember",
+            "understand"
+          ],
+          "confusion": [
+            [
+              7,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              12,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              21
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": 1.0,
+          "kappa_ci": [
+            1.0,
+            1.0
+          ],
+          "defined_boot_kappa": 4000
+        },
+        "qwen1 vs glm-flash": {
+          "n": 36,
+          "lectures": 12,
+          "labels": [
+            "analyze",
+            "apply",
+            "create",
+            "evaluate",
+            "remember",
+            "understand"
+          ],
+          "confusion": [
+            [
+              4,
+              0,
+              0,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              10,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              0,
+              4,
+              10
+            ]
+          ],
+          "exact": 0.75,
+          "exact_ci": [
+            0.631578947368421,
+            0.875
+          ],
+          "kappa": 0.6497297297297298,
+          "kappa_ci": [
+            0.49019330111648063,
+            0.8165137614678898
+          ],
+          "defined_boot_kappa": 4000
+        },
+        "qwen2 vs qwen3": {
+          "n": 46,
+          "lectures": 12,
+          "labels": [
+            "analyze",
+            "apply",
+            "create",
+            "evaluate",
+            "remember",
+            "understand"
+          ],
+          "confusion": [
+            [
+              7,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              12,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              21
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": 1.0,
+          "kappa_ci": [
+            1.0,
+            1.0
+          ],
+          "defined_boot_kappa": 4000
+        },
+        "qwen2 vs glm-flash": {
+          "n": 36,
+          "lectures": 12,
+          "labels": [
+            "analyze",
+            "apply",
+            "create",
+            "evaluate",
+            "remember",
+            "understand"
+          ],
+          "confusion": [
+            [
+              4,
+              0,
+              0,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              10,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              0,
+              4,
+              10
+            ]
+          ],
+          "exact": 0.75,
+          "exact_ci": [
+            0.631578947368421,
+            0.875
+          ],
+          "kappa": 0.6497297297297298,
+          "kappa_ci": [
+            0.49019330111648063,
+            0.8165137614678898
+          ],
+          "defined_boot_kappa": 4000
+        },
+        "qwen3 vs glm-flash": {
+          "n": 36,
+          "lectures": 12,
+          "labels": [
+            "analyze",
+            "apply",
+            "create",
+            "evaluate",
+            "remember",
+            "understand"
+          ],
+          "confusion": [
+            [
+              4,
+              0,
+              0,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              10,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              0,
+              4,
+              10
+            ]
+          ],
+          "exact": 0.75,
+          "exact_ci": [
+            0.631578947368421,
+            0.875
+          ],
+          "kappa": 0.6497297297297298,
+          "kappa_ci": [
+            0.49019330111648063,
+            0.8165137614678898
+          ],
+          "defined_boot_kappa": 4000
+        }
+      },
+      "qwen_unanimity": {
+        "n": 46,
+        "lectures": 12,
+        "estimate": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "diagnostic_score": {
+      "pairwise": {
+        "qwen1 vs qwen2": {
+          "n": 46,
+          "lectures": 12,
+          "labels": [
+            -2,
+            2
+          ],
+          "confusion": [
+            [
+              12,
+              0
+            ],
+            [
+              0,
+              34
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": 1.0,
+          "kappa_ci": [
+            1.0,
+            1.0
+          ],
+          "defined_boot_kappa": 4000
+        },
+        "qwen1 vs qwen3": {
+          "n": 46,
+          "lectures": 12,
+          "labels": [
+            -2,
+            2
+          ],
+          "confusion": [
+            [
+              11,
+              1
+            ],
+            [
+              0,
+              34
+            ]
+          ],
+          "exact": 0.9782608695652174,
+          "exact_ci": [
+            0.9347826086956522,
+            1.0
+          ],
+          "kappa": 0.9420654911838792,
+          "kappa_ci": [
+            0.828258221680877,
+            1.0
+          ],
+          "defined_boot_kappa": 4000
+        },
+        "qwen1 vs glm-flash": {
+          "n": 36,
+          "lectures": 12,
+          "labels": [
+            -2,
+            2
+          ],
+          "confusion": [
+            [
+              10,
+              1
+            ],
+            [
+              9,
+              16
+            ]
+          ],
+          "exact": 0.7222222222222222,
+          "exact_ci": [
+            0.5833333333333334,
+            0.8611111111111112
+          ],
+          "kappa": 0.4561933534743203,
+          "kappa_ci": [
+            0.21320827473574386,
+            0.7001620745542951
+          ],
+          "defined_boot_kappa": 4000
+        },
+        "qwen2 vs qwen3": {
+          "n": 46,
+          "lectures": 12,
+          "labels": [
+            -2,
+            2
+          ],
+          "confusion": [
+            [
+              11,
+              1
+            ],
+            [
+              0,
+              34
+            ]
+          ],
+          "exact": 0.9782608695652174,
+          "exact_ci": [
+            0.9347826086956522,
+            1.0
+          ],
+          "kappa": 0.9420654911838792,
+          "kappa_ci": [
+            0.828258221680877,
+            1.0
+          ],
+          "defined_boot_kappa": 4000
+        },
+        "qwen2 vs glm-flash": {
+          "n": 36,
+          "lectures": 12,
+          "labels": [
+            -2,
+            2
+          ],
+          "confusion": [
+            [
+              10,
+              1
+            ],
+            [
+              9,
+              16
+            ]
+          ],
+          "exact": 0.7222222222222222,
+          "exact_ci": [
+            0.5833333333333334,
+            0.8611111111111112
+          ],
+          "kappa": 0.4561933534743203,
+          "kappa_ci": [
+            0.21320827473574386,
+            0.7001620745542951
+          ],
+          "defined_boot_kappa": 4000
+        },
+        "qwen3 vs glm-flash": {
+          "n": 36,
+          "lectures": 12,
+          "labels": [
+            -2,
+            2
+          ],
+          "confusion": [
+            [
+              9,
+              1
+            ],
+            [
+              10,
+              16
+            ]
+          ],
+          "exact": 0.6944444444444444,
+          "exact_ci": [
+            0.5714285714285714,
+            0.8214285714285714
+          ],
+          "kappa": 0.4036144578313252,
+          "kappa_ci": [
+            0.1962784787942516,
+            0.6181923890063425
+          ],
+          "defined_boot_kappa": 4000
+        }
+      },
+      "qwen_unanimity": {
+        "n": 46,
+        "lectures": 12,
+        "estimate": 0.9782608695652174,
+        "ci": [
+          0.9347826086956522,
+          1.0
+        ]
+      }
+    },
+    "answerability_score": {
+      "pairwise": {
+        "qwen1 vs qwen2": {
+          "n": 46,
+          "lectures": 12,
+          "labels": [
+            -2,
+            2
+          ],
+          "confusion": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              45
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": 1.0,
+          "kappa_ci": [
+            1.0,
+            1.0
+          ],
+          "defined_boot_kappa": 2601
+        },
+        "qwen1 vs qwen3": {
+          "n": 46,
+          "lectures": 12,
+          "labels": [
+            -2,
+            2
+          ],
+          "confusion": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              45
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": 1.0,
+          "kappa_ci": [
+            1.0,
+            1.0
+          ],
+          "defined_boot_kappa": 2601
+        },
+        "qwen1 vs glm-flash": {
+          "n": 36,
+          "lectures": 12,
+          "labels": [
+            2
+          ],
+          "confusion": [
+            [
+              36
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": null,
+          "kappa_ci": null,
+          "defined_boot_kappa": 0
+        },
+        "qwen2 vs qwen3": {
+          "n": 46,
+          "lectures": 12,
+          "labels": [
+            -2,
+            2
+          ],
+          "confusion": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              45
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": 1.0,
+          "kappa_ci": [
+            1.0,
+            1.0
+          ],
+          "defined_boot_kappa": 2601
+        },
+        "qwen2 vs glm-flash": {
+          "n": 36,
+          "lectures": 12,
+          "labels": [
+            2
+          ],
+          "confusion": [
+            [
+              36
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": null,
+          "kappa_ci": null,
+          "defined_boot_kappa": 0
+        },
+        "qwen3 vs glm-flash": {
+          "n": 36,
+          "lectures": 12,
+          "labels": [
+            2
+          ],
+          "confusion": [
+            [
+              36
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": null,
+          "kappa_ci": null,
+          "defined_boot_kappa": 0
+        }
+      },
+      "qwen_unanimity": {
+        "n": 46,
+        "lectures": 12,
+        "estimate": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "correctness_score": {
+      "pairwise": {
+        "qwen1 vs qwen2": {
+          "n": 46,
+          "lectures": 12,
+          "labels": [
+            2
+          ],
+          "confusion": [
+            [
+              46
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": null,
+          "kappa_ci": null,
+          "defined_boot_kappa": 0
+        },
+        "qwen1 vs qwen3": {
+          "n": 46,
+          "lectures": 12,
+          "labels": [
+            2
+          ],
+          "confusion": [
+            [
+              46
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": null,
+          "kappa_ci": null,
+          "defined_boot_kappa": 0
+        },
+        "qwen1 vs glm-flash": {
+          "n": 36,
+          "lectures": 12,
+          "labels": [
+            2
+          ],
+          "confusion": [
+            [
+              36
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": null,
+          "kappa_ci": null,
+          "defined_boot_kappa": 0
+        },
+        "qwen2 vs qwen3": {
+          "n": 46,
+          "lectures": 12,
+          "labels": [
+            2
+          ],
+          "confusion": [
+            [
+              46
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": null,
+          "kappa_ci": null,
+          "defined_boot_kappa": 0
+        },
+        "qwen2 vs glm-flash": {
+          "n": 36,
+          "lectures": 12,
+          "labels": [
+            2
+          ],
+          "confusion": [
+            [
+              36
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": null,
+          "kappa_ci": null,
+          "defined_boot_kappa": 0
+        },
+        "qwen3 vs glm-flash": {
+          "n": 36,
+          "lectures": 12,
+          "labels": [
+            2
+          ],
+          "confusion": [
+            [
+              36
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": null,
+          "kappa_ci": null,
+          "defined_boot_kappa": 0
+        }
+      },
+      "qwen_unanimity": {
+        "n": 46,
+        "lectures": 12,
+        "estimate": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "clarity_score": {
+      "pairwise": {
+        "qwen1 vs qwen2": {
+          "n": 46,
+          "lectures": 12,
+          "labels": [
+            1,
+            2
+          ],
+          "confusion": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              45
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": 1.0,
+          "kappa_ci": [
+            1.0,
+            1.0
+          ],
+          "defined_boot_kappa": 2601
+        },
+        "qwen1 vs qwen3": {
+          "n": 46,
+          "lectures": 12,
+          "labels": [
+            1,
+            2
+          ],
+          "confusion": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              45
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": 1.0,
+          "kappa_ci": [
+            1.0,
+            1.0
+          ],
+          "defined_boot_kappa": 2601
+        },
+        "qwen1 vs glm-flash": {
+          "n": 36,
+          "lectures": 12,
+          "labels": [
+            2
+          ],
+          "confusion": [
+            [
+              36
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": null,
+          "kappa_ci": null,
+          "defined_boot_kappa": 0
+        },
+        "qwen2 vs qwen3": {
+          "n": 46,
+          "lectures": 12,
+          "labels": [
+            1,
+            2
+          ],
+          "confusion": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              45
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": 1.0,
+          "kappa_ci": [
+            1.0,
+            1.0
+          ],
+          "defined_boot_kappa": 2601
+        },
+        "qwen2 vs glm-flash": {
+          "n": 36,
+          "lectures": 12,
+          "labels": [
+            2
+          ],
+          "confusion": [
+            [
+              36
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": null,
+          "kappa_ci": null,
+          "defined_boot_kappa": 0
+        },
+        "qwen3 vs glm-flash": {
+          "n": 36,
+          "lectures": 12,
+          "labels": [
+            2
+          ],
+          "confusion": [
+            [
+              36
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": null,
+          "kappa_ci": null,
+          "defined_boot_kappa": 0
+        }
+      },
+      "qwen_unanimity": {
+        "n": 46,
+        "lectures": 12,
+        "estimate": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "contradiction": {
+      "pairwise": {
+        "qwen1 vs qwen2": {
+          "n": 46,
+          "lectures": 12,
+          "labels": [
+            false
+          ],
+          "confusion": [
+            [
+              46
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": null,
+          "kappa_ci": null,
+          "defined_boot_kappa": 0
+        },
+        "qwen1 vs qwen3": {
+          "n": 46,
+          "lectures": 12,
+          "labels": [
+            false
+          ],
+          "confusion": [
+            [
+              46
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": null,
+          "kappa_ci": null,
+          "defined_boot_kappa": 0
+        },
+        "qwen1 vs glm-flash": {
+          "n": 36,
+          "lectures": 12,
+          "labels": [
+            false
+          ],
+          "confusion": [
+            [
+              36
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": null,
+          "kappa_ci": null,
+          "defined_boot_kappa": 0
+        },
+        "qwen2 vs qwen3": {
+          "n": 46,
+          "lectures": 12,
+          "labels": [
+            false
+          ],
+          "confusion": [
+            [
+              46
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": null,
+          "kappa_ci": null,
+          "defined_boot_kappa": 0
+        },
+        "qwen2 vs glm-flash": {
+          "n": 36,
+          "lectures": 12,
+          "labels": [
+            false
+          ],
+          "confusion": [
+            [
+              36
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": null,
+          "kappa_ci": null,
+          "defined_boot_kappa": 0
+        },
+        "qwen3 vs glm-flash": {
+          "n": 36,
+          "lectures": 12,
+          "labels": [
+            false
+          ],
+          "confusion": [
+            [
+              36
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": null,
+          "kappa_ci": null,
+          "defined_boot_kappa": 0
+        }
+      },
+      "qwen_unanimity": {
+        "n": 46,
+        "lectures": 12,
+        "estimate": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "support_before_quote_check": {
+      "pairwise": {
+        "qwen1 vs qwen2": {
+          "n": 46,
+          "lectures": 12,
+          "labels": [
+            "no",
+            "yes"
+          ],
+          "confusion": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              45
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": 1.0,
+          "kappa_ci": [
+            1.0,
+            1.0
+          ],
+          "defined_boot_kappa": 2601
+        },
+        "qwen1 vs qwen3": {
+          "n": 46,
+          "lectures": 12,
+          "labels": [
+            "no",
+            "yes"
+          ],
+          "confusion": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              45
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": 1.0,
+          "kappa_ci": [
+            1.0,
+            1.0
+          ],
+          "defined_boot_kappa": 2601
+        },
+        "qwen1 vs glm-flash": {
+          "n": 36,
+          "lectures": 12,
+          "labels": [
+            "yes"
+          ],
+          "confusion": [
+            [
+              36
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": null,
+          "kappa_ci": null,
+          "defined_boot_kappa": 0
+        },
+        "qwen2 vs qwen3": {
+          "n": 46,
+          "lectures": 12,
+          "labels": [
+            "no",
+            "yes"
+          ],
+          "confusion": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              45
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": 1.0,
+          "kappa_ci": [
+            1.0,
+            1.0
+          ],
+          "defined_boot_kappa": 2601
+        },
+        "qwen2 vs glm-flash": {
+          "n": 36,
+          "lectures": 12,
+          "labels": [
+            "yes"
+          ],
+          "confusion": [
+            [
+              36
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": null,
+          "kappa_ci": null,
+          "defined_boot_kappa": 0
+        },
+        "qwen3 vs glm-flash": {
+          "n": 36,
+          "lectures": 12,
+          "labels": [
+            "yes"
+          ],
+          "confusion": [
+            [
+              36
+            ]
+          ],
+          "exact": 1.0,
+          "exact_ci": [
+            1.0,
+            1.0
+          ],
+          "kappa": null,
+          "kappa_ci": null,
+          "defined_boot_kappa": 0
+        }
+      },
+      "qwen_unanimity": {
+        "n": 46,
+        "lectures": 12,
+        "estimate": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ]
+      }
+    }
+  }
+}

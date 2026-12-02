@@ -43,5 +43,5 @@ Replacing open responses with multiple choice produced the largest descriptive d
 \input{tables/ablation}
 
 \paragraph{Judge reliability.}
-In a pre-run check, Qwen detected 14 of 15 deliberately injected defects. A blinded sample for instructor review contains one question per system from each of 12 lectures, selected from generated questions without using their scores. Instructor agreement and usefulness in classroom assessment remain unmeasured here.
-% Insert verified judge reliability findings here. Add human agreement only after locked returns.
+We sampled one generated question per system from each of 12 lectures, without using scores. Two fresh Qwen passes repeated the original form, and a separate \texttt{glm-flash} judge scored the same 48 questions. The same two forms failed on each Qwen pass. GLM returned 37 valid forms and 11 truncations, leaving 36 items scored by all four passes. On the binary diagnostic criterion (all diagnostic checks passed), Qwen was unanimous on 45/46 items. Its majority agreed with GLM on 26/36 ($\kappa=0.456$), with Qwen positive on nine of ten disagreements. Repeatability within Qwen therefore gives limited evidence about agreement with another judge. Appendix~\ref{app:reliability} reports the other criteria. Instructor agreement remains unmeasured.
+% Insert human agreement only after independent instructor returns have been locked and verified.

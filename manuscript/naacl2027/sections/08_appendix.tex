@@ -9,3 +9,26 @@ Five distinct concept slots per lecture were selected with seed 1. All arms used
 
 \paragraph{Practice evidence.}
 Each task had three or four ordered rubric criteria. The labels and task-local misconception references were withheld from the service. Across 24 fresh sessions the service made 24 assessment, 12 first-hint, and six explanation requests. The browser illustration and two multi-turn probes were separate from these accuracy denominators. In one probe the learner supplied four scripted attempts that exercised the three hint stages. Such trajectories illustrate the service's release policy and cannot establish learning gains.
+
+\section{Judge Agreement}
+\label{app:reliability}
+Both judges received the same student-visible item and lecture context. The two gateway aliases were unversioned. Table~\ref{tab:judge-agreement} reports agreement conditional on valid forms. Across all 48 items, the missing-data bounds for diagnostic agreement were 54.2--79.2\%, assigning all 12 missing comparisons the worst or best outcome. The corresponding 95\% interval from 4,000 whole-lecture bootstrap draws on complete cases was 58.3--86.1\%.
+
+\begin{table}[ht]
+\centering\small
+\caption{Agreement on binary criteria. Qwen unanimity uses 46 complete triplets. Cross-judge agreement compares Qwen majority and GLM on 36 common items. Both assigned every common item the same positive answerability label, giving undefined $\kappa$.}
+\label{tab:judge-agreement}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Criterion & Unanimous & Cross-judge & $\kappa$ \\
+\midrule
+Verified support & 42/46 & 30/36 & $-0.049$ \\
+Answerability & 46/46 & 36/36 & --- \\
+Diagnosticity & 45/46 & 26/36 & 0.456 \\
+Apply+ & 46/46 & 31/36 & 0.643 \\
+\bottomrule\end{tabular}
+\end{table}
+
+Three-pass majority voting changed one support decision, reducing agreement with GLM from 31/36 to 30/36. It left agreement on the other three criteria unchanged. Neither this comparison nor the original pilot's detection of 14/15 synthetic defects measures agreement with instructors.
+
+\section{Exploratory First-Hint Revision}
+After inspecting the V1 errors, we changed the first-hint instruction to direct the learner to a location on the slide and leave the inference open. Before new inference, we froze eight synthetic attempts on eight additional questions from the same two lecture banks. Seven attempts unlocked a hint in both conditions. Given identical assessments, a single evaluator reviewing shuffled, version-masked hints found component disclosure in 7/7 V1 hints and 1/7 revised hints (six resolved, zero introduced, two-sided exact sign test $p=0.03125$). One revised hint misstated the evidence location. A separate multi-turn probe also revealed premature disclosure in two later hints. These exploratory results concern a research candidate. Section~\ref{sec:practice} describes the classroom default, V1.

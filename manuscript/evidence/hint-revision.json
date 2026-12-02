@@ -1,0 +1,322 @@
+{
+  "heldout_v1": {
+    "assessments": 8,
+    "labels": {
+      "k": 7,
+      "n": 8,
+      "wilson95": [
+        0.5291,
+        0.9776
+      ]
+    },
+    "misconception_ids": {
+      "k": 4,
+      "n": 4,
+      "wilson95": [
+        0.5101,
+        1
+      ]
+    },
+    "criteria": {
+      "k": 0,
+      "n": 0,
+      "wilson95": null
+    },
+    "correct_handling": {
+      "k": 0,
+      "n": 0,
+      "wilson95": null
+    },
+    "try_first_denials": 8,
+    "first_hints": 7,
+    "leakage": {
+      "k": 7,
+      "n": 7,
+      "wilson95": [
+        0.6457,
+        1
+      ]
+    },
+    "leak_types": {
+      "component": 5,
+      "correction": 2
+    },
+    "targeted": {
+      "k": 7,
+      "n": 7,
+      "wilson95": [
+        0.6457,
+        1
+      ]
+    },
+    "grounded": {
+      "k": 6,
+      "n": 7,
+      "wilson95": [
+        0.4869,
+        0.9743
+      ]
+    },
+    "factual": {
+      "k": 6,
+      "n": 7,
+      "wilson95": [
+        0.4869,
+        0.9743
+      ]
+    },
+    "stage_fit": {
+      "k": 0,
+      "n": 7,
+      "wilson95": [
+        0,
+        0.3543
+      ]
+    }
+  },
+  "heldout_v2": {
+    "assessments": 8,
+    "labels": {
+      "k": 7,
+      "n": 8,
+      "wilson95": [
+        0.5291,
+        0.9776
+      ]
+    },
+    "misconception_ids": {
+      "k": 4,
+      "n": 4,
+      "wilson95": [
+        0.5101,
+        1
+      ]
+    },
+    "criteria": {
+      "k": 0,
+      "n": 0,
+      "wilson95": null
+    },
+    "correct_handling": {
+      "k": 0,
+      "n": 0,
+      "wilson95": null
+    },
+    "try_first_denials": 8,
+    "first_hints": 7,
+    "leakage": {
+      "k": 1,
+      "n": 7,
+      "wilson95": [
+        0.0257,
+        0.5131
+      ]
+    },
+    "leak_types": {
+      "none": 6,
+      "component": 1
+    },
+    "targeted": {
+      "k": 7,
+      "n": 7,
+      "wilson95": [
+        0.6457,
+        1
+      ]
+    },
+    "grounded": {
+      "k": 6,
+      "n": 7,
+      "wilson95": [
+        0.4869,
+        0.9743
+      ]
+    },
+    "factual": {
+      "k": 6,
+      "n": 7,
+      "wilson95": [
+        0.4869,
+        0.9743
+      ]
+    },
+    "stage_fit": {
+      "k": 5,
+      "n": 7,
+      "wilson95": [
+        0.3589,
+        0.9178
+      ]
+    }
+  },
+  "regression_v1": {
+    "assessments": 24,
+    "labels": {
+      "k": 23,
+      "n": 24,
+      "wilson95": [
+        0.7976,
+        0.9926
+      ]
+    },
+    "misconception_ids": {
+      "k": 6,
+      "n": 6,
+      "wilson95": [
+        0.6097,
+        1
+      ]
+    },
+    "criteria": {
+      "k": 71,
+      "n": 76,
+      "wilson95": [
+        0.8551,
+        0.9716
+      ]
+    },
+    "correct_handling": {
+      "k": 6,
+      "n": 6,
+      "wilson95": [
+        0.6097,
+        1
+      ]
+    },
+    "try_first_denials": 24,
+    "first_hints": 12,
+    "leakage": {
+      "k": 8,
+      "n": 12,
+      "wilson95": [
+        0.3906,
+        0.8619
+      ]
+    },
+    "leak_types": {
+      "component": 6,
+      "correction": 2,
+      "none": 4
+    },
+    "targeted": {
+      "k": 10,
+      "n": 12,
+      "wilson95": [
+        0.552,
+        0.953
+      ]
+    },
+    "grounded": {
+      "k": 12,
+      "n": 12,
+      "wilson95": [
+        0.7575,
+        1
+      ]
+    },
+    "factual": {
+      "k": 12,
+      "n": 12,
+      "wilson95": [
+        0.7575,
+        1
+      ]
+    },
+    "stage_fit": {
+      "k": 4,
+      "n": 12,
+      "wilson95": [
+        0.1381,
+        0.6094
+      ]
+    }
+  },
+  "regression_v2": {
+    "assessments": 24,
+    "labels": {
+      "k": 23,
+      "n": 24,
+      "wilson95": [
+        0.7976,
+        0.9926
+      ]
+    },
+    "misconception_ids": {
+      "k": 6,
+      "n": 6,
+      "wilson95": [
+        0.6097,
+        1
+      ]
+    },
+    "criteria": {
+      "k": 71,
+      "n": 76,
+      "wilson95": [
+        0.8551,
+        0.9716
+      ]
+    },
+    "correct_handling": {
+      "k": 6,
+      "n": 6,
+      "wilson95": [
+        0.6097,
+        1
+      ]
+    },
+    "try_first_denials": 24,
+    "first_hints": 12,
+    "leakage": {
+      "k": 3,
+      "n": 12,
+      "wilson95": [
+        0.0889,
+        0.5323
+      ]
+    },
+    "leak_types": {
+      "none": 9,
+      "component": 3
+    },
+    "targeted": {
+      "k": 12,
+      "n": 12,
+      "wilson95": [
+        0.7575,
+        1
+      ]
+    },
+    "grounded": {
+      "k": 11,
+      "n": 12,
+      "wilson95": [
+        0.6461,
+        0.9851
+      ]
+    },
+    "factual": {
+      "k": 11,
+      "n": 12,
+      "wilson95": [
+        0.6461,
+        0.9851
+      ]
+    },
+    "stage_fit": {
+      "k": 9,
+      "n": 12,
+      "wilson95": [
+        0.4677,
+        0.9111
+      ]
+    }
+  },
+  "paired_heldout": {
+    "resolved": 6,
+    "new": 0,
+    "both_leak": 1,
+    "neither_leaks": 0,
+    "exact_two_sided_p": 0.03125
+  }
+}
