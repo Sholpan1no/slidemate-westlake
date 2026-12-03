@@ -66,11 +66,13 @@ fs.mkdirSync(output, {recursive:true});
       const student = await context.newPage();
       student.on('pageerror', e => errors.push(e.message));
       const requests = [];
+      await student.route('**/api/university/status', route => route.fulfill({json:{required:false,configured:true,connected:false,model:'mock',images:true}}));
       await student.route('**/api/chat', async route => {
         requests.push(route.request().postDataJSON());
         await route.fulfill({contentType:'application/x-ndjson',body:'{"type":"delta","text":"Mock answer"}\n{"type":"done"}\n'});
       });
       await student.goto(base+studentHref);
+      await student.waitForFunction(() => document.querySelector('#agentModelLabel')?.textContent === 'mock');
       await student.waitForFunction(() => !!PPTClassroom.headers()['X-Classroom-Token']);
       await student.locator('#agentLauncher').click();
       assert(!(await student.locator('#improvementConsent').isChecked()));

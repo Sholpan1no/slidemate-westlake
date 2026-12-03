@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_RUN = ROOT / 'artifacts/beijing_normal_uni_104_slidemate_recovery_02'
 PRIOR = ROOT / 'artifacts/beijing_normal_uni_104_slidemate_04/beijing_normal_uni'
-CRITERIA = 'docs/protocol/table1-run-readiness.md; /Users/sholpanamankeldy/Documents/overleaf-target-6ad1f29/tables/results.tex caption'
+CRITERIA = 'docs/protocol/table1-run-readiness.md; manuscript tables/results.tex caption'
 
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()

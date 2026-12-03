@@ -34,7 +34,9 @@ class WorkspaceBootstrapTests(unittest.TestCase):
                         self.assertFalse(json.load(response)['configured'])
                     with urlopen(base + '/api/university/status') as response:
                         state = json.load(response)
-                        self.assertTrue(state['required'])
+                        self.assertFalse(state['required'])
+                        self.assertFalse(state['configured'])
+                        self.assertEqual(state['models'], [])
                         self.assertFalse(state['connected'])
                     access = private / 'demo-access.json'
                     self.assertEqual(access.stat().st_mode & 0o777, 0o600)
