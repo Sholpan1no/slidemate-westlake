@@ -1,15 +1,16 @@
-import { useEffect, useReducer, useState } from 'preact/hooks';
+import { useEffect, useReducer, useRef, useState } from 'preact/hooks';
+import { Source } from './Source.jsx';
 import { t } from '../lib/i18n.js';
-import { canAttempt, canExplain, canHint, condition, describeCondition, initialState, reduce, showsFeedback, stateLabel } from './state.js';
+import { canAttempt, canExplain, canHint, condition, describeCondition, initialState, MAX_ATTEMPTS, reduce, showsFeedback, stateLabel } from './state.js';
 
 function Error({ message }) {
   return message ? <p class="sm-error" role="alert">{message}</p> : null;
 }
 
 function Catalogue({ catalogue, onStart, lang }) {
-  if (!catalogue) return <p class="sm-muted">{t('Loading…', '加载中…', lang)}</p>;
+  if (!catalogue) return null;
   if (!catalogue.concepts?.length) {
-    return <p class="sm-muted">{t('No reviewed questions for this lecture yet.', '这份讲义还没有已审核的练习题。', lang)}</p>;
+    return <p class="sm-muted">{t('No published questions yet. Your instructor must review and publish this lecture’s questions before you can practice.', '这份讲义还没有已审核的练习题。', lang)}</p>;
   }
   return (
     <div class="sm-catalogue">
@@ -31,64 +32,98 @@ function Catalogue({ catalogue, onStart, lang }) {
   );
 }
 
+const criterionLabels = {
+  met: 'Met', correct: 'Met', partial: 'Partly', missing: 'Missing',
+  uncertain: 'Uncertain', incorrect: 'Needs revision',
+};
+const hintStages = ['Evidence', 'Reasoning cue', 'Partial step'];
+
+function Criterion({ item }) {
+  const row = <>
+    <span>{item.label}</span>
+    <strong class="sm-criterion-status">{criterionLabels[item.status] || item.status}</strong>
+  </>;
+  if (!item.quote) return <div class="sm-criterion" data-status={item.status}><div class="sm-criterion-row">{row}</div></div>;
+  return <details class="sm-criterion" data-status={item.status}>
+    <summary class="sm-criterion-row" title="Show quotation from your answer">{row}</summary>
+    <blockquote aria-label="Quotation from your answer">“{item.quote}”</blockquote>
+  </details>;
+}
+
 function Feedback({ session, lang }) {
-  if (!session.attempts) return null;
+  const items = session.state === 'nonattempt' ? [] : session.feedback || [];
+  const staged = session.hintsTotal === hintStages.length;
   return (
-    <section class="sm-feedback" aria-live="polite">
-      <p class="sm-state" data-state={session.state}>
-        {stateLabel(session.state, lang)} · {t('attempts', '尝试', lang)} {session.attempts}
-      </p>
-      {session.feedback.map((item, index) => (
-        <div class="sm-criterion" key={index} data-status={item.status}>
-          <span class="sm-criterion-label">{item.label}</span>
-          <span class="sm-criterion-status">{stateLabel(item.status, lang)}</span>
-          {item.quote ? <blockquote>{item.quote}</blockquote> : null}
-        </div>
-      ))}
+    <section class="sm-card sm-feedback" aria-live="polite" aria-labelledby="practiceFeedback">
+      <h3 class="sm-kicker" id="practiceFeedback">Criterion feedback</h3>
+      {session.attempts > 0 && <p class={items.length ? 'sm-sr-only' : 'sm-caption'}>
+        {stateLabel(session.state, lang)} · Attempt {session.attempts}
+      </p>}
+      {!session.attempts && <p class="sm-caption">Check your answer to see how it meets each criterion.</p>}
+      {items.map((item, i) => <Criterion key={session.attempts + '-' + i} item={item} />)}
+      {session.hints?.length > 0 && <div class="sm-hints">
+        {session.hints.map((hint, i) => <p key={i}>
+          <strong title={staged ? hintStages[i] : undefined}>{session.hints.length > 1 ? 'Hint ' + (i + 1) : 'Hint'}:</strong> {hint}
+        </p>)}
+      </div>}
     </section>
   );
 }
 
-function Session({ session, cond, busy, lang, onAttempt, onHint, onExplain, onBack, onNavigate }) {
+function Session({ session, cond, busy, lang, route, onAttempt, onHint, onExplain, onOpenSlide }) {
   const [answer, setAnswer] = useState('');
+  const [lastAnswer, setLastAnswer] = useState('');
+  const input = useRef(null);
+  const normalize = value => value.trim().toLowerCase().replace(/\s+/g, ' ');
+  const ready = canAttempt(session, answer) && normalize(answer) !== normalize(lastAnswer);
   const feedback = showsFeedback(cond);
+  const hintAvailable = canHint(session, cond);
+  const explainAvailable = canExplain(session);
+  const hintHelp = !session.attempts ? 'Check your reasoning first to unlock a hint.' :
+    'Revise your reasoning and check your answer before requesting another hint.';
+  useEffect(() => {
+    if (session.hintCount) input.current?.focus({ preventScroll: true });
+  }, [session.hintCount]);
+  const submit = async event => {
+    event.preventDefault();
+    if (!busy && ready && await onAttempt(answer)) setLastAnswer(answer);
+  };
   return (
-    <div class="sm-session">
-      <button type="button" class="sm-link" onClick={onBack}>← {t('All questions', '全部题目', lang)}</button>
-      <p class="sm-muted">
-        {session.title} · <button type="button" class="sm-link" onClick={() => onNavigate(session.page)}>{t('go to slide', '跳到第', lang)} {session.page}{t('', ' 页', lang)}</button>
-      </p>
-      <p class="sm-question">{session.question}</p>
-      {session.stimulus ? <blockquote>{session.stimulus}</blockquote> : null}
-      {session.message ? <p role="status">{session.message}</p> : null}
-      {session.exposed ? (
-        <section class="sm-explanation">
-          <h4>{t('Worked answer', '参考解答', lang)}</h4>
-          <p>{session.answer}</p>
+    <div class="sm-session" aria-busy={busy}>
+      <Source session={session} route={route} onOpenSlide={onOpenSlide} />
+      <div class="sm-response">
+        <section class="sm-card sm-question-card" aria-labelledby="practiceQuestion">
+          <h3 class="sm-question" id="practiceQuestion">{session.question}</h3>
+          {session.stimulus && <blockquote class="sm-stimulus">{session.stimulus}</blockquote>}
+          <form class="sm-attempt" onSubmit={submit}>
+            <label class="sm-sr-only" for="practiceReasoning">{session.attempts ? 'Revise your reasoning' : 'Your reasoning'}</label>
+            <textarea id="practiceReasoning" ref={input} maxLength={4000} rows={4} value={answer} disabled={busy}
+              onInput={event => setAnswer(event.currentTarget.value)}
+              placeholder="Explain your reasoning in your own words (at least 10 characters)." />
+            <div class="sm-actions">
+              <button type="submit" class="sm-primary" disabled={busy || !ready}>Check answer</button>
+              {feedback && <button type="button" disabled={busy || !hintAvailable} onClick={onHint}
+                title={hintAvailable ? 'Request a hint for this answer' : hintHelp}>Get a hint</button>}
+              {explainAvailable && <button type="button" disabled={busy} onClick={onExplain}>Show explanation</button>}
+            </div>
+          </form>
+          {session.message && <p class="sm-caption" role="status">{session.message}</p>}
+          {session.attempts >= MAX_ATTEMPTS && <p class="sm-caption" role="status">Attempt limit reached. Return to all questions to start again.</p>}
         </section>
-      ) : null}
-      {feedback ? <Feedback session={session} lang={lang} /> : null}
-      {session.hints?.length ? (
-        <section class="sm-hints">
-          {session.hints.map((hint, index) => <p key={index}><strong>{t('Hint', '提示', lang)} {index + 1}.</strong> {hint}</p>)}
-        </section>
-      ) : null}
-      <form class="sm-attempt" onSubmit={(event) => { event.preventDefault(); if (canAttempt(session, answer)) onAttempt(answer); }}>
-        <textarea rows={4} value={answer} disabled={busy} aria-label={t('Your reasoning', '你的推理', lang)} onInput={(event) => setAnswer(event.currentTarget.value)}
-                  placeholder={t('Explain your reasoning in your own words (at least 10 characters).', '用自己的话写出你的推理（至少 10 个字符）。', lang)} />
-        <div class="sm-actions">
-          <button type="submit" class="sm-primary" disabled={busy || !canAttempt(session, answer)}>{t('Submit attempt', '提交作答', lang)}</button>
-          <button type="button" disabled={busy || !canHint(session, cond)} onClick={onHint}>{t('Hint', '提示', lang)}</button>
-          <button type="button" disabled={busy || !canExplain(session)} onClick={onExplain}>{t('Show explanation', '查看讲解', lang)}</button>
-        </div>
-      </form>
+        {feedback && <Feedback session={session} lang={lang} />}
+        {session.exposed && <section class="sm-card sm-explanation">
+          <h3 class="sm-kicker">Worked answer</h3><p>{session.answer}</p>
+        </section>}
+      </div>
     </div>
   );
 }
 
-export function Panel({ client, lang, navigate, onClose }) {
+export function Panel({ client, lang, lecture, route, navigate, onClose }) {
   const [state, dispatch] = useReducer(reduce, undefined, initialState);
-  const run = async (action) => {
+  const heading = useRef(null);
+  const location = [...new Set([lecture.course, lecture.title].filter(Boolean).map(name => name.replaceAll('_', ' ')))].join(' · ');
+  const run = async action => {
     dispatch({ type: 'busy' });
     try {
       return await action();
@@ -101,30 +136,51 @@ export function Panel({ client, lang, navigate, onClose }) {
   useEffect(() => { load(); }, []);
   const cond = condition(state.catalogue);
   const session = state.session;
-  const update = (promise) => run(async () => dispatch({ type: 'session', session: await promise }));
+  useEffect(() => {
+    heading.current?.closest('dialog')?.scrollTo(0, 0);
+    heading.current?.focus({ preventScroll: true });
+  }, [session?.session]);
+  const update = (promise, showSource = false) => run(async () => {
+    const next = await promise;
+    if (showSource) navigate(next.page);
+    dispatch({ type: 'session', session: next });
+    return next;
+  });
+  const back = () => {
+    client.forget(session.session).catch(() => {});
+    dispatch({ type: 'closed' });
+  };
+  const tasks = state.catalogue?.concepts?.flatMap(c => c.tasks) || [];
+  const position = session ? tasks.findIndex(task => task.id === session.task) + 1 : 0;
   return (
     <div class="sm-practice" data-condition={cond}>
       <header class="sm-header">
-        <h2>{t('Practice', '练习', lang)}</h2>
-        <button type="button" class="sm-close" aria-label={t('Close', '关闭', lang)} onClick={onClose}>×</button>
+        <div>
+          <div class="sm-context">
+            {session && <><button type="button" class="sm-text-button" disabled={state.busy} onClick={back}>← All questions</button><span>·</span></>}
+            <button type="button" class="sm-text-button" onClick={onClose} title="Return to lecture">{location || 'Return to lecture'}</button>
+          </div>
+          <h2 id="practiceTitle" ref={heading} tabIndex={-1}>{session ? 'Guided practice: ' + session.title : 'Published questions'}</h2>
+        </div>
+        {session && position > 0 ? <span class="sm-counter">Question {position} of {tasks.length}</span> :
+          <button type="button" class="sm-close" onClick={onClose}>Return to lecture</button>}
       </header>
-      <p class="sm-condition">{describeCondition(cond, lang)}</p>
-      <p class="sm-muted">{t('Your answers are sent to the configured AI provider. Private practice expires after 30 minutes and is not stored in the course database.', '你的作答会发送给已配置的 AI 服务商。私人练习30分钟后失效，不保存到课程数据库。', lang)}</p>
-      {state.catalogue?.study?.enabled && state.catalogue.study.information ? (
-        <p class="sm-muted"><a href={state.catalogue.study.information} target="_blank" rel="noopener">{t('About this study', '关于本研究', lang)}</a></p>
-      ) : null}
       <Error message={state.error} />
-      {state.view === 'session' && session ? (
-        <Session key={session.session} session={session} cond={cond} busy={state.busy} lang={lang}
-                 onAttempt={(answer) => update(client.attempt(session.session, answer))}
-                 onHint={() => update(client.hint(session.session))}
-                 onExplain={() => update(client.explain(session.session))}
-                 onBack={() => { client.forget(session.session).catch(() => {}); dispatch({ type: 'closed' }); }}
-                 onNavigate={navigate} />
-      ) : (
-        <Catalogue catalogue={state.catalogue} lang={lang} onStart={(concept, task) => { if (!state.busy) update(client.start(concept, task)); }} />
-      )}
-      {state.busy ? <p class="sm-muted sm-busy">{t('Working…', '处理中…', lang)}</p> : null}
+      {session ? <Session key={session.session} session={session} cond={cond} busy={state.busy} lang={lang} route={route}
+        onAttempt={answer => update(client.attempt(session.session, answer))}
+        onHint={() => update(client.hint(session.session))}
+        onExplain={() => update(client.explain(session.session))}
+        onOpenSlide={page => { navigate(page); onClose(); }} /> :
+        <>
+          <div class="sm-catalogue-intro">
+            <p class="sm-condition">{describeCondition(cond, lang)}</p>
+            <p class="sm-caption">Your answers are sent to the configured AI provider. Private practice expires after 30 minutes and is not stored in the course database.</p>
+            {state.catalogue?.study?.enabled && state.catalogue.study.information && <a href={state.catalogue.study.information} target="_blank" rel="noopener">About this study</a>}
+          </div>
+          {state.error && !state.catalogue && <button class="sm-task" onClick={load} disabled={state.busy}>Reload questions</button>}
+          <Catalogue catalogue={state.catalogue} lang={lang} onStart={(concept, task) => { if (!state.busy) update(client.start(concept, task), true); }} />
+        </>}
+      {state.busy && <p class="sm-busy" role="status">Working…</p>}
     </div>
   );
 }

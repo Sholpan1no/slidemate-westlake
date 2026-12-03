@@ -56,7 +56,7 @@ export function showsFeedback(cond) {
 
 export function describeCondition(cond, lang = 'en') {
   const en = {
-    full: 'Try first: hints and the explanation unlock after your attempt.',
+    full: 'Try first. Choose an instructor-reviewed question, answer in your own words, then use criterion feedback and staged hints to revise.',
     no_try_first: 'The explanation is shown first; feedback and hints follow your attempts.',
     no_feedback: 'Try first; each attempt is answered with the reference answer.',
     answer_first: 'The reference answer is shown first.',
@@ -71,7 +71,7 @@ export function describeCondition(cond, lang = 'en') {
 }
 
 export function stateLabel(state, lang = 'en') {
-  const en = { understood: 'criteria met on this attempt', partial: 'partially demonstrated', misunderstood: 'possible misconception', misconception: 'possible misconception', uncertain: 'more evidence needed', nonattempt: 'own reasoning needed', unassessed: 'not assessed yet',
+  const en = { needs_revision: 'reasoning needs revision', understood: 'criteria met on this attempt', partial: 'partially demonstrated', misunderstood: 'possible misconception', misconception: 'possible misconception', uncertain: 'more evidence needed', nonattempt: 'own reasoning needed', unassessed: 'not assessed yet',
                correct: 'met', met: 'met', missing: 'missing', incorrect: 'needs revision' };
   const zh = { understood: '本次达到标准', partial: '部分体现', misunderstood: '可能存在误解', misconception: '可能存在误解', uncertain: '需要更多依据', nonattempt: '请写出自己的推理', unassessed: '尚未评估',
                correct: '满足', met: '满足', missing: '缺失', incorrect: '需要修正' };

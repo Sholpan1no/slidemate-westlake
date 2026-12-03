@@ -110,3 +110,6 @@ body.keyboard-input .course-card:hover,body.keyboard-input .course-card:hover .c
 
 /* Restored workspace destinations retain full touch targets on narrow screens. */
 @media(max-width:700px){.courses-page .catalog-sidebar nav{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));margin:0}.courses-page .catalog-sidebar nav a{font-size:12px;padding:10px 6px;gap:6px;min-height:46px}.courses-page .sidebar-bottom{grid-row:auto;grid-column:1/-1}.courses-page .sidebar-bottom .sidebar-link{justify-content:flex-start}}
+
+.practice-entry:not([hidden]){display:inline-block;background:#285d49;color:white;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:600;margin:12px 0 20px}
+.practice-entry:focus-visible{outline:3px solid #ad8032;outline-offset:3px}

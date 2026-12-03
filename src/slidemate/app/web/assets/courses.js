@@ -1,3 +1,4 @@
+import { practiceDemo } from './practice-entry.js';
 import { motion } from './student-integrations.js';
 (() => {
   'use strict';
@@ -136,7 +137,15 @@ import { motion } from './student-integrations.js';
   addEventListener('storage',render);
   addEventListener('pageshow',render);
   render();
-  fetch('api/courses').then(response=>{if(!response.ok)throw Error('HTTP '+response.status);return response.json();}).then(async result=>{await document.fonts.ready;data=result;render();}).catch(()=>{
+  fetch('api/courses').then(response=>{if(!response.ok)throw Error('HTTP '+response.status);return response.json();}).then(async result=>{await document.fonts.ready;data=result;
+    const demo = practiceDemo(data.courses);
+    if (demo) {
+      const entry = $('practiceDemo');
+      entry.textContent = 'Open guided practice · ' + demo.title;
+      entry.href = demo.lecture.href + '#practice';
+      entry.hidden = false;
+    }
+    render();}).catch(()=>{
     $('catalogStatus').textContent=L('Cannot load courses. Start the local Python server, then reload this page.','课程加载失败。请启动本地 Python 服务后刷新页面。');
   });
 })();

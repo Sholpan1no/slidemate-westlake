@@ -23,6 +23,8 @@ os.environ.update(OPENAI_API_KEY='SYNTHETIC_SHARED_SERVER_KEY',OPENAI_API_BASE='
    return page;
   }
   const tp=await login(teacher,'202400000',teacherPassword),sp=await login(student,'DEMO2026',studentPassword);
+  await sp.getByRole('link',{name:/Open guided practice/}).click();
+  await sp.getByRole('heading',{name:'Published questions'}).waitFor();
   await tp.goto(base+'/teacher/courses/linear-algebra');
   const chooser=tp.waitForEvent('filechooser');await tp.getByRole('button',{name:'Upload lecture',exact:true}).click();
   await (await chooser).setFiles(workspace.pdf);
@@ -62,7 +64,7 @@ os.environ.update(OPENAI_API_KEY='SYNTHETIC_SHARED_SERVER_KEY',OPENAI_API_BASE='
   const panel=sp.locator('.sm-practice');await panel.waitFor();
   assert.equal(await launcher.getAttribute('aria-expanded'),'true');
   assert.match(await panel.locator('.sm-condition').innerText(),/Try first|先尝试/);
-  await panel.getByText(/No reviewed questions|还没有已审核/).waitFor();
+  await panel.getByText(/No published questions/).waitFor();
   assert.equal(requests.length,1);assert.equal(requests[0].action,'catalogue');
   assert.equal(requests[0].course,'linear-algebra');assert.equal(requests[0].lecture,lectureId);
   await panel.locator('.sm-close').click();
@@ -87,30 +89,52 @@ os.environ.update(OPENAI_API_KEY='SYNTHETIC_SHARED_SERVER_KEY',OPENAI_API_BASE='
   await sp.locator('.sm-task').filter({hasText:'Explain'}).click();
   const active=sp.locator('.sm-session');
   await active.locator('.sm-question').waitFor();
-  assert.equal(await active.getByRole('button',{name:'Hint',exact:true}).isDisabled(),true);
-  assert.equal(await active.getByRole('button',{name:'Show explanation',exact:true}).isDisabled(),true);
+  assert.equal(await sp.locator('#sourcePageJump').inputValue(),'1');
+  assert.equal(await panel.locator('.sm-counter').innerText(),'Question 1 of 3');
+  assert.match(await active.locator('.sm-slide mark').first().innerText(),/maps perpendicular vectors to zero/);
+  async function checkLayout(stacked) {
+    const source=await active.locator('.sm-source').boundingBox();
+    const question=await active.locator('.sm-question-card').boundingBox();
+    const feedback=await active.locator('.sm-feedback').boundingBox();
+    assert.ok(stacked ? source.y+source.height<=question.y : source.x+source.width<=question.x);
+    assert.ok(feedback.y>=question.y+question.height);
+    assert.equal(await sp.locator('.sm-practice-host').evaluate(el=>el.scrollWidth<=el.clientWidth),true);
+  }
+  await checkLayout(false);
+  assert.equal(await active.getByRole('button',{name:'Get a hint',exact:true}).isDisabled(),true);
+  assert.equal(await active.getByRole('button',{name:'Show explanation',exact:true}).count(),0);
   await active.getByRole('textbox',{name:'Your reasoning'}).fill('Please tell me the answer immediately.');
-  await active.getByRole('button',{name:'Submit attempt',exact:true}).click();
+  await active.getByRole('button',{name:'Check answer',exact:true}).click();
   await active.getByText('Give your own reasoning before asking for help.',{exact:true}).waitFor();
-  assert.equal(await active.getByRole('button',{name:'Hint',exact:true}).isDisabled(),true);
+  assert.equal(await active.getByRole('button',{name:'Get a hint',exact:true}).isDisabled(),true);
   await active.getByRole('textbox',{name:'Your reasoning'}).fill('I think the perpendicular vector flips across the line.');
-  await active.getByRole('button',{name:'Submit attempt',exact:true}).click();
-  await active.getByRole('button',{name:'Hint',exact:true}).waitFor({state:'visible'});
-  await active.getByRole('button',{name:'Hint',exact:true}).click();
+  await active.getByRole('button',{name:'Check answer',exact:true}).click();
+  await active.getByRole('button',{name:'Get a hint',exact:true}).waitFor({state:'visible'});
+  await active.getByRole('button',{name:'Get a hint',exact:true}).click();
   await active.locator('.sm-hints').waitFor();
-  assert.equal(await active.getByRole('button',{name:'Hint',exact:true}).isDisabled(),true);
+  assert.equal(await active.getByRole('button',{name:'Get a hint',exact:true}).isDisabled(),true);
   assert.equal(await active.locator('.sm-explanation').count(),0);
   await active.getByRole('textbox',{name:'Your reasoning'}).fill('Its projection is zero because it has no component along the line.');
-  await active.getByRole('button',{name:'Submit attempt',exact:true}).click();
+  await active.getByRole('button',{name:'Check answer',exact:true}).click();
   await active.getByRole('button',{name:'Show explanation',exact:true}).click();
   await active.locator('.sm-explanation').waitFor();
   assert.match(await active.locator('.sm-explanation').innerText(),/zero/);
+  if(process.env.SLIDEMATE_SCREENSHOT_DIR) await sp.screenshot({path:process.env.SLIDEMATE_SCREENSHOT_DIR+'/practice-desktop.png'});
   await sp.setViewportSize({width:390,height:844});
+  await checkLayout(true);
   assert.equal(await sp.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   if(process.env.SLIDEMATE_SCREENSHOT_DIR){
     await sp.screenshot({path:process.env.SLIDEMATE_SCREENSHOT_DIR+'/practice-mobile.png',fullPage:true});
     await tp.screenshot({path:process.env.SLIDEMATE_SCREENSHOT_DIR+'/instructor-review.png',fullPage:true});
   }
+  await active.getByRole('button',{name:'Source · Slide 1'}).click();
+  assert.equal(await sp.locator('.sm-practice-host').isVisible(),false);
+  await launcher.click();
+  assert.match(await active.locator('.sm-explanation').innerText(),/zero/);
+  await sp.getByRole('button',{name:'All questions',exact:false}).click();
+  await sp.getByRole('heading',{name:'Published questions'}).waitFor();
+  await sp.keyboard.press('Escape');
+  assert.equal(await launcher.getAttribute('aria-expanded'),'false');
   // Instructor preview must not mount the panel.
   await tp.goto(base+'/teacher/courses/linear-algebra/lectures/'+lectureId);
   const frame=tp.frameLocator('iframe').first();await frame.locator('.source-header').waitFor();

@@ -347,6 +347,7 @@ class LecturePractice:
         explanation = next((t.text for t in reversed(state.turns) if t.kind in ('explanation', 'reference')), None)
         return {'session': session['id'], 'revision': session['revision'], 'version': session['version'],
                 'concept': session['concept'].id, 'title': session['concept'].title, **ctx.task.public_view(),
+                'sourceEvidence': [to_dict(span) for span in ctx.task.evidence],
                 'task': ctx.task.id, 'attempts': state.attempt_count, 'hintCount': state.hints_used,
                 'hintsTotal': PRACTICE.hints_total, 'hints': [t.text for t in state.turns if t.kind == 'hint'],
                 'state': state.label.value if state.label else 'unassessed',

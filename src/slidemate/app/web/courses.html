@@ -21,6 +21,7 @@
   <div class="catalog-main">
     <main id="main" class="page-surface">
       <div class="catalog-heading"><div><h1 data-label="heading">Your courses</h1><p class="catalog-description" data-label="description">Choose a subject. Find your next idea.</p></div><button id="catalogLanguage" class="catalog-language" type="button">中文</button></div>
+      <a id="practiceDemo" class="practice-entry" hidden></a>
       <div class="catalog-toolbar"><span class="catalog-count" id="courseCount" aria-live="polite"></span><label class="catalog-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="courseSearch" type="search" aria-label="Search courses" placeholder="Search courses or lectures"></label><div class="catalog-filters" role="group" aria-label="Course category"><button type="button" data-filter="all" aria-pressed="true" data-label="all">All courses</button><button type="button" data-filter="Mathematics" aria-pressed="false" data-label="math">Mathematics</button><button type="button" data-filter="Computer science" aria-pressed="false" data-label="cs">Computer science</button></div></div>
       <p id="catalogStatus" role="status" data-label="loading">Loading courses…</p>
       <div class="course-grid" id="courseGrid"></div>
