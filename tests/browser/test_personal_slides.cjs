@@ -10,7 +10,7 @@ const base=process.env.PERSONAL_SLIDES_TEST_URL||'http://127.0.0.1:8774/';
       const context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1440,height:900},hasTouch:mobile});
       const page=await context.newPage(), errors=[], requests=[];
       page.on('pageerror',error=>errors.push(error.message));
-      await page.route('**/api/health',route=>route.fulfill({json:{configured:true,model:'mock'}}));
+      await page.route('**/api/university/status',route=>route.fulfill({json:{required:false,connected:false,configured:true,model:'mock'}}));
       let failure=false;
       await page.route('**/api/personal-slides',async route=>{
         requests.push(route.request().postDataJSON());
@@ -20,6 +20,7 @@ const base=process.env.PERSONAL_SLIDES_TEST_URL||'http://127.0.0.1:8774/';
         ]}});
       });
       await page.goto(base+'#5');
+      await page.waitForFunction(() => document.querySelector('#agentModelLabel')?.textContent === 'mock');
       await page.waitForFunction(()=>document.querySelectorAll('.slide')[4]?.classList.contains('active'));
       if(mobile)await page.click('#languageToggle');
       await page.click('#agentLauncher');

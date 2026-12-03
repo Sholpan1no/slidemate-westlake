@@ -16,12 +16,13 @@ fs.mkdirSync(out, {recursive:true});
       const page = await context.newPage();
       const requests = [];
       page.on('pageerror', error => errors.push(error.message));
-      await page.route('**/api/health', route => route.fulfill({json:{ok:true,configured:true,model:'mock',images:true,stream:true}}));
+      await page.route('**/api/university/status', route => route.fulfill({json:{required:false,connected:false,ok:true,configured:true,model:'mock',images:true,stream:true}}));
       await page.route('**/api/chat', async route => {
         requests.push(route.request().postDataJSON());
         await route.fulfill({status:200,contentType:'application/x-ndjson',body:'{"type":"delta","text":"Test response: $x_t = 1$."}\n{"type":"done"}\n'});
       });
       await page.goto(base.replace(/#.*$/,'')+'#5');
+      await page.waitForFunction(() => document.querySelector('#agentModelLabel')?.textContent === 'mock');
       await page.waitForFunction(()=>document.querySelectorAll('.slide')[4]?.classList.contains('active'));
       await page.evaluate(()=>document.fonts.ready);
       await page.waitForTimeout(500);

@@ -11,8 +11,11 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     tracked = subprocess.check_output(['git', 'ls-files', '-z'], cwd=ROOT).decode().rstrip('\0').split('\0')
     forbidden = ('.sqlite3', '.db', '.pdf', '.zip', '.pyc')
+    # This intentionally versioned research report is not an application asset.
+    # Keep all other generated PDFs forbidden, including every PDF in the wheel.
+    research_reports = {'advisor-progress-report-20261202/main.pdf'}
     for name in tracked:
-        assert not name.endswith(forbidden), f'Private/generated artifact tracked: {name}'
+        assert name in research_reports or not name.endswith(forbidden), f'Private/generated artifact tracked: {name}'
         assert not any(part in name.split('/') for part in ('node_modules', '__pycache__', '.venv', 'private-lectures')), name
         assert Path(name).name not in ('.env', 'demo-access.json', 'courses.local.json'), name
         path = ROOT / name

@@ -19,7 +19,7 @@ async function marks(page, color) { return page.evaluate(c => CSS.highlights.get
       const context = await browser.newContext({viewport: mobile ? {width:390, height:844} : {width:1440, height:1000}, hasTouch:mobile});
       const page = await context.newPage(), errors = [];
       page.on('pageerror', e => errors.push(e.message));
-      await page.route('**/api/health', r => r.fulfill({json:{configured:false, model:'mock'}}));
+      await page.route('**/api/university/status', r => r.fulfill({json:{required:false,connected:false,configured:false, model:'mock'}}));
       await page.route('**/api/classroom/join', r => r.fulfill({json:{token:'mock-member'}}));
       await page.route('**/api/classroom/state?*', r => r.fulfill({json:{
         page:4, title:'Test class', titles:Array(10).fill('Slide'), epoch:1, boot:'test', cursor:0,

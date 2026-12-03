@@ -1,16 +1,22 @@
-"""Regression contracts using preserved defective pilot artifacts and scripted auditors."""
+"""Regression contracts using minimal synthetic defect fixtures and scripted auditors."""
 import json
 from dataclasses import replace
-from pathlib import Path
 import pytest
 from slidemate.core.pipelines.independent_gates import validate_final, plan_slot
-from slidemate.core.types import Task, TaskKind, Slide, Concept, from_dict
-from slidemate.core.ingest import read_deck
+from slidemate.core.types import Task, TaskKind, Slide, Concept
 from slidemate.llm.base import Response, GenerationParams
 
-ROOT = Path(__file__).resolve().parents[2]
-HISTORY = ROOT / 'runs/citation_retry_3ossa226/history/items.json'
-MATH = ROOT / 'runs/citation_retry_3ossa226/math/items.json'
+# Self-contained reductions of the pilot defects; no private runs or lecture files.
+PROJECTION = Task('projection', TaskKind.EXPLAIN,
+    'Choose two independent vectors in V together with one vector in V⊥. '
+    'Explain why they form an eigenbasis for the orthogonal projection.', '')
+REFERENT = Task('referent', TaskKind.CONTRAST,
+    'Compare Article 3 and explain what it says sovereignty is a reuniting of.', '')
+DECLARATIONS = (
+    Slide(20, '1789 declaration', 'Article 3: The principle of all sovereignty rests essentially in the nation.'),
+    Slide(21, '1791 declaration', 'Article 3: The principle of all sovereignty rests essentially in the nation, '
+          'which is but the reuniting of woman and man.'),
+)
 
 class Auditor:
     name = 'independent-scripted-auditor'
@@ -34,14 +40,10 @@ class Auditor:
     ('history', 3, 'duplicate'), ('history', 6, 'duplicate'),
     ('math', 2, 'premise'), ('history', 7, 'source')])
 def test_historical_defect_overrides_positive_critic(label,index,failed_gate):
-    path = HISTORY if label == 'history' else MATH
-    row = json.loads(path.read_text())[index-1]
-    task = from_dict(Task, row['task'])
-    earlier = (from_dict(Task, json.loads(HISTORY.read_text())[1 if index == 3 else 4]['task']),) if failed_gate == 'duplicate' else ()
-    source_deck = read_deck(ROOT / ('data/lectures/chapter_7_3_eigenvectors/deck.json' if label == 'math'
-                              else 'data/lectures/mit_21h009_atlantic_revolutions/deck.json'))
-    pages = [2, 3, 4, 5] if label == 'math' else ([10, 13, 14] if index == 3 else [20, 21])
-    slides = tuple(Slide(s.page, s.title, s.text) for s in source_deck.slides_for_pages(pages))
+    task = PROJECTION if label == 'math' else REFERENT if index == 7 else Task(
+        'candidate', TaskKind.EXPLAIN, 'Explain the Old Regime hierarchy using the source.', '')
+    earlier = (Task('earlier-task', TaskKind.EXPLAIN, 'Describe the Old Regime hierarchy.', ''),) if failed_gate == 'duplicate' else ()
+    slides = (Slide(1, 'Projection', 'Projection fixes vectors in V and sends perpendicular vectors to zero.'),) if label == 'math' else DECLARATIONS
     provider = Auditor(failed_gate)
     plan = {'supported':True,'operation':'Fixed operation','demand':'Fixed demand','source_pages':[1]}
     checks = validate_final(task, plan, slides, earlier, (), provider,
@@ -62,8 +64,7 @@ def test_historical_defect_overrides_positive_critic(label,index,failed_gate):
 
 
 def test_zero_vector_counterexample_rejects_green_model_audit():
-    row = json.loads(MATH.read_text())[1]['task']
-    task = Task(row['id'], TaskKind(row['kind']), row['question'], '')
+    task = PROJECTION
     verdicts = validate_final(task, {}, (Slide(1,'S','Source'),), (), (), Auditor(), params=GenerationParams())
     premise = next(v for v in verdicts if v['gate'] == 'premise')
     assert premise['passed'] is False
@@ -71,8 +72,7 @@ def test_zero_vector_counterexample_rejects_green_model_audit():
 
 
 def test_relative_clause_referent_rejects_green_model_audit():
-    row = json.loads(HISTORY.read_text())[6]['task']
-    task = Task(row['id'], TaskKind(row['kind']), row['question'], '')
+    task = REFERENT
     source = (Slide(21, 'Declaration', 'The principle of all sovereignty rests essentially in the nation, '
                     'which is but the reuniting of woman and man.'),)
     verdicts = validate_final(task, {}, source, (), (), Auditor(), params=GenerationParams())
@@ -97,8 +97,8 @@ def test_verbatim_relative_clause_quote_is_not_a_misattribution():
 
 
 def test_identity_counterexample_requires_dimension_boundary():
-    row = json.loads((ROOT / 'runs/2026-11-28_independent_gates_cycle/math_v3/items.json').read_text())[6]['task']
-    task = from_dict(Task, row)
+    task = Task('identity', TaskKind.EXPLAIN,
+        'Explain why n distinct eigenvalues imply diagonalizability, and why Iₙ refutes the converse.', '')
     source = (Slide(9, 'Eigenvalues', 'An n by n matrix with n distinct eigenvalues is diagonalizable.'),)
     checks = validate_final(task, {}, source, (), (), Auditor(), params=GenerationParams())
     assert next(c for c in checks if c['gate'] == 'premise')['passed'] is False
@@ -107,10 +107,9 @@ def test_identity_counterexample_requires_dimension_boundary():
 
 
 def test_universal_grammatical_subject_premise_rejects_green_model():
-    row = json.loads((ROOT / 'runs/2026-11-28_independent_gates_cycle/history_v3/items.json').read_text())[5]['task']
-    task = from_dict(Task, row)
-    deck = read_deck(ROOT / 'data/lectures/mit_21h009_atlantic_revolutions/deck.json')
-    slides = tuple(Slide(s.page, s.title, s.text) for s in deck.slides_for_pages([20, 21]))
+    task = Task('subjects', TaskKind.CONTRAST,
+        'Compare Articles 1, 3 and 6. For each article, identify the specific wording that changes the grammatical subject.', '')
+    slides = DECLARATIONS
     checks = validate_final(task, {}, slides, (), (), Auditor(), params=GenerationParams())
     source = next(c for c in checks if c['gate'] == 'source')
     assert source['passed'] is False
