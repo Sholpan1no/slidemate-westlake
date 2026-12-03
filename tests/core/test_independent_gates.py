@@ -13,7 +13,7 @@ PROJECTION = Task('projection', TaskKind.EXPLAIN,
 REFERENT = Task('referent', TaskKind.CONTRAST,
     'Compare Article 3 and explain what it says sovereignty is a reuniting of.', '')
 DECLARATIONS = (
-    Slide(20, '1789 declaration', 'Article 3: The principle of all sovereignty rests essentially in the nation.'),
+    Slide(20, '1789 declaration', 'Article 1: Men are born and remain free and equal in rights. Article 3: The principle of all sovereignty rests essentially in the nation.'),
     Slide(21, '1791 declaration', 'Article 3: The principle of all sovereignty rests essentially in the nation, '
           'which is but the reuniting of woman and man.'),
 )
@@ -40,10 +40,16 @@ class Auditor:
     ('history', 3, 'duplicate'), ('history', 6, 'duplicate'),
     ('math', 2, 'premise'), ('history', 7, 'source')])
 def test_historical_defect_overrides_positive_critic(label,index,failed_gate):
-    task = PROJECTION if label == 'math' else REFERENT if index == 7 else Task(
-        'candidate', TaskKind.EXPLAIN, 'Explain the Old Regime hierarchy using the source.', '')
-    earlier = (Task('earlier-task', TaskKind.EXPLAIN, 'Describe the Old Regime hierarchy.', ''),) if failed_gate == 'duplicate' else ()
-    slides = (Slide(1, 'Projection', 'Projection fixes vectors in V and sends perpendicular vectors to zero.'),) if label == 'math' else DECLARATIONS
+    task = {
+        ('history', 3): Task('candidate', TaskKind.EXPLAIN, 'Explain the Old Regime hierarchy using the source.', ''),
+        ('history', 6): Task('candidate', TaskKind.APPLY, 'Apply Article 1 to a family claiming hereditary privileges.', ''),
+        ('math', 2): PROJECTION,
+        ('history', 7): REFERENT,
+    }[(label, index)]
+    earlier = (Task('earlier-task', task.kind,
+        'Describe the Old Regime hierarchy.' if index == 3 else 'Apply Article 1 to inherited public office.', ''),) if failed_gate == 'duplicate' else ()
+    slides = (Slide(1, 'Projection', 'Projection fixes vectors in V and sends perpendicular vectors to zero.'),) if label == 'math' else (
+        (Slide(10, 'Old Regime', 'The clergy, nobility and third estate had unequal privileges.'),) if index == 3 else DECLARATIONS)
     provider = Auditor(failed_gate)
     plan = {'supported':True,'operation':'Fixed operation','demand':'Fixed demand','source_pages':[1]}
     checks = validate_final(task, plan, slides, earlier, (), provider,
