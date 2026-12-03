@@ -197,6 +197,7 @@ dialog.sm-practice-host {
   line-height: 1.35;
 }
 .sm-actions .sm-primary { border-color: var(--sm-green); padding-inline: 1.45em; background: var(--sm-green); color: white; font-weight: 740; }
+.sm-practice .sm-actions button:disabled { opacity: 1; }
 .sm-actions button:disabled { color: #586e62; }
 .sm-actions .sm-primary:disabled { background: #385e4d; border-color: #385e4d; color: white; }
 .sm-attempt textarea:placeholder-shown + .sm-actions .sm-primary:disabled {
